@@ -2,7 +2,7 @@
 
 **Status**: Permanent Operational Workflow  
 **Authority**: `astro/src/config/micro-problems/MICRO_PROBLEM_GOVERNANCE.md`  
-**Tooling**: `scripts/audit-micro-problems.cjs`, `scripts/generate-route-registry.ts`  
+**Tooling**: `scripts/audit-micro-problems.ts`, `scripts/generate-route-registry.ts`, `scripts/lib/micro-problems-loader.ts`  
 **Execution Cadence**: Quarterly (March 15, June 15, September 15, December 15)
 
 ---
@@ -61,14 +61,14 @@ To verify script discovery and signal logic without production Search Console da
 npm run audit:micro-problems
 ```
 
-_(Runs `node scripts/audit-micro-problems.cjs --dry-run` across all 41 micro-problem configs)_
+_(Runs `tsx scripts/audit-micro-problems.ts --dry-run` across all 41 micro-problem configs)_
 
 ### Production Quarterly Run
 
 Execute with the exported Search Console CSV:
 
 ```bash
-node scripts/audit-micro-problems.cjs --search-console=scripts/audits/search-console-data/YYYY-MM-DD.csv
+npx tsx scripts/audit-micro-problems.ts --search-console=scripts/audits/search-console-data/YYYY-MM-DD.csv
 ```
 
 ### Script Execution Logic & Signals

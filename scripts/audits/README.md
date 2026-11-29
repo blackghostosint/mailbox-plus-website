@@ -3,7 +3,7 @@
 This directory contains all tooling and data for quarterly micro-problem page governance audits.
 
 **Authority**: `astro/src/config/micro-problems/MICRO_PROBLEM_GOVERNANCE.md`  
-**Workflow**: `scripts/audits/README.md` (via `scripts/audit-micro-problems.cjs`)
+**Workflow**: `scripts/audits/README.md` (via `scripts/audit-micro-problems.ts`)
 
 ## Directory Structure
 

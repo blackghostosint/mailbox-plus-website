@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-const { isMainModule, parseScriptArgs } = require('./lib/cli-utils.ts');
-
 /**
  * Micro-Problem Governance Audit Script
  *
@@ -10,7 +8,7 @@ const { isMainModule, parseScriptArgs } = require('./lib/cli-utils.ts');
  * Frequency: Quarterly (every 90 days)
  *
  * Usage:
- *   node scripts/audit-micro-problems.cjs --search-console=path/to/search-console.csv
+ *   tsx scripts/audit-micro-problems.ts --search-console=path/to/search-console.csv
  *
  * Outputs:
  *   - Console report of all pages
@@ -18,38 +16,102 @@ const { isMainModule, parseScriptArgs } = require('./lib/cli-utils.ts');
  *   - List of recommended actions (DELETE, MERGE, REWRITE, KEEP)
  */
 
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const _readline = require('readline');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Service } from '../astro/src/types/services.ts';
+import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
+import { loadMicroProblems } from './lib/micro-problems-loader.ts';
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+export type AuditableService = Pick<Service, 'id' | 'slug'> & Partial<Service>;
+
+export interface SearchConsolePageData {
+  url?: string;
+  clicks: number;
+  impressions: number;
+  ctr?: number;
+  position?: number;
+  slug?: string;
+}
+
+export type SearchConsoleDataMap = Record<string, SearchConsolePageData>;
+
+export interface StaffFeedbackEntry {
+  pageId?: string;
+  feedback?: string;
+  confusion?: boolean;
+  falseExpectations?: boolean;
+  notes?: string;
+}
+
+export type StaffFeedbackMap = Record<string, StaffFeedbackEntry>;
+
+export interface DuplicateTarget {
+  id: string;
+  slug: string;
+  serviceName?: string;
+}
+
+export interface SignalEvaluation {
+  signal: string;
+  name?: string;
+  pass: boolean;
+  fail?: boolean;
+  reason?: string;
+  data?: SearchConsolePageData;
+  hasFeedback?: boolean;
+  feedback?: StaffFeedbackEntry;
+  duplicates?: DuplicateTarget[];
+}
+
+export type DecisionAction = 'DELETE' | 'MERGE' | 'REWRITE' | 'KEEP';
+
+export interface AuditDecision {
+  action: DecisionAction;
+  reason: string;
+  confidence: 'HIGH' | 'MEDIUM' | 'LOW';
+  signals: SignalEvaluation[];
+  note?: string;
+  mergeTargets?: DuplicateTarget[];
+}
+
+export interface AuditResult {
+  service: AuditableService;
+  signals?: SignalEvaluation[];
+  decision: AuditDecision;
+}
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 
-const SCRIPT_DIR = __dirname;
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const AUDIT_DIR = path.join(SCRIPT_DIR, 'audits');
 const SEARCH_CONSOLE_DIR = path.join(AUDIT_DIR, 'search-console-data');
 const REPORTS_DIR = path.join(AUDIT_DIR, 'reports');
 const STAFF_FEEDBACK_DIR = path.join(AUDIT_DIR, 'staff-feedback');
-const CONFIG_DIR = path.join(__dirname, '../astro/src/config/micro-problems');
+const CONFIG_DIR = path.resolve(SCRIPT_DIR, '../astro/src/config/micro-problems');
 
-// Ensure directories exist
-[AUDIT_DIR, SEARCH_CONSOLE_DIR, REPORTS_DIR, STAFF_FEEDBACK_DIR].forEach((dir) => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-});
+function ensureAuditDirectories(): void {
+  [AUDIT_DIR, SEARCH_CONSOLE_DIR, REPORTS_DIR, STAFF_FEEDBACK_DIR].forEach((dir) => {
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+  });
+}
 
-// ============================================================================
-// PARSE ARGUMENTS & MAIN EXECUTION
-// ============================================================================
+ensureAuditDirectories();
 
 // ============================================================================
 // CSV PARSING FOR GOOGLE SEARCH CONSOLE
 // ============================================================================
 
-function parseSearchConsoleCSV(filePath) {
+export function parseSearchConsoleCSV(filePath: string): SearchConsoleDataMap {
   console.log(`📊 Parsing Search Console data from: ${filePath}\n`);
 
   const fileContent = fs.readFileSync(filePath, 'utf-8');
@@ -77,7 +139,7 @@ function parseSearchConsoleCSV(filePath) {
     process.exit(1);
   }
 
-  const data = {};
+  const data: SearchConsoleDataMap = {};
 
   for (let i = 1; i < lines.length; i++) {
     const row = parseCSVLine(lines[i]);
@@ -113,8 +175,8 @@ function parseSearchConsoleCSV(filePath) {
   return data;
 }
 
-function parseCSVLine(line) {
-  const result = [];
+export function parseCSVLine(line: string): string[] {
+  const result: string[] = [];
   let current = '';
   let inQuotes = false;
 
@@ -136,32 +198,15 @@ function parseCSVLine(line) {
 }
 
 // ============================================================================
-// LOAD MICRO-PROBLEMS CONFIG FROM TYPESCRIPT FILES
+// LOAD MICRO-PROBLEMS CONFIG FROM SHARED LOADER
 // ============================================================================
 
-function loadMicroProblemsConfig() {
+export async function loadMicroProblemsConfig(configDir: string = CONFIG_DIR): Promise<Service[]> {
   console.log('📦 Loading micro-problems configuration from TypeScript files...\n');
 
-  const configFiles = fs
-    .readdirSync(CONFIG_DIR)
-    .filter((f) => f.endsWith('.ts') && f !== 'index.ts')
-    .sort();
-
-  const microProblems = [];
-  const slugSet = new Set();
-  const idSet = new Set();
-
-  configFiles.forEach((fileName) => {
-    const filePath = path.join(CONFIG_DIR, fileName);
-    if (!fs.existsSync(filePath)) {
-      console.log(`  ⚠️  Config file not found: ${fileName} (skipping)`);
-      return;
-    }
-
-    const fileContent = fs.readFileSync(filePath, 'utf-8');
-    const fileProblems = parseTypeScriptConfig(fileContent, fileName);
-    microProblems.push(...fileProblems);
-  });
+  const microProblems = await loadMicroProblems(configDir);
+  const slugSet = new Set<string>();
+  const idSet = new Set<string>();
 
   // Validate uniqueness
   microProblems.forEach((mp) => {
@@ -179,263 +224,12 @@ function loadMicroProblemsConfig() {
   return microProblems;
 }
 
-function parseTypeScriptConfig(fileContent, fileName) {
-  const problems = [];
-
-  // Find the array content after the = sign
-  // Handle: export const varName: Type[] = [
-  // Or: export const varName = [
-  const equalSignIndex = fileContent.indexOf('=');
-  if (equalSignIndex === -1) {
-    console.log(`  ⚠️  Could not find = sign in ${fileName}`);
-    return problems;
-  }
-
-  // Find the [ after =
-  let bracketStart = -1;
-  for (let i = equalSignIndex + 1; i < fileContent.length; i++) {
-    if (fileContent[i] === '[') {
-      bracketStart = i;
-      break;
-    }
-    if (fileContent[i] === '\n') break; // Don't search past first newline
-  }
-
-  if (bracketStart === -1) {
-    console.log(`  ⚠️  Could not find array in ${fileName}`);
-    return problems;
-  }
-
-  // Extract everything from the first [ to the matching ]
-  let bracketCount = 0;
-  let arrayContent = '';
-  let inString = false;
-  let stringChar = '';
-  let escapeNext = false;
-
-  for (let i = bracketStart; i < fileContent.length; i++) {
-    const char = fileContent[i];
-
-    if (escapeNext) {
-      arrayContent += char;
-      escapeNext = false;
-      continue;
-    }
-
-    if (char === '\\' && inString) {
-      arrayContent += char;
-      escapeNext = true;
-      continue;
-    }
-
-    if (inString) {
-      arrayContent += char;
-      if (char === stringChar) {
-        inString = false;
-      }
-      continue;
-    }
-
-    if (char === '"' || char === "'" || char === '`') {
-      inString = true;
-      stringChar = char;
-      arrayContent += char;
-      continue;
-    }
-
-    if (char === '[') bracketCount++;
-    if (char === ']') bracketCount--;
-
-    arrayContent += char;
-
-    if (bracketCount === 0 && i > bracketStart) {
-      break;
-    }
-  }
-
-  // Parse individual objects from the array
-  const objects = extractObjectsFromArray(arrayContent.slice(1, -1));
-
-  objects.forEach((objStr, idx) => {
-    try {
-      const parsed = parseTypeScriptObject(objStr);
-      if (parsed && parsed.id) {
-        problems.push(parsed);
-      }
-    } catch (err) {
-      console.log(`  ⚠️  Error parsing object #${idx} in ${fileName}: ${err.message}`);
-    }
-  });
-
-  return problems;
-}
-
-function extractObjectsFromArray(arrayContent) {
-  const objects = [];
-  let current = '';
-  let braceCount = 0;
-  let inString = false;
-  let stringChar = '';
-  let escapeNext = false;
-
-  for (let i = 0; i < arrayContent.length; i++) {
-    const char = arrayContent[i];
-
-    if (escapeNext) {
-      current += char;
-      escapeNext = false;
-      continue;
-    }
-
-    if (char === '\\' && inString) {
-      current += char;
-      escapeNext = true;
-      continue;
-    }
-
-    if (inString) {
-      current += char;
-      if (char === stringChar) {
-        inString = false;
-      }
-      continue;
-    }
-
-    if (char === '"' || char === "'" || char === '`') {
-      inString = true;
-      stringChar = char;
-      current += char;
-      continue;
-    }
-
-    if (char === '{') {
-      if (braceCount === 0) current = '';
-      braceCount++;
-    }
-
-    if (braceCount > 0) {
-      current += char;
-    }
-
-    if (char === '}') {
-      braceCount--;
-      if (braceCount === 0) {
-        objects.push(current);
-        current = '';
-      }
-    }
-  }
-
-  return objects;
-}
-
-function parseTypeScriptObject(objStr) {
-  const result = {};
-
-  // Extract key-value pairs more carefully
-  // Handle nested structures by tracking braces/brackets
-
-  const keyValuePattern = /(\w+)\s*:\s*/g;
-  let match;
-  let _lastIndex = 0;
-
-  while ((match = keyValuePattern.exec(objStr)) !== null) {
-    const key = match[1];
-    const valueStart = match.index + match[0].length;
-
-    // Find the end of this value
-    let valueEnd = objStr.length;
-    let depth = 0;
-    let inString = false;
-    let stringChar = '';
-    let escapeNext = false;
-
-    for (let i = valueStart; i < objStr.length; i++) {
-      const char = objStr[i];
-
-      if (escapeNext) {
-        escapeNext = false;
-        continue;
-      }
-
-      if (char === '\\' && inString) {
-        escapeNext = true;
-        continue;
-      }
-
-      if (inString) {
-        if (char === stringChar) {
-          inString = false;
-        }
-        continue;
-      }
-
-      if (char === '"' || char === "'" || char === '`') {
-        inString = true;
-        stringChar = char;
-        continue;
-      }
-
-      if (char === '{' || char === '[') {
-        depth++;
-        continue;
-      }
-
-      if (char === '}' || char === ']') {
-        depth--;
-        continue;
-      }
-
-      if (depth === 0 && (char === ',' || char === '}')) {
-        valueEnd = i;
-        break;
-      }
-    }
-
-    let value = objStr.substring(valueStart, valueEnd).trim();
-
-    // Remove trailing comma
-    if (value.endsWith(',')) {
-      value = value.slice(0, -1).trim();
-    }
-
-    // Parse value
-    try {
-      if (value.startsWith('"') && value.endsWith('"')) {
-        result[key] = value.slice(1, -1).replace(/\\"/g, '"');
-      } else if (value.startsWith("'") && value.endsWith("'")) {
-        result[key] = value.slice(1, -1).replace(/\\'/g, "'");
-      } else if (value === 'true') {
-        result[key] = true;
-      } else if (value === 'false') {
-        result[key] = false;
-      } else if (value === 'null' || value === 'undefined') {
-        result[key] = null;
-      } else if (!isNaN(Number(value)) && value !== '') {
-        result[key] = Number(value);
-      } else if (value.includes('getServiceImageUrl')) {
-        result[key] = '[image]';
-      } else if (value.startsWith('[') || value.startsWith('{')) {
-        // Complex nested structure - store as string
-        result[key] = '[complex]';
-      } else {
-        result[key] = value;
-      }
-    } catch (_err) {
-      result[key] = value.substring(0, 100);
-    }
-  }
-
-  return result;
-}
-
 // ============================================================================
 // LOAD STAFF FEEDBACK
 // ============================================================================
 
-function loadStaffFeedback() {
-  const feedback = {};
-  const feedbackDir = STAFF_FEEDBACK_DIR;
+export function loadStaffFeedback(feedbackDir: string = STAFF_FEEDBACK_DIR): StaffFeedbackMap {
+  const feedback: StaffFeedbackMap = {};
 
   if (!fs.existsSync(feedbackDir)) {
     console.log('  ℹ️  No staff feedback directory found (optional)\n');
@@ -447,13 +241,14 @@ function loadStaffFeedback() {
   files.forEach((file) => {
     try {
       const content = fs.readFileSync(path.join(feedbackDir, file), 'utf-8');
-      const data = JSON.parse(content);
+      const data = JSON.parse(content) as StaffFeedbackEntry;
 
       if (data.pageId && data.feedback) {
         feedback[data.pageId] = data;
       }
     } catch (err) {
-      console.log(`  ⚠️  Error reading feedback file ${file}: ${err.message}`);
+      const message = err instanceof Error ? err.message : String(err);
+      console.log(`  ⚠️  Error reading feedback file ${file}: ${message}`);
     }
   });
 
@@ -465,12 +260,15 @@ function loadStaffFeedback() {
 // SIGNAL EVALUATION
 // ============================================================================
 
-function evaluateSignalA(service, searchData) {
+export function evaluateSignalA(
+  service: AuditableService,
+  searchData: SearchConsoleDataMap
+): SignalEvaluation {
   // Signal A: Search Console Performance
   // FAIL: 0 impressions OR impressions > 0 but clicks = 0
 
   const slug = service.slug;
-  const pageData = searchData[slug] || {
+  const pageData: SearchConsolePageData = searchData[slug] || {
     url: '',
     clicks: 0,
     impressions: 0,
@@ -489,7 +287,8 @@ function evaluateSignalA(service, searchData) {
   } else if (!hasClicks) {
     reason = `Impressions exist (${pageData.impressions}) but 0 clicks`;
   } else {
-    reason = `${pageData.impressions} impressions, ${pageData.clicks} clicks, position ${pageData.position.toFixed(1)}`;
+    const position = pageData.position ?? 0;
+    reason = `${pageData.impressions} impressions, ${pageData.clicks} clicks, position ${position.toFixed(1)}`;
   }
 
   return {
@@ -502,7 +301,10 @@ function evaluateSignalA(service, searchData) {
   };
 }
 
-function evaluateSignalB(service, staffFeedback) {
+export function evaluateSignalB(
+  service: AuditableService,
+  staffFeedback: StaffFeedbackMap
+): SignalEvaluation {
   // Signal B: User Intent Reality
   // FAIL if staff reports confusion, false expectations, or increased friction
 
@@ -537,7 +339,10 @@ function evaluateSignalB(service, staffFeedback) {
   };
 }
 
-function evaluateSignalC(service, allServices) {
+export function evaluateSignalC(
+  service: AuditableService,
+  allServices: readonly AuditableService[]
+): SignalEvaluation {
   // Signal C: Intent Overlap
   // FAIL: Two pages share the same intentKey
 
@@ -577,13 +382,17 @@ function evaluateSignalC(service, allServices) {
 // DECISION MATRIX
 // ============================================================================
 
-function makeDecision(service, signals, _allServices) {
+export function makeDecision(
+  _service: AuditableService,
+  signals: SignalEvaluation[],
+  _allServices: readonly AuditableService[]
+): AuditDecision {
   const signalA = signals.find((s) => s.signal === 'A');
   const signalB = signals.find((s) => s.signal === 'B');
   const signalC = signals.find((s) => s.signal === 'C');
 
   // DELETE IF: Signal A FAIL (0 impressions) AND Signal C FAIL (intent overlap)
-  if (signalA.fail && signalC.fail) {
+  if (signalA?.fail && signalC?.fail) {
     return {
       action: 'DELETE',
       reason: 'No impressions + Intent overlap with better-performing page',
@@ -593,7 +402,7 @@ function makeDecision(service, signals, _allServices) {
   }
 
   // DELETE IF: Signal A FAIL (0 impressions) - no search visibility
-  if (signalA.fail && signalA.data.impressions === 0) {
+  if (signalA?.fail && signalA.data?.impressions === 0) {
     return {
       action: 'DELETE',
       reason: '0 impressions in last 90 days - page has no search visibility',
@@ -603,7 +412,7 @@ function makeDecision(service, signals, _allServices) {
   }
 
   // DELETE IF: Signal A FAIL (0 clicks despite impressions) AND Signal B FAIL
-  if (signalA.fail && signalB.fail) {
+  if (signalA?.fail && signalB?.fail) {
     return {
       action: 'DELETE',
       reason: 'No clicks despite impressions + Staff reports confusion/false expectations',
@@ -613,7 +422,7 @@ function makeDecision(service, signals, _allServices) {
   }
 
   // MERGE IF: Intent overlap exists (Signal C FAIL)
-  if (signalC.fail) {
+  if (signalC?.fail) {
     const duplicates = signalC.duplicates || [];
     return {
       action: 'MERGE',
@@ -626,7 +435,7 @@ function makeDecision(service, signals, _allServices) {
   }
 
   // REWRITE IF: Has impressions but 0 clicks (Signal A FAIL but has impressions)
-  if (signalA.fail && signalA.data.impressions > 0 && signalA.data.clicks === 0) {
+  if (signalA?.fail && (signalA.data?.impressions ?? 0) > 0 && signalA.data?.clicks === 0) {
     return {
       action: 'REWRITE',
       reason: `Impressions (${signalA.data.impressions}) but 0 clicks - title/meta may be misleading`,
@@ -637,7 +446,7 @@ function makeDecision(service, signals, _allServices) {
   }
 
   // REWRITE IF: Traffic exists (Signal A PASS) but Signal B FAIL
-  if (signalA.pass && signalB.fail) {
+  if (signalA?.pass && signalB?.fail) {
     return {
       action: 'REWRITE',
       reason: 'Has traffic but staff reports confusion or false expectations',
@@ -660,11 +469,18 @@ function makeDecision(service, signals, _allServices) {
 // GENERATE AUDIT REPORT
 // ============================================================================
 
-function generateAuditReport(auditResults) {
+export function generateAuditReport(
+  auditResults: readonly AuditResult[],
+  reportsDir: string = REPORTS_DIR
+): string {
+  if (!fs.existsSync(reportsDir)) {
+    fs.mkdirSync(reportsDir, { recursive: true });
+  }
+
   const timestamp = new Date().toISOString().split('T')[0];
   const quarter = `Q${Math.ceil((new Date().getMonth() + 1) / 3)}`;
   const reportFileName = `${timestamp}-${quarter}-micro-problem-audit.md`;
-  const reportPath = path.join(REPORTS_DIR, reportFileName);
+  const reportPath = path.join(reportsDir, reportFileName);
 
   let report = `# Micro-Problem Page Governance Audit\n\n`;
   report += `**Date**: ${timestamp}\n`;
@@ -735,12 +551,12 @@ function generateAuditReport(auditResults) {
 // CONSOLE SUMMARY
 // ============================================================================
 
-function printConsoleSummary(auditResults) {
+export function printConsoleSummary(auditResults: readonly AuditResult[]): void {
   console.log('\n' + '='.repeat(60));
   console.log('🎯 AUDIT SUMMARY');
   console.log('='.repeat(60) + '\n');
 
-  const actions = {
+  const actions: Record<DecisionAction, AuditResult[]> = {
     DELETE: [],
     MERGE: [],
     REWRITE: [],
@@ -799,7 +615,7 @@ function printConsoleSummary(auditResults) {
 // CREATE MOCK CSV FOR TESTING
 // ============================================================================
 
-function createMockCSV() {
+function createMockCSV(): string {
   const mockFile = path.join(
     os.tmpdir(),
     `mock-search-console-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.csv`
@@ -810,7 +626,7 @@ function createMockCSV() {
   let csv = 'Page,Clicks,Impressions,CTR,Position\n';
 
   // Add some mock data for testing
-  const mockPages = [
+  const mockPages: Array<[string, number, number, number, number]> = [
     ['https://mailboxplus.com/return-without-original-box', 12, 150, 0.08, 15.2],
     ['https://mailboxplus.com/print-return-label-without-printer', 0, 80, 0, 22.1],
     [
@@ -841,7 +657,7 @@ function createMockCSV() {
 // MAIN EXECUTION
 // ============================================================================
 
-function main(rawArgs = process.argv.slice(2)) {
+export async function main(rawArgs: string[] = process.argv.slice(2)): Promise<void> {
   const { values } = parseScriptArgs(
     {
       options: {
@@ -854,17 +670,17 @@ function main(rawArgs = process.argv.slice(2)) {
     rawArgs
   );
 
-  let searchConsoleFile = values['search-console'] || null;
-  let dryRun = Boolean(values['dry-run']);
-  let showHelp = Boolean(values.help);
+  let searchConsoleFile = (values['search-console'] as string | undefined) || null;
+  const dryRun = Boolean(values['dry-run']);
+  const showHelp = Boolean(values.help);
 
   if (showHelp) {
     console.log(`
 Micro-Problem Governance Audit Script
 
 Usage:
-  node scripts/audit-micro-problems.cjs --search-console=path/to/search-console.csv
-  node scripts/audit-micro-problems.cjs --dry-run
+  tsx scripts/audit-micro-problems.ts --search-console=path/to/search-console.csv
+  tsx scripts/audit-micro-problems.ts --dry-run
 
 Options:
   --search-console=<path>  Path to Google Search Console CSV export
@@ -891,11 +707,9 @@ Actions:
   if (!searchConsoleFile && !dryRun) {
     console.error('❌ Error: --search-console argument is required');
     console.error(
-      'Usage: node scripts/audit-micro-problems.cjs --search-console=path/to/search-console.csv'
+      'Usage: tsx scripts/audit-micro-problems.ts --search-console=path/to/search-console.csv'
     );
-    console.error(
-      '   Or: node scripts/audit-micro-problems.cjs --dry-run (for testing without CSV)'
-    );
+    console.error('   Or: tsx scripts/audit-micro-problems.ts --dry-run (for testing without CSV)');
 
     if (fs.existsSync(SEARCH_CONSOLE_DIR)) {
       const csvFiles = fs.readdirSync(SEARCH_CONSOLE_DIR).filter((f) => f.endsWith('.csv'));
@@ -916,7 +730,7 @@ Actions:
     process.exit(1);
   }
 
-  let tempMockFile = null;
+  let tempMockFile: string | null = null;
 
   try {
     console.log('🚀 Starting Micro-Problem Governance Audit\n');
@@ -930,10 +744,10 @@ Actions:
     }
 
     // Load Search Console data
-    const searchData = parseSearchConsoleCSV(searchConsoleFile);
+    const searchData = parseSearchConsoleCSV(searchConsoleFile as string);
 
     // Load micro-problems config
-    const microProblems = loadMicroProblemsConfig();
+    const microProblems = await loadMicroProblemsConfig();
 
     if (microProblems.length === 0) {
       console.error('❌ Error: No micro-problems found in config files');
@@ -947,7 +761,7 @@ Actions:
     // Evaluate all signals and make decisions
     console.log('🔍 Evaluating signals and making decisions...\n');
 
-    const auditResults = microProblems.map((service) => {
+    const auditResults: AuditResult[] = microProblems.map((service) => {
       const signals = [
         evaluateSignalA(service, searchData),
         evaluateSignalB(service, staffFeedback),
@@ -971,7 +785,7 @@ Actions:
     if (tempMockFile && fs.existsSync(tempMockFile)) {
       try {
         fs.unlinkSync(tempMockFile);
-      } catch (_err) {
+      } catch {
         // Ignored
       }
     }
@@ -979,18 +793,9 @@ Actions:
 }
 
 // Run if called directly
-if (isMainModule(__filename)) {
-  main();
+if (isMainModule(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 }
-
-module.exports = {
-  evaluateSignalA,
-  evaluateSignalB,
-  evaluateSignalC,
-  makeDecision,
-  generateAuditReport,
-  parseSearchConsoleCSV,
-  loadMicroProblemsConfig,
-  parseCSVLine,
-  main,
-};

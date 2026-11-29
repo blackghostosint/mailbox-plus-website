@@ -1,10 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import path from 'path';
-import fs from 'fs';
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
-const {
+import os from 'node:os';
+import path from 'node:path';
+import fs from 'node:fs';
+import * as auditModule from '../audit-micro-problems.ts';
+import {
   evaluateSignalA,
   evaluateSignalB,
   evaluateSignalC,
@@ -12,7 +11,12 @@ const {
   generateAuditReport,
   parseSearchConsoleCSV,
   parseCSVLine,
-} = require('../audit-micro-problems.cjs');
+  loadMicroProblemsConfig,
+  type AuditResult,
+} from '../audit-micro-problems.ts';
+import { loadMicroProblems } from '../lib/micro-problems-loader.ts';
+import { formatUrl, getId } from '../generate-route-registry.ts';
+import { getWorkspaceRoot } from '../lib/workspace-paths.ts';
 
 describe('audit-micro-problems', () => {
   describe('parseCSVLine', () => {
@@ -34,12 +38,8 @@ describe('audit-micro-problems', () => {
   });
 
   describe('parseSearchConsoleCSV', () => {
-    const tmpDir = path.resolve(process.cwd(), '../scripts/audits/__test_tmp__');
-
     it('parses Search Console CSV file into page data map', () => {
-      if (!fs.existsSync(tmpDir)) {
-        fs.mkdirSync(tmpDir, { recursive: true });
-      }
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'audit-gsc-test-'));
       const testCsvPath = path.join(tmpDir, 'test-gsc.csv');
       const csvContent = [
         'Page,Clicks,Impressions,CTR,Position',
@@ -57,8 +57,48 @@ describe('audit-micro-problems', () => {
         expect(data['/another-slug'].clicks).toBe(0);
         expect(data['/another-slug'].impressions).toBe(50);
       } finally {
-        if (fs.existsSync(testCsvPath)) fs.unlinkSync(testCsvPath);
-        if (fs.existsSync(tmpDir)) fs.rmdirSync(tmpDir);
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
+    });
+  });
+
+  describe('loadMicroProblemsConfig & route parity', () => {
+    it('loads all 41 micro-problems via shared loader with intact nested configs and zero bespoke parsers', async () => {
+      expect('parseTypeScriptConfig' in auditModule).toBe(false);
+      expect('extractObjectsFromArray' in auditModule).toBe(false);
+      expect('parseTypeScriptObject' in auditModule).toBe(false);
+
+      const auditedMicroProblems = await loadMicroProblemsConfig();
+      const sharedLoaded = await loadMicroProblems();
+
+      expect(auditedMicroProblems).toHaveLength(41);
+      expect(auditedMicroProblems.map((m) => m.id)).toEqual(sharedLoaded.map((m) => m.id));
+
+      const vintedOrLabelItem = auditedMicroProblems.find(
+        (m) => m.id === 'print-return-label-without-printer'
+      );
+      expect(vintedOrLabelItem).toBeDefined();
+      expect(Array.isArray(vintedOrLabelItem?.content)).toBe(true);
+      expect(Array.isArray(vintedOrLabelItem?.faqs)).toBe(true);
+      expect(vintedOrLabelItem?.heroImage).not.toBe('[image]');
+
+      const siteStructurePath = path.join(getWorkspaceRoot(), 'astro/src/data/siteStructure.json');
+      const siteStructure = JSON.parse(fs.readFileSync(siteStructurePath, 'utf-8')) as {
+        pillars: Array<{ children: Array<{ id: string; url: string }> }>;
+        subSupporting: Array<{ id: string; url: string }>;
+        'seo-landing': Array<{ id: string; url: string }>;
+      };
+      const allRegisteredNodes = [
+        ...siteStructure.pillars.flatMap((p) => p.children),
+        ...siteStructure.subSupporting,
+        ...siteStructure['seo-landing'],
+      ];
+      const registeredIds = new Set(allRegisteredNodes.map((n) => n.id));
+      const registeredUrls = new Set(allRegisteredNodes.map((n) => n.url));
+
+      for (const mp of auditedMicroProblems) {
+        expect(registeredIds.has(getId(mp.id))).toBe(true);
+        expect(registeredUrls.has(formatUrl(mp.slug))).toBe(true);
       }
     });
   });
@@ -160,7 +200,7 @@ describe('audit-micro-problems', () => {
 
   describe('generateAuditReport', () => {
     it('creates markdown audit report file', () => {
-      const auditResults = [
+      const auditResults: AuditResult[] = [
         {
           service: { id: 'test-srv', serviceName: 'Test Service', slug: '/test-srv' },
           decision: {

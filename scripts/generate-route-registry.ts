@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import prettier from 'prettier';
-import type { Service } from '../astro/src/types/services.ts';
+import { loadMicroProblems } from './lib/micro-problems-loader.ts';
 import { toRouteKey } from '../astro/src/utils/url-normalization.ts';
 import { services } from '../astro/src/config/services.js';
 import { serviceAreas } from '../astro/src/config/serviceAreas.js';
@@ -14,47 +14,13 @@ import {
 import { getWorkspaceRoot, atomicWriteFileSync } from './lib/workspace-paths.ts';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
 
-if (!process.env.VITE_R2_PUBLIC_BASE_URL) {
-  process.env.VITE_R2_PUBLIC_BASE_URL = 'https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev';
-}
+export { loadMicroProblems };
 
 const ROOT_DIR = getWorkspaceRoot();
 const SITE_STRUCTURE_PATH = path.join(ROOT_DIR, 'astro/src/data/siteStructure.json');
 const LOCAL_PAGES_PATH = path.join(ROOT_DIR, 'astro/src/data/localPages.json');
 const INTERNAL_LINKS_PATH = path.join(ROOT_DIR, 'astro/src/data/internalLinks.json');
 const ANCHOR_TEXT_PATH = path.join(ROOT_DIR, 'astro/src/data/anchorText.json');
-
-export async function loadMicroProblems(
-  microProblemsDir = path.join(ROOT_DIR, 'astro/src/config/micro-problems')
-): Promise<Service[]> {
-  if (!fs.existsSync(microProblemsDir)) {
-    return [];
-  }
-  const KNOWN_ORDER = ['returns.ts', 'shipping.ts', 'packaging.ts', 'misc.ts', 'regulated.ts'];
-  const files = fs
-    .readdirSync(microProblemsDir)
-    .filter((file) => file.endsWith('.ts') && file !== 'index.ts')
-    .sort((a, b) => {
-      const idxA = KNOWN_ORDER.indexOf(a);
-      const idxB = KNOWN_ORDER.indexOf(b);
-      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-      if (idxA !== -1) return -1;
-      if (idxB !== -1) return 1;
-      return a.localeCompare(b);
-    });
-
-  const microProblemsList: Service[] = [];
-  for (const file of files) {
-    const filePath = path.join(microProblemsDir, file);
-    const mod = await import(filePath);
-    for (const val of Object.values(mod)) {
-      if (Array.isArray(val)) {
-        microProblemsList.push(...(val as Service[]));
-      }
-    }
-  }
-  return microProblemsList;
-}
 
 export const formatUrl = (url: string): string => {
   if (url.startsWith('http://') || url.startsWith('https://')) {
