@@ -23,19 +23,184 @@ function walkFiles(dir: string, predicate: (_filePath: string) => boolean): stri
   return results;
 }
 
-function extractExecutableScripts(astroSource: string): string[] {
-  const scripts: string[] = [];
-  const withoutFrontmatter = astroSource.replace(/^---[\s\S]*?---/, '');
-  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
-  let match: RegExpExecArray | null;
-  while ((match = scriptRegex.exec(withoutFrontmatter)) !== null) {
-    const attrs = match[1] || '';
-    const body = match[2] || '';
-    if (/type\s*=\s*["']application\/(ld\+)?json["']/i.test(attrs)) {
+function isHtmlTagBoundary(ch: string | undefined): boolean {
+  return (
+    ch === undefined ||
+    ch === '>' ||
+    ch === '/' ||
+    ch === ' ' ||
+    ch === '\t' ||
+    ch === '\n' ||
+    ch === '\r' ||
+    ch === '\f'
+  );
+}
+
+function stripAstroFrontmatter(astroSource: string): string {
+  if (!astroSource.startsWith('---')) {
+    return astroSource;
+  }
+  const afterOpen = astroSource[3];
+  if (afterOpen !== '\n' && afterOpen !== '\r') {
+    return astroSource;
+  }
+  let searchFrom = 3;
+  while (searchFrom < astroSource.length) {
+    const fenceIdx = astroSource.indexOf('\n---', searchFrom);
+    if (fenceIdx === -1) {
+      return astroSource;
+    }
+    const afterClose = astroSource[fenceIdx + 4];
+    if (afterClose === undefined || afterClose === '\n' || afterClose === '\r') {
+      return astroSource.slice(fenceIdx + 4);
+    }
+    searchFrom = fenceIdx + 4;
+  }
+  return astroSource;
+}
+
+function scanScriptOpenTag(
+  source: string,
+  attrStart: number
+): { endIndex: number; selfClosing: boolean; attrs: string } {
+  let quote: '"' | "'" | null = null;
+  let braceDepth = 0;
+  let jsString: '"' | "'" | '`' | null = null;
+  let lastTokenBeforeClose = '';
+
+  for (let i = attrStart; i < source.length; i++) {
+    const ch = source[i];
+
+    if (braceDepth > 0) {
+      if (jsString !== null) {
+        if (ch === '\\') {
+          i++;
+          continue;
+        }
+        if (ch === jsString) {
+          jsString = null;
+        }
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') {
+        jsString = ch;
+      } else if (ch === '{') {
+        braceDepth++;
+      } else if (ch === '}') {
+        braceDepth--;
+      }
       continue;
     }
-    scripts.push(body);
+
+    if (quote !== null) {
+      if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      lastTokenBeforeClose = ch;
+      continue;
+    }
+
+    if (ch === '{') {
+      braceDepth = 1;
+      lastTokenBeforeClose = ch;
+      continue;
+    }
+
+    if (ch === '>') {
+      return {
+        endIndex: i,
+        selfClosing: lastTokenBeforeClose === '/',
+        attrs: source.slice(attrStart, i),
+      };
+    }
+
+    if (ch !== ' ' && ch !== '\t' && ch !== '\n' && ch !== '\r' && ch !== '\f') {
+      lastTokenBeforeClose = ch;
+    }
   }
+
+  return {
+    endIndex: source.length,
+    selfClosing: false,
+    attrs: source.slice(attrStart),
+  };
+}
+
+function isJsonDataScript(attrs: string): boolean {
+  return /\btype\s*=\s*(?:["']application\/(?:ld\+)?json["']|application\/(?:ld\+)?json(?=[/\s>]|$))/i.test(
+    attrs
+  );
+}
+
+export function extractExecutableScripts(astroSource: string): string[] {
+  const scripts: string[] = [];
+  const templateBody = stripAstroFrontmatter(astroSource);
+  const lowerBody = templateBody.toLowerCase();
+
+  let cursor = 0;
+  while (cursor < templateBody.length) {
+    const ltIndex = templateBody.indexOf('<', cursor);
+    if (ltIndex === -1) {
+      break;
+    }
+
+    if (templateBody.startsWith('<!--', ltIndex)) {
+      const commentEnd = templateBody.indexOf('-->', ltIndex + 4);
+      cursor = commentEnd === -1 ? templateBody.length : commentEnd + 3;
+      continue;
+    }
+
+    if (lowerBody.startsWith('<script', ltIndex) && isHtmlTagBoundary(lowerBody[ltIndex + 7])) {
+      const openTag = scanScriptOpenTag(templateBody, ltIndex + 7);
+      if (openTag.endIndex >= templateBody.length) {
+        break;
+      }
+
+      if (openTag.selfClosing) {
+        if (!isJsonDataScript(openTag.attrs) && /\bset:html\s*=/i.test(openTag.attrs)) {
+          scripts.push(openTag.attrs);
+        }
+        cursor = openTag.endIndex + 1;
+        continue;
+      }
+
+      let searchCloseFrom = openTag.endIndex + 1;
+      let closeStart = -1;
+      let closeEnd = templateBody.length;
+
+      while (searchCloseFrom < templateBody.length) {
+        const candidate = lowerBody.indexOf('</script', searchCloseFrom);
+        if (candidate === -1) {
+          break;
+        }
+        if (isHtmlTagBoundary(lowerBody[candidate + 8])) {
+          closeStart = candidate;
+          const gtIdx = templateBody.indexOf('>', candidate + 8);
+          closeEnd = gtIdx === -1 ? templateBody.length : gtIdx + 1;
+          break;
+        }
+        searchCloseFrom = candidate + 8;
+      }
+
+      const bodyEnd = closeStart === -1 ? templateBody.length : closeStart;
+      const body = templateBody.slice(openTag.endIndex + 1, bodyEnd);
+
+      if (!isJsonDataScript(openTag.attrs)) {
+        scripts.push(body);
+      }
+
+      cursor = closeEnd;
+      continue;
+    }
+
+    cursor = ltIndex + 1;
+  }
+
   return scripts;
 }
 
@@ -110,5 +275,25 @@ describe('Astro View Transitions page lifecycle governance', () => {
     expect(osintSource).not.toContain('section-visible');
     expect(extractExecutableScripts(osintSource)).toEqual([]);
     expect((osintSource.match(/<section\b[^>]*\bdata-reveal\b/g) || []).length).toBe(9);
+  });
+
+  it('extracts executable scripts across spaced closing tags, self-closing JSON-LD tags, comments, and frontmatter', () => {
+    const fixture = [
+      '---',
+      'const inlineExample = "<script>ignoredInFrontmatter()</script>";',
+      '---',
+      '<!-- <script>ignoredInComment()</script> -->',
+      '<script type="application/ld+json" set:html={a > b ? "{}" : "[]"} />',
+      '<script>firstBlock();</script >',
+      '<SCRIPT data-test="a > b">secondBlock();</SCRIPT\t\n bar="baz">',
+      '<script type="application/json">{"ignored":true}</script >',
+    ].join('\n');
+
+    expect(extractExecutableScripts(fixture)).toEqual(['firstBlock();', 'secondBlock();']);
+
+    const baseLayoutPath = path.join(astroSrcDir, 'layouts/BaseLayout.astro');
+    const baseLayoutScripts = extractExecutableScripts(fs.readFileSync(baseLayoutPath, 'utf-8'));
+    expect(baseLayoutScripts).toHaveLength(1);
+    expect(baseLayoutScripts[0]).toContain('onPageLifecycle');
   });
 });
