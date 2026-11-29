@@ -3,6 +3,13 @@ import { apiFetch } from './api-client';
 import { ReviewsSuccessSchema, type ReviewsSuccess, type ReviewDto } from './contracts';
 import { compareDatesDesc } from '../utils/dateUtils';
 import { announcePolite } from './announcer';
+import {
+  getActiveStarCount,
+  MAX_STAR_COUNT,
+  normalizeStarRating,
+  STAR_SVG_PATH,
+  STAR_SVG_VIEWBOX,
+} from './star-rating';
 
 export type ReviewItem = ReviewDto;
 export type ReviewsApiData = ReviewsSuccess;
@@ -39,28 +46,27 @@ export function buildReviewCard(r: ReviewItem): HTMLElement {
     'bg-white rounded-2xl shadow-sm border border-[var(--color-border)] p-6 flex flex-col';
 
   // Stars
+  const normalizedRating = normalizeStarRating(r.rating);
+  const activeStars = getActiveStarCount(normalizedRating);
   const stars = document.createElement('div');
   stars.className = 'flex gap-0.5 mb-3';
   const srLabel = document.createElement('span');
   srLabel.className = 'sr-only';
-  srLabel.textContent = `${r.rating || 5} out of 5 stars`;
+  srLabel.textContent = `${normalizedRating} out of ${MAX_STAR_COUNT} stars`;
   stars.appendChild(srLabel);
 
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 0; i < MAX_STAR_COUNT; i++) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute(
       'class',
-      `w-4 h-4 ${i <= (r.rating || 0) ? 'fill-yellow-400 text-yellow-400' : 'fill-[var(--color-border)] text-[var(--color-border)]'}`
+      `w-4 h-4 ${i < activeStars ? 'fill-yellow-400 text-yellow-400' : 'fill-[var(--color-border)] text-[var(--color-border)]'}`
     );
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('viewBox', STAR_SVG_VIEWBOX);
     svg.setAttribute('fill', 'currentColor');
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute(
-      'd',
-      'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'
-    );
+    p.setAttribute('d', STAR_SVG_PATH);
     svg.appendChild(p);
     stars.appendChild(svg);
   }

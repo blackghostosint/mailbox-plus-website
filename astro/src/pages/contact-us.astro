@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OutboundLink from '../components/ui/OutboundLink.astro';
+import StarRating from '../components/ui/StarRating.astro';
 import { FormField } from '../components/ui/FormField';
 import { IconWrapper } from '../components/ui/IconWrapper';
 import { siteConfig, phoneFormatted, phoneTelLink, fullAddressSingleLine } from '../config/siteConfig';
@@ -146,7 +147,11 @@ const recaptchaSiteKey =
         <!-- Google Reviews -->
         <div class="bg-[var(--color-bg-secondary)]/70 border border-[var(--color-border)] rounded-2xl p-6 shadow-md flex flex-col items-center text-center space-y-4">
           <div class="flex items-center gap-2">
-            <div class="text-[var(--color-accent-gold)] text-2xl font-bold">★★★★★</div>
+            <StarRating
+              rating={siteConfig.aggregateRating?.ratingValue ?? 5}
+              size="lg"
+              activeColor="fill-[var(--color-accent-gold)] text-[var(--color-accent-gold)]"
+            />
             <span class="text-lg font-bold text-[var(--color-text-primary)]">{siteConfig.aggregateRating?.ratingValue || 5.0} / 5</span>
           </div>
           <div>
