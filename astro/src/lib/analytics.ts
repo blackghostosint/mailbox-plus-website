@@ -1,5 +1,5 @@
 import { initAnalyticsStubs } from '../utils/hydration-helpers';
-import { onDOMReady } from './dom-utils';
+import { onPageLifecycle, type PageCleanup } from './dom-utils';
 
 export interface PurchaseParams {
   transactionId?: string;
@@ -217,11 +217,11 @@ export function initAnalytics(): void {
   );
 
   // --- 3. Pricing section visibility ---
-  let pricingSeen = false;
-  function watchPricing(): void {
+  function watchPricing(): PageCleanup | void {
     const el = document.querySelector('#pricing');
-    if (!el || pricingSeen || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(
+    if (!el || !('IntersectionObserver' in window)) return;
+    let pricingSeen = false;
+    const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((en) => {
           if (en.isIntersecting && !pricingSeen) {
@@ -232,10 +232,12 @@ export function initAnalytics(): void {
         });
       },
       { threshold: 0.3 }
-    ).observe(el);
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }
 
-  onDOMReady(watchPricing);
+  onPageLifecycle(watchPricing);
 
   // --- 4. Outbound provider sign-up clicks ---
   const PROVIDER_HOSTS = ['ipostal1.com', 'anytimemailbox.com', 'postscanmail.com'];

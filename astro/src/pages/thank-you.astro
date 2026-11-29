@@ -187,10 +187,13 @@ const storeHours = [
 
   <script>
     import { trackPurchase } from '../lib/analytics';
-    import { verifyCheckoutSession } from '../lib/verify-session';
     import { getStorageItem, setStorageItem } from '../lib/browser-storage';
+    import { onPageLifecycle } from '../lib/dom-utils';
+    import { verifyCheckoutSession } from '../lib/verify-session';
 
-    (() => {
+    onPageLifecycle(() => {
+      if (!document.getElementById('what-to-bring')) return;
+
       const params = new URLSearchParams(window.location.search);
       const sessionId = params.get('session_id');
       if (!sessionId) return;
@@ -198,9 +201,11 @@ const storeHours = [
       const flag = `purchase_fired_${sessionId}`;
       if (getStorageItem(flag)) return;
 
+      let cancelled = false;
+
       verifyCheckoutSession(sessionId)
         .then((res) => {
-          if (!res || !res.ok || !res.data) return;
+          if (cancelled || !res || !res.ok || !res.data) return;
           setStorageItem(flag, '1');
 
           const data = res.data;
@@ -217,9 +222,15 @@ const storeHours = [
           });
         })
         .catch((err: unknown) => {
-          console.warn('Purchase verification tracking failed:', err);
+          if (!cancelled) {
+            console.warn('Purchase verification tracking failed:', err);
+          }
         });
-    })();
+
+      return () => {
+        cancelled = true;
+      };
+    });
   </script>
 
 </BaseLayout>

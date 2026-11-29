@@ -120,7 +120,8 @@ const heroStarDim = 'fill-white/25 text-white/25';
 )}
 
 <script>
+  import { onPageLifecycle } from '../lib/dom-utils';
   import { initReviewSection } from '../lib/reviews';
 
-  initReviewSection();
+  onPageLifecycle(initReviewSection);
 </script>

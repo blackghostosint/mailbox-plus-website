@@ -34,7 +34,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
         </header>
 
         <article>
-          <section data-animate>
+          <section data-reveal>
             <p class="lead">
               A shipping label seems simple. It has a name. It has an address. That is all.
             </p>
@@ -53,7 +53,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </p>
           </section>
 
-          <section data-animate>
+          <section data-reveal>
             <h2><span class="sec-num">01</span> You Ship a Package</h2>
             <p>You tape the label. You drop the box in the mail. The label goes with the package.</p>
             <p>
@@ -62,7 +62,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </p>
           </section>
 
-          <section data-animate>
+          <section data-reveal>
             <h2><span class="sec-num">02</span> The Problem</h2>
             <p>
               A stranger finds that label. Or a worker at the shipping hub photographs it. Or the
@@ -74,7 +74,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </p>
           </section>
 
-          <section data-animate>
+          <section data-reveal>
             <h2><span class="sec-num">03</span> This Guide</h2>
             <p>
               This guide is your window. It shows the path from label to full profile. You need to see
@@ -86,7 +86,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </p>
           </section>
 
-          <section data-animate>
+          <section data-reveal>
             <h2><span class="sec-num">04</span> The Seven Phases</h2>
 
             <div class="phases">
@@ -325,7 +325,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </div>
           </section>
 
-          <section data-animate class="defense-section">
+          <section data-reveal class="defense-section">
             <h2><span class="sec-num">05</span> Get a Private Mailbox</h2>
             <p>
               A private mailbox is your strongest defense. A PMB gives you a real street address. It
@@ -366,7 +366,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </div>
           </section>
 
-          <section data-animate class="defense-section">
+          <section data-reveal class="defense-section">
             <h2><span class="sec-num">06</span> Other Defenses</h2>
             <p>
               Remove your data from people-search sites. The
@@ -434,7 +434,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </p>
           </section>
 
-          <section data-animate>
+          <section data-reveal>
             <h2><span class="sec-num">07</span> Avoid Failure</h2>
             <p>
               If you do nothing, the pipeline works. A name and address become a phone and email.
@@ -452,7 +452,7 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
             </div>
           </section>
 
-          <section data-animate>
+          <section data-reveal>
             <h2><span class="sec-num">08</span> Success</h2>
             <p>
               You take the steps. You remove the data. You freeze the credit. You use a Private
@@ -782,15 +782,6 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
         border-bottom: none;
       }
 
-      .section-visible {
-        animation: fadeSlideUp var(--dur-entrance) var(--ease-out-expo) forwards;
-      }
-
-      .section-hidden {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-
       /* ═══════════════════════════════════════════
          TYPOGRAPHY — body
          ═══════════════════════════════════════════ */
@@ -1107,26 +1098,5 @@ import OutboundLink from '../../components/ui/OutboundLink.astro';
         }
       }
 </style>
-
-<script>
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const sections = document.querySelectorAll('.osint-page section[data-animate]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('section-visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.08 }
-    );
-    for (const section of sections) {
-      section.classList.add('section-hidden');
-      observer.observe(section);
-    }
-  }
-</script>
 
 </BaseLayout>

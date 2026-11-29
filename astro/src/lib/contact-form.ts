@@ -13,11 +13,13 @@ export async function submitContactForm(payload: unknown): Promise<SendEmailSucc
   return SendEmailSuccessSchema.parse(data);
 }
 
-export function initContactForms(): void {
+export function initContactForms(): (() => void) | void {
   const forms = document.querySelectorAll<HTMLFormElement>(
     'form[name="contact"], form[name="accessibility-barrier"]'
   );
   if (!forms.length) return;
+
+  const cleanups: Array<() => void> = [];
 
   forms.forEach((form) => {
     if (form.hasAttribute('data-contact-initialized')) return;
@@ -25,7 +27,7 @@ export function initContactForms(): void {
 
     const recaptchaSiteKey = form.getAttribute('data-recaptcha-site-key') || '';
 
-    form.addEventListener('submit', async (e) => {
+    const handleSubmit = async (e: SubmitEvent) => {
       e.preventDefault();
 
       const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -92,6 +94,16 @@ export function initContactForms(): void {
       } catch {
         // Handled by ActionController
       }
+    };
+
+    form.addEventListener('submit', handleSubmit);
+    cleanups.push(() => {
+      form.removeEventListener('submit', handleSubmit);
+      form.removeAttribute('data-contact-initialized');
     });
   });
+
+  return () => {
+    cleanups.forEach((fn) => fn());
+  };
 }

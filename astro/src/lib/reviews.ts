@@ -7,9 +7,30 @@ import { announcePolite } from './announcer';
 export type ReviewItem = ReviewDto;
 export type ReviewsApiData = ReviewsSuccess;
 
+let cachedReviewsPromise: Promise<ReviewsSuccess> | null = null;
+let cachedFetchRef: typeof fetch | undefined;
+
+export function resetReviewsCache(): void {
+  cachedReviewsPromise = null;
+  cachedFetchRef = undefined;
+}
+
 export async function fetchReviews(): Promise<ReviewsSuccess> {
   const data = await apiFetch<unknown>('/api/reviews');
   return ReviewsSuccessSchema.parse(data);
+}
+
+function getSessionReviews(): Promise<ReviewsSuccess> {
+  const currentFetch = typeof fetch !== 'undefined' ? fetch : undefined;
+  if (cachedReviewsPromise && cachedFetchRef === currentFetch) {
+    return cachedReviewsPromise;
+  }
+  cachedFetchRef = currentFetch;
+  cachedReviewsPromise = fetchReviews().catch((err: unknown) => {
+    cachedReviewsPromise = null;
+    throw err;
+  });
+  return cachedReviewsPromise;
 }
 
 export function buildReviewCard(r: ReviewItem): HTMLElement {
@@ -87,8 +108,19 @@ export function buildReviewCard(r: ReviewItem): HTMLElement {
 }
 
 export async function initReviewSection(): Promise<void> {
+  const hasReviewTargets = Boolean(
+    document.getElementById('reviews-count') ||
+    document.getElementById('reviews-rating') ||
+    document.getElementById('reviews-rating-sr') ||
+    document.getElementById('hero-reviews-count') ||
+    document.getElementById('hero-reviews-rating') ||
+    document.getElementById('hero-reviews-rating-sr') ||
+    document.getElementById('reviews-list')
+  );
+  if (!hasReviewTargets) return;
+
   try {
-    const res = await fetchReviews();
+    const res = await getSessionReviews();
     const data = res?.data;
     if (!data || !Array.isArray(data.reviews) || data.reviews.length === 0) return;
 

@@ -3,7 +3,10 @@
 // (motion.ts, a separate lazy chunk) when the page has reveal targets, the browser
 // supports IntersectionObserver, and the visitor has not asked for reduced motion.
 
+import type { Cleanup } from './motion';
+
 const TARGETS = '[data-reveal], [data-reveal-stagger]';
+const noop: Cleanup = () => {};
 
 export function shouldLoadMotion(doc: Document = document): boolean {
   const win = doc.defaultView;
@@ -15,13 +18,12 @@ export function shouldLoadMotion(doc: Document = document): boolean {
   return doc.querySelector(TARGETS) !== null;
 }
 
-export function loadMotion(doc: Document = document): Promise<void> {
-  if (!shouldLoadMotion(doc)) return Promise.resolve();
+export function loadMotion(doc: Document = document): Promise<Cleanup> {
+  if (!shouldLoadMotion(doc)) return Promise.resolve(noop);
   return import('./motion')
-    .then(({ initMotion }) => {
-      initMotion(doc);
-    })
+    .then(({ initMotion }) => initMotion(doc))
     .catch(() => {
       // Motion is decorative: if the chunk fails to load, content is already visible.
+      return noop;
     });
 }

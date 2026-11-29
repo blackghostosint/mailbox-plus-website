@@ -530,9 +530,9 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
 
   <script>
     import { initCheckoutButtons } from '../lib/checkout';
-    import { onDOMReady } from '../lib/dom-utils';
+    import { onPageLifecycle } from '../lib/dom-utils';
 
-    onDOMReady(initCheckoutButtons);
+    onPageLifecycle(initCheckoutButtons);
   </script>
 
 </BaseLayout>

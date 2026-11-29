@@ -276,21 +276,39 @@ describe('analytics module', () => {
     ).toBe(true);
   });
 
-  it('observes pricing section and dispatches pricing_view event when visible', () => {
+  it('observes pricing section on astro:page-load, disconnects on swap, and dispatches pricing_view per route', () => {
     document.body.innerHTML = '<div id="pricing">Pricing Section</div>';
 
     initAnalytics();
+    document.dispatchEvent(new Event('astro:page-load'));
 
-    expect(lastMockIntersectionObserver).not.toBeNull();
-    expect(lastMockIntersectionObserver?.observe).toHaveBeenCalledWith(
-      document.querySelector('#pricing')
-    );
+    const firstObserver = lastMockIntersectionObserver;
+    expect(firstObserver).not.toBeNull();
+    expect(firstObserver?.observe).toHaveBeenCalledWith(document.querySelector('#pricing'));
 
-    // Simulate element entering viewport
-    lastMockIntersectionObserver?.trigger([{ isIntersecting: true } as IntersectionObserverEntry]);
+    // Simulate element entering viewport on first pricing route
+    firstObserver?.trigger([{ isIntersecting: true } as IntersectionObserverEntry]);
 
     const gtagCalls = window.dataLayer as unknown[][];
-    expect(gtagCalls.some((call) => call[0] === 'event' && call[1] === 'pricing_view')).toBe(true);
+    expect(
+      gtagCalls.filter((call) => call[0] === 'event' && call[1] === 'pricing_view').length
+    ).toBe(1);
+
+    // Swap away: disconnects active observer
+    document.dispatchEvent(new Event('astro:before-swap'));
+    expect(firstObserver?.disconnect).toHaveBeenCalled();
+
+    // Swap to second pricing route: re-binds observer and dispatches pricing_view again
+    document.body.innerHTML = '<section id="pricing">Business Pricing Section</section>';
+    document.dispatchEvent(new Event('astro:page-load'));
+
+    const secondObserver = lastMockIntersectionObserver;
+    expect(secondObserver).not.toBe(firstObserver);
+    secondObserver?.trigger([{ isIntersecting: true } as IntersectionObserverEntry]);
+
+    expect(
+      gtagCalls.filter((call) => call[0] === 'event' && call[1] === 'pricing_view').length
+    ).toBe(2);
   });
 
   it('tracks outbound provider sign-up clicks', () => {

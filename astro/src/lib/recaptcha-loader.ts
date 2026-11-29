@@ -1,19 +1,42 @@
 let scriptLoadPromise: Promise<void> | null = null;
 
+function isPlaceholderOrEmptyKey(siteKey: string): boolean {
+  return !siteKey || siteKey.includes('PLACEHOLDER-KEY');
+}
+
 export function resetRecaptchaLoader(): void {
   scriptLoadPromise = null;
 }
 
 export function loadRecaptchaScript(siteKey: string): Promise<void> {
-  if (typeof window === 'undefined' || typeof document === 'undefined' || !siteKey) {
+  if (
+    typeof window === 'undefined' ||
+    typeof document === 'undefined' ||
+    isPlaceholderOrEmptyKey(siteKey)
+  ) {
     return Promise.resolve();
+  }
+
+  const existingScript = document.getElementById('recaptcha-v3-script') as HTMLScriptElement | null;
+  const win = window as Window & {
+    ___grecaptcha_cfg?: unknown;
+    __google_recaptcha_client?: unknown;
+  };
+
+  if (
+    !existingScript &&
+    (win.___grecaptcha_cfg !== undefined || win.__google_recaptcha_client !== undefined) &&
+    !document.querySelector('.grecaptcha-badge')
+  ) {
+    delete win.grecaptcha;
+    delete win.___grecaptcha_cfg;
+    delete win.__google_recaptcha_client;
+    scriptLoadPromise = null;
   }
 
   if (window.grecaptcha) {
     return Promise.resolve();
   }
-
-  const existingScript = document.getElementById('recaptcha-v3-script') as HTMLScriptElement | null;
 
   if (!existingScript && !window.grecaptcha) {
     scriptLoadPromise = null;
@@ -61,7 +84,7 @@ export async function executeRecaptcha(
   siteKey: string,
   action: string = 'contact_us'
 ): Promise<string> {
-  if (!siteKey) {
+  if (isPlaceholderOrEmptyKey(siteKey)) {
     return '';
   }
 

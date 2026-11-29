@@ -333,4 +333,25 @@ describe('contact-form module', () => {
       })
     );
   });
+
+  it('returns a cleanup callback that detaches submit listeners for View Transitions swaps', () => {
+    document.body.innerHTML = `
+      <form name="contact">
+        <button type="submit">Submit</button>
+      </form>
+    `;
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const form = document.querySelector<HTMLFormElement>('form')!;
+    const cleanup = initContactForms();
+    expect(typeof cleanup).toBe('function');
+    expect(form.getAttribute('data-contact-initialized')).toBe('true');
+
+    cleanup?.();
+    expect(form.hasAttribute('data-contact-initialized')).toBe(false);
+
+    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });

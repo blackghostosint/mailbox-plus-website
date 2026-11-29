@@ -200,19 +200,8 @@ import CounterScene from './CounterScene.astro';
 </section>
 
 <script>
-  import { scheduleHeroScene, type HeroSceneCleanup } from '../scripts/hero-scene';
+  import { onPageLifecycle } from '../lib/dom-utils';
+  import { scheduleHeroScene } from '../scripts/hero-scene';
 
-  let cleanup: HeroSceneCleanup = () => {};
-
-  const mount = () => {
-    cleanup();
-    cleanup = scheduleHeroScene(document);
-  };
-
-  // Run across both direct visits and ClientRouter View Transitions.
-  document.addEventListener('astro:page-load', mount);
-  document.addEventListener('astro:before-swap', () => {
-    cleanup();
-    cleanup = () => {};
-  });
+  onPageLifecycle(() => scheduleHeroScene(document));
 </script>

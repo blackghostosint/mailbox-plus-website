@@ -18,8 +18,9 @@ describe('recaptcha-loader module', () => {
   });
 
   describe('loadRecaptchaScript', () => {
-    it('returns immediately if siteKey is empty', async () => {
+    it('returns immediately if siteKey is empty or placeholder', async () => {
       await loadRecaptchaScript('');
+      await loadRecaptchaScript('6LfCI-PLACEHOLDER-KEY-0000000000000000000');
       expect(document.getElementById('recaptcha-v3-script')).toBeNull();
     });
 
@@ -129,6 +130,39 @@ describe('recaptcha-loader module', () => {
       const promise = loadRecaptchaScript('my-site-key');
       vi.advanceTimersByTime(2000);
 
+      await promise;
+    });
+
+    it('reloads reCAPTCHA when ClientRouter swap removes both script and .grecaptcha-badge', async () => {
+      const win = window as Window & {
+        ___grecaptcha_cfg?: unknown;
+        __google_recaptcha_client?: unknown;
+      };
+      win.grecaptcha = {
+        ready: (cb) => cb(),
+        execute: vi.fn().mockResolvedValue('stale-token'),
+      };
+      win.___grecaptcha_cfg = { clients: {} };
+      win.__google_recaptcha_client = true;
+
+      const originalAppendChild = document.head.appendChild.bind(document.head);
+      vi.spyOn(document.head, 'appendChild').mockImplementation((node) => {
+        if (node instanceof HTMLElement && node.tagName === 'SCRIPT') {
+          const script = node as HTMLScriptElement;
+          script.dataset.src = script.src;
+          script.removeAttribute('src');
+        }
+        return originalAppendChild(node);
+      });
+
+      const promise = loadRecaptchaScript('swapped-site-key');
+      const script = document.getElementById('recaptcha-v3-script') as HTMLScriptElement | null;
+      expect(script).not.toBeNull();
+      expect(win.grecaptcha).toBeUndefined();
+      expect(win.___grecaptcha_cfg).toBeUndefined();
+      expect(win.__google_recaptcha_client).toBeUndefined();
+
+      script?.dispatchEvent(new Event('load'));
       await promise;
     });
   });

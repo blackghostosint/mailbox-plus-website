@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { initMotion, PENDING_CLASS, ACTIVE_CLASS, SETTLE_MS } from './motion';
-import { shouldLoadMotion } from './motion-loader';
+import { loadMotion, shouldLoadMotion } from './motion-loader';
 
 type IOCallback = (entries: Array<{ isIntersecting: boolean; target: Element }>) => void;
 
@@ -169,5 +169,24 @@ describe('shouldLoadMotion (lazy loader gate)', () => {
   it('skips under prefers-reduced-motion', () => {
     reduced = true;
     expect(shouldLoadMotion(document)).toBe(false);
+  });
+
+  it('propagates initMotion Cleanup through loadMotion and resets data-motion on teardown', async () => {
+    const cleanup = await loadMotion(document);
+    expect(typeof cleanup).toBe('function');
+    expect(document.documentElement.dataset.motion).toBe('ready');
+    expect(document.querySelectorAll(`.${PENDING_CLASS}`).length).toBe(2);
+
+    cleanup();
+    expect(document.querySelectorAll(`.${PENDING_CLASS}`).length).toBe(0);
+    expect(FakeIO.instances[0].disconnected).toBe(true);
+    expect(document.documentElement.dataset.motion).toBeUndefined();
+  });
+
+  it('resolves to a safe no-op Cleanup when shouldLoadMotion is false', async () => {
+    reduced = true;
+    const cleanup = await loadMotion(document);
+    expect(typeof cleanup).toBe('function');
+    expect(() => cleanup()).not.toThrow();
   });
 });

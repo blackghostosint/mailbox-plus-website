@@ -221,32 +221,50 @@ const webPageSchema = getWebPageSchema(siteConfig, {
 </BaseLayout>
 
 <script>
+  import { trackEvent } from '../lib/analytics';
+  import { copyToClipboard } from '../lib/clipboard';
+  import { onPageLifecycle } from '../lib/dom-utils';
+
   function initTailgateGiveaway() {
+    const shareBtns = document.querySelectorAll('.share-btn[data-share-method]');
+    const copyLinkBtns = document.querySelectorAll('.copy-link-btn');
+    const copyCaptionBtns = document.querySelectorAll('.copy-caption-btn');
+
+    if (!shareBtns.length && !copyLinkBtns.length && !copyCaptionBtns.length) {
+      return;
+    }
+
     trackEvent('page_view_giveaway', { page_title: 'Tailgate Giveaway' });
 
-    document.querySelectorAll('.share-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    const cleanups: Array<() => void> = [];
+
+    shareBtns.forEach((btn) => {
+      const onClick = () => {
         trackEvent('share', {
           method: btn.getAttribute('data-share-method') || 'unknown',
           content_type: 'giveaway',
           item_id: 'tailgate-giveaway',
         });
-      });
+      };
+      btn.addEventListener('click', onClick);
+      cleanups.push(() => btn.removeEventListener('click', onClick));
     });
 
-    document.querySelectorAll('.copy-link-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    copyLinkBtns.forEach((btn) => {
+      const onClick = () => {
         trackEvent('share', {
           method: 'copy_link',
           content_type: 'giveaway',
           item_id: 'tailgate-giveaway',
         });
         copyToClipboard(window.location.href);
-      });
+      };
+      btn.addEventListener('click', onClick);
+      cleanups.push(() => btn.removeEventListener('click', onClick));
     });
 
-    document.querySelectorAll('.copy-caption-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    copyCaptionBtns.forEach((btn) => {
+      const onClick = () => {
         trackEvent('share', {
           method: 'copy_caption',
           content_type: 'giveaway',
@@ -254,13 +272,15 @@ const webPageSchema = getWebPageSchema(siteConfig, {
         });
         const text = btn.getAttribute('data-copy') || '';
         if (text) copyToClipboard(text);
-      });
+      };
+      btn.addEventListener('click', onClick);
+      cleanups.push(() => btn.removeEventListener('click', onClick));
     });
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
   }
 
-  import { onDOMReady } from '../lib/dom-utils';
-  import { trackEvent } from '../lib/analytics';
-  import { copyToClipboard } from '../lib/clipboard';
-
-  onDOMReady(initTailgateGiveaway);
+  onPageLifecycle(initTailgateGiveaway);
 </script>
