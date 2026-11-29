@@ -13,6 +13,7 @@
 // the "See all reviews on Google" button + per-review author links satisfy.
 import reviewsData from '../data/reviews.json';
 import OutboundLink from './ui/OutboundLink.astro';
+import StarRating from './ui/StarRating.astro';
 
 export interface Props {
   /** 'section' = full bottom-of-page reviews band (default); 'badge' = compact hero trust pill (DESIGN_PHASE1_SPEC §3.1). */
@@ -34,20 +35,12 @@ const heroStarDim = 'fill-white/25 text-white/25';
     href={GPLACE_URL}
     class="motion-press inline-flex w-fit items-center gap-2.5 rounded-full bg-[var(--color-primary-deep)]/70 border border-white/25 px-4 py-1.5 text-sm sm:text-base text-white hover:border-[var(--color-accent-gold-light)] hover:bg-[var(--color-primary-deep)]/90 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)]"
   >
-    <span class="flex items-center gap-0.5" aria-hidden="true">
-      {[...Array(5)].map((_, i) => (
-        <svg
-          class={`w-4 h-4 ${i < Math.round(rating) ? heroStarColor : heroStarDim}`}
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
-      ))}
-    </span>
-    <span class="sr-only" id="hero-reviews-rating-sr">{rating} out of 5 stars</span>
+    <StarRating
+      rating={rating}
+      srId="hero-reviews-rating-sr"
+      activeColor={heroStarColor}
+      inactiveColor={heroStarDim}
+    />
     <span class="font-bold text-white"><span id="hero-reviews-rating">{rating}</span>★</span>
     <span class="text-white/50" aria-hidden="true">·</span>
     <span class="font-medium text-white/95">
@@ -64,14 +57,14 @@ const heroStarDim = 'fill-white/25 text-white/25';
         Rated <span id="reviews-rating">{rating}</span>★ by Your Lake County Neighbors
       </h2>
       <div class="flex items-center justify-center gap-2 mb-3">
-        <div class="flex gap-0.5" id="reviews-stars">
-          <span class="sr-only" id="reviews-rating-sr">{rating} out of 5 stars</span>
-          {[...Array(5)].map((_, i) => (
-            <svg class={`w-6 h-6 ${i < Math.round(rating) ? starColor : starDim}`} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-            </svg>
-          ))}
-        </div>
+        <StarRating
+          rating={rating}
+          size="lg"
+          id="reviews-stars"
+          srId="reviews-rating-sr"
+          activeColor={starColor}
+          inactiveColor={starDim}
+        />
       </div>
       <p class="text-[var(--color-text-secondary)] mb-6">
         <span id="reviews-count">{userRatingCount}</span> verified Google reviews
@@ -89,14 +82,12 @@ const heroStarDim = 'fill-white/25 text-white/25';
     <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-reveal-stagger>
       {shownReviews.map((review) => (
         <article class="bg-white rounded-2xl shadow-sm border border-[var(--color-border)] p-6 flex flex-col">
-          <div class="flex gap-0.5 mb-3">
-            <span class="sr-only">{review.rating} out of 5 stars</span>
-            {[...Array(5)].map((_, i) => (
-              <svg class={`w-4 h-4 ${i < review.rating ? starColor : starDim}`} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-            ))}
-          </div>
+          <StarRating
+            rating={review.rating}
+            activeColor={starColor}
+            inactiveColor={starDim}
+            class="mb-3"
+          />
           <blockquote class="text-[var(--color-text-primary)] leading-relaxed flex-1">
             <p class="line-clamp-5">“{review.text}”</p>
           </blockquote>

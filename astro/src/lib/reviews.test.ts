@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { buildReviewCard, initReviewSection, resetReviewsCache, type ReviewItem } from './reviews';
 import { getPoliteMessage, resetAnnouncer } from './announcer';
+import { STAR_SVG_PATH } from './star-rating';
 
 class MockElement {
   tagName: string;
@@ -250,6 +251,22 @@ describe('reviews module', () => {
       const authorP = card.querySelector('footer p');
       expect(authorP).not.toBeNull();
       expect(authorP?.textContent).toBe('Attacker');
+    });
+
+    it('uses shared STAR_SVG_PATH and defaults missing or fractional ratings safely', () => {
+      const missingRatingCard = buildReviewCard({
+        text: 'Great staff!',
+      } as ReviewItem);
+
+      expect(missingRatingCard.querySelector('.sr-only')?.textContent).toBe('5 out of 5 stars');
+      const pathEl = missingRatingCard.querySelector('svg path');
+      expect(pathEl?.getAttribute('d')).toBe(STAR_SVG_PATH);
+
+      const fractionalCard = buildReviewCard({
+        rating: 4.6,
+        text: 'Fast drop-off!',
+      });
+      expect(fractionalCard.querySelector('.sr-only')?.textContent).toBe('4.6 out of 5 stars');
     });
   });
 

@@ -10,6 +10,7 @@
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
+import StarRating from '../../components/ui/StarRating.astro';
 import { siteConfig } from '../../config/siteConfig';
 import { getWebPageSchema, getServiceSchema, getFAQSchema } from '../../utils/schema';
 import { getServiceById } from '../../utils/services-helpers';
@@ -97,7 +98,10 @@ const tiers = [
     <div class="container hero-inner">
       <div>
         <div class="trust-pill">
-          <span class="stars">★★★★★</span>
+          <StarRating
+            activeColor="fill-[var(--color-accent-gold)] text-[var(--color-accent-gold)]"
+            inactiveColor="fill-white/25 text-white/25"
+          />
           <span>Rated by your Concord Township neighbors</span>
         </div>
         <h1>Your Home Address Is On Every Package You Ship</h1>
@@ -426,7 +430,6 @@ const tiers = [
   .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--color-bg-primary)); }
   .hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; position: relative; z-index: 2; }
   .trust-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 16px; margin-bottom: 24px; backdrop-filter: blur(8px); }
-  .stars { color: #f7c82a; letter-spacing: 2px; font-size: 15px; }
   .trust-pill span { font-size: 13px; color: rgba(255,255,255,.92); font-weight: 500; }
   .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin-bottom: 20px; }
   .hero .subhead { font-size: clamp(17px, 2vw, 21px); color: rgba(255,255,255,.85); max-width: 540px; margin-bottom: 28px; font-weight: 500; }

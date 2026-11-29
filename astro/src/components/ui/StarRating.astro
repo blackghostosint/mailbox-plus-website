@@ -1,0 +1,68 @@
+---
+import {
+  getActiveStarCount,
+  MAX_STAR_COUNT,
+  normalizeStarRating,
+  STAR_SVG_PATH,
+  STAR_SVG_VIEWBOX,
+} from '../../lib/star-rating';
+
+export type StarSize = 'sm' | 'md' | 'lg';
+
+export interface Props {
+  /** Numerical rating out of 5. Defaults safely to 5 when omitted or non-finite. */
+  rating?: number | null;
+  /** Star SVG dimensions preset ('sm' = w-4 h-4, 'md' = w-5 h-5, 'lg' = w-6 h-6) or custom Tailwind size classes. */
+  size?: StarSize | string;
+  /** Tailwind color classes applied to filled stars. */
+  activeColor?: string;
+  /** Tailwind color classes applied to unfilled stars. */
+  inactiveColor?: string;
+  /** Optional DOM ID for the outer star container (e.g. "reviews-stars"). */
+  id?: string;
+  /** Optional DOM ID for the screen-reader disclosure span (e.g. "reviews-rating-sr"). */
+  srId?: string;
+  /** Optional custom screen-reader announcement text (defaults to "{rating} out of 5 stars"). */
+  srLabel?: string;
+  /** Optional additional classes on the outer container. */
+  class?: string;
+}
+
+const SIZE_CLASSES: Record<StarSize, string> = {
+  sm: 'w-4 h-4',
+  md: 'w-5 h-5',
+  lg: 'w-6 h-6',
+};
+
+const {
+  rating,
+  size = 'sm',
+  activeColor = 'fill-yellow-400 text-yellow-400',
+  inactiveColor = 'fill-[var(--color-border)] text-[var(--color-border)]',
+  id,
+  srId,
+  srLabel,
+  class: className,
+} = Astro.props;
+
+const normalizedRating = normalizeStarRating(rating);
+const activeStars = getActiveStarCount(normalizedRating);
+const sizeClass = SIZE_CLASSES[size as StarSize] ?? size;
+const labelText = srLabel ?? `${normalizedRating} out of ${MAX_STAR_COUNT} stars`;
+const containerClass = ['inline-flex items-center gap-0.5', className].filter(Boolean).join(' ');
+---
+
+<span id={id} class={containerClass}>
+  <span class="sr-only" id={srId}>{labelText}</span>
+  {[...Array(MAX_STAR_COUNT)].map((_, i) => (
+    <svg
+      class={`${sizeClass} ${i < activeStars ? activeColor : inactiveColor}`}
+      aria-hidden="true"
+      focusable="false"
+      viewBox={STAR_SVG_VIEWBOX}
+      fill="currentColor"
+    >
+      <path d={STAR_SVG_PATH} />
+    </svg>
+  ))}
+</span>
