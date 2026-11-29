@@ -114,6 +114,12 @@ function resolveHtmlPath(distDir: string, relPath: string): string {
   return path.join(distDir, `${relClean}.html`);
 }
 
+function resolveExpectedOgImageUrl(expectedOgImage: string): string {
+  return expectedOgImage.startsWith('/og/')
+    ? `https://mailboxplusohio.com${expectedOgImage}`
+    : getServiceImageUrl(expectedOgImage);
+}
+
 export function validateBaseLayoutProps(pageContent: string): { ok: boolean; errors: string[] } {
   const errors: string[] = [];
   const layoutMatches = pageContent.match(/<BaseLayout[\s\S]*?>/g);
@@ -129,7 +135,7 @@ export function validateBaseLayoutProps(pageContent: string): { ok: boolean; err
 
 export function validateHtmlTitleAndDescription(
   html: string,
-  meta: { title: string; description: string; schema?: Record<string, unknown>[] }
+  meta: { title: string; description: string; schema?: unknown[] }
 ): { ok: boolean; errors: string[] } {
   const errors: string[] = [];
 
@@ -140,7 +146,9 @@ export function validateHtmlTitleAndDescription(
   } else {
     const renderedTitle = decodeHtml(titleMatch[1].trim());
     if (renderedTitle !== meta.title) {
-      errors.push(`title mismatch: expected "${meta.title}", got "${renderedTitle}"`);
+      errors.push(
+        `title mismatch.\n  Expected (pageMeta.ts): "${meta.title}"\n  Rendered (HTML):       "${renderedTitle}"`
+      );
     }
   }
 
@@ -156,7 +164,9 @@ export function validateHtmlTitleAndDescription(
   } else {
     const renderedDesc = decodeHtml(extractedDesc.trim());
     if (renderedDesc !== meta.description) {
-      errors.push(`description mismatch: expected "${meta.description}", got "${renderedDesc}"`);
+      errors.push(
+        `description mismatch.\n  Expected (pageMeta.ts): "${meta.description}"\n  Rendered (HTML):       "${renderedDesc}"`
+      );
     }
   }
 
@@ -190,12 +200,12 @@ export function validateHtmlTitleAndDescription(
 
           if (wpName && wpName !== expectedWpName) {
             errors.push(
-              `WebPage JSON-LD name mismatch: expected "${expectedWpName}", got "${wpName}"`
+              `WebPage JSON-LD name mismatch.\n  Expected (pageMeta.ts): "${expectedWpName}"\n  WebPage.name (JSON-LD): "${wpName}"`
             );
           }
           if (wpDesc && wpDesc !== expectedWpDesc) {
             errors.push(
-              `WebPage JSON-LD description mismatch: expected "${expectedWpDesc}", got "${wpDesc}"`
+              `WebPage JSON-LD description mismatch.\n  Expected (pageMeta.ts):       "${expectedWpDesc}"\n  WebPage.description (JSON-LD): "${wpDesc}"`
             );
           }
         }
@@ -209,8 +219,9 @@ export function validateHtmlTitleAndDescription(
 }
 
 export function validateOgImageMeta(html: string, expectedOgImage: string): boolean {
+  const expectedResolvedOg = resolveExpectedOgImageUrl(expectedOgImage);
   const ogImageMetaPattern = new RegExp(
-    `<meta\\s+property=["']og:image["']\\s+content=["'][^"']*${expectedOgImage.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`,
+    `<meta\\s+property=["']og:image["']\\s+content=["']${expectedResolvedOg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`,
     'i'
   );
   return ogImageMetaPattern.test(html);
@@ -235,15 +246,13 @@ export function checkSeoMetadata(distDir?: string) {
     const pageContent = fs.readFileSync(page.filePath, 'utf8');
 
     // Check for duplicate inline title/description props on <BaseLayout>
-    const layoutMatches = pageContent.match(/<BaseLayout[\s\S]*?>/g);
-    if (layoutMatches) {
-      for (const layoutTag of layoutMatches) {
-        if (layoutTag.includes('title=') || layoutTag.includes('description=')) {
-          console.error(
-            `❌ FAIL: Static page "${page.relPath}" passes inline title or description prop to <BaseLayout> instead of relying on pageMeta.ts`
-          );
-          errors++;
-        }
+    const layoutRes = validateBaseLayoutProps(pageContent);
+    if (!layoutRes.ok) {
+      for (const _err of layoutRes.errors) {
+        console.error(
+          `❌ FAIL: Static page "${page.relPath}" passes inline title or description prop to <BaseLayout> instead of relying on pageMeta.ts`
+        );
+        errors++;
       }
     }
 
@@ -268,90 +277,10 @@ export function checkSeoMetadata(distDir?: string) {
     }
 
     const html = fs.readFileSync(htmlFile, 'utf8');
-
-    // Verify <title>
-    const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
-    if (!titleMatch || !titleMatch[1].trim()) {
-      console.error(`❌ FAIL: "${page.routePath}" HTML does not contain a valid <title> tag`);
-      errors++;
-    } else {
-      const renderedTitle = decodeHtml(titleMatch[1].trim());
-      if (renderedTitle !== meta.title) {
-        console.error(
-          `❌ FAIL: "${page.routePath}" title mismatch.\n  Expected (pageMeta.ts): "${meta.title}"\n  Rendered (HTML):       "${renderedTitle}"`
-        );
-        errors++;
-      }
-    }
-
-    // Verify <meta name="description">
-    const descMatch =
-      html.match(/<meta\s+name=["']description["']\s+content=(["'])([\s\S]*?)\1/i) ||
-      html.match(/<meta\s+content=(["'])([\s\S]*?)\1\s+name=["']description["']/i);
-
-    const extractedDesc = descMatch ? descMatch[2] : undefined;
-
-    if (!extractedDesc || !extractedDesc.trim()) {
-      console.error(
-        `❌ FAIL: "${page.routePath}" HTML does not contain a valid <meta name="description"> tag`
-      );
-      errors++;
-    } else {
-      const renderedDesc = decodeHtml(extractedDesc.trim());
-      if (renderedDesc !== meta.description) {
-        console.error(
-          `❌ FAIL: "${page.routePath}" description mismatch.\n  Expected (pageMeta.ts): "${meta.description}"\n  Rendered (HTML):       "${renderedDesc}"`
-        );
-        errors++;
-      }
-    }
-
-    // Verify WebPage JSON-LD schema name & description match pageMeta.ts
-    let expectedWpName = meta.title;
-    let expectedWpDesc = meta.description;
-    if (meta.schema) {
-      for (const sNode of meta.schema) {
-        if (
-          sNode &&
-          typeof sNode === 'object' &&
-          (sNode as unknown as Record<string, unknown>)['@type'] === 'WebPage'
-        ) {
-          const sWp = sNode as unknown as Record<string, unknown>;
-          if (sWp.name) expectedWpName = String(sWp.name);
-          if (sWp.description) expectedWpDesc = String(sWp.description);
-        }
-      }
-    }
-
-    const jsonLdRegex = /<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi;
-    for (const match of html.matchAll(jsonLdRegex)) {
-      const rawJson = match[1].trim();
-      try {
-        const parsed = JSON.parse(rawJson);
-        const graph = parsed['@graph'] || (Array.isArray(parsed) ? parsed : [parsed]);
-        for (const node of graph) {
-          if (node && typeof node === 'object' && node['@type'] === 'WebPage') {
-            const wpName = node.name ? decodeHtml(String(node.name).trim()) : undefined;
-            const wpDesc = node.description
-              ? decodeHtml(String(node.description).trim())
-              : undefined;
-
-            if (wpName && wpName !== expectedWpName) {
-              console.error(
-                `❌ FAIL: "${page.routePath}" WebPage JSON-LD name mismatch.\n  Expected (pageMeta.ts): "${expectedWpName}"\n  WebPage.name (JSON-LD): "${wpName}"`
-              );
-              errors++;
-            }
-            if (wpDesc && wpDesc !== expectedWpDesc) {
-              console.error(
-                `❌ FAIL: "${page.routePath}" WebPage JSON-LD description mismatch.\n  Expected (pageMeta.ts):       "${expectedWpDesc}"\n  WebPage.description (JSON-LD): "${wpDesc}"`
-              );
-              errors++;
-            }
-          }
-        }
-      } catch (_e) {
-        console.error(`❌ FAIL: "${page.routePath}" failed to parse JSON-LD script tag`);
+    const htmlRes = validateHtmlTitleAndDescription(html, meta);
+    if (!htmlRes.ok) {
+      for (const err of htmlRes.errors) {
+        console.error(`❌ FAIL: "${page.routePath}" ${err}`);
         errors++;
       }
     }
@@ -368,16 +297,8 @@ export function checkSeoMetadata(distDir?: string) {
     }
 
     const html = fs.readFileSync(htmlFile, 'utf8');
-    const expectedResolvedOg = item.expectedOgImage.startsWith('/og/')
-      ? `https://mailboxplusohio.com${item.expectedOgImage}`
-      : getServiceImageUrl(item.expectedOgImage);
-
-    const ogImageMetaPattern = new RegExp(
-      `<meta\\s+property=["']og:image["']\\s+content=["']${expectedResolvedOg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`,
-      'i'
-    );
-
-    if (!ogImageMetaPattern.test(html)) {
+    if (!validateOgImageMeta(html, item.expectedOgImage)) {
+      const expectedResolvedOg = resolveExpectedOgImageUrl(item.expectedOgImage);
       console.error(
         `❌ FAIL: Route "${item.route}" og:image mismatch. Expected content="${expectedResolvedOg}" in HTML.`
       );
@@ -393,7 +314,7 @@ export function checkSeoMetadata(distDir?: string) {
     }
 
     const html = fs.readFileSync(htmlFile, 'utf8');
-    if (!html.includes('"@type":"ImageObject"') && !html.includes('"@type": "ImageObject"')) {
+    if (!validateImageObjectSchema(html)) {
       console.error(`❌ FAIL: Route "${route}" missing ImageObject schema in HTML.`);
       errors++;
     }

@@ -91,19 +91,87 @@ describe('SEO Metadata Verification Check', () => {
       };
       const res = validateHtmlTitleAndDescription(html, meta);
       expect(res.ok).toBe(false);
-      expect(res.errors.length).toBeGreaterThanOrEqual(2);
+      expect(res.errors).toHaveLength(2);
+      expect(res.errors[0]).toContain('title mismatch.');
+      expect(res.errors[1]).toContain('description mismatch.');
+    });
+
+    it('fails when WebPage JSON-LD name or description differs from expected meta', () => {
+      const html = `
+        <html>
+          <head>
+            <title>Mailbox &amp; Shipping Services</title>
+            <meta name="description" content="Professional mailbox rentals &amp; shipping." />
+            <script type="application/ld+json">
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "WebPage",
+                    "name": "Stale Schema Title",
+                    "description": "Stale schema description."
+                  }
+                ]
+              }
+            </script>
+          </head>
+        </html>
+      `;
+      const meta = {
+        title: 'Mailbox & Shipping Services',
+        description: 'Professional mailbox rentals & shipping.',
+      };
+      const res = validateHtmlTitleAndDescription(html, meta);
+      expect(res.ok).toBe(false);
+      expect(res.errors).toHaveLength(2);
+      expect(res.errors[0]).toContain('WebPage JSON-LD name mismatch.');
+      expect(res.errors[1]).toContain('WebPage JSON-LD description mismatch.');
+    });
+
+    it('fails when JSON-LD script tag contains invalid JSON', () => {
+      const html = `
+        <html>
+          <head>
+            <title>Mailbox &amp; Shipping Services</title>
+            <meta name="description" content="Professional mailbox rentals &amp; shipping." />
+            <script type="application/ld+json">
+              { "@type": "WebPage", invalid-json }
+            </script>
+          </head>
+        </html>
+      `;
+      const meta = {
+        title: 'Mailbox & Shipping Services',
+        description: 'Professional mailbox rentals & shipping.',
+      };
+      const res = validateHtmlTitleAndDescription(html, meta);
+      expect(res.ok).toBe(false);
+      expect(res.errors).toContain('failed to parse JSON-LD script tag');
     });
   });
 
   describe('validateOgImageMeta', () => {
-    it('returns true when og:image meta tag matches expected image path', () => {
-      const html = `<meta property="og:image" content="https://example.com/og-shipping.png" />`;
-      expect(validateOgImageMeta(html, 'og-shipping.png')).toBe(true);
+    it('returns true when og:image meta tag matches canonical R2 URL', () => {
+      const html = `<meta property="og:image" content="https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/pack-ship/ups-drop-off-mentor-featured.webp" />`;
+      expect(
+        validateOgImageMeta(html, '/articles/pack-ship/ups-drop-off-mentor-featured.webp')
+      ).toBe(true);
     });
 
-    it('returns false when og:image tag is missing or mismatched', () => {
-      const html = `<meta property="og:image" content="https://example.com/other.png" />`;
-      expect(validateOgImageMeta(html, 'og-shipping.png')).toBe(false);
+    it('returns true when og:image meta tag matches /og/ path on mailboxplusohio.com', () => {
+      const html = `<meta property="og:image" content="https://mailboxplusohio.com/og/amazon-returns.png" />`;
+      expect(validateOgImageMeta(html, '/og/amazon-returns.png')).toBe(true);
+    });
+
+    it('returns false when og:image uses an unknown origin or mismatched path', () => {
+      const unknownOriginR2Html = `<meta property="og:image" content="https://example.com/og-shipping.png" />`;
+      expect(validateOgImageMeta(unknownOriginR2Html, 'og-shipping.png')).toBe(false);
+
+      const unknownOriginOgHtml = `<meta property="og:image" content="https://example.com/og/amazon-returns.png" />`;
+      expect(validateOgImageMeta(unknownOriginOgHtml, '/og/amazon-returns.png')).toBe(false);
+
+      const mismatchedPathHtml = `<meta property="og:image" content="https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/other.png" />`;
+      expect(validateOgImageMeta(mismatchedPathHtml, 'og-shipping.png')).toBe(false);
     });
   });
 
