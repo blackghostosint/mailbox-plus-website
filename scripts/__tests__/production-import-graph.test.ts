@@ -21,11 +21,7 @@ const INTENTIONAL_BUILD_SCRIPTS = new Set([
   'astro/src/scripts/facts-sync.test.ts',
 ]);
 
-/**
- * Deferred municipal location helper paired with `astro/src/config/locations.ts`
- * (tracked under a separate municipal locations refactor).
- */
-const DEFERRED_ORPHAN_ALLOWLIST = new Set(['astro/src/utils/location.ts']);
+const DEFERRED_ORPHAN_ALLOWLIST = new Set<string>();
 
 function toPosixRel(rootDir: string, absPath: string): string {
   return path.relative(rootDir, absPath).split(path.sep).join('/');
