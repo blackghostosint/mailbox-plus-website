@@ -39,6 +39,25 @@ describe('Accessibility Audit Suite (axe-core unit tests)', () => {
       expect(options.baseUrl).toBe('http://localhost:3000');
       expect(options.outputDir).toBe('/tmp/reports');
     });
+
+    it('parses space-separated --limit, --category, and --base-url arguments', () => {
+      const options = parseArgs([
+        '--limit',
+        '10',
+        '--category',
+        'guides',
+        '--base-url',
+        'http://127.0.0.1:4173',
+      ]);
+      expect(options.limit).toBe(10);
+      expect(options.category).toBe('guides');
+      expect(options.baseUrl).toBe('http://127.0.0.1:4173');
+    });
+
+    it('parses --dir alias flag for output directory', () => {
+      const options = parseArgs(['--dir', '/tmp/custom-dir']);
+      expect(options.outputDir).toBe('/tmp/custom-dir');
+    });
   });
 
   describe('categorizeRoute', () => {
@@ -117,6 +136,32 @@ Testing complete of 2 pages
 `;
       const stderr = 'Notice: chromedriver driver teardown warning';
       const result = evaluateBatchResult({ code: 1, stdout, stderr }, 2);
+      expect(result.type).toBe('SUCCESS');
+    });
+
+    it('returns SUCCESS when all pages pass with 0 violations even if stdout contains warning logs and non-zero exit code', () => {
+      const stdout = `
+Testing http://127.0.0.1:4173/ ...
+ 0 violations found!
+Testing http://127.0.0.1:4173/about-us/ ...
+ 0 violations found!
+Testing complete of 2 pages
+Please note that only 20% to 50% of all accessibility issues can automatically be detected.
+`;
+      const stderr = 'Warning: ChromeDriver process exited non-zero';
+      const result = evaluateBatchResult({ code: 1, stdout, stderr }, 2);
+      expect(result.type).toBe('SUCCESS');
+    });
+
+    it('returns SUCCESS when stdout contains ANSI escape codes or flexible zero-violation strings', () => {
+      const stdout = `
+Testing http://127.0.0.1:4173/ ...
+\u001b[32m 0 violations found!\u001b[39m
+Testing http://127.0.0.1:4173/about-us/ ...
+ 0 violation found.
+Testing complete of 2 pages
+`;
+      const result = evaluateBatchResult({ code: 0, stdout, stderr: '' }, 2);
       expect(result.type).toBe('SUCCESS');
     });
 
