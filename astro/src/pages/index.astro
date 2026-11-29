@@ -389,30 +389,11 @@ const localAreas = [
 </BaseLayout>
 
 <script>
-  import { loadMotion } from '../scripts/motion-loader';
-  import { initHomeScroll, type HomeScrollCleanup } from '../scripts/home-scroll';
+  import { onPageLifecycle } from '../lib/dom-utils';
+  import { initHomeScroll } from '../scripts/home-scroll';
 
-  let cleanup: HomeScrollCleanup = () => {};
-  let initialPageLoad = true;
-
-  const mount = () => {
-    cleanup();
-    if (document.getElementById('home-hero')) {
-      // BaseLayout already runs loadMotion() on hard load; re-invoke only on SPA navigations back to /.
-      if (initialPageLoad) {
-        initialPageLoad = false;
-      } else {
-        loadMotion(document);
-      }
-      cleanup = initHomeScroll(document);
-    } else {
-      initialPageLoad = false;
-    }
-  };
-
-  document.addEventListener('astro:page-load', mount);
-  document.addEventListener('astro:before-swap', () => {
-    cleanup();
-    cleanup = () => {};
+  onPageLifecycle(() => {
+    if (!document.getElementById('home-hero')) return;
+    return initHomeScroll(document);
   });
 </script>

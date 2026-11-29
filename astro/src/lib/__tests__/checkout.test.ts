@@ -411,4 +411,37 @@ describe('checkout module', () => {
 
     consoleErrorSpy.mockRestore();
   });
+
+  it('skips loading reCAPTCHA script when no .checkout-btn elements exist on the page', () => {
+    vi.stubEnv('VITE_RECAPTCHA_SITE_KEY', 'test_site_key_guard');
+    document.head.innerHTML = '';
+    document.body.innerHTML = '<main><p>Interior non-checkout page</p></main>';
+
+    const cleanup = initCheckoutButtons();
+    expect(cleanup).toBeUndefined();
+    expect(document.getElementById('recaptcha-v3-script')).toBeNull();
+
+    vi.unstubAllEnvs();
+  });
+
+  it('returns a cleanup callback that detaches click listeners and clears data-checkout-initialized', () => {
+    document.body.innerHTML = `
+      <div>
+        <button class="checkout-btn" data-tier="personal">Select Personal</button>
+      </div>
+    `;
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const btn = document.querySelector<HTMLButtonElement>('.checkout-btn')!;
+    const cleanup = initCheckoutButtons();
+    expect(typeof cleanup).toBe('function');
+    expect(btn.getAttribute('data-checkout-initialized')).toBe('true');
+
+    cleanup?.();
+    expect(btn.hasAttribute('data-checkout-initialized')).toBe(false);
+
+    btn.click();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });

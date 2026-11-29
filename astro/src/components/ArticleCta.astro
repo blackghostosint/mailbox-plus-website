@@ -159,28 +159,31 @@ const content = CTA_DATA[category] || {
 {/* Client-side Impression Tracking: Fires 'article_cta_view' when CTA scrolls into viewport */}
 <script>
   import { trackEvent } from '../lib/analytics';
+  import { onPageLifecycle } from '../lib/dom-utils';
 
-  if ('IntersectionObserver' in window) {
+  onPageLifecycle(() => {
+    if (!('IntersectionObserver' in window)) return;
     const ctaEl = document.getElementById('article-bottom-cta');
-    if (ctaEl) {
-      let seen = false;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !seen) {
-              seen = true;
-              trackEvent('article_cta_view', {
-                cta_category: ctaEl.getAttribute('data-category') || 'general',
-                cta_slug: ctaEl.getAttribute('data-slug') || '',
-                page_path: window.location.pathname,
-              });
-              observer.disconnect();
-            }
-          });
-        },
-        { threshold: 0.3 }
-      );
-      observer.observe(ctaEl);
-    }
-  }
+    if (!ctaEl) return;
+
+    let seen = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !seen) {
+            seen = true;
+            trackEvent('article_cta_view', {
+              cta_category: ctaEl.getAttribute('data-category') || 'general',
+              cta_slug: ctaEl.getAttribute('data-slug') || '',
+              page_path: window.location.pathname,
+            });
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(ctaEl);
+    return () => observer.disconnect();
+  });
 </script>

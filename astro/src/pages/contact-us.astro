@@ -181,9 +181,9 @@ const recaptchaSiteKey =
   </div>
 
   <script>
-  import { initContactForms } from '../lib/contact-form';
-  import { onDOMReady } from '../lib/dom-utils';
+    import { initContactForms } from '../lib/contact-form';
+    import { onPageLifecycle } from '../lib/dom-utils';
 
-  onDOMReady(initContactForms);
-</script>
+    onPageLifecycle(initContactForms);
+  </script>
 </BaseLayout>

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { buildReviewCard, initReviewSection, type ReviewItem } from './reviews';
+import { buildReviewCard, initReviewSection, resetReviewsCache, type ReviewItem } from './reviews';
 import { getPoliteMessage, resetAnnouncer } from './announcer';
 
 class MockElement {
@@ -332,6 +332,68 @@ describe('reviews module', () => {
       expect(document.getElementById('reviews-rating-sr')?.textContent).toBe('4.8 out of 5 stars');
       expect(document.getElementById('reviews-list')?.children.length).toBe(1);
       warnSpy.mockRestore();
+    });
+
+    it('caches /api/reviews once per session and re-applies live reviews across swapped DOM', async () => {
+      resetReviewsCache();
+      const mockData = {
+        userRatingCount: 162,
+        rating: 4.9,
+        reviews: [
+          {
+            rating: 5,
+            text: 'Cached live review',
+            author: 'Swap Visitor',
+            publishTime: '2026-10-01T12:00:00Z',
+          },
+        ],
+      };
+
+      const fetchSpy = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ ok: true, data: mockData }),
+      });
+      vi.stubGlobal('fetch', fetchSpy);
+
+      // Page 1 mount
+      document.body.innerHTML = `
+        <span id="hero-reviews-count">100</span>
+        <span id="hero-reviews-rating">4.8</span>
+        <span id="hero-reviews-rating-sr">4.8 out of 5 stars</span>
+        <span id="reviews-count">100</span>
+        <span id="reviews-rating">4.8</span>
+        <div id="reviews-list"></div>
+      `;
+      await initReviewSection();
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      expect(document.getElementById('hero-reviews-count')?.textContent).toBe('162');
+      expect(document.getElementById('reviews-count')?.textContent).toBe('162');
+      expect(document.getElementById('reviews-list')?.children.length).toBe(1);
+
+      // Simulate ClientRouter body swap resetting static counts on Page 2
+      document.body.innerHTML = `
+        <span id="reviews-count">100</span>
+        <span id="reviews-rating">4.8</span>
+        <span id="reviews-rating-sr">4.8 out of 5 stars</span>
+        <div id="reviews-list"><div>Static card</div></div>
+      `;
+      await initReviewSection();
+
+      // Still only 1 /api/reviews request, while swapped DOM receives live reviews
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      expect(document.getElementById('reviews-count')?.textContent).toBe('162');
+      expect(document.getElementById('reviews-rating')?.textContent).toBe('4.9');
+      expect(document.getElementById('reviews-list')?.children.length).toBe(1);
+    });
+
+    it('returns early without fetching when no review DOM targets exist', async () => {
+      resetReviewsCache();
+      const fetchSpy = vi.fn();
+      vi.stubGlobal('fetch', fetchSpy);
+      document.body.innerHTML = '<div><p>No review widgets</p></div>';
+
+      await initReviewSection();
+      expect(fetchSpy).not.toHaveBeenCalled();
     });
   });
 });

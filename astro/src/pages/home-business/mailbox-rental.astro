@@ -409,9 +409,9 @@ const tiers = [
   <!-- Checkout wiring: direct-to-Stripe via Netlify function -->
   <script>
     import { initCheckoutButtons } from '../../lib/checkout';
-    import { onDOMReady } from '../../lib/dom-utils';
+    import { onPageLifecycle } from '../../lib/dom-utils';
 
-    onDOMReady(initCheckoutButtons);
+    onPageLifecycle(initCheckoutButtons);
   </script>
 
 </BaseLayout>

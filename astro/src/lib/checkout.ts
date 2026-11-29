@@ -47,16 +47,22 @@ export async function createCheckoutSession(tier: string): Promise<CreateCheckou
   return CreateCheckoutSuccessSchema.parse(data);
 }
 
-export function initCheckoutButtons(): void {
+export function initCheckoutButtons(): (() => void) | void {
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.checkout-btn');
+  if (!buttons.length) return;
+
   const siteKey = getRecaptchaSiteKey();
   if (siteKey) {
     loadRecaptchaScript(siteKey);
   }
 
-  document.querySelectorAll<HTMLButtonElement>('.checkout-btn').forEach((btn) => {
+  const cleanups: Array<() => void> = [];
+
+  buttons.forEach((btn) => {
     if (btn.hasAttribute('data-checkout-initialized')) return;
     btn.setAttribute('data-checkout-initialized', 'true');
-    btn.addEventListener('click', async (e) => {
+
+    const handleClick = async (e: MouseEvent) => {
       e.preventDefault();
       const tier = btn.getAttribute('data-tier');
       if (!tier) return;
@@ -89,6 +95,16 @@ export function initCheckoutButtons(): void {
       } catch (err) {
         console.error('Checkout error:', err);
       }
+    };
+
+    btn.addEventListener('click', handleClick);
+    cleanups.push(() => {
+      btn.removeEventListener('click', handleClick);
+      btn.removeAttribute('data-checkout-initialized');
     });
   });
+
+  return () => {
+    cleanups.forEach((fn) => fn());
+  };
 }

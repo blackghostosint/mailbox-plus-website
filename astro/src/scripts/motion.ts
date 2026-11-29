@@ -28,7 +28,7 @@ const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
 // stretched by the reveal's longer transition/delay.
 export const SETTLE_MS = 1200;
 
-type Cleanup = () => void;
+export type Cleanup = () => void;
 const noop: Cleanup = () => {};
 
 export function initMotion(doc: Document = document): Cleanup {
@@ -47,7 +47,9 @@ export function initMotion(doc: Document = document): Cleanup {
   const below = candidates.filter((el) => el.getBoundingClientRect().top >= viewportBottom);
   if (below.length === 0) {
     doc.documentElement.dataset.motion = 'ready';
-    return noop;
+    return () => {
+      delete doc.documentElement.dataset.motion;
+    };
   }
 
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -138,5 +140,6 @@ export function initMotion(doc: Document = document): Cleanup {
     doc.removeEventListener('focusin', onFocusIn);
     win.removeEventListener('beforeprint', revealAll);
     reduced?.removeEventListener?.('change', onReducedChange);
+    delete doc.documentElement.dataset.motion;
   };
 }
