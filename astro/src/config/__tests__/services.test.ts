@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { services } from '../services';
+import { localSeoServices } from '../services/pack-ship/local-seo';
 
 describe('services configuration registry', () => {
   it('exports a non-empty array of service configurations', () => {
@@ -264,6 +265,184 @@ describe('services configuration registry', () => {
             `refLink url '${service.refLink.url}' in '${service.id}' must be relative or absolute URL`
           ).toBe(true);
         }
+      });
+    });
+  });
+
+  describe('Municipal Mail Boxes Etc. Alternative entries', () => {
+    const expectedMunicipalEntries = [
+      { city: 'Painesville', citySlug: 'painesville' },
+      { city: 'Chardon', citySlug: 'chardon' },
+      { city: 'Kirtland', citySlug: 'kirtland' },
+      { city: 'Mentor', citySlug: 'mentor' },
+      { city: 'Eastlake', citySlug: 'eastlake' },
+      { city: 'Madison', citySlug: 'madison' },
+      { city: 'Fairport Harbor', citySlug: 'fairport-harbor' },
+      { city: 'Willoughby', citySlug: 'willoughby' },
+    ] as const;
+
+    const defaultServicesFaqAnswer =
+      'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.';
+
+    it('preserves all 8 municipal MBE entries in exact slug and city order', () => {
+      const municipalEntries = localSeoServices.filter(
+        (s) =>
+          s.id.startsWith('mail-boxes-etc-alternative-') &&
+          s.id !== 'mail-boxes-etc-alternative-concord-township'
+      );
+
+      expect(municipalEntries.map((s) => ({ city: s.city, slug: s.slug }))).toEqual(
+        expectedMunicipalEntries.map(({ city, citySlug }) => ({
+          city,
+          slug: `/mail-boxes-etc-alternative-${citySlug}`,
+        }))
+      );
+
+      expectedMunicipalEntries.forEach(({ city, citySlug }) => {
+        const expectedId = `mail-boxes-etc-alternative-${citySlug}`;
+        const entry = services.find((s) => s.id === expectedId);
+        expect(entry, `Missing '${expectedId}' in aggregated services`).toBeDefined();
+        expect(entry?.slug).toBe(`/mail-boxes-etc-alternative-${citySlug}`);
+        expect(entry?.city).toBe(city);
+        expect(entry?.category).toBe('pack-ship');
+        expect(entry?.serviceName).toBe('Mail Boxes Etc. Alternative');
+        expect(entry?.pageTitle).toBe(`Mail Boxes Etc. Alternative in ${city}, OH | Mailbox Plus`);
+        expect(entry?.heroTitle).toBe(`Mail Boxes Etc. Alternative in ${city}: Mailbox Plus`);
+      });
+    });
+
+    it('preserves shared internalLink, features, aggregateRating, faqs, and cta fields', () => {
+      expectedMunicipalEntries.forEach(({ city, citySlug }) => {
+        const entry = localSeoServices.find(
+          (s) => s.id === `mail-boxes-etc-alternative-${citySlug}`
+        );
+        expect(entry).toBeDefined();
+
+        expect(entry?.internalLink).toEqual({
+          parent: 'home-business',
+          related: [
+            'mail-boxes-etc-alternative-concord-township',
+            'mailbox-rental',
+            'digital-mailbox-rental',
+            'notary-services',
+            'pack-ship',
+          ],
+          priority: false,
+        });
+
+        expect(entry?.features).toEqual([
+          {
+            title: 'Multi-Carrier Shipping',
+            description: 'UPS, FedEx, USPS, and DHL at one counter',
+          },
+          {
+            title: 'Professional Packing',
+            description: 'Expert packing for fragile and oversize items',
+          },
+          {
+            title: 'Business Services',
+            description: 'Mailboxes, notary, printing, and document services',
+          },
+        ]);
+
+        expect(entry?.aggregateRating).toEqual({
+          ratingValue: 5.0,
+          reviewCount: 32,
+        });
+
+        expect(entry?.faqs).toHaveLength(4);
+        expect(entry?.faqs?.[0]?.question).toBe('What services do you offer?');
+        expect(entry?.faqs?.[1]).toEqual({
+          question: `How far is Mailbox Plus from ${city}?`,
+          answer: `Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from ${city}. We serve the entire Lake County area.`,
+        });
+        expect(entry?.faqs?.[2]).toEqual({
+          question: 'Can I drop off pre-labeled packages?',
+          answer:
+            'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
+        });
+        expect(entry?.faqs?.[3]).toEqual({
+          question: 'Do I need an appointment for notary services?',
+          answer:
+            'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
+        });
+
+        expect(entry?.cta).toEqual({
+          title: `Visit Us \u2014 ${city} Is Just Minutes Away`,
+          subtitle:
+            'One counter, four carriers, and all the services you need. No appointment necessary.',
+          buttonText: 'Get Directions',
+          buttonLink: '/contact-us',
+        });
+      });
+    });
+
+    it('preserves per-city copy overrides for Eastlake and Fairport Harbor', () => {
+      const eastlake = localSeoServices.find((s) => s.id === 'mail-boxes-etc-alternative-eastlake');
+      expect(eastlake?.faqs?.[0]?.answer).toBe(
+        'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s, notary services, printing and copying, professional packing, and packaging supplies.'
+      );
+      expect(eastlake?.content?.[3]?.body).toContain(
+        'We accept Amazon returns and pre-labeled drop-offs from any carrier.'
+      );
+
+      expectedMunicipalEntries
+        .filter(({ citySlug }) => citySlug !== 'eastlake')
+        .forEach(({ citySlug }) => {
+          const entry = localSeoServices.find(
+            (s) => s.id === `mail-boxes-etc-alternative-${citySlug}`
+          );
+          expect(entry?.faqs?.[0]?.answer).toBe(defaultServicesFaqAnswer);
+        });
+
+      const fairportHarbor = localSeoServices.find(
+        (s) => s.id === 'mail-boxes-etc-alternative-fairport-harbor'
+      );
+      expect(fairportHarbor?.keywords).toContain(
+        '<a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a> Fairport Harbor OH'
+      );
+    });
+
+    it('returns fresh nested objects and arrays per municipal entry', () => {
+      const municipalEntries = expectedMunicipalEntries.map(({ citySlug }) => {
+        const entry = localSeoServices.find(
+          (s) => s.id === `mail-boxes-etc-alternative-${citySlug}`
+        );
+        expect(entry).toBeDefined();
+        return entry!;
+      });
+
+      for (let i = 1; i < municipalEntries.length; i++) {
+        const prev = municipalEntries[i - 1];
+        const curr = municipalEntries[i];
+        expect(curr.internalLink).not.toBe(prev.internalLink);
+        expect(curr.internalLink?.related).not.toBe(prev.internalLink?.related);
+        expect(curr.features).not.toBe(prev.features);
+        expect(curr.features?.[0]).not.toBe(prev.features?.[0]);
+        expect(curr.faqs).not.toBe(prev.faqs);
+        expect(curr.faqs?.[0]).not.toBe(prev.faqs?.[0]);
+        expect(curr.aggregateRating).not.toBe(prev.aggregateRating);
+        expect(curr.cta).not.toBe(prev.cta);
+      }
+    });
+
+    it('keeps the Concord Township MBE hub distinct from municipal spokes', () => {
+      const concordHub = localSeoServices.find(
+        (s) => s.id === 'mail-boxes-etc-alternative-concord-township'
+      );
+      expect(concordHub).toBeDefined();
+      expect(concordHub?.city).toBe('Concord Township');
+      expect(concordHub?.cta).toBeUndefined();
+      expect(concordHub?.faqs).toHaveLength(3);
+      expect(concordHub?.features?.map((f) => f.title)).toEqual([
+        'Modern Services',
+        'Carrier Choice',
+        'Community Focus',
+      ]);
+      expectedMunicipalEntries.forEach(({ citySlug }) => {
+        expect(concordHub?.internalLink?.related).toContain(
+          `mail-boxes-etc-alternative-${citySlug}`
+        );
       });
     });
   });

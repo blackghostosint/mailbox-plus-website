@@ -2,6 +2,99 @@ import type { Service } from '../../../types/services';
 import { getServiceImageUrl } from '../../../lib/media';
 import { phoneFormatted } from '../../siteConfig';
 
+interface MunicipalMbeServiceOptions {
+  city: string;
+  citySlug: string;
+  metaDescription: string;
+  keywords: string;
+  heroSubtitle: string;
+  content: NonNullable<Service['content']>;
+  servicesFaqAnswer?: string;
+}
+
+const DEFAULT_MBE_SERVICES_FAQ_ANSWER =
+  'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.';
+
+function createMunicipalMbeService({
+  city,
+  citySlug,
+  metaDescription,
+  keywords,
+  heroSubtitle,
+  content,
+  servicesFaqAnswer = DEFAULT_MBE_SERVICES_FAQ_ANSWER,
+}: MunicipalMbeServiceOptions): Service {
+  return {
+    id: `mail-boxes-etc-alternative-${citySlug}`,
+    internalLink: {
+      parent: 'home-business',
+      related: [
+        'mail-boxes-etc-alternative-concord-township',
+        'mailbox-rental',
+        'digital-mailbox-rental',
+        'notary-services',
+        'pack-ship',
+      ],
+      priority: false,
+    },
+    category: 'pack-ship',
+    city,
+    serviceName: 'Mail Boxes Etc. Alternative',
+    slug: `/mail-boxes-etc-alternative-${citySlug}`,
+    pageTitle: `Mail Boxes Etc. Alternative in ${city}, OH | Mailbox Plus`,
+    metaDescription,
+    keywords,
+    heroTitle: `Mail Boxes Etc. Alternative in ${city}: Mailbox Plus`,
+    heroSubtitle,
+    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
+    content,
+    features: [
+      {
+        title: 'Multi-Carrier Shipping',
+        description: 'UPS, FedEx, USPS, and DHL at one counter',
+      },
+      {
+        title: 'Professional Packing',
+        description: 'Expert packing for fragile and oversize items',
+      },
+      {
+        title: 'Business Services',
+        description: 'Mailboxes, notary, printing, and document services',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What services do you offer?',
+        answer: servicesFaqAnswer,
+      },
+      {
+        question: `How far is Mailbox Plus from ${city}?`,
+        answer: `Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from ${city}. We serve the entire Lake County area.`,
+      },
+      {
+        question: 'Can I drop off pre-labeled packages?',
+        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
+      },
+      {
+        question: 'Do I need an appointment for notary services?',
+        answer:
+          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
+      },
+    ],
+    aggregateRating: {
+      ratingValue: 5.0,
+      reviewCount: 32,
+    },
+    cta: {
+      title: `Visit Us \u2014 ${city} Is Just Minutes Away`,
+      subtitle:
+        'One counter, four carriers, and all the services you need. No appointment necessary.',
+      buttonText: 'Get Directions',
+      buttonLink: '/contact-us',
+    },
+  };
+}
+
 export const localSeoServices: Service[] = [
   {
     id: 'ups-drop-off-alternative-concord-township',
@@ -847,32 +940,15 @@ export const localSeoServices: Service[] = [
       reviewCount: 32,
     },
   },
-  {
-    id: 'mail-boxes-etc-alternative-painesville',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  createMunicipalMbeService({
     city: 'Painesville',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-painesville',
-    pageTitle: 'Mail Boxes Etc. Alternative in Painesville, OH | Mailbox Plus',
+    citySlug: 'painesville',
     metaDescription:
       'Painesville has no UPS Store and no FedEx Office. Mailbox Plus is the only full-service pack, ship, print, and mailbox option within 7 minutes. Multi-carrier shipping, notary, and <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s.',
     keywords:
       'mail boxes etc alternative Painesville OH, shipping store Painesville OH, pack and ship Painesville OH, mailbox rental Painesville OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Painesville: Mailbox Plus',
     heroSubtitle:
       'Painesville has 20,000 people, Lake Erie College, and the county government center — but no place to ship a package. Mailbox Plus is 7 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'Painesville Has No UPS Store. It Has Us.',
@@ -895,79 +971,16 @@ export const localSeoServices: Service[] = [
         body: `<p>Painesville has the highest poverty rate in Lake County. It also has the youngest population. It has a growing Hispanic community and a significant foreign-born population who send packages internationally.</p><p>When every dollar counts, you need choice. You need to compare rates. You need to know you are not paying more than you have to because there is only one option in town.</p><p>Mailbox Plus gives Painesville that choice.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Painesville?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Painesville. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Painesville Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-chardon',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Chardon',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-chardon',
-    pageTitle: 'Mail Boxes Etc. Alternative in Chardon, OH | Mailbox Plus',
+    citySlug: 'chardon',
     metaDescription:
       'Chardon is the Geauga County seat with no UPS Store. Mailbox Plus is 20 minutes from Chardon Square. Multi-carrier shipping, notary, printing, and <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s for county government workers, lawyers, and small businesses.',
     keywords:
       'mail boxes etc alternative Chardon OH, shipping store Chardon OH, mailbox rental Chardon OH, notary Chardon OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Chardon: Mailbox Plus',
     heroSubtitle:
       'Chardon is the county seat — lawyers, judges, and county employees work here. None of them can ship a package in Chardon. Mailbox Plus is 20 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'Twenty Minutes vs. Twenty-Five',
@@ -986,79 +999,16 @@ export const localSeoServices: Service[] = [
         body: `<p>People in Geauga County remember Mail Boxes Etc. It was the place that did everything. Shipping. Packing. Printing. Mailboxes. Notary. When the brand became The UPS Store, the full-service model narrowed.</p><p>Mailbox Plus is what Mail Boxes Etc. used to be. Independent. Local. Full service. We have not narrowed anything.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Chardon?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Chardon. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Chardon Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-kirtland',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Kirtland',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-kirtland',
-    pageTitle: 'Mail Boxes Etc. Alternative in Kirtland, OH | Mailbox Plus',
+    citySlug: 'kirtland',
     metaDescription:
       'Kirtland has the highest median income in Lake County and zero shipping infrastructure. Mailbox Plus is 12 minutes away. Multi-carrier shipping, professional packing, <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s, printing, and notary for a community that values time.',
     keywords:
       'mail boxes etc alternative Kirtland OH, shipping store Kirtland OH, private mailbox rental Kirtland OH, printing services Kirtland OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Kirtland: Mailbox Plus',
     heroSubtitle:
       'Kirtland is the wealthiest community in Lake County with zero shipping infrastructure. Mailbox Plus is 12 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'Time Is the Currency',
@@ -1077,79 +1027,16 @@ export const localSeoServices: Service[] = [
         body: `<p>Older residents remember Mail Boxes Etc. It opened in 1980. It was the place that did everything under one roof. Ship. Pack. Print. Copy. Notarize. Rent a mailbox. Then the brand sold to UPS and most locations became The UPS Store.</p><p>The UPS Store does not do everything. They ship only UPS. They cannot compare rates. They are a franchise with franchise rules.</p><p>Mailbox Plus is independent. We are local. We offer the full range of services that Mail Boxes Etc. used to offer. And we do it twelve minutes from Kirtland.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Kirtland?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Kirtland. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Kirtland Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-mentor',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Mentor',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-mentor',
-    pageTitle: 'Mail Boxes Etc. Alternative in Mentor, OH | Mailbox Plus',
+    citySlug: 'mentor',
     metaDescription:
       'Mentor has 47,000 people and two UPS Stores but no FedEx Office. Mailbox Plus is 8 minutes away with all four carriers: UPS, FedEx, USPS, and DHL. Multi-carrier shipping, packing, printing, notary, and <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s.',
     keywords:
       'mail boxes etc alternative Mentor OH, shipping store Mentor OH, printing services Mentor OH, mailbox rental Mentor OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Mentor: Mailbox Plus',
     heroSubtitle:
       'Mentor has 47,000 people, two UPS Stores, but no FedEx Office. Mailbox Plus is 8 minutes away with all four carriers.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'The Multi-Carrier Gap',
@@ -1164,79 +1051,18 @@ export const localSeoServices: Service[] = [
         body: `<p>We pack fragile items. We print documents and business cards. We make copies in color and black and white. We notarize signatures with no appointment. We rent private mailboxes with a real street address.</p><p>We sell boxes, bubble wrap, and tape. We sell postage stamps. We accept labeled Amazon returns — pre-paid shipping labels only. We take pre-labeled drop-offs from any carrier.</p><p>For Mentor\u2019s small businesses, we offer a professional address. Mail goes to 7554 Fredle Drive. You pick it up or we forward it. Your home address stays private.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Mentor?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Mentor. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Mentor Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-eastlake',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Eastlake',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-eastlake',
-    pageTitle: 'Mail Boxes Etc. Alternative in Eastlake, OH | Mailbox Plus',
+    citySlug: 'eastlake',
     metaDescription:
       'Eastlake is a manufacturing hub with no shipping store. No UPS Store, no FedEx Office, no packing supplies. Mailbox Plus is 10 minutes away. Multi-carrier shipping for Parker Hannifin, PCC Airfoils, and Conn-Selmer workers.',
     keywords:
       'mail boxes etc alternative Eastlake OH, shipping store Eastlake OH, pack and ship Eastlake OH, printing services Eastlake OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Eastlake: Mailbox Plus',
     heroSubtitle:
       'Eastlake makes things — Parker Hannifin, PCC Airfoils, Conn-Selmer. But there is no place to ship them. Mailbox Plus is 10 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
+    servicesFaqAnswer:
+      'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s, notary services, printing and copying, professional packing, and packaging supplies.',
     content: [
       {
         heading: 'The Industrial Shipping Problem',
@@ -1255,79 +1081,16 @@ export const localSeoServices: Service[] = [
         body: `<p>We ship packages with all four major carriers. We pack fragile and industrial items. We print documents and business cards. We notarize signatures. We rent mailboxes with a real street address.</p><p>We sell boxes in all sizes. We sell bubble wrap, packing peanuts, and heavy-duty tape. We sell postage stamps. We accept Amazon returns and pre-labeled drop-offs from any carrier.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Eastlake?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Eastlake. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Eastlake Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-madison',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Madison',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-madison',
-    pageTitle: 'Mail Boxes Etc. Alternative in Madison, OH | Mailbox Plus',
+    citySlug: 'madison',
     metaDescription:
       'Madison has the highest homeownership rate in Lake County and zero shipping services. No UPS Store, no FedEx, no packing supplies. Mailbox Plus is 15 minutes away. Moving supplies, <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>, printing, notary, and multi-carrier shipping.',
     keywords:
       'mail boxes etc alternative Madison OH, shipping store Madison OH, mailbox rental Madison OH, pack and ship near Madison OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Madison: Mailbox Plus',
     heroSubtitle:
       'Madison is Lake County’s easternmost town — rural, quiet, 91% homeownership. And zero shipping services. Mailbox Plus is 15 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'What Homeownership Means',
@@ -1346,79 +1109,16 @@ export const localSeoServices: Service[] = [
         body: `<p>We ship with UPS, FedEx, USPS, and DHL. We pack fragile and oversized items. We print in color and black and white. We make copies, business cards, and flyers. We notarize signatures with no appointment.</p><p>We rent private mailboxes with a real street address. We forward your mail. We accept packages from any carrier on your behalf.</p><p>We sell corrugated boxes in every size. We sell bubble wrap, packing peanuts, and heavy-duty tape. We sell postage stamps. We accept labeled Amazon returns — pre-paid shipping labels only.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Madison?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Madison. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Madison Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-fairport-harbor',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Fairport Harbor',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-fairport-harbor',
-    pageTitle: 'Mail Boxes Etc. Alternative in Fairport Harbor, OH | Mailbox Plus',
+    citySlug: 'fairport-harbor',
     metaDescription:
       'Fairport Harbor is a Lake Erie village with seasonal tourism and no shipping store. No UPS Store, no FedEx. Only USPS. Mailbox Plus is 12 minutes away. Flexible multi-carrier shipping for vacation rental hosts, marina businesses, and local shops.',
     keywords:
       'mail boxes etc alternative Fairport Harbor OH, shipping store Fairport Harbor OH, <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a> Fairport Harbor OH, pack and ship near Fairport Harbor OH',
-    heroTitle: 'Mail Boxes Etc. Alternative in Fairport Harbor: Mailbox Plus',
     heroSubtitle:
       'Fairport Harbor sits on Lake Erie — 3,000 year-round residents, double in summer. The village has a post office. That is it. Mailbox Plus is 12 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'The Seasonal Problem',
@@ -1437,79 +1137,16 @@ export const localSeoServices: Service[] = [
         body: `<p>Corporate chains do not understand seasonal villages. They staff for average demand. When summer hits, they cannot keep up.</p><p>We are local. We live here. We know the rhythm. When the season picks up, we are ready.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Fairport Harbor?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Fairport Harbor. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Fairport Harbor Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
-  {
-    id: 'mail-boxes-etc-alternative-willoughby',
-    internalLink: {
-      parent: 'home-business',
-      related: [
-        'mail-boxes-etc-alternative-concord-township',
-        'mailbox-rental',
-        'digital-mailbox-rental',
-        'notary-services',
-        'pack-ship',
-      ],
-      priority: false,
-    },
-    category: 'pack-ship',
+  }),
+  createMunicipalMbeService({
     city: 'Willoughby',
-    serviceName: 'Mail Boxes Etc. Alternative',
-    slug: '/mail-boxes-etc-alternative-willoughby',
-    pageTitle: 'Mail Boxes Etc. Alternative in Willoughby, OH | Mailbox Plus',
+    citySlug: 'willoughby',
     metaDescription:
       'Willoughby has a UPS Store and FedEx Office but notary by appointment only and wait times that add up. Mailbox Plus is 6 minutes from Willoughby. Walk-in notary, multi-carrier shipping, printing, and <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rental</a>s with no corporate lines.',
     keywords:
       'mail boxes etc alternative Willoughby OH, mailbox rental Willoughby OH, pack and ship Willoughby OH, notary Willoughby OH same day',
-    heroTitle: 'Mail Boxes Etc. Alternative in Willoughby: Mailbox Plus',
     heroSubtitle:
       'Willoughby has a UPS Store and FedEx Office. But they are corporate — notary by appointment, single carrier, long lines. Mailbox Plus is 6 minutes away.',
-    heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     content: [
       {
         heading: 'What Mail Boxes Etc. Used to Be',
@@ -1528,51 +1165,5 @@ export const localSeoServices: Service[] = [
         body: `<p>The UPS Store and FedEx Office are in Willoughby. They are close. But they are corporate. They have wait times. They have limited services. They have notary by appointment only.</p><p>Mailbox Plus is six minutes away. The drive is short. The service is personal. The notary is always available. The carriers are all four. The wait is never long.</p><p>Sometimes six minutes saves an hour.</p>`,
       },
     ],
-    features: [
-      {
-        title: 'Multi-Carrier Shipping',
-        description: 'UPS, FedEx, USPS, and DHL at one counter',
-      },
-      {
-        title: 'Professional Packing',
-        description: 'Expert packing for fragile and oversize items',
-      },
-      {
-        title: 'Business Services',
-        description: 'Mailboxes, notary, printing, and document services',
-      },
-    ],
-    faqs: [
-      {
-        question: 'What services do you offer?',
-        answer:
-          'We offer comprehensive pack-and-ship services with UPS, FedEx, USPS, and DHL. We also provide private mailbox rentals, notary services, printing and copying, professional packing, and packaging supplies.',
-      },
-      {
-        question: 'How far is Mailbox Plus from Willoughby?',
-        answer:
-          'Mailbox Plus is located at 7554 Fredle Drive in Concord Township, just minutes from Willoughby. We serve the entire Lake County area.',
-      },
-      {
-        question: 'Can I drop off pre-labeled packages?',
-        answer: 'Yes! We accept pre-labeled drop-offs from UPS, FedEx, USPS, and DHL at no charge.',
-      },
-      {
-        question: 'Do I need an appointment for notary services?',
-        answer:
-          'No appointment is needed. Our commissioned notary public is available during all business hours \u2014 walk-ins welcome.',
-      },
-    ],
-    aggregateRating: {
-      ratingValue: 5.0,
-      reviewCount: 32,
-    },
-    cta: {
-      title: 'Visit Us \u2014 Willoughby Is Just Minutes Away',
-      subtitle:
-        'One counter, four carriers, and all the services you need. No appointment necessary.',
-      buttonText: 'Get Directions',
-      buttonLink: '/contact-us',
-    },
-  },
+  }),
 ];
