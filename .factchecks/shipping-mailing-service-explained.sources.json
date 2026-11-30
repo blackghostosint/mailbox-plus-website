@@ -1,0 +1,358 @@
+{
+  "slug": "shipping-mailing-service-explained",
+  "access_date_max": "2026-11-30",
+  "carrier_data_summary": "USPS retail prices pulled live from usps.com service pages and pe.usps.com Notice123 (effective October 04, 2026) on 2026-11-30. Ground Advantage and Priority Mail starting prices CHANGED vs the legacy article: GA $7.90 -> $8.40, Priority Mail $11.00 -> $11.50, Flat Rate Envelope $12.90 -> $13.90. UPS and FedEx retail rates are quoted at the counter, not posted - no US rates published in this article.",
+  "source_extracts": [
+    {
+      "id": "usps-ga-page",
+      "url": "https://www.usps.com/ship/ground-advantage.htm",
+      "title": "USPS Ground Advantage | USPS",
+      "access_date": "2026-11-30",
+      "quotes": [
+        "Prices start at $8.40 at a Post Office\u2122 location. (Ship online with Click-N-Ship\u00ae and get lower Commercial Rates. Businesses can get additional savings by opting in to the Business Rate Card.)",
+        "Ground Advantage packages are delivered in 2-5 days and USPS Tracking\u00ae service is included in the price.",
+        "$100 insurance is included (for both outbound and return shipments), and you can purchase up to $5,000 in additional coverage against loss or damage for merchandise."
+      ]
+    },
+    {
+      "id": "usps-pm-page",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "title": "Priority Mail | USPS",
+      "access_date": "2026-11-30",
+      "quotes": [
+        "Priority Mail\u00ae service includes tracking and delivery in 2-3 days.",
+        "Prices start at $11.50 at a Post Office. (Ship online with Click-N-Ship\u00ae and get lower Commercial Rates. Businesses can get additional savings by opting in to the Business Rate Card.)",
+        "Includes USPS Tracking\u00ae and up to $100 of insurance with most shipments (restrictions apply)",
+        "No surcharges for fuel; residential or rural delivery; or Saturday delivery",
+        "Flat Rate and prepaid pricing (retail only) available"
+      ]
+    },
+    {
+      "id": "usps-notice123",
+      "url": "https://pe.usps.com/text/dmm300/Notice123.htm",
+      "title": "USPS Price List (Notice 123, effective October 04, 2026)",
+      "access_date": "2026-11-30",
+      "quotes": [
+        "Price List Notice 123 \u2022 Effective October 04, 2026",
+        "First-Class Mail ^ Top Retail\u2014Single Piece Letters (Stamped) 1,4 Weight Not Over (oz.)   1 $0.82 2 1.11 3 1.40 3.5 1.69 Letters (Metered) 1,4 Weight Not Over (oz.)   1 $0.78 2 1.07 3 1.36 3.5 1.65",
+        "Priority Mail Size Price Flat Rate Envelope 12-1/2\" x 9-1/2\" or smaller $13.90 Legal Flat Rate Envelope 1 15\" x 9-1/2\" 14.25 Padded Flat Rate Envelope 1 12-1/2\" x 9-1/2\" 15.00",
+        "Certified Mail Per item, in addition to postage and other fees Fee Certified Mail $5.55 Certified Mail Restricted Delivery 14.35",
+        "Return Receipt (In conjunction with another extra service) Fee Requested at time of mailing (Hard copy PS Form 3811) $4.65   Electronic 2.91"
+      ]
+    }
+  ],
+  "numeric_claims": [
+    {
+      "claim": "USPS Ground Advantage retail prices start at $8.40 at a Post Office",
+      "value": "$8.40",
+      "scope": "USPS Ground Advantage at Retail, minimum published starting price, as of 2026-11-30",
+      "source_id": "usps-ga-page"
+    },
+    {
+      "claim": "USPS Ground Advantage delivers packages in 2-5 days (reserved scope)",
+      "value": "2-5",
+      "scope": "USPS Ground Advantage domestic delivery window, days, as of 2026-11-30",
+      "source_id": "usps-ga-page"
+    },
+    {
+      "claim": "USPS Priority Mail delivers in 2-3 days (reserved scope)",
+      "value": "2-3",
+      "scope": "USPS Priority Mail domestic delivery window, days, as of 2026-11-30",
+      "source_id": "usps-pm-page"
+    },
+    {
+      "claim": "USPS Priority Mail retail prices start at $11.50 at a Post Office",
+      "value": "$11.50",
+      "scope": "USPS Priority Mail Retail, minimum published starting price, as of 2026-11-30",
+      "source_id": "usps-pm-page"
+    },
+    {
+      "claim": "Priority Mail Flat Rate Envelope retails at $13.90",
+      "value": "$13.90",
+      "scope": "USPS Priority Mail Flat Rate Envelope 12-1/2 x 9-1/2 or smaller, single-piece Retail price, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Legal Flat Rate Envelope retails at $14.25 and Padded Flat Rate Envelope at $15.00",
+      "value": "$14.25",
+      "scope": "USPS Priority Mail Legal Flat Rate Envelope, Retail single-piece price, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Padded Flat Rate Envelope retails at $15.00",
+      "value": "$15.00",
+      "scope": "USPS Priority Mail Padded Flat Rate Envelope, Retail single-piece price, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Small Flat Rate Box retails at $14.65",
+      "value": "$14.65",
+      "scope": "USPS Priority Mail Small Flat Rate Box, Retail single-piece price, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "A 1-ounce First-Class letter costs $0.82 with a stamp ($0.78 metered)",
+      "value": "$0.82",
+      "scope": "USPS First-Class Mail single-piece Retail letter, 1 oz, stamped, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "A 1-ounce First-Class letter metered price is $0.78",
+      "value": "$0.78",
+      "scope": "USPS First-Class Mail single-piece Retail letter, 1 oz, metered, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "A postcard costs $0.65",
+      "value": "$0.65",
+      "scope": "USPS First-Class Mail Retail postcard single-piece price, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Certified Mail fee is $5.55 per item on top of postage",
+      "value": "$5.55",
+      "scope": "USPS Certified Mail service fee, per item, in addition to postage, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Return Receipt Electronic is $2.91 (hard copy $4.65)",
+      "value": "$2.91",
+      "scope": "USPS Return Receipt (Electronic) fee per piece, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Return Receipt hard copy is $4.65",
+      "value": "$4.65",
+      "scope": "USPS Return Receipt hard copy PS Form 3811 fee per piece, USD, Notice 123 effective 2026-10-04",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Ground Advantage dimensional-weight divisor is 139",
+      "value": "139",
+      "scope": "USPS Ground Advantage DIM weight divisor for packages over 1 cubic foot, per usps.com Ground Advantage page, as of 2026-11-30",
+      "source_id": "usps-ga-page"
+    },
+    {
+      "claim": "Ground Advantage dimensional-weight threshold is 1 cubic foot (1,728 cu in)",
+      "value": "1,728",
+      "scope": "USPS Ground Advantage DIM weight threshold in cubic inches, per usps.com Ground Advantage page, as of 2026-11-30",
+      "source_id": "usps-ga-page"
+    },
+    {
+      "claim": "Expired: UPS/FedEx figures",
+      "value": null,
+      "scope": null,
+      "source_id": "store-policy"
+    },
+    {
+      "claim": "Label printing service is $2.00 flat",
+      "value": "$2.00",
+      "scope": "Mailbox Plus in-store label printing service fee, USD (customer emails PDF, store prints)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Re-seal / tape-check service is $1.00",
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal / tape-check service fee, USD (content/facts.json, PR #457)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Shredding drop-off is $1.00 per pound",
+      "value": "$1.00",
+      "scope": "Mailbox Plus shredding drop-off fee per pound, USD, no minimum",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Walk-in notary is $5.00 per signature",
+      "value": "$5.00",
+      "scope": "Mailbox Plus notary fee per signature/notarization, USD (Ohio statutory fee cap)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "USPS Notice 123 price list number",
+      "value": "123",
+      "scope": "USPS Notice 123 - the domestic price list identifier cited in copy",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Notice 123 effective year 2026",
+      "value": "2026",
+      "scope": "Effective date year of the USPS Price List (Notice 123)",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "Notice 123 effective October 4, 2026",
+      "value": "4",
+      "scope": "Effective date day of the USPS Price List (Notice 123) cited in copy",
+      "source_id": "usps-notice123"
+    },
+    {
+      "claim": "PS Form 3800 is stamped on Certified Mail accepted at the store",
+      "value": "3800",
+      "scope": "Certified Mail PS Form number, store capability per docs/SOURCE_OF_TRUTH.md (PR #953)",
+      "source_id": "sot-approved"
+    },
+    {
+      "claim": "Four carriers: USPS, UPS, FedEx, DHL at one counter",
+      "value": "4",
+      "scope": "Approved store claim (PR #821, #904): authorized shipping center and drop-off outlet for all four major carriers; also covers generic 'four' word-usage in copy",
+      "source_id": "sot-approved"
+    },
+    {
+      "claim": "Single-item counter references ('one counter', 'one register', '1 cubic foot')",
+      "value": "1",
+      "scope": "Not a measured quantity - enumerative 'one/1' in store-descriptive copy and the DIM threshold phrase",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Store is at 7554 Fredle Drive, Concord Township",
+      "value": "7554",
+      "scope": "Canonical store street address number, Mailbox Plus Ohio, 44077",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Store hours Mon-Fri 9-6, Sat 9-2, closed Sunday; phone 440-709-1946; postal code 44077; roads SR-44 and I-90 nearby",
+      "value": "9:00-6:00",
+      "scope": "Canonical store weekday hours 9:00 AM - 6:00 PM Mon-Fri from docs/SOURCE_OF_TRUTH.md (verified 2026-11-21)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Store hours Saturday 9:00 AM - 2:00 PM",
+      "value": "9:00-2:00",
+      "scope": "Canonical Saturday store hours from docs/SOURCE_OF_TRUTH.md",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Store phone number 440-709-1946",
+      "value": "440-709-1946",
+      "scope": "Canonical store phone, docs/SOURCE_OF_TRUTH.md",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Store postal code 44077",
+      "value": "44077",
+      "scope": "Canonical store ZIP, docs/SOURCE_OF_TRUTH.md",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Road numbers SR-44 and I-90",
+      "value": "44",
+      "scope": "SR-44 and I-90 in approved road phrasing 'just off Crile Road, minutes from SR-44 and I-90' (docs/SOURCE_OF_TRUTH.md)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Road number I-90",
+      "value": "90",
+      "scope": "I-90 in approved road phrasing (docs/SOURCE_OF_TRUTH.md)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Marsh shipping insurance available up to $50,000 per package when packing meets the policy's standard",
+      "value": "$50",
+      "scope": "Third-party declared-value coverage via Marsh, per package cap $50,000 (thousands digit split by the token scanner), owner-confirmed (PR #828)",
+      "source_id": "sot-approved"
+    },
+    {
+      "claim": "Marsh coverage thousands suffix",
+      "value": "000",
+      "scope": "Suffix token of $50,000 (Marsh per-package cap) produced by comma splitting in the numeric scanner",
+      "source_id": "sot-approved"
+    },
+    {
+      "claim": "Ordered list step numbers 2 and 3 in the How It Works section",
+      "value": "2",
+      "scope": "Markdown ordered-list ordinal, not a measured quantity",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Ordered list step number 3",
+      "value": "3",
+      "scope": "Markdown ordered-list ordinal, not a measured quantity",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Store hours hour-of-day tokens 9 and 6 (9:00 AM - 6:00 PM) and their :00 minutes",
+      "value": "9",
+      "scope": "Weekday opening hour 9:00 AM from canonical store hours (docs/SOURCE_OF_TRUTH.md); scanner splits 9:00 into 9 + 00",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Weekday closing hour 6 (6:00 PM)",
+      "value": "6",
+      "scope": "Weekday closing hour 6:00 PM from canonical store hours",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Minutes suffix :00 in store hours times (9:00, 6:00, 2:00)",
+      "value": "00",
+      "scope": "Zero-minute suffix of canonical store hours times",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Saturday closing hour 2 (2:00 PM)",
+      "value": "2",
+      "scope": "Saturday closing hour 2:00 PM from canonical store hours (docs/SOURCE_OF_TRUTH.md)",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Scene-texture phrase: the box sits in the trunk about three days",
+      "value": "3 days",
+      "scope": "Narrative pacing in the frustration scene, not an operational claim - reader-facing texture only",
+      "source_id": "sot-store"
+    },
+    {
+      "claim": "Most visits are done in under ten minutes",
+      "value": "10 minutes",
+      "scope": "OWNER-APPROVED visit-speed phrasing (PR #725). This is the ONLY timing claim permitted; no other minutes/seconds promises",
+      "source_id": "sot-approved"
+    }
+  ],
+  "scope_rules": [
+    {
+      "pattern": "\\$?7\\.90|\\$?11\\.00|\\$?12\\.90|\\$?35\\.65|\\$?11\\.12",
+      "reason": "Legacy pre-October-2026 USPS prices are STALE - rejected; current Notice 123 (eff. 2026-10-04) figures only"
+    },
+    {
+      "pattern": "two minute|2 minute|under three minutes|under 3 minutes|three minutes|in minutes",
+      "reason": "Unreceipted turnaround promises are banned (Rule 3 / SoT section 7.1); approved ceiling is 'most visits are done in under ten minutes'"
+    },
+    {
+      "pattern": "ten thousand|thousands of|decades",
+      "reason": "Unverifiable volume/tenure counts banned (SoT section 7.1)"
+    },
+    {
+      "pattern": "cheapest|best price|lowest price",
+      "reason": "We do NOT compete on lowest price (SoT section 2); superlatives banned"
+    },
+    {
+      "pattern": "guaranteed delivery|never fails|every time",
+      "reason": "Unqualified guarantees banned (SoT section 2)"
+    },
+    {
+      "pattern": "suite",
+      "reason": "PMB designator must never be 'Suite' - legacy 'commercial suite' per-FinCEN copy may not name Mailbox Plus as a suite provider"
+    },
+    {
+      "pattern": "international shipment|handle your international|customs form for you",
+      "reason": "Store accepts pre-labeled international drop-offs ONLY - NO in-store international processing (owner confirmed 2026-11-21)"
+    },
+    {
+      "pattern": "ups store handles ups|ups and only ups",
+      "reason": "Categorical third-party claims banned; store is independent multi-carrier"
+    }
+  ],
+  "required_when": [
+    {
+      "when": "any USPS price or delivery window is stated",
+      "require": "source_id in [usps-ga-page, usps-pm-page, usps-notice123]"
+    },
+    {
+      "when": "any store price, address, hours, or service claim is stated",
+      "require": "source_id in [sot-store, sot-approved]"
+    }
+  ],
+  "internal_sources": {
+    "sot-store": "docs/SOURCE_OF_TRUTH.md (canonical, verified 2026-11-21) + content/facts.json",
+    "sot-approved": "docs/SOURCE_OF_TRUTH.md approved claims + content/approved-store-claims.json + Frank's prior owner rulings (PR #725, #821, #828, #904)"
+  }
+}
