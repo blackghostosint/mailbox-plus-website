@@ -6,6 +6,7 @@
 // NOTE: local build only (feat/thank-you-page-local branch) — not deployed yet.
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/mailbox-funnel.css';
 import OutboundLink from '../components/ui/OutboundLink.astro';
 import { siteConfig, phoneFormatted, phoneTelLink, fullAddressSingleLine } from '../config/siteConfig';
 
@@ -24,6 +25,7 @@ const storeHours = [
 ---
 
 <BaseLayout canonical={canonical} noindex>
+  <div class="mailbox-funnel">
 
   <!-- ============ CONFIRMATION HERO ============ -->
   <section class="hero">
@@ -184,6 +186,7 @@ const storeHours = [
       <a class="btn btn-gold btn-lg" href="/private-mailbox-rental/">Back to Mailbox Rental →</a>
     </div>
   </section>
+  </div>
 
   <script>
     import { trackPurchase } from '../lib/analytics';
@@ -236,22 +239,9 @@ const storeHours = [
 </BaseLayout>
 
 <style>
-  /* ===== Thank-you page styles (matches consumer sales page design) ===== */
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .text-center { text-align: center; }
-
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 45%, var(--color-primary-deep) 100%); color: #fff; padding: 72px 0 96px; position: relative; overflow: hidden; }
-  .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--color-bg-primary)); }
-  .hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; position: relative; z-index: 2; }
-  .trust-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 16px; margin-bottom: 24px; backdrop-filter: blur(8px); }
-  .pill-check { color: #f7c82a; font-weight: 800; }
-  .trust-pill span { font-size: 13px; color: rgba(255,255,255,.92); font-weight: 500; }
-  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin-bottom: 20px; }
-  .hero .subhead { font-size: clamp(17px, 2vw, 21px); color: rgba(255,255,255,.85); max-width: 540px; margin-bottom: 28px; font-weight: 500; }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
-  .hero-proof { font-size: 14px; color: rgba(255,255,255,.75); }
-  .hero-proof strong { color: #fff; }
+  /* ===== Thank-you page route-only styles & overrides ===== */
+  .pill-check { color: var(--color-accent-gold); font-weight: 800; }
+  .btn { text-decoration: none; }
 
   /* Check card visual */
   .check-wrap { position: relative; }
@@ -261,33 +251,16 @@ const storeHours = [
   .check-line { font-size: 15px; color: var(--color-text-secondary); padding: 4px 0 4px 22px; position: relative; }
   .check-line::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent-warm); font-weight: 700; }
 
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border-radius: var(--radius-sm); padding: 12px 24px; font-size: 16px; cursor: pointer; transition: filter .15s ease, transform .15s ease; border: none; text-decoration: none; }
-  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-  .btn-gold { background: var(--color-accent-gold); color: var(--color-text-primary); }
-  .btn-outline { background: transparent; border: 2px solid var(--color-border-strong); color: var(--color-text-primary); }
-  .btn-lg { padding: 16px 32px; font-size: 18px; }
-  .hero .btn-outline { border-color: rgba(255,255,255,.5); color: #fff; }
-
-  /* Section spacing */
-  section { padding: 72px 0; }
-  .banded { background: var(--color-bg-secondary); border-block: 1px solid var(--color-border); }
-  .section-head { max-width: 720px; margin: 0 auto 44px; text-align: center; }
-  .eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--color-accent-warm); margin-bottom: 12px; }
-  .section-head h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 14px; }
-  .section-head p { color: var(--color-text-secondary); font-size: 17px; max-width: 620px; margin: 0 auto; }
-
   /* Why banner */
   .why-banner { display: flex; gap: 24px; align-items: flex-start; background: #fff; border: 2px solid var(--color-accent-warm); border-radius: var(--radius-xl); padding: 32px; box-shadow: var(--shadow-md); }
   .why-emoji { font-size: 42px; flex-shrink: 0; }
   .why-body h2 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
   .why-body p { color: var(--color-text-secondary); font-size: 16.5px; line-height: 1.6; }
 
-  /* Grids */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); }
-  .card .icon { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; font-size: 24px; }
-  .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  /* Static cards & emoji icons override */
+  .card { transition: initial; }
+  .card:hover { transform: none; box-shadow: var(--shadow-sm); }
+  .card .icon { font-size: 24px; }
 
   /* ID checklist */
   .id-card { border-color: var(--color-border); }
@@ -297,12 +270,9 @@ const storeHours = [
   .id-list li::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent-warm); font-weight: 700; }
   .no-banner { margin-top: 24px; background: #fff; border: 2px solid var(--color-accent-warm); border-left: 6px solid var(--color-accent-warm); border-radius: var(--radius-md); padding: 18px 22px; color: var(--color-text-primary); font-size: 15.5px; }
 
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .step { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; text-align: center; box-shadow: var(--shadow-sm); }
-  .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent-warm); color: #fff; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
-  .step h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-  .step p { color: var(--color-text-secondary); font-size: 15px; }
+  /* Steps alignment & heading size override */
+  .step { text-align: center; }
+  .step h3 { font-size: 18px; }
 
   /* Visit grid */
   .visit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -316,14 +286,8 @@ const storeHours = [
   .hours-list li:last-child { border-bottom: none; }
   .h-day { font-weight: 600; color: var(--color-text-primary); }
 
-  /* Final CTA */
-  .final-cta { background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 45%, var(--color-primary-deep) 100%); color: #fff; }
-  .final-cta h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; margin-bottom: 14px; }
-  .final-cta p { color: rgba(255,255,255,.85); font-size: 17px; margin-bottom: 24px; }
-
   @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
-    .grid-2, .steps, .visit-grid { grid-template-columns: 1fr; }
+    .visit-grid { grid-template-columns: 1fr; }
     .why-banner { flex-direction: column; }
     .check-card { margin: 0 auto; }
   }
