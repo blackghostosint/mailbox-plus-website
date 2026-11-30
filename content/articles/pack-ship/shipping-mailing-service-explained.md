@@ -26,7 +26,7 @@ faqs:
   - question: 'Is mailing and shipping the same thing?'
     answer: 'Not exactly. People use "mail" for anything the postal service carries — letters, cards, and small parcels on services like USPS Ground Advantage — and "shipping" for moving a package, often with any carrier. The services overlap, so the practical question is never the word. It is which carrier and service fits your item: bring the box in, and the same parcel gets priced across USPS, UPS, FedEx, and DHL.'
   - question: 'How much does it cost to mail a package through a shipping service?'
-    answer: 'Under the USPS price list effective October 4, 2026, retail postage starts at $8.40 for Ground Advantage and $11.50 for Priority Mail, with a Priority Mail Flat Rate Envelope at $13.90. UPS and FedEx publish no counter price list — their rates come from a live quote against your actual weight, size, and zone, which takes about a minute at a multi-carrier counter.'
+    answer: 'Under the USPS price list effective October 4, 2026, retail postage starts at $8.40 for Ground Advantage and $11.50 for Priority Mail, with a Priority Mail Flat Rate Envelope at $13.90. UPS and FedEx rates, by contrast, come from a live quote against your actual weight, size, and zone — the comparison a multi-carrier counter runs for you when the box is on the scale.'
   - question: 'Do I need my own box and a printed label before I come in?'
     answer: 'No. Bring the item unwrapped, with the address it is going to. The counter boxes it, cushions it, tapes it, weighs it, and prints the label — which is $2.00 flat if you already have a PDF label that just needs printing.'
   - question: 'Will the store create the shipping label, or do I have to bring one?'
@@ -47,7 +47,7 @@ The mechanism standing between you and that simple version is the single-channel
 
 Neither version is breaking a rule. The opacity is the rule. If the only price you ever see is the price of the channel you happen to be holding, the comparison that might have saved you the rate difference is invisible by design.
 
-The edges are where it gets expensive. Dimensional weight pricing means a large, light box can be billed by its size instead of the scale reading — USPS runs the math as length times width times height divided by 139 for anything over 1 cubic foot, and if that number beats the actual weight, you pay it. Insurance quietly depends on packaging, so a box that survived the writing exercise but not the sort-facility bump is a claim waiting to be denied. None of the carriers publish a plain-English comparison, and none of them have to.
+The edges are where it gets expensive. Dimensional weight pricing means a large, light box can be billed by its size instead of the scale reading — USPS runs the math as length times width times height divided by 139 for anything over 1 cubic foot, and if that number beats the actual weight, you pay it. Insurance quietly depends on packaging, so a box that survived the writing exercise but not the sort-facility bump is a claim waiting to be denied. Each carrier publishes its own rules; the plain-English version of all four side by side is the piece none of them hands you.
 
 ## The Part That Wears You Down
 
@@ -83,7 +83,7 @@ And because the same counter exists, the parts of the errand other stores split 
 
 The first cost is time, and it is never billed. The box in the trunk, the parking, the line, the second trip when the first one fails — and then the same errand repeated in a week for the next box. If you ship even occasionally, the errand is a subscription your household pays in mornings.
 
-Second, money. Picking the only counter you know means never seeing the cheaper rate. Under the current USPS price list, Ground Advantage starts at $8.40 and Priority Mail at $11.50 retail — but which one wins for your actual box depends entirely on weight, size, and zone, and a UPS or FedEx service can undercut the postal answer. The comparison takes about a minute. Skipping it for a year of eBay sales, client documents, and care packages is an invisible tax collected in small bills.
+Second, money. Picking the only counter you know means never seeing the cheaper rate. Under the current USPS price list, Ground Advantage starts at $8.40 and Priority Mail at $11.50 retail — but which one wins for your actual box depends entirely on weight, size, and zone, and a UPS or FedEx service can undercut the postal answer. The comparison is one question — put the box on the counter. Skipping it for a year of eBay sales, client documents, and care packages is an invisible tax collected in small bills.
 
 Third, confidence. A valuable thing boxed by guesswork is a claim built on sand; a box packed to standard is the closest thing shipping has to calm. Carrier default feels safe because it is familiar. Familiar and safe are different.
 

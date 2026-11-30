@@ -313,8 +313,12 @@
       "reason": "Legacy pre-October-2026 USPS prices are STALE - rejected; current Notice 123 (eff. 2026-10-04) figures only"
     },
     {
-      "pattern": "two minute|2 minute|under three minutes|under 3 minutes|three minutes|in minutes",
-      "reason": "Unreceipted turnaround promises are banned (Rule 3 / SoT section 7.1); approved ceiling is 'most visits are done in under ten minutes'"
+      "pattern": "two minute|2 minute|under three minutes|under 3 minutes|three minutes|in minutes|about a minute|in a minute|takes a minute",
+      "reason": "Unreceipted counter-speed promises are banned (Rule 3 / SoT section 7.1); the ONLY approved timing claim is 'most visits are done in under ten minutes' (PR #725)"
+    },
+    {
+      "pattern": "publish no|none of them publish|no price list|no posted list",
+      "reason": "Negative carrier-capability claims require official UPS/FedEx receipts (SoT section 6); this article carries none - describe the quote process instead"
     },
     {
       "pattern": "ten thousand|thousands of|decades",
