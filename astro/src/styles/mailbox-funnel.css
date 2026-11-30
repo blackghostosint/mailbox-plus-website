@@ -1,0 +1,603 @@
+/* Shared mailbox funnel styles for /private-mailbox-rental/, /home-business/mailbox-rental/, and /thank-you/.
+   All rules are scoped under :where(.mailbox-funnel) to maintain low specificity and avoid leaking into
+   BaseLayout (Header/Footer) or ReviewSection. */
+
+:where(.mailbox-funnel) .container.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+:where(.mailbox-funnel) .text-center {
+  text-align: center;
+}
+
+/* Hero */
+:where(.mailbox-funnel) .hero,
+:where(.mailbox-funnel) .final-cta {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 45%,
+    var(--color-primary-deep) 100%
+  );
+  color: #fff;
+}
+
+:where(.mailbox-funnel) .hero {
+  padding: 72px 0 96px;
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.mailbox-funnel) .hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--color-bg-primary));
+}
+
+:where(.mailbox-funnel) .hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+:where(.mailbox-funnel) .trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+
+:where(.mailbox-funnel) .trust-pill > span:not(.inline-flex) {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+}
+
+:where(.mailbox-funnel) .hero h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+:where(.mailbox-funnel) .hero .subhead {
+  font-size: clamp(17px, 2vw, 21px);
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 540px;
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+
+:where(.mailbox-funnel) .hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+:where(.mailbox-funnel) .hero-proof {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+:where(.mailbox-funnel) .hero-proof strong {
+  color: #fff;
+}
+
+/* Address label visual */
+:where(.mailbox-funnel) .label-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 34px 26px 26px;
+  box-shadow: var(--shadow-xl);
+  transform: rotate(1.5deg);
+  max-width: 380px;
+}
+
+:where(.mailbox-funnel) .label-card .tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+:where(.mailbox-funnel) .label-card .addr-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+:where(.mailbox-funnel) .label-card .addr-line {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin: 2px 0;
+}
+
+:where(.mailbox-funnel) .label-card .addr-city {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+:where(.mailbox-funnel) .label-card .addr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  background: var(--color-accent-gold);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+:where(.mailbox-funnel) .label-card .addr-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+:where(.mailbox-funnel) .label-stamp {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-accent-warm);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 7px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+}
+
+:where(.mailbox-funnel) .label-wrap {
+  position: relative;
+}
+
+/* Buttons */
+:where(.mailbox-funnel) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
+  border: none;
+}
+
+:where(.mailbox-funnel) .btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+:where(.mailbox-funnel) .btn-gold {
+  background: var(--color-accent-gold);
+  color: var(--color-text-primary);
+}
+
+:where(.mailbox-funnel) .btn-warm {
+  background: var(--color-accent-warm);
+  color: #fff;
+}
+
+:where(.mailbox-funnel) .btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+:where(.mailbox-funnel) .btn-lg {
+  padding: 16px 32px;
+  font-size: 18px;
+}
+
+:where(.mailbox-funnel) .hero .btn-outline {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+/* Section spacing & headers */
+:where(.mailbox-funnel) section {
+  padding: 72px 0;
+}
+
+:where(.mailbox-funnel) .section-head {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+:where(.mailbox-funnel) .eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-warm);
+  margin-bottom: 12px;
+}
+
+:where(.mailbox-funnel) .section-head h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+:where(.mailbox-funnel) .section-head p {
+  color: var(--color-text-secondary);
+  font-size: 17px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+:where(.mailbox-funnel) .pt-0 {
+  padding-top: 0;
+}
+
+:where(.mailbox-funnel) .banded {
+  background: var(--color-bg-secondary);
+  border-block: 1px solid var(--color-border);
+}
+
+:where(.mailbox-funnel) #faq,
+:where(.mailbox-funnel) #benefits {
+  scroll-margin-top: 80px;
+}
+
+/* Reinforcement wedge */
+:where(.mailbox-funnel) .wedge {
+  background: var(--color-bg-secondary);
+  border-block: 1px solid var(--color-border);
+  padding: 28px 0;
+}
+
+:where(.mailbox-funnel) .wedge-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+  align-items: center;
+}
+
+:where(.mailbox-funnel) .wedge-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+:where(.mailbox-funnel) .wedge-item svg {
+  width: 22px;
+  height: 22px;
+  color: var(--color-accent-warm);
+  flex-shrink: 0;
+}
+
+/* Grids & cards */
+:where(.mailbox-funnel) .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+:where(.mailbox-funnel) .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+:where(.mailbox-funnel) .card,
+:where(.mailbox-funnel) .step {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+:where(.mailbox-funnel) .card {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+:where(.mailbox-funnel) .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+:where(.mailbox-funnel) .card .icon,
+:where(.mailbox-funnel) .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+:where(.mailbox-funnel) .card .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  margin-bottom: 18px;
+}
+
+:where(.mailbox-funnel) .card .icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+:where(.mailbox-funnel) .card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+:where(.mailbox-funnel) .card p {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+/* Story blocks */
+:where(.mailbox-funnel) .story-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+:where(.mailbox-funnel) .story-block:last-child {
+  margin-bottom: 0;
+}
+
+:where(.mailbox-funnel) .story-block .kicker {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-warm);
+  margin-bottom: 10px;
+}
+
+:where(.mailbox-funnel) .story-block h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+:where(.mailbox-funnel) .story-block p {
+  color: var(--color-text-secondary);
+  font-size: 16.5px;
+}
+
+:where(.mailbox-funnel) .story-block p + p {
+  margin-top: 12px;
+}
+
+:where(.mailbox-funnel) .story-visual {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(.mailbox-funnel) .story-visual .inner {
+  max-width: 320px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+:where(.mailbox-funnel) .visual-emoji {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+/* Pricing */
+:where(.mailbox-funnel) .pricing {
+  background: var(--color-bg-secondary);
+  border-block: 1px solid var(--color-border);
+  scroll-margin-top: 80px;
+}
+
+:where(.mailbox-funnel) .pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+:where(.mailbox-funnel) .price-card {
+  background: #fff;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.mailbox-funnel) .price-card.featured {
+  border-color: var(--color-accent-warm);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-6px);
+}
+
+:where(.mailbox-funnel) .price-flag {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-accent-warm);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+:where(.mailbox-funnel) .price-card .tier {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+:where(.mailbox-funnel) .price-card .price {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+:where(.mailbox-funnel) .price-card .price span {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+:where(.mailbox-funnel) .price-card .per {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 4px 0 14px;
+}
+
+:where(.mailbox-funnel) .price-card ul {
+  list-style: none;
+  margin: 0 0 20px;
+}
+
+:where(.mailbox-funnel) .price-card ul li {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  padding: 5px 0 5px 24px;
+  position: relative;
+}
+
+:where(.mailbox-funnel) .price-card ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent-warm);
+  font-weight: 700;
+}
+
+:where(.mailbox-funnel) .price-card .btn {
+  margin-top: auto;
+}
+
+:where(.mailbox-funnel) .price-note {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Steps */
+:where(.mailbox-funnel) .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+:where(.mailbox-funnel) .step-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent-warm);
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 auto 16px;
+}
+
+:where(.mailbox-funnel) .step h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+:where(.mailbox-funnel) .step p {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+/* FAQ & Final CTA */
+:where(.mailbox-funnel) .faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+:where(.mailbox-funnel) .final-cta h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+:where(.mailbox-funnel) .final-cta p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  margin-bottom: 24px;
+}
+
+:where(.mailbox-funnel) .cta-back {
+  margin-top: 18px;
+}
+
+:where(.mailbox-funnel) .cta-back a {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  :where(.mailbox-funnel) .hero-inner,
+  :where(.mailbox-funnel) .story-block {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  :where(.mailbox-funnel) .grid-3,
+  :where(.mailbox-funnel) .grid-2,
+  :where(.mailbox-funnel) .pricing-grid,
+  :where(.mailbox-funnel) .steps {
+    grid-template-columns: 1fr;
+  }
+}
