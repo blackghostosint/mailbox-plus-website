@@ -29,14 +29,14 @@ export interface InternalLinkNode {
 export const toPathKey = toRouteKey;
 
 // O(1) Map Indices
-export const serviceByIdMap = new Map<string, Service>();
-export const serviceBySlugMap = new Map<string, Service>();
-export const pillarByIdMap = new Map<string, PillarNode>();
-export const pillarByUrlMap = new Map<string, PillarNode>();
-export const childByUrlMap = new Map<string, ChildNode>();
-export const subSupportingByUrlMap = new Map<string, GenericPageNode>();
-export const seoLandingByUrlMap = new Map<string, GenericPageNode>();
-export const internalLinkMap = new Map<string, InternalLinkNode>();
+const serviceByIdMap = new Map<string, Service>();
+const serviceBySlugMap = new Map<string, Service>();
+const pillarByIdMap = new Map<string, PillarNode>();
+const pillarByUrlMap = new Map<string, PillarNode>();
+const childByUrlMap = new Map<string, ChildNode>();
+const subSupportingByUrlMap = new Map<string, GenericPageNode>();
+const seoLandingByUrlMap = new Map<string, GenericPageNode>();
+const internalLinkMap = new Map<string, InternalLinkNode>();
 export const parentPillarByChildIdMap = new Map<string, PillarNode>();
 export const parentPillarByServiceIdMap = new Map<string, PillarNode>();
 
