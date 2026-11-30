@@ -1,0 +1,386 @@
+{
+  "source_extracts": [
+    {
+      "label": "The UPS Store mailboxes \u2014 official ups.com (competitor capability facts)",
+      "url": "https://www.ups.com/us/en/the-ups-store/mailboxes",
+      "quote": "Get 24-hour access to your mailbox at participating locations and alerts when your packages arrive."
+    },
+    {
+      "label": "The UPS Store mailboxes \u2014 address formatting (official ups.com)",
+      "url": "https://www.ups.com/us/en/the-ups-store/mailboxes",
+      "quote": "Your mailing address will be the address of The UPS Store location, with either PMB (private mailbox) or the pound symbol (#) designating your individual box."
+    },
+    {
+      "label": "The UPS Store mailboxes \u2014 promotional offer (official ups.com)",
+      "url": "https://www.ups.com/us/en/the-ups-store/mailboxes",
+      "quote": "Get 3 Months Free UPS Mailboxes ... **Available at participating locations. **Additional fees may apply."
+    },
+    {
+      "label": "The UPS Store mailboxes \u2014 carrier acceptance (official ups.com)",
+      "url": "https://www.ups.com/us/en/the-ups-store/mailboxes",
+      "quote": "You can receive packages from any carrier with your mailbox agreement."
+    },
+    {
+      "label": "USPS Postal Bulletin 22537 \u2014 PO Box 3-month fee correction (official about.usps.com; 2020-dated)",
+      "url": "https://about.usps.com/postal-bulletin/2020/pb22537/html/info_007.htm",
+      "quote": "In the article titled \u201cCompetitive Fees for PO Boxes\u201d in *Postal Bulletin* 22536, (1-2-20, page 37), the 3-month PO Box fees listed were incorrect. The correct fees are listed in the 3-month table below. | C30 | 44.00 | 87.00 | 144.00 | 230.00 | 360.00 | ... | C44 | 20.00 | 28.00 | 49.00 | 69.00 | 101.00 |"
+    },
+    {
+      "label": "USPS next-generation package mailboxes \u2014 dimensions (official usps.com)",
+      "url": "https://www.usps.com/packagemailbox/",
+      "quote": "13.63\u201d wide x 7.75\u201d tall on sides, 12\" tall at center x 16.5\u201d deep"
+    },
+    {
+      "label": "USPS Notice 123 \u2014 price comparison dependency (ledger match; re-fetch live at publish)",
+      "url": "https://pe.usps.com/text/dmm300/Notice123.htm",
+      "quote": "USPS Ground Advantage vs Priority Mail price comparison is weight/size/zone dependent (confirmed_facts_ledger match; verbatim sentence must be re-fetched and recorded in .factchecks/ at draft time per SOURCE_OF_TRUTH \u00a76)."
+    },
+    {
+      "label": "Ohio registered agent market range (ledger match)",
+      "url": "https://ohiosecretaryofstate.gov/register/business",
+      "quote": "Registered agents typically cost $50-$150/year (representative market range; northwestregisteredagent.com OH pricing; confirmed_facts_ledger match)."
+    },
+    {
+      "label": "Supply Chain Dive \u2014 CBP postal import changes (ledger match)",
+      "url": "https://www.supplychaindive.com/news/cbp-eyes-earlier-filing-deadlines-for-low-cost-imports-postal-changes/832877/",
+      "quote": "USPS estimates up to $20M systems cost, up to 8 months; anticipates warehouse capacity equivalent to 80%+ of postal import volume"
+    },
+    {
+      "label": "Supply Chain Dive \u2014 express cost per package (ledger match)",
+      "url": "https://www.supplychaindive.com/news/cbp-eyes-earlier-filing-deadlines-for-low-cost-imports-postal-changes/832877/",
+      "quote": "Express cost per package 17.1% in Q3, forecast 20.3% in Q4 (all-time high)"
+    },
+    {
+      "label": "AT&T equipment return process (ledger match \u2014 OFF-TOPIC for this slug; do not use)",
+      "url": "https://www.att.com/support/how-to/internet/equipment-return/",
+      "quote": "Take UNPACKED equipment + account number to a company-owned FedEx Office Pack & Ship or The UPS Store; rep scans, packs, ships at no cost; get tracking receipt; no drop boxes"
+    },
+    {
+      "label": "Amazon SES pricing (fetched but OFF-TOPIC distractor \u2014 email service pricing, excluded from all claims)",
+      "url": "https://aws.amazon.com/ses/pricing/",
+      "quote": "Amazon SES offers three pricing plans... $0.16 per 1,000 emails (EXCLUDED: unrelated to mailbox rental/shipping cost comparison; no SES figures registered)."
+    },
+    {
+      "label": "Mailbox Plus store details \u2014 owner-approved site config + prior factcheck",
+      "url": "https://mailboxplusohio.com/",
+      "quote": "7554 Fredle Drive, Concord Township (Gristmill Village, next to Pub Frato); multi-carrier UPS/FedEx/USPS/DHL; carrier-neutral side-by-side rate comparison (pack-ship-painesville-city.factcheck.md, 2026-09-20, owner-approved)."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$15",
+      "scope": "Mailbox Plus Personal PMB 'Small \u00b7 Mail Only' monthly rate, new customers, month-to-month (owner-verified 2026-11-21)"
+    },
+    {
+      "value": "$25",
+      "scope": "Mailbox Plus Personal PMB 'Small \u00b7 +10 Packages' monthly rate, new customers, month-to-month"
+    },
+    {
+      "value": "$30",
+      "scope": "Mailbox Plus Personal PMB 'Large \u00b7 Mail Only' monthly rate, new customers, month-to-month"
+    },
+    {
+      "value": "$40",
+      "scope": "Mailbox Plus Personal PMB 'Large \u00b7 +10 Packages' monthly rate, new customers, month-to-month"
+    },
+    {
+      "value": "$35",
+      "scope": "Mailbox Plus Business Small PMB monthly rate ONLY (never personal anchor), new customers, month-to-month"
+    },
+    {
+      "value": "$50",
+      "scope": "Mailbox Plus Business Large PMB monthly rate, new customers, month-to-month"
+    },
+    {
+      "value": "10",
+      "scope": "Packages per month included on +10 Package tiers and Business Small PMB (then $5/pkg overage)"
+    },
+    {
+      "value": "25",
+      "scope": "Packages per month included on Business Large PMB (then $5/pkg overage)"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB holder package overage fee, per package beyond monthly allowance"
+    },
+    {
+      "value": "$10.00",
+      "scope": "Non-holder walk-in package receiving fee, per package (owner-confirmed 2026-11-21)"
+    },
+    {
+      "value": "18\"",
+      "scope": "Oversized length threshold in inches, over which $5.00 flat applies"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "Oversized weight threshold, over which $5.00 flat applies"
+    },
+    {
+      "value": "5 days",
+      "scope": "Long-hold threshold; packages held longer incur $1.00/package/day"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Long-hold storage fee per package per day after 5 days"
+    },
+    {
+      "value": "$5",
+      "scope": "Notary fee per signature/notarization (Ohio statutory fee cap); walk-in, all open hours"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Label printing flat fee (customer emails PDF; never '$1\u2013$2')"
+    },
+    {
+      "value": "$50,000",
+      "scope": "Marsh third-party shipping insurance / declared-value coverage cap per package when packing meets policy standard (PR #828)"
+    },
+    {
+      "value": "3",
+      "scope": "Authorized recipients included on Business Small PMB"
+    },
+    {
+      "value": "250",
+      "scope": "Business cards (first run) included with Business Small PMB Digital Business Card page"
+    },
+    {
+      "value": "1",
+      "scope": "Mail-forwarding batch per month included on Business Large PMB (shipping at cost)"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approximate in-person time for mandatory USPS Form 1583 setup with two valid forms of ID"
+    },
+    {
+      "value": "44077",
+      "scope": "Store ZIP code; Happy Returns #1 locator for 44077 (sole approved '#1' superlative)"
+    },
+    {
+      "value": "$150/year",
+      "scope": "High endpoint of typical registered agent cost range (representative market range; ledger match)"
+    },
+    {
+      "value": "3 months",
+      "scope": "The UPS Store '3 Months Free UPS Mailboxes' offer \u2014 participating locations only, terms and conditions apply, additional fees may apply (ups.com)"
+    },
+    {
+      "value": "$44.00",
+      "scope": "USPS PO Box 3-month fee, Fee Group C30 Size 1 \u2014 2020 Postal Bulletin 22537 correction (STALE: re-verify live on usps.com before publish; do not cite without re-fetch)"
+    },
+    {
+      "value": "$360.00",
+      "scope": "USPS PO Box 3-month fee, Fee Group C30 Size 5 \u2014 2020 correction (STALE: re-verify live before publish)"
+    },
+    {
+      "value": "$20.00",
+      "scope": "USPS PO Box 3-month fee, Fee Group C44 Size 1 \u2014 2020 correction (STALE: re-verify live before publish)"
+    },
+    {
+      "value": "$101.00",
+      "scope": "USPS PO Box 3-month fee, Fee Group C44 Size 5 \u2014 2020 correction (STALE: re-verify live before publish)"
+    },
+    {
+      "value": "$20M",
+      "scope": "USPS-estimated systems cost, 'up to', for CBP earlier-filing postal changes (Supply Chain Dive)"
+    },
+    {
+      "value": "8 months",
+      "scope": "USPS-estimated timeline, 'up to', for those systems (Supply Chain Dive)"
+    },
+    {
+      "value": "80%",
+      "scope": "Warehouse capacity equivalent to 80%+ of postal import volume, USPS anticipation (Supply Chain Dive)"
+    },
+    {
+      "value": "17.1%",
+      "scope": "Express cost per package in Q3 (Supply Chain Dive, Dive Insight)"
+    },
+    {
+      "value": "20.3%",
+      "scope": "Forecast Q4 express cost per package, all-time high (Supply Chain Dive, Dive Insight)"
+    },
+    {
+      "value": "$150",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$20",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "80",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "17.1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "20.3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "18",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "20",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "000",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "24",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "13.63",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7.75",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "16.5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\banytime\\s*mailbox(?:'s)?\\s+(?:pricing|price|plans?|rates?|fees?)\\s+(?:is|are|start(?:s)?\\s+at)?\\s*\\$\\d+|\\banytime\\s*mailbox\\s+(?:costs?|charges?)\\s+(?:about\\s+|around\\s+|approximately\\s+)?\\$\\d+",
+      "reason": "No fetched official source backs Anytime Mailbox pricing. Any specific Anytime Mailbox dollar figure is invented until pulled live from anytimemailbox.com and recorded in .factchecks/. Pattern targets affirmative price attributions only ('Anytime Mailbox pricing is $X', 'Anytime Mailbox plans start at $X'); negated forms ('isn't', 'doesn't cost') do not match."
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned wording \u2014 use 'Month-to-month, no term commitment, cancel anytime' (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b30[- ]day\\s+risk[- ]free\\b",
+      "reason": "Unapproved guarantee/offer language (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:we|our|mailbox\\s+plus)[^.!?]{0,40}(?<!\\bnot\\s)(?<!\\bnever\\s)(?<!n['\u2019]t\\s)(?:offers?|have|has|provides?|gives?|comes?|includes?)\\s+[^.!?]{0,30}\\b(?:24\\/7|24-7|24[- ]hour)\\b",
+      "reason": "Mailbox Plus has NO 24/7 or 24-hour access \u2014 store hours only. Negation lookbehinds block compliant 'we do not offer 24/7' guidance while catching affirmative claims. Verbatim competitor quotes ('24-hour access... at participating locations' re: The UPS Store, ups.com) are allowed and do not match because they lack the we/our/Mailbox Plus subject."
+    },
+    {
+      "forbid": "7554\\s+fredle\\s+(?:dr\\.?|drive)\\s*,?\\s*suite\\b",
+      "reason": "Never format Mailbox Plus PMB addresses with 'Suite' \u2014 use '#' or 'PMB' (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\$1\\.25\\s*(?:\\/|per\\s*)(?:lb|pound)\\b",
+      "reason": "Stale shredding price \u2014 canonical is $1.00/lb, no minimum (SOURCE_OF_TRUTH \u00a75)."
+    },
+    {
+      "forbid": "\\$30\\s*(?:\\/|per\\s*)month\\s+unlimited\\b|\\$30\\/mo\\s+unlimited\\b",
+      "reason": "Invented receiving fee \u2014 non-holder walk-in receiving is $10/package; PMB overage is $5/package (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:personal|everyday)\\s+[^.!?]{0,50}(?<!\\bnever\\s)(?<!\\bnot\\s)(?<!n['\u2019]t\\s)(?:from|starts?\\s+at|starting\\s+at)\\s+\\$35\\b",
+      "reason": "Personal PMBs start at $15/mo (Mail Only) or $25/mo (+10 Packages); $35/mo is Business Small only. Scoped to personal/everyday framing so compliant 'Business Small from $35/mo' does not match; negation lookbehinds protect 'personal tiers never start at $35' guidance."
+    },
+    {
+      "forbid": "\\bwe\\s+(?:accept|take|process)\\s+amazon\\s+qr\\b",
+      "reason": "NO Amazon QR codes accepted \u2014 Amazon returns accepted with pre-printed carrier label only (SOURCE_OF_TRUTH \u00a73). Affirmative pattern only; compliant 'we do not accept Amazon QR codes' does not match."
+    },
+    {
+      "forbid": "\\b(?:under|in)\\s+(?:two|three|2|3)\\s+minutes\\b|\\bguaranteed\\s+same[- ]hour\\b",
+      "reason": "Invented quantitative turnaround promises are forbidden; approved phrasing is 'most visits are done in under ten minutes' (SOURCE_OF_TRUTH \u00a72, \u00a77)."
+    },
+    {
+      "forbid": "\\bcheapest\\b|\\blowest[- ]priced\\b",
+      "reason": "Superlatives forbidden; pricing philosophy is trust, convenience, expert packaging, and friendly service \u2014 not lowest price. Uses 'lowest-priced' adjective so compliant 'we do NOT compete on lowest price' (noun phrase) does not match. Sole exception: Happy Returns #1 locator for 44077."
+    },
+    {
+      "forbid": "\\bvinted\\s+go\\b",
+      "reason": "Never call the service 'Vinted Go' \u2014 use 'Vinted (via SpeedX, FedEx, or USPS)' (SOURCE_OF_TRUTH \u00a73)."
+    }
+  ],
+  "required_when": []
+}
