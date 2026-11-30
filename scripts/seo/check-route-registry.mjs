@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { resolveDistDir, getHtmlFiles } from '../lib/dist-path.mjs';
 import { toRouteKey } from '../../astro/src/utils/url-normalization.ts';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
+import { loadDistRoutes, loadRouteAllowlist, loadSiteStructure } from '../lib/route-registry.ts';
 
 export { getHtmlFiles };
 
@@ -82,76 +83,17 @@ export function checkRouteRegistry(options = {}) {
   }
 
   // 1. Load siteStructure.json
-  const siteStructure = JSON.parse(fs.readFileSync(siteStructurePath, 'utf-8'));
-
-  const expectedPaths = new Set();
-  const registeredIds = new Set();
-
-  function register(id, url) {
-    if (id) registeredIds.add(id);
-    if (url) {
-      expectedPaths.add(normalizePath(url));
-    }
-  }
-
-  if (siteStructure.homepage) {
-    register('homepage', siteStructure.homepage.url);
-  }
-
-  if (Array.isArray(siteStructure.pillars)) {
-    for (const pillar of siteStructure.pillars) {
-      register(pillar.id, pillar.url);
-      if (Array.isArray(pillar.children)) {
-        for (const child of pillar.children) {
-          register(child.id, child.url);
-        }
-      }
-    }
-  }
-
-  if (Array.isArray(siteStructure.subSupporting)) {
-    for (const sub of siteStructure.subSupporting) {
-      register(sub.id, sub.url);
-    }
-  }
-
-  if (Array.isArray(siteStructure['seo-landing'])) {
-    for (const landing of siteStructure['seo-landing']) {
-      register(landing.id, landing.url);
-    }
-  }
+  const { routes: expectedPaths, ids: registeredIds } = loadSiteStructure(siteStructurePath, {
+    children: 'pillars',
+    defaultHomepageId: 'homepage',
+    ignoreParseError: false,
+  });
 
   // 2. Load dynamic allowlist
-  let localAllowlist = [];
-  if (fs.existsSync(allowlistPath)) {
-    try {
-      const content = JSON.parse(fs.readFileSync(allowlistPath, 'utf-8'));
-      if (Array.isArray(content.allowed_exact)) {
-        localAllowlist = content.allowed_exact.map(normalizePath);
-      }
-    } catch (_e) {
-      // ignore
-    }
-  }
+  const localAllowlist = loadRouteAllowlist(allowlistPath);
 
   // 3. Scan dist/ for actual built paths
-  const htmlFiles = getHtmlFiles(distDir);
-  const builtPaths = new Set();
-
-  for (const file of htmlFiles) {
-    const rel = path.relative(distDir, file).replace(/\\/g, '/');
-    let urlPath = '';
-    if (rel === 'index.html') {
-      urlPath = '/';
-    } else if (rel.endsWith('/index.html')) {
-      urlPath = '/' + rel.slice(0, -11);
-    } else if (rel.endsWith('.html')) {
-      urlPath = '/' + rel.slice(0, -5);
-    } else {
-      urlPath = '/' + rel;
-    }
-    builtPaths.add(normalizePath(urlPath));
-  }
+  const builtPaths = loadDistRoutes(distDir, { trailingSlash: false });
 
   // 4. Strict Check: Registry -> Built
   const missingFromBuild = [];

@@ -22,10 +22,11 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { resolveDistDir, getHtmlFiles } from '../lib/dist-path.mjs';
+import { resolveDistDir } from '../lib/dist-path.mjs';
 import { toRouteKey } from '../../astro/src/utils/url-normalization.ts';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import { walkFiles } from '../lib/fs-traversal.ts';
+import { loadDistRoutes, loadSiteStructure } from '../lib/route-registry.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -76,39 +77,22 @@ export function auditInternalLinkStrategy(options = {}) {
   const siteStructurePath = path.join(dataDir, 'siteStructure.json');
   const internalLinksPath = path.join(dataDir, 'internalLinks.json');
 
-  const siteStructure =
-    options.siteStructure ||
-    (fs.existsSync(siteStructurePath)
-      ? JSON.parse(fs.readFileSync(siteStructurePath, 'utf-8'))
-      : {});
+  const siteStructureSource = options.siteStructure || siteStructurePath;
+
+  // 1. Collect all known routes
+  const { routes: knownRoutes, ids: knownIds } = loadSiteStructure(siteStructureSource, {
+    children: 'recursive',
+    ignoreParseError: false,
+  });
+
   const internalLinks =
     options.internalLinks ||
     (fs.existsSync(internalLinksPath)
       ? JSON.parse(fs.readFileSync(internalLinksPath, 'utf-8'))
       : {});
 
-  // 1. Collect all known routes
-  const knownRoutes = new Set();
-  const knownIds = new Set();
-  function register(item) {
-    if (!item || typeof item !== 'object') return;
-    if (item.id) knownIds.add(item.id);
-    if (item.url) knownRoutes.add(normalizePath(item.url));
-    if (Array.isArray(item.children)) item.children.forEach(register);
-  }
-  if (siteStructure.homepage) register(siteStructure.homepage);
-  ['pillars', 'subSupporting', 'seo-landing'].forEach((key) => {
-    (siteStructure[key] || []).forEach(register);
-  });
-
   // Built routes from dist/
-  const builtRoutes = new Set();
-  for (const f of getHtmlFiles(distDir)) {
-    const rel = path.relative(distDir, f).replace(/\\/g, '/');
-    let urlPath =
-      rel === 'index.html' ? '/' : '/' + rel.replace(/\/index\.html$/, '').replace(/\.html$/, '');
-    builtRoutes.add(normalizePath(urlPath));
-  }
+  const builtRoutes = loadDistRoutes(distDir, { trailingSlash: false });
 
   // 2. Collect service config pages
   const configFiles = walkFiles(configDir, { extensions: ['.ts'] }).concat(
@@ -149,13 +133,12 @@ export function auditInternalLinkStrategy(options = {}) {
   // 3. Inbound edges from internalLinks.json
   const idToRoute = new Map();
   for (const p of pages) if (p.slug) idToRoute.set(p.id, p.slug);
-  for (const item of [
-    siteStructure.homepage,
-    ...(siteStructure.pillars || []),
-    ...(siteStructure.subSupporting || []),
-    ...(siteStructure['seo-landing'] || []),
-  ]) {
-    if (item && item.id && item.url) idToRoute.set(item.id, normalizePath(item.url));
+  const { idToRoute: topLevelIdToRoute } = loadSiteStructure(siteStructureSource, {
+    children: 'none',
+    ignoreParseError: false,
+  });
+  for (const [id, route] of topLevelIdToRoute) {
+    idToRoute.set(id, route);
   }
 
   const relatedEdges = new Map();
