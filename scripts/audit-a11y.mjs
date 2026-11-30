@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { resolveDistDir, getHtmlFiles } from './lib/dist-path.mjs';
+import { resolveDistDir } from './lib/dist-path.mjs';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
+import { loadDistRoutes } from './lib/route-registry.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -126,23 +127,14 @@ function discoverRoutes(distDir = DIST_DIR) {
     process.exit(1);
   }
 
-  const htmlFiles = getHtmlFiles(distDir);
+  const routes = loadDistRoutes(distDir, { trailingSlash: true });
 
-  if (htmlFiles.length === 0) {
+  if (routes.size === 0) {
     console.error(`❌ Error: No HTML files found in "${distDir}". Please build the site first.\n`);
     process.exit(1);
   }
 
-  const routes = htmlFiles.map((file) => {
-    let rel = path.relative(distDir, file).replace(/\\/g, '/');
-    if (rel === 'index.html') return '/';
-    if (rel === '404.html') return '/404/';
-    if (rel.endsWith('/index.html')) return '/' + rel.slice(0, -11) + '/';
-    if (rel.endsWith('.html')) return '/' + rel.slice(0, -5) + '/';
-    return '/' + rel + '/';
-  });
-
-  return Array.from(new Set(routes)).sort();
+  return Array.from(routes).sort();
 }
 
 function categorizeRoute(route) {

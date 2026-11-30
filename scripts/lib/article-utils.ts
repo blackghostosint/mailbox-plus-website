@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { toRouteKey } from '../../astro/src/utils/url-normalization.ts';
 import { getWorkspaceRoot } from './workspace-paths.ts';
 import { validateArticleFrontmatter, type ArticleFrontmatter } from './article-schema.ts';
+import { loadRouteAllowlist, loadSiteStructure } from './route-registry.ts';
 
 export type GrayMatterFn = (
   input: string | Buffer,
@@ -166,50 +167,20 @@ export function initRouteRegistry(
   // 1b) Routes from siteStructure.json
   const siteStructurePath =
     options?.siteStructurePath || path.resolve(pagesDir, '../data/siteStructure.json');
-  if (fs.existsSync(siteStructurePath)) {
-    try {
-      const siteStruct = JSON.parse(fs.readFileSync(siteStructurePath, 'utf8'));
-      const addUrl = (url: string | undefined) => {
-        if (!url) return;
-        const norm = normalizeRoute(url);
-        if (norm) validRoutes.add(norm);
-      };
-      if (siteStruct.homepage?.url) addUrl(siteStruct.homepage.url);
-      if (Array.isArray(siteStruct.pillars)) {
-        for (const p of siteStruct.pillars) {
-          addUrl(p.url);
-          if (Array.isArray(p.children)) {
-            for (const c of p.children) addUrl(c.url);
-          }
-        }
-      }
-      if (Array.isArray(siteStruct.subSupporting)) {
-        for (const s of siteStruct.subSupporting) addUrl(s.url);
-      }
-      if (Array.isArray(siteStruct['seo-landing'])) {
-        for (const l of siteStruct['seo-landing']) addUrl(l.url);
-      }
-    } catch (_e) {
-      // Ignore reading/parsing error
-    }
+  const { routes: siteStructureRoutes } = loadSiteStructure(siteStructurePath, {
+    children: 'pillars',
+    ignoreParseError: true,
+  });
+  for (const route of siteStructureRoutes) {
+    validRoutes.add(route);
   }
 
   // 1c) Routes from route-registry-allowlist.json
   const allowlistPath =
     options?.allowlistPath ||
     path.resolve(pagesDir, '../../../scripts/seo/route-registry-allowlist.json');
-  if (fs.existsSync(allowlistPath)) {
-    try {
-      const allowlist = JSON.parse(fs.readFileSync(allowlistPath, 'utf8'));
-      if (Array.isArray(allowlist.allowed_exact)) {
-        for (const url of allowlist.allowed_exact) {
-          const norm = normalizeRoute(url);
-          if (norm) validRoutes.add(norm);
-        }
-      }
-    } catch (_e) {
-      // Ignore reading/parsing error
-    }
+  for (const route of loadRouteAllowlist(allowlistPath)) {
+    validRoutes.add(route);
   }
 
   // 2) Article routes and intentKeys under contentDir
