@@ -1,0 +1,211 @@
+import { trackEvent } from './analytics';
+import { copyToClipboard } from './clipboard';
+import type { PageCleanup } from './dom-utils';
+
+export type ExternalSharePlatform = 'x' | 'facebook' | 'linkedin' | 'nextdoor';
+export type CopyCaptionPlatform = 'instagram' | 'tiktok';
+export type SocialSharePlatform = ExternalSharePlatform | CopyCaptionPlatform;
+export type CopyActionKind = 'link' | 'caption';
+
+export interface SocialPlatformMetadata {
+  id: SocialSharePlatform;
+  label: string;
+  kind: 'external' | 'copy';
+  bgClass: string;
+  svgPath: string;
+}
+
+export interface SocialShareUrlOptions {
+  url: string;
+  text?: string;
+  xText?: string;
+  nextdoorBody?: string;
+  nextdoorHashtag?: string;
+}
+
+export type SocialShareUrls = Record<ExternalSharePlatform, string>;
+
+export interface SocialShareAnalyticsConfig {
+  contentType: string;
+  itemId: string;
+}
+
+export interface BindSocialShareOptions {
+  root?: ParentNode;
+  analytics?: SocialShareAnalyticsConfig;
+  getShareUrl?: () => string;
+}
+
+export const SOCIAL_SHARE_SVG_VIEWBOX = '0 0 24 24';
+
+export const SOCIAL_PLATFORM_ICON_PATHS: Record<SocialSharePlatform, string> = {
+  x: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
+  facebook:
+    'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
+  instagram:
+    'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z',
+  tiktok:
+    'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
+  linkedin:
+    'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+  nextdoor:
+    'M4.6 10.6L12 2.7l7.4 7.9-1.8 1.9L12 6.6 6.4 12.5 4.6 10.6zM5.5 12.7v8.6H18v-8.6l-6-6.4-6.5 6.4z',
+};
+
+export const COPY_ICON_PATHS: Record<CopyActionKind, string> = {
+  link: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
+  caption:
+    'M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z',
+};
+
+export const DEFAULT_SOCIAL_PLATFORMS: readonly SocialSharePlatform[] = [
+  'x',
+  'facebook',
+  'instagram',
+  'tiktok',
+  'linkedin',
+  'nextdoor',
+];
+
+export const SOCIAL_PLATFORM_METADATA: Record<SocialSharePlatform, SocialPlatformMetadata> = {
+  x: {
+    id: 'x',
+    label: 'X',
+    kind: 'external',
+    bgClass: 'bg-black',
+    svgPath: SOCIAL_PLATFORM_ICON_PATHS.x,
+  },
+  facebook: {
+    id: 'facebook',
+    label: 'Facebook',
+    kind: 'external',
+    bgClass: 'bg-brand-facebook',
+    svgPath: SOCIAL_PLATFORM_ICON_PATHS.facebook,
+  },
+  instagram: {
+    id: 'instagram',
+    label: 'Instagram',
+    kind: 'copy',
+    bgClass: 'bg-instagram-gradient',
+    svgPath: SOCIAL_PLATFORM_ICON_PATHS.instagram,
+  },
+  tiktok: {
+    id: 'tiktok',
+    label: 'TikTok',
+    kind: 'copy',
+    bgClass: 'bg-black',
+    svgPath: SOCIAL_PLATFORM_ICON_PATHS.tiktok,
+  },
+  linkedin: {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    kind: 'external',
+    bgClass: 'bg-brand-linkedin',
+    svgPath: SOCIAL_PLATFORM_ICON_PATHS.linkedin,
+  },
+  nextdoor: {
+    id: 'nextdoor',
+    label: 'Nextdoor',
+    kind: 'external',
+    bgClass: 'bg-brand-nextdoor',
+    svgPath: SOCIAL_PLATFORM_ICON_PATHS.nextdoor,
+  },
+};
+
+/**
+ * Builds URL-encoded social share URLs for X, Facebook, LinkedIn, and Nextdoor.
+ */
+export function buildSocialShareUrls(options: SocialShareUrlOptions): SocialShareUrls {
+  const encodedUrl = encodeURIComponent(options.url);
+  const tweetText = options.xText ?? options.text ?? '';
+  const nextdoorBodyText = options.nextdoorBody ?? options.text ?? '';
+  const cleanHashtag = options.nextdoorHashtag?.replace(/^#+/, '').trim() ?? '';
+
+  const nextdoorBodyParam = nextdoorBodyText
+    ? `${encodedUrl}%0A%0A${encodeURIComponent(nextdoorBodyText)}`
+    : encodedUrl;
+  const nextdoorHashParam = cleanHashtag ? `&hash_tag=${encodeURIComponent(cleanHashtag)}` : '';
+
+  return {
+    x: tweetText
+      ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodedUrl}`
+      : `https://twitter.com/intent/tweet?url=${encodedUrl}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    nextdoor: `https://nextdoor.com/sharekit/?source=mailboxplus&body=${nextdoorBodyParam}${nextdoorHashParam}`,
+  };
+}
+
+/**
+ * Binds click listeners for social share copy buttons (and optional GA4 share events)
+ * and returns a PageCleanup callback suitable for `onPageLifecycle`.
+ */
+export function bindSocialShareCopyHandlers(options: BindSocialShareOptions = {}): PageCleanup {
+  const root = options.root ?? (typeof document !== 'undefined' ? document : undefined);
+  if (!root) {
+    return () => {};
+  }
+
+  const { analytics, getShareUrl } = options;
+  const cleanups: Array<() => void> = [];
+
+  if (analytics) {
+    const shareBtns = root.querySelectorAll('.share-btn[data-share-method]');
+    shareBtns.forEach((btn) => {
+      const onClick = () => {
+        trackEvent('share', {
+          method: btn.getAttribute('data-share-method') || 'unknown',
+          content_type: analytics.contentType,
+          item_id: analytics.itemId,
+        });
+      };
+      btn.addEventListener('click', onClick);
+      cleanups.push(() => btn.removeEventListener('click', onClick));
+    });
+  }
+
+  const copyLinkBtns = root.querySelectorAll('.copy-link-btn, [id^="copy-link-btn"]');
+  copyLinkBtns.forEach((btn) => {
+    const onClick = () => {
+      if (analytics) {
+        trackEvent('share', {
+          method: 'copy_link',
+          content_type: analytics.contentType,
+          item_id: analytics.itemId,
+        });
+      }
+      const urlToCopy =
+        getShareUrl?.() ?? (typeof window !== 'undefined' ? window.location.href : '');
+      if (urlToCopy) {
+        void copyToClipboard(urlToCopy);
+      }
+    };
+    btn.addEventListener('click', onClick);
+    cleanups.push(() => btn.removeEventListener('click', onClick));
+  });
+
+  const copyCaptionBtns = root.querySelectorAll(
+    '.copy-caption-btn, .share-copy-btn, [id^="copy-caption-btn"]'
+  );
+  copyCaptionBtns.forEach((btn) => {
+    const onClick = () => {
+      if (analytics) {
+        trackEvent('share', {
+          method: 'copy_caption',
+          content_type: analytics.contentType,
+          item_id: analytics.itemId,
+        });
+      }
+      const text = btn.getAttribute('data-copy') || '';
+      if (text) {
+        void copyToClipboard(text);
+      }
+    };
+    btn.addEventListener('click', onClick);
+    cleanups.push(() => btn.removeEventListener('click', onClick));
+  });
+
+  return () => {
+    cleanups.forEach((fn) => fn());
+  };
+}
