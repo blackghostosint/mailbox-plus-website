@@ -70,8 +70,8 @@ describe('social-share metadata and URL builders', () => {
 
   it('falls back to shared text for X and Nextdoor and handles UTM query parameters without hashtag', () => {
     const targetUrl =
-      'https://mailboxplusohio.com/tailgate-giveaway/?utm_source=share&utm_medium=social&utm_campaign=tailgate-giveaway';
-    const caption = 'Win a Cleveland Browns tailgate set ($360 value):';
+      'https://mailboxplusohio.com/amazon-counter/?utm_source=share&utm_medium=social&utm_campaign=amazon-counter';
+    const caption = 'Bring the Amazon Returns Counter to Concord Township:';
 
     const urls = buildSocialShareUrls({
       url: targetUrl,
@@ -189,7 +189,7 @@ describe('bindSocialShareCopyHandlers', () => {
     container.innerHTML = `
       <a class="share-btn" data-share-method="facebook" href="#fb">Share on Facebook</a>
       <a class="share-btn" data-share-method="" href="#unknown">Unknown</a>
-      <button type="button" class="copy-caption-btn" data-copy="Giveaway caption">Copy caption</button>
+      <button type="button" class="copy-caption-btn" data-copy="Amazon Counter caption">Copy caption</button>
       <button type="button" class="copy-link-btn">Copy link</button>
     `;
     document.body.appendChild(container);
@@ -197,8 +197,8 @@ describe('bindSocialShareCopyHandlers', () => {
     const cleanup = bindSocialShareCopyHandlers({
       root: container,
       analytics: {
-        contentType: 'giveaway',
-        itemId: 'tailgate-giveaway',
+        contentType: 'campaign',
+        itemId: 'amazon-counter',
       },
     });
 
@@ -209,23 +209,23 @@ describe('bindSocialShareCopyHandlers', () => {
     shareBtns[0].click();
     expect(trackSpy).toHaveBeenCalledWith('share', {
       method: 'facebook',
-      content_type: 'giveaway',
-      item_id: 'tailgate-giveaway',
+      content_type: 'campaign',
+      item_id: 'amazon-counter',
     });
 
     shareBtns[1].click();
     expect(trackSpy).toHaveBeenCalledWith('share', {
       method: 'unknown',
-      content_type: 'giveaway',
-      item_id: 'tailgate-giveaway',
+      content_type: 'campaign',
+      item_id: 'amazon-counter',
     });
 
     container.querySelector<HTMLButtonElement>('.copy-link-btn')!.click();
     await Promise.resolve();
     expect(trackSpy).toHaveBeenCalledWith('share', {
       method: 'copy_link',
-      content_type: 'giveaway',
-      item_id: 'tailgate-giveaway',
+      content_type: 'campaign',
+      item_id: 'amazon-counter',
     });
     expect(copySpy).toHaveBeenCalledWith(window.location.href);
 
@@ -233,10 +233,10 @@ describe('bindSocialShareCopyHandlers', () => {
     await Promise.resolve();
     expect(trackSpy).toHaveBeenCalledWith('share', {
       method: 'copy_caption',
-      content_type: 'giveaway',
-      item_id: 'tailgate-giveaway',
+      content_type: 'campaign',
+      item_id: 'amazon-counter',
     });
-    expect(copySpy).toHaveBeenCalledWith('Giveaway caption');
+    expect(copySpy).toHaveBeenCalledWith('Amazon Counter caption');
 
     // Cleanup removes share + copy listeners
     cleanup();
