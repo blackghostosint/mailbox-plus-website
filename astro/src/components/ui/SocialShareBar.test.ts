@@ -102,8 +102,8 @@ describe('SocialShareBar.astro container rendering', () => {
 
   it('renders the 5-button flex strip variant with data-share-method, custom labels, and outlined copy-link button', async () => {
     const shareUrl =
-      'https://mailboxplusohio.com/tailgate-giveaway/?utm_source=share&utm_medium=social&utm_campaign=tailgate-giveaway';
-    const captionText = 'Win a Cleveland Browns tailgate set!';
+      'https://mailboxplusohio.com/amazon-counter/?utm_source=share&utm_medium=social&utm_campaign=amazon-counter';
+    const captionText = 'Bring the Amazon Returns Counter to Concord Township!';
 
     const result = await container.renderToString(SocialShareBar, {
       props: {
