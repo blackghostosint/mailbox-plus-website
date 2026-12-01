@@ -6,6 +6,51 @@ import OutboundLink from '../components/ui/OutboundLink.astro';
 import { siteConfig } from '../config/siteConfig';
 
 const phoneDigits = siteConfig.contact.phone.replace(/[^0-9]/g, '');
+
+interface CoreService {
+  title: string;
+  description: string;
+  href: string;
+  ctaLabel: string;
+  iconPath: string;
+}
+
+const coreServices: CoreService[] = [
+  {
+    title: 'Ship a Package',
+    description: 'UPS, FedEx, USPS, DHL — we compare rates and get it out same day.',
+    href: '/pack-ship/',
+    ctaLabel: 'Get Started',
+    iconPath: 'M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4',
+  },
+  {
+    title: 'Return an Order',
+    description:
+      "FedEx, UPS, USPS — doesn't matter who the label's from, we scan it and it's gone.",
+    href: '/pack-ship/package-receiving/',
+    ctaLabel: 'Drop Off a Return',
+    iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+  },
+  {
+    title: 'Private Mailbox',
+    description:
+      'A real street address for your business or privacy. All-carrier package acceptance, no porch theft.',
+    href: '/home-business/mailbox-rental/',
+    ctaLabel: 'See Options',
+    iconPath:
+      'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+  },
+  {
+    title: 'Notary & More',
+    description:
+      'Notary, shredding, fingerprinting — everything else your errand list needs, one counter.',
+    href: '/home-business/notary-services/',
+    ctaLabel: 'Learn More',
+    iconPath:
+      'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+  },
+];
+
 const localAreas = [
   'Concord Township',
   'Mentor',
@@ -44,193 +89,53 @@ const localAreas = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 id="home-services-heading" class="sr-only">Our Core Services</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7" data-reveal-stagger>
-        <!-- Ship a Package -->
-        <div class="motion-lift bg-[var(--color-bg-secondary)] rounded-lg p-6 sm:p-7 shadow-sm border border-[var(--color-border-strong)] group flex flex-col">
-          <div
-            aria-hidden="true"
-            class="home-card-accent h-1 w-full rounded-full bg-[var(--color-accent-warm)] mb-5"
-          ></div>
-          <div class="w-12 h-12 rounded-sm bg-[var(--color-accent-warm)]/10 border border-[var(--color-accent-warm)]/20 flex items-center justify-center text-[var(--color-accent-warm)] mb-4 group-hover:bg-[var(--color-accent-warm)]/15 transition-colors">
-            <svg
+        {coreServices.map((service) => (
+          <div class="motion-lift bg-[var(--color-bg-secondary)] rounded-lg p-6 sm:p-7 shadow-sm border border-[var(--color-border-strong)] group flex flex-col">
+            <div
               aria-hidden="true"
-              focusable="false"
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              class="home-card-accent h-1 w-full rounded-full bg-[var(--color-accent-warm)] mb-5"
+            ></div>
+            <div class="w-12 h-12 rounded-sm bg-[var(--color-accent-warm)]/10 border border-[var(--color-accent-warm)]/20 flex items-center justify-center text-[var(--color-accent-warm)] mb-4 group-hover:bg-[var(--color-accent-warm)]/15 transition-colors">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d={service.iconPath}
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-[length:var(--text-step-1)] leading-snug font-bold text-[var(--color-text-primary)] mb-2.5">
+              {service.title}
+            </h3>
+            <p class="text-[length:var(--text-step-0)] text-[var(--color-text-secondary)] leading-relaxed mb-5 flex-1">
+              {service.description}
+            </p>
+            <a
+              href={service.href}
+              class="motion-underline mt-auto inline-flex items-center w-fit gap-1.5 min-h-11 py-1.5 text-base sm:text-lg font-semibold text-[var(--color-accent-warm)] hover:text-[var(--color-accent-warm-dark)] transition-colors rounded-sm focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-warm)]"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
-              />
-            </svg>
+              {service.ctaLabel}{' '}
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                class="w-4 h-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
           </div>
-          <h3 class="font-display text-[length:var(--text-step-1)] leading-snug font-bold text-[var(--color-text-primary)] mb-2.5">
-            Ship a Package
-          </h3>
-          <p class="text-[length:var(--text-step-0)] text-[var(--color-text-secondary)] leading-relaxed mb-5 flex-1">
-            UPS, FedEx, USPS, DHL — we compare rates and get it out same day.
-          </p>
-          <a
-            href="/pack-ship/"
-            class="motion-underline mt-auto inline-flex items-center w-fit gap-1.5 min-h-11 py-1.5 text-base sm:text-lg font-semibold text-[var(--color-accent-warm)] hover:text-[var(--color-accent-warm-dark)] transition-colors rounded-sm focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-warm)]"
-          >
-            Get Started{' '}
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-4 h-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- Return an Order -->
-        <div class="motion-lift bg-[var(--color-bg-secondary)] rounded-lg p-6 sm:p-7 shadow-sm border border-[var(--color-border-strong)] group flex flex-col">
-          <div
-            aria-hidden="true"
-            class="home-card-accent h-1 w-full rounded-full bg-[var(--color-accent-warm)] mb-5"
-          ></div>
-          <div class="w-12 h-12 rounded-sm bg-[var(--color-accent-warm)]/10 border border-[var(--color-accent-warm)]/20 flex items-center justify-center text-[var(--color-accent-warm)] mb-4 group-hover:bg-[var(--color-accent-warm)]/15 transition-colors">
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-              />
-            </svg>
-          </div>
-          <h3 class="font-display text-[length:var(--text-step-1)] leading-snug font-bold text-[var(--color-text-primary)] mb-2.5">
-            Return an Order
-          </h3>
-          <p class="text-[length:var(--text-step-0)] text-[var(--color-text-secondary)] leading-relaxed mb-5 flex-1">
-            FedEx, UPS, USPS — doesn't matter who the label's from, we scan it and it's gone.
-          </p>
-          <a
-            href="/pack-ship/package-receiving/"
-            class="motion-underline mt-auto inline-flex items-center w-fit gap-1.5 min-h-11 py-1.5 text-base sm:text-lg font-semibold text-[var(--color-accent-warm)] hover:text-[var(--color-accent-warm-dark)] transition-colors rounded-sm focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-warm)]"
-          >
-            Drop Off a Return{' '}
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-4 h-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- Private Mailbox -->
-        <div class="motion-lift bg-[var(--color-bg-secondary)] rounded-lg p-6 sm:p-7 shadow-sm border border-[var(--color-border-strong)] group flex flex-col">
-          <div
-            aria-hidden="true"
-            class="home-card-accent h-1 w-full rounded-full bg-[var(--color-accent-warm)] mb-5"
-          ></div>
-          <div class="w-12 h-12 rounded-sm bg-[var(--color-accent-warm)]/10 border border-[var(--color-accent-warm)]/20 flex items-center justify-center text-[var(--color-accent-warm)] mb-4 group-hover:bg-[var(--color-accent-warm)]/15 transition-colors">
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              />
-            </svg>
-          </div>
-          <h3 class="font-display text-[length:var(--text-step-1)] leading-snug font-bold text-[var(--color-text-primary)] mb-2.5">
-            Private Mailbox
-          </h3>
-          <p class="text-[length:var(--text-step-0)] text-[var(--color-text-secondary)] leading-relaxed mb-5 flex-1">
-            A real street address for your business or privacy. All-carrier package acceptance, no porch theft.
-          </p>
-          <a
-            href="/home-business/mailbox-rental/"
-            class="motion-underline mt-auto inline-flex items-center w-fit gap-1.5 min-h-11 py-1.5 text-base sm:text-lg font-semibold text-[var(--color-accent-warm)] hover:text-[var(--color-accent-warm-dark)] transition-colors rounded-sm focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-warm)]"
-          >
-            See Options{' '}
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-4 h-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- Notary & More -->
-        <div class="motion-lift bg-[var(--color-bg-secondary)] rounded-lg p-6 sm:p-7 shadow-sm border border-[var(--color-border-strong)] group flex flex-col">
-          <div
-            aria-hidden="true"
-            class="home-card-accent h-1 w-full rounded-full bg-[var(--color-accent-warm)] mb-5"
-          ></div>
-          <div class="w-12 h-12 rounded-sm bg-[var(--color-accent-warm)]/10 border border-[var(--color-accent-warm)]/20 flex items-center justify-center text-[var(--color-accent-warm)] mb-4 group-hover:bg-[var(--color-accent-warm)]/15 transition-colors">
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
-          </div>
-          <h3 class="font-display text-[length:var(--text-step-1)] leading-snug font-bold text-[var(--color-text-primary)] mb-2.5">
-            Notary &amp; More
-          </h3>
-          <p class="text-[length:var(--text-step-0)] text-[var(--color-text-secondary)] leading-relaxed mb-5 flex-1">
-            Notary, shredding, fingerprinting — everything else your errand list needs, one counter.
-          </p>
-          <a
-            href="/home-business/notary-services/"
-            class="motion-underline mt-auto inline-flex items-center w-fit gap-1.5 min-h-11 py-1.5 text-base sm:text-lg font-semibold text-[var(--color-accent-warm)] hover:text-[var(--color-accent-warm-dark)] transition-colors rounded-sm focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-warm)]"
-          >
-            Learn More{' '}
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              class="w-4 h-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
+        ))}
       </div>
     </div>
   </section>
