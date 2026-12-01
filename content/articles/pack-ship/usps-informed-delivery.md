@@ -27,7 +27,7 @@ relatedServices:
   - '/home-business/notary-services/'
 relatedArticles:
   - '/articles/pmb-vs-po-box-comparison/'
-  - '/articles/porch-piracy-prevention-package-receiving-guide/'
+  - '/pack-ship/package-drop-offs/'
   - '/articles/what-is-a-private-mailbox-pmb/'
 faqs:
   - question: 'Is USPS Informed Delivery really free?'

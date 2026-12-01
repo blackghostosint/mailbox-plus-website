@@ -28,7 +28,7 @@ relatedArticles:
   [
     '/articles/ohio-notary-services-guide/',
     '/articles/where-to-get-documents-notarized-walk-in/',
-    '/articles/concord-township-notary/',
+    '/home-business/notary-services/',
   ]
 quickAnswer: >-
   In Ohio, a private car sale requires the seller to complete the assignment of

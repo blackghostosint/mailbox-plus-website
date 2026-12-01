@@ -25,7 +25,7 @@ relatedServices:
     '/private-mailbox-rental/',
     '/home-business/mailbox-rental/',
     '/articles/online-sellers-keep-home-address-private/',
-    '/articles/porch-piracy-prevention-package-receiving-guide/',
+    '/pack-ship/package-drop-offs/',
   ]
 author: 'Reviewed by Frank Schwarz, COO'
 faqs:

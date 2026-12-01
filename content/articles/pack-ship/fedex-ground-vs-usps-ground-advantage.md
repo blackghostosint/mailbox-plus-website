@@ -91,7 +91,7 @@ You don't need to prep anything. Honestly.
 2. **We weigh, measure, and pull rates.** All four carriers, side by side, live. We'll walk you through the differences that matter for your package — the PO Box question, the weight limits, what's included and what isn't.
 3. **You pick, we finish.** We pack, tape, print, and hand you a receipt. Most visits wrap up quickly, and the decision you've been agonizing over online is settled with real numbers instead of guesswork.
 
-If you ship regularly — say you're an online seller — this stops being a one-time errand and becomes your routine. And if you're an Amazon seller, you already know the fee calendar never sleeps; we cover what's coming in [Amazon Holiday Fulfillment Fees Return This Fall: What Online Sellers Should Know](/articles/amazon-fba-holiday-fees-2026/). Every dollar you don't overpay on ground shipping is a dollar that stays in your margin.
+If you ship regularly — say you're an online seller — this stops being a one-time errand and becomes your routine. And if you're an Amazon seller, you already know the fee calendar never sleeps; we cover what's coming in [Amazon Holiday Fulfillment Fees Return This Fall: What Online Sellers Should Know](/articles/compare-shipping-rates-ups-fedex-usps-dhl/). Every dollar you don't overpay on ground shipping is a dollar that stays in your margin.
 
 ## The Cost of Leaving It Alone
 

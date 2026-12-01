@@ -360,7 +360,7 @@ describe('articleLoader', () => {
       // Use an existing article path
       const result = parseArticleFrontmatter(
         sparseData,
-        '../../../content/articles/notary/concord-township-notary.md',
+        '../../../content/articles/notary/painesville-notary.md',
         false
       );
       expect(result.pubDate).not.toBe('');
@@ -376,7 +376,7 @@ describe('articleLoader', () => {
 
       const result = parseArticleFrontmatter(
         sparseData,
-        '../../../content/articles/notary/concord-township-notary.md',
+        '../../../content/articles/notary/painesville-notary.md',
         false
       );
 
@@ -429,7 +429,7 @@ describe('articleLoader', () => {
 
       const result = parseArticleFrontmatter(
         sparseData,
-        '../../../content/articles/notary/concord-township-notary.md',
+        '../../../content/articles/notary/painesville-notary.md',
         false
       );
 

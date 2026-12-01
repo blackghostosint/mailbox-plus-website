@@ -149,7 +149,7 @@ What happens if you keep guessing?
 
 **The flat-to-package trap.** A rigid or lumpy flat gets the package price, which can be several times what you expected. Nobody at a self-service drop point catches this for you.
 
-And if you run a small business, the stakes are higher. Late invoices, returned shipments, and mispriced postage hit your customers and your cash flow. The carrier fee environment keeps shifting — see our breakdown of [Amazon's holiday fulfillment fees](/articles/amazon-fba-holiday-fees-2026/) for how platforms pass these costs down to sellers. Getting the small stuff right at the counter is one thing you can actually control.
+And if you run a small business, the stakes are higher. Late invoices, returned shipments, and mispriced postage hit your customers and your cash flow. The carrier fee environment keeps shifting — see our breakdown of [Amazon's holiday fulfillment fees](/articles/compare-shipping-rates-ups-fedex-usps-dhl/) for how platforms pass these costs down to sellers. Getting the small stuff right at the counter is one thing you can actually control.
 
 ## What a Normal Thursday Looks Like Now
 

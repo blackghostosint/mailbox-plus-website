@@ -262,4 +262,40 @@ https://www.mailboxplusohio.com/* https://mailboxplusohio.com/:splat 301!
 /ship-return-strict-size-weight-limits/ /ship-a-return-with-strict-size-or-weight-limits/ 301!
 
 # TRUE 404 RULE
+
+# Dec 2026 GSC dead-sweep: 33 zero-demand sources (targets cross-verified by openai/gpt-6-luna)
+/articles/amazon-fba-holiday-fees-2026* /articles/compare-shipping-rates-ups-fedex-usps-dhl/ 301!
+/articles/auburn-township-shipping-insurance* /specialty/insurance/ 301!
+/articles/chardon-fragile-shipping* /pack-ship/ 301!
+/articles/concord-township-document-scanning* /home-business/document-scanning/ 301!
+/articles/concord-township-notary* /home-business/notary-services/ 301!
+/articles/concord-township-shredding* /home-business/shredding/ 301!
+/articles/eastlake-document-scanning* /home-business/document-scanning/ 301!
+/articles/eastlake-online-seller-mailbox* /articles/what-is-a-private-mailbox-pmb/ 301!
+/articles/eastlake-rate-shipping* /pack-ship/ 301!
+/articles/eastlake-returns-r1* /pack-ship/package-drop-offs/ 301!
+/articles/fedex-shopify-landed-cost* /articles/compare-shipping-rates-ups-fedex-usps-dhl/ 301!
+/articles/geneva-on-the-lake-mailbox-rental* /private-mailbox-rental-lake-county/ 301!
+/articles/hambden-fax* /home-business/fax-services/ 301!
+/articles/heavy-oversized-package-shipping-freight-alternative* /pack-ship/ 301!
+/articles/how-to-ship-fragile-glass-and-ceramics* /articles/ship-fragile-items-safely-artwork-electronics-glass/ 301!
+/articles/kirtland-hills-document-scanning* /home-business/document-scanning/ 301!
+/articles/kirtland-hills-fingerprinting* /articles/ohio-digital-fingerprinting-background-checks/ 301!
+/articles/kirtland-hills-fragile-shipping* /pack-ship/ 301!
+/articles/kirtland-hills-rate-shipping* /pack-ship/ 301!
+/articles/kirtland-hills-small-business-mailbox* /private-mailbox-rental-lake-county/ 301!
+/articles/mentor-graphic-design* /copy-print/document-printing/ 301!
+/articles/multi-carrier-shipping-strategy* /articles/compare-shipping-rates-ups-fedex-usps-dhl/ 301!
+/articles/pack-ship-eastlake* /articles/pack-ship-lake-county/ 301!
+/articles/pack-ship-kirtland* /articles/pack-ship-lake-county/ 301!
+/articles/pack-ship-leroy-township* /articles/pack-ship-lake-county/ 301!
+/articles/pack-ship-willoughby* /articles/pack-ship-lake-county/ 301!
+/articles/perry-online-seller-mailbox* /articles/what-is-a-private-mailbox-pmb/ 301!
+/articles/porch-piracy-prevention-package-receiving-guide* /pack-ship/package-drop-offs/ 301!
+/articles/usps-financial-crisis-concord-township* /articles/usps-rate-increase-online-sellers/ 301!
+/articles/usps-service-slowdowns-gao-cost-cutting* /articles/usps-rate-increase-online-sellers/ 301!
+/articles/wickliffe-shipping-insurance* /specialty/insurance/ 301!
+/articles/willoughby-online-seller-mailbox* /articles/what-is-a-private-mailbox-pmb/ 301!
+/articles/willowick-online-seller-mailbox* /articles/what-is-a-private-mailbox-pmb/ 301!
+
 /* /404.html 404
