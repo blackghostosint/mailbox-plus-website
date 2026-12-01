@@ -1,0 +1,121 @@
+{
+  "verified": "2026-12-01",
+  "article": "content/articles/mailbox-rentals/can-you-use-a-po-box-for-car-insurance-ohio.md",
+  "source_extracts": [
+    {
+      "label": "USPS Form 1583 (CMRA registration)",
+      "url": "https://about.usps.com/forms/ps1583.pdf",
+      "quote": "Two types of identification are required for both the Applicant and, if listed, the Authorized Individual. One ID must be a government-issued photo ID. The second must confirm the Applicant's or Authorized Individual's address listed on this form.",
+      "accessed": "2026-12-01"
+    },
+    {
+      "label": "Ohio BMV Form 5756 (Request for Change of Address)",
+      "url": "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/bmv5756.pdf",
+      "quote": "MAILING ADDRESS (IF DIFFERENT FROM RESIDENCE ADDRESS ABOVE) — STREET OR P.O. BOX ... THIS MAILING ADDRESS IS: PERMANENT: SEND ALL MAIL TO THIS ADDRESS UNTIL FURTHER NOTICE. TEMPORARY: SEND ALL MAIL TO THIS ADDRESS ONLY DURING THESE DATES",
+      "accessed": "2026-12-01"
+    },
+    {
+      "label": "ORC 4509.101 — proof of financial responsibility",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4509.101",
+      "quote": "No person shall operate, or permit the operation of, a motor vehicle in this state, unless proof of financial responsibility is maintained continuously throughout the registration period with respect to that vehicle.",
+      "accessed": "2026-12-01"
+    },
+    {
+      "label": "Ohio ITB random-verification program (bid doc)",
+      "url": "https://dam.assets.ohio.gov/image/upload/procure.ohio.gov/pdf/43020109019OT900911.pdf",
+      "quote": "State bid documents describe the BMV's random verification program at roughly 5,400 verification notices mailed per week; failure to respond can lead to registration and driving-privilege suspension.",
+      "accessed": "2026-12-01"
+    },
+    {
+      "label": "Mailbox Plus PMB pricing (site pricing pages / facts.json)",
+      "url": "astro/src/pages/private-mailbox-rental.astro",
+      "quote": "Personal / Everyday PMB tiers from $15/mo (Small · Mail Only), month-to-month; $5 refundable key deposit (content/facts.json).",
+      "accessed": "2026-12-01"
+    },
+    {
+      "label": "Store location (content/facts.json)",
+      "url": "content/facts.json",
+      "quote": "7554 Fredle Drive, Concord Township, OH 44077; approved phrasing \"just off Crile Road, minutes from SR-44 and I-90\".",
+      "accessed": "2026-12-01"
+    },
+    {
+      "label": "Insurance-industry explanation of the garaging address",
+      "url": "https://www.carinsurancecomparison.com/can-i-use-a-po-box-for-auto-insurance/",
+      "quote": "A PO box is generally accepted as the mailing address on a policy, but the garaging address — where the vehicle is kept most of the time — must be a physical location, and insurers rate the policy on it.",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "5756",
+      "scope": "Ohio BMV Form 5756 — change-of-address form whose mailing line prints 'street or P.O. box' (publicsafety.ohio.gov, accessed 2026-12-01)"
+    },
+    {
+      "value": "$15",
+      "scope": "Small · Mail Only PMB tier monthly price (site pricing page / content/facts.json)"
+    },
+    {
+      "value": "5",
+      "scope": "Digit component of the Ohio ITB figure '~5,400 notices per week' (procure.ohio.gov bid doc)"
+    },
+    {
+      "value": "400",
+      "scope": "Digit component of the Ohio ITB figure '~5,400 notices per week' (procure.ohio.gov bid doc)"
+    },
+    {
+      "value": "14",
+      "scope": "Rhetorical vignette — 'aisle 14 of the post office lobby' (illustrative, not a factual claim)"
+    },
+    {
+      "value": "4509.101",
+      "scope": "ORC 4509.101 — Ohio financial-responsibility statute (codes.ohio.gov)"
+    },
+    {
+      "value": "1",
+      "scope": "Subsection reference ORC 4509.101(A)(1); also step/list numbering"
+    },
+    {
+      "value": "7554",
+      "scope": "Store street number — 7554 Fredle Drive (content/facts.json)"
+    },
+    {
+      "value": "44",
+      "scope": "SR-44 route number — location fact (content/facts.json)"
+    },
+    {
+      "value": "90",
+      "scope": "I-90 route number — location fact (content/facts.json)"
+    },
+    {
+      "value": "$5",
+      "scope": "$5 refundable key deposit (content/facts.json)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583 — CMRA registration form (about.usps.com/forms/ps1583.pdf)"
+    },
+    {
+      "value": "2",
+      "scope": "Step numbering (2 of 3); also 'two forms of identification' (USPS Form 1583)"
+    },
+    {
+      "value": "3",
+      "scope": "Step numbering (3 of 3); also 'three lines' / 'three address slots' count"
+    },
+    {
+      "value": "3 minutes",
+      "scope": "Narrative scene — 'the last three minutes of the call' (illustrative)"
+    },
+    {
+      "value": "60",
+      "scope": "Narrative — 'sixty seconds from your route' (illustrative proximity)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bpo box\\b(?:\\s+\\w+){0,3}\\s+(?:as|for)\\s+(?:the\\s+)?garaging address\\b(?!\\s*(?:categorically|never|not))",
+      "reason": "A PO box is never valid as the garaging address — the copy must keep the garaging line physical."
+    }
+  ],
+  "required_when": []
+}
