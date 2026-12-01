@@ -65,22 +65,44 @@ describe('Homepage scroll narrative (DESIGN_PHASE1_SPEC §3.2, §4 Task 6)', () 
 
   it('preserves 100% of homepage copy and trailing-slash internal links', async () => {
     const html = await container.renderToString(IndexPage);
+    const servicesSectionMatch = html.match(/<section[^>]*id="home-services"[\s\S]*?<\/section>/);
+    expect(servicesSectionMatch).not.toBeNull();
+    const servicesHtml = servicesSectionMatch![0];
+
+    expect((servicesHtml.match(/class="[^"]*\bmotion-lift\b/g) || []).length).toBe(4);
+
+    for (const ctaLabel of ['Get Started', 'Drop Off a Return', 'See Options', 'Learn More']) {
+      expect(servicesHtml).toContain(ctaLabel);
+    }
 
     for (const expectedText of [
       'Our Core Services',
       'Ship a Package',
       'UPS, FedEx, USPS, DHL — we compare rates and get it out same day.',
+      'Get Started',
       'Return an Order',
-      "FedEx, UPS, USPS — doesn't matter who the label's from, we scan it and it's gone.",
+      'FedEx, UPS, USPS — doesn&#39;t matter who the label&#39;s from, we scan it and it&#39;s gone.',
+      'Drop Off a Return',
       'Private Mailbox',
       'A real street address for your business or privacy. All-carrier package acceptance, no porch theft.',
+      'See Options',
       'Notary &amp; More',
       'Notary, shredding, fingerprinting — everything else your errand list needs, one counter.',
+      'Learn More',
       'Next to Pub Frato in Gristmill Village — serving all of Lake County',
       'Stop by Mailbox Plus for all your shipping, printing, and business service needs. We are ready to help you.',
       'Service Areas',
     ]) {
       expect(html).toContain(expectedText);
+    }
+
+    for (const href of [
+      '/pack-ship/',
+      '/pack-ship/package-receiving/',
+      '/home-business/mailbox-rental/',
+      '/home-business/notary-services/',
+    ]) {
+      expect(servicesHtml).toContain(`href="${href}"`);
     }
 
     for (const href of [
