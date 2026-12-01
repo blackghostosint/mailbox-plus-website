@@ -1,0 +1,348 @@
+---
+import OutboundLink from './OutboundLink.astro';
+import {
+  buildSocialShareUrls,
+  COPY_ICON_PATHS,
+  DEFAULT_SOCIAL_PLATFORMS,
+  SOCIAL_PLATFORM_METADATA,
+  SOCIAL_SHARE_SVG_VIEWBOX,
+  type CopyActionKind,
+  type ExternalSharePlatform,
+  type SocialSharePlatform,
+  type SocialShareUrls,
+} from '../../lib/social-share';
+
+export type SocialShareLayout = 'grid' | 'flex' | 'inline';
+export type CopyLinkVariant = 'solid' | 'outline';
+
+export interface Props {
+  /** Canonical or UTM-tagged URL shared to external social networks. */
+  shareUrl?: string;
+  /** Optional pre-built or overridden share URLs by external platform. */
+  shareUrls?: Partial<SocialShareUrls>;
+  /** Caption text attached via `data-copy` on every copy-caption button and used as fallback share copy. */
+  captionText?: string;
+  /** Optional X tweet text override when building share URLs. */
+  xText?: string;
+  /** Optional Nextdoor body text override when building share URLs. */
+  nextdoorBody?: string;
+  /** Optional Nextdoor hashtag (without `#` or `#`-prefixed) when building share URLs. */
+  nextdoorHashtag?: string;
+  /** Ordered subset of social platforms to render. Pass `[]` for copy-only bars. */
+  platforms?: readonly SocialSharePlatform[];
+  /** Layout preset: `'grid'` (platform grid + copy row), `'flex'` (single strip), or `'inline'` (unwrapped inline buttons). */
+  layout?: SocialShareLayout;
+  /** Optional label overrides per social platform. */
+  platformLabels?: Partial<Record<SocialSharePlatform, string>>;
+  /** Optional label overrides for standalone copy buttons. */
+  copyLabels?: Partial<Record<CopyActionKind, string>>;
+  /** Hover utility classes applied to buttons (defaults to `'hover:shadow-md hover:-translate-y-0.5'`; pass `''` to disable elevation). */
+  hoverClass?: string;
+  /** Ordered list of standalone copy buttons to render (`['link', 'caption']`, `['caption', 'link']`, `['link']`, or `[]`). */
+  copyActions?: readonly CopyActionKind[];
+  /** Optional DOM IDs for standalone copy buttons (`{ link: 'copy-link-btn', caption: 'copy-caption-btn' }`). */
+  copyIds?: Partial<Record<CopyActionKind, string>>;
+  /** Visual variant for standalone copy-link button (`'solid'` filled primary or `'outline'` bordered primary). */
+  copyLinkVariant?: CopyLinkVariant;
+  /** Marker class applied to platform copy-caption buttons (`instagram`, `tiktok`). */
+  copyPlatformClass?: string;
+  /** When true, attaches `data-share-method="<platform>"` to external `<OutboundLink>` buttons. */
+  includeShareMethod?: boolean;
+  /** Optional override for platform button padding classes. */
+  platformPaddingClass?: string;
+  /** Optional override for standalone copy button padding classes. */
+  copyPaddingClass?: string;
+  /** Optional override for the platform container wrapper classes. */
+  platformContainerClass?: string;
+  /** Optional override for the standalone copy container wrapper classes (in `'grid'` layout). */
+  copyContainerClass?: string;
+}
+
+interface ExternalRenderItem {
+  kind: 'external';
+  href: string;
+  label: string;
+  className: string;
+  svgPath: string;
+  shareMethod?: ExternalSharePlatform;
+}
+
+interface ButtonRenderItem {
+  kind: 'button';
+  id?: string;
+  copyText?: string;
+  label: string;
+  className: string;
+  svgPath: string;
+  iconStyle: 'fill' | 'stroke';
+}
+
+type RenderItem = ExternalRenderItem | ButtonRenderItem;
+
+interface RenderGroup {
+  wrapperClass: string | null;
+  items: RenderItem[];
+}
+
+const DEFAULT_COPY_LABELS: Record<CopyActionKind, string> = {
+  link: 'Copy link',
+  caption: 'Copy caption',
+};
+
+const {
+  shareUrl = '',
+  shareUrls: shareUrlsOverride,
+  captionText = '',
+  xText,
+  nextdoorBody,
+  nextdoorHashtag,
+  platforms = DEFAULT_SOCIAL_PLATFORMS,
+  layout = 'grid',
+  platformLabels,
+  copyLabels,
+  hoverClass = 'hover:shadow-md hover:-translate-y-0.5',
+  copyActions = ['link', 'caption'],
+  copyIds,
+  copyLinkVariant = 'solid',
+  copyPlatformClass = 'share-copy-btn',
+  includeShareMethod = false,
+  platformPaddingClass,
+  copyPaddingClass,
+  platformContainerClass,
+  copyContainerClass,
+} = Astro.props;
+
+const computedUrls = shareUrl
+  ? buildSocialShareUrls({
+      url: shareUrl,
+      text: captionText,
+      xText,
+      nextdoorBody,
+      nextdoorHashtag,
+    })
+  : { x: '', facebook: '', linkedin: '', nextdoor: '' };
+
+const resolvedUrls: SocialShareUrls = {
+  ...computedUrls,
+  ...shareUrlsOverride,
+};
+
+const resolvedHover = hoverClass.trim();
+const hasHoverElevation = resolvedHover.length > 0;
+const resolvedPlatformPadding =
+  platformPaddingClass ?? (layout === 'flex' ? 'px-4 py-2.5' : 'px-3 py-2.5');
+const resolvedCopyPadding = copyPaddingClass ?? (layout === 'flex' ? 'px-4 py-2.5' : 'px-5 py-2.5');
+
+const platformItems: RenderItem[] = platforms.map((platform) => {
+  const meta = SOCIAL_PLATFORM_METADATA[platform];
+  const label = platformLabels?.[platform] ?? meta.label;
+
+  if (meta.kind === 'external') {
+    const extPlatform = platform as ExternalSharePlatform;
+    const className = [
+      'share-btn group flex items-center justify-center gap-2',
+      resolvedPlatformPadding,
+      meta.bgClass,
+      'text-white rounded-xl font-medium text-sm shadow-sm',
+      resolvedHover,
+      'transition-all duration-200',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    return {
+      kind: 'external',
+      href: resolvedUrls[extPlatform],
+      label,
+      className,
+      svgPath: meta.svgPath,
+      shareMethod: includeShareMethod ? extPlatform : undefined,
+    };
+  }
+
+  const className = [
+    copyPlatformClass,
+    'group flex items-center justify-center gap-2',
+    resolvedPlatformPadding,
+    meta.bgClass,
+    'text-white rounded-xl font-medium text-sm shadow-sm',
+    resolvedHover,
+    'transition-all duration-200',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return {
+    kind: 'button',
+    copyText: captionText,
+    label,
+    className,
+    svgPath: meta.svgPath,
+    iconStyle: 'fill',
+  };
+});
+
+const copyItems: RenderItem[] = copyActions.map((action, idx) => {
+  const id = copyIds?.[action];
+  const label = copyLabels?.[action] ?? DEFAULT_COPY_LABELS[action];
+  const inlineOffset = layout === 'inline' && platformItems.length + idx > 0 ? 'ml-2' : '';
+
+  if (action === 'link') {
+    const markerClass = id ? '' : 'copy-link-btn';
+    const variantClasses =
+      copyLinkVariant === 'outline'
+        ? 'border-2 border-[var(--color-primary)] text-[var(--color-primary)] rounded-xl font-medium text-sm hover:bg-[var(--color-primary)] hover:text-white'
+        : [
+            'bg-[var(--color-primary)] text-white rounded-xl font-medium text-sm',
+            hasHoverElevation ? 'shadow-sm' : '',
+            'hover:bg-[var(--color-primary-dark)]',
+          ]
+            .filter(Boolean)
+            .join(' ');
+
+    const className = [
+      markerClass,
+      'inline-flex items-center gap-2',
+      resolvedCopyPadding,
+      variantClasses,
+      resolvedHover,
+      'transition-all duration-200',
+      inlineOffset,
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    return {
+      kind: 'button',
+      id,
+      label,
+      className,
+      svgPath: COPY_ICON_PATHS.link,
+      iconStyle: 'stroke',
+    };
+  }
+
+  const markerClass = id ? '' : 'copy-caption-btn';
+  const className = [
+    markerClass,
+    'inline-flex items-center gap-2',
+    resolvedCopyPadding,
+    'border-2 border-[var(--color-primary)] text-[var(--color-primary)] rounded-xl font-medium text-sm hover:bg-[var(--color-primary)] hover:text-white',
+    resolvedHover,
+    'transition-all duration-200',
+    inlineOffset,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return {
+    kind: 'button',
+    id,
+    copyText: captionText,
+    label,
+    className,
+    svgPath: COPY_ICON_PATHS.caption,
+    iconStyle: 'stroke',
+  };
+});
+
+const groups: RenderGroup[] = [];
+if (layout === 'grid') {
+  if (platformItems.length > 0) {
+    groups.push({
+      wrapperClass:
+        platformContainerClass ??
+        (copyItems.length > 0
+          ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4'
+          : 'grid grid-cols-2 sm:grid-cols-3 gap-2.5'),
+      items: platformItems,
+    });
+  }
+  if (copyItems.length > 0) {
+    groups.push({
+      wrapperClass: copyContainerClass ?? 'flex flex-wrap justify-center gap-3',
+      items: copyItems,
+    });
+  }
+} else if (layout === 'flex') {
+  const combined = [...platformItems, ...copyItems];
+  if (combined.length > 0) {
+    groups.push({
+      wrapperClass: platformContainerClass ?? 'flex flex-wrap justify-center gap-2.5 mb-4',
+      items: combined,
+    });
+  }
+} else {
+  const combined = [...platformItems, ...copyItems];
+  if (combined.length > 0) {
+    groups.push({
+      wrapperClass: platformContainerClass ?? null,
+      items: combined,
+    });
+  }
+}
+---
+
+{groups.map((group) => {
+  const children = group.items.map((item) =>
+    item.kind === 'external' ? (
+      <OutboundLink
+        href={item.href}
+        data-share-method={item.shareMethod}
+        class={item.className}
+      >
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          class="w-5 h-5 shrink-0"
+          viewBox={SOCIAL_SHARE_SVG_VIEWBOX}
+          fill="currentColor"
+        >
+          <path d={item.svgPath} />
+        </svg>
+        <span>{item.label}</span>
+      </OutboundLink>
+    ) : (
+      <button
+        type="button"
+        id={item.id}
+        data-copy={item.copyText}
+        class={item.className}
+      >
+        {item.iconStyle === 'fill' ? (
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            class="w-5 h-5 shrink-0"
+            viewBox={SOCIAL_SHARE_SVG_VIEWBOX}
+            fill="currentColor"
+          >
+            <path d={item.svgPath} />
+          </svg>
+        ) : (
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox={SOCIAL_SHARE_SVG_VIEWBOX}
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d={item.svgPath}
+            />
+          </svg>
+        )}
+        <span>{item.label}</span>
+      </button>
+    )
+  );
+  return group.wrapperClass !== null ? (
+    <div class={group.wrapperClass}>{children}</div>
+  ) : (
+    <>{children}</>
+  );
+})}

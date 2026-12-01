@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OutboundLink from '../components/ui/OutboundLink.astro';
+import SocialShareBar from '../components/ui/SocialShareBar.astro';
 import { CANONICAL_R2_BASE_URL } from '../lib/media';
 import { siteConfig, phoneFormatted, fullAddressSingleLine } from '../config/siteConfig';
 import { getPageMeta } from '../config/pageMeta';
@@ -12,16 +13,10 @@ const facebookUrl = siteConfig.social?.facebook ?? 'https://www.facebook.com/mai
 const instagramHandle = instagramUrl.replace('https://www.', '');
 const pageMeta = getPageMeta(canonical)!;
 const pageUrl = 'https://mailboxplusohio.com/tailgate-giveaway/';
-const encodedPageUrl = encodeURIComponent(`${pageUrl}?utm_source=share&utm_medium=social&utm_campaign=tailgate-giveaway`);
+const shareTargetUrl = `${pageUrl}?utm_source=share&utm_medium=social&utm_campaign=tailgate-giveaway`;
 
 const captionText =
   `I just entered to win a Cleveland Browns tailgate set — a 9x9 team canopy + 2 quad chairs ($360 value) — from Mailbox Plus in Concord Twp. Drawing is Nov 27 and the winner gets it before the Raiders game. Get your entries here:`;
-
-const shareUrls = {
-  facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedPageUrl}`,
-  x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(captionText)}&url=${encodedPageUrl}`,
-  nextdoor: `https://nextdoor.com/sharekit/?source=mailboxplus&body=${encodedPageUrl}%0A%0A${encodeURIComponent(captionText)}`,
-};
 
 const webPageSchema = getWebPageSchema(siteConfig, {
   name: pageMeta.title,
@@ -125,32 +120,22 @@ const webPageSchema = getWebPageSchema(siteConfig, {
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-[var(--color-border)] text-center">
         <p class="text-xl font-bold text-[var(--color-text-primary)] mb-2">Bring a friend. Share this page.</p>
         <p class="text-[var(--color-text-muted)] mb-4">Every share is a warm intro — send it to your tailgate crew before the drawing.</p>
-        <div class="flex flex-wrap justify-center gap-2.5 mb-4">
-          <OutboundLink href={shareUrls.facebook} data-share-method="facebook"
-            class="share-btn group flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-facebook text-white rounded-xl font-medium text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-            <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            <span>Share on Facebook</span>
-          </OutboundLink>
-          <OutboundLink href={shareUrls.x} data-share-method="x"
-            class="share-btn group flex items-center justify-center gap-2 px-4 py-2.5 bg-black text-white rounded-xl font-medium text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-            <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            <span>Share on X</span>
-          </OutboundLink>
-          <OutboundLink href={shareUrls.nextdoor} data-share-method="nextdoor"
-            class="share-btn group flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-nextdoor text-white rounded-xl font-medium text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-            <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 10.6L12 2.7l7.4 7.9-1.8 1.9L12 6.6 6.4 12.5 4.6 10.6zM5.5 12.7v8.6H18v-8.6l-6-6.4-6.5 6.4z"/></svg>
-            <span>Share on Nextdoor</span>
-          </OutboundLink>
-          <button type="button" data-copy={captionText}
-            class="copy-caption-btn group flex items-center justify-center gap-2 px-4 py-2.5 bg-instagram-gradient text-white rounded-xl font-medium text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-            <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            <span>Copy caption</span>
-          </button>
-          <button type="button" class="copy-link-btn inline-flex items-center gap-2 px-4 py-2.5 border-2 border-[var(--color-primary)] text-[var(--color-primary)] rounded-xl font-medium text-sm hover:bg-[var(--color-primary)] hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-            <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-            <span>Copy link</span>
-          </button>
-        </div>
+        <SocialShareBar
+          shareUrl={shareTargetUrl}
+          captionText={captionText}
+          platforms={['facebook', 'x', 'nextdoor', 'instagram']}
+          layout="flex"
+          platformLabels={{
+            facebook: 'Share on Facebook',
+            x: 'Share on X',
+            nextdoor: 'Share on Nextdoor',
+            instagram: 'Copy caption',
+          }}
+          copyPlatformClass="copy-caption-btn"
+          includeShareMethod={true}
+          copyActions={['link']}
+          copyLinkVariant="outline"
+        />
         <p class="text-sm text-[var(--color-text-muted)]">
           Following us pays too: show the counter you follow
           <OutboundLink href={instagramUrl} class="text-[var(--color-primary)] font-semibold underline">our Instagram</OutboundLink> or
@@ -222,64 +207,24 @@ const webPageSchema = getWebPageSchema(siteConfig, {
 
 <script>
   import { trackEvent } from '../lib/analytics';
-  import { copyToClipboard } from '../lib/clipboard';
   import { onPageLifecycle } from '../lib/dom-utils';
+  import { bindSocialShareCopyHandlers } from '../lib/social-share';
 
   function initTailgateGiveaway() {
-    const shareBtns = document.querySelectorAll('.share-btn[data-share-method]');
-    const copyLinkBtns = document.querySelectorAll('.copy-link-btn');
-    const copyCaptionBtns = document.querySelectorAll('.copy-caption-btn');
-
-    if (!shareBtns.length && !copyLinkBtns.length && !copyCaptionBtns.length) {
+    if (
+      !document.querySelector('.share-btn[data-share-method], .copy-link-btn, .copy-caption-btn')
+    ) {
       return;
     }
 
     trackEvent('page_view_giveaway', { page_title: 'Tailgate Giveaway' });
 
-    const cleanups: Array<() => void> = [];
-
-    shareBtns.forEach((btn) => {
-      const onClick = () => {
-        trackEvent('share', {
-          method: btn.getAttribute('data-share-method') || 'unknown',
-          content_type: 'giveaway',
-          item_id: 'tailgate-giveaway',
-        });
-      };
-      btn.addEventListener('click', onClick);
-      cleanups.push(() => btn.removeEventListener('click', onClick));
+    return bindSocialShareCopyHandlers({
+      analytics: {
+        contentType: 'giveaway',
+        itemId: 'tailgate-giveaway',
+      },
     });
-
-    copyLinkBtns.forEach((btn) => {
-      const onClick = () => {
-        trackEvent('share', {
-          method: 'copy_link',
-          content_type: 'giveaway',
-          item_id: 'tailgate-giveaway',
-        });
-        copyToClipboard(window.location.href);
-      };
-      btn.addEventListener('click', onClick);
-      cleanups.push(() => btn.removeEventListener('click', onClick));
-    });
-
-    copyCaptionBtns.forEach((btn) => {
-      const onClick = () => {
-        trackEvent('share', {
-          method: 'copy_caption',
-          content_type: 'giveaway',
-          item_id: 'tailgate-giveaway',
-        });
-        const text = btn.getAttribute('data-copy') || '';
-        if (text) copyToClipboard(text);
-      };
-      btn.addEventListener('click', onClick);
-      cleanups.push(() => btn.removeEventListener('click', onClick));
-    });
-
-    return () => {
-      cleanups.forEach((fn) => fn());
-    };
   }
 
   onPageLifecycle(initTailgateGiveaway);
