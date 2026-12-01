@@ -1,0 +1,302 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Pub 25 §3-6 Nonmachinable Criteria",
+      "url": "https://about.usps.com/publications/pub25/pub25_ch3_006.htm",
+      "quote": "A letter-size piece is nonmachinable if it has one or more of the following characteristics: Has an aspect ratio (length divided by height) of less than 1.3 or more than 2.5. * Is polybagged, polywrapped, or enclosed in any plastic material, or has an exterior surface made of a material that is not paper. Windows in envelopes made of paper do not make mailpieces nonmachinable. * Has clasps, strings, buttons, or similar closure devices. * Contains items such as pens, pencils, keys, or coins that cause the thickness of the mailpiece to be uneven... * Is too rigid (does not bend easily when subje"
+    },
+    {
+      "label": "USPS How to Send a Letter — nonmachinable surcharge (current)",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "If your envelope can't fit through USPS mail processing machines, or is rigid, lumpy or has clasps, string, or buttons, it's \"nonmachinable\" and you'll have to pay $0.49 more to send it."
+    },
+    {
+      "label": "USPS How to Send a Letter — letter size/shape basics",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "Envelopes must be rectangular and made of paper to qualify for letter prices. Your envelope can be a maximum of 11-1/2\" long x 6-1/8\" high. (A standard No. 10 envelope is 9-1/2\" long x 4-1/8\" high.) You can fold what you put in your envelope, but it needs to stay flat—no more than 1/4\" thick. If you want to send letter-sized papers without folding them, you can use a large envelope (called a \"flat\"); the postage for flats starts at $1.69. If your large envelope is nonrectangular, rigid (can't bend), or lumpy (not uniformly thick), you'll have to pay the package price."
+    },
+    {
+      "label": "USPS How to Send a Letter — stamp prices",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "For just 1 $0.82 First-Class Mail® Forever® stamp, you can send 1 oz (about 4 sheets of regular, 8-1/2\" x 11\" paper in a rectangular envelope) to anywhere in the U.S.! ... A standard postcard stamp costs $0.65. ... The postage for a large envelope (or flat) starts at $1.69 for 1 oz."
+    },
+    {
+      "label": "USPS First-Class Mail Fact Sheet (2007) — historical surcharge",
+      "url": "https://about.usps.com/postal-bulletin/2007/html/pb22218/kit1_010.html",
+      "quote": "The $0.17 nonmachinable surcharge applies to all First-Class Mail letters weighing up to the maximum weight of 3.5 ounces, with one or more nonmachinable characteristics. ... The nonmachinable surcharge applies only to First-Class Mail letters. It does not apply to postcards eligible for the card rate, large envelopes, or packages. ... The maximum weight for large envelopes is 13 ounces. A large envelope exceeding 13 ounces is classified as a Priority Mail item. ... The minimum mailable size for pieces 1/4\" thick or less is 5\" long x 3-1/2\" high x 0.007\" thick."
+    },
+    {
+      "label": "USPS Quick Service Guide 201 — nonmachinable letter weight limits",
+      "url": "https://pe.usps.com/text/qsg300/q201.htm",
+      "quote": "Maximum weight: First-Class Mail and Periodicals nonmachinable letters 3.5 ounces; USPS Marketing Mail nonmachinable letters; less than 16 ounces. ... Aspect ratio (length divided by height): 1.3 to 2.5 (201.3.7)."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$0.49",
+      "scope": "Current USPS nonmachinable surcharge added to First-Class letter postage (usps.com/ship/letters.htm, live fetch)"
+    },
+    {
+      "value": "$0.82",
+      "scope": "First-Class Mail Forever stamp, 1 oz letter"
+    },
+    {
+      "value": "$0.65",
+      "scope": "Standard postcard stamp"
+    },
+    {
+      "value": "$1.69",
+      "scope": "Starting postage for a large envelope (flat), 1 oz"
+    },
+    {
+      "value": "1.3",
+      "scope": "Minimum aspect ratio (length ÷ height) for a machinable letter; below 1.3 = nonmachinable"
+    },
+    {
+      "value": "2.5",
+      "scope": "Maximum aspect ratio (length ÷ height) for a machinable letter; above 2.5 = nonmachinable"
+    },
+    {
+      "value": "20 pounds",
+      "scope": "Transport belt tension in USPS rigidity test around an 11-inch-diameter turn (Pub 25 §3-6)"
+    },
+    {
+      "value": "11\"",
+      "scope": "Diameter of the turn used in the USPS rigidity (bend) test"
+    },
+    {
+      "value": "0.009\"",
+      "scope": "Minimum thickness for pieces more than 4-1/4\" high or 6\" long; thinner = nonmachinable"
+    },
+    {
+      "value": "4-1/4\"",
+      "scope": "Height threshold above which the 0.009\" minimum thickness applies"
+    },
+    {
+      "value": "6\"",
+      "scope": "Length threshold above which the 0.009\" minimum thickness applies"
+    },
+    {
+      "value": "11-1/2\"",
+      "scope": "Maximum letter envelope length for letter prices"
+    },
+    {
+      "value": "6-1/8\"",
+      "scope": "Maximum letter envelope height for letter prices"
+    },
+    {
+      "value": "1/4\"",
+      "scope": "Maximum thickness for a letter (flat/flexible requirement)"
+    },
+    {
+      "value": "3.5 ounces",
+      "scope": "Maximum weight for First-Class Mail nonmachinable (and machinable) letters"
+    },
+    {
+      "value": "13 ounces",
+      "scope": "Maximum weight for First-Class large envelopes (flats); above = Priority Mail item (2007 fact sheet, structural rule still cited by USPS)"
+    },
+    {
+      "value": "$0.17",
+      "scope": "HISTORICAL 2007 nonmachinable surcharge — May 2007 fact sheet only; NEVER cite as current (current is $0.49)"
+    },
+    {
+      "value": "5\"",
+      "scope": "Minimum mailable length for pieces 1/4\" thick or less"
+    },
+    {
+      "value": "3-1/2\"",
+      "scope": "Minimum mailable height for pieces 1/4\" thick or less"
+    },
+    {
+      "value": "0.007\"",
+      "scope": "Minimum mailable thickness for pieces 1/4\" thick or less; also standard postcard minimum thickness"
+    },
+    {
+      "value": "0.016\"",
+      "scope": "Maximum thickness of a standard postcard"
+    },
+    {
+      "value": "1 oz",
+      "scope": "Weight covered by one $0.82 First-Class Forever stamp"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$12.90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$11.12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.25",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$0.25",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$150",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$200",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$65",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$500",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$0.91",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "20",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "11",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "0.009",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3.5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2007",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3800",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "13",
+      "scope": "maximum weight for large envelopes before Priority Mail reclassification",
+      "evidence_url": "https://about.usps.com/postal-bulletin/2007/html/pb22218/kit1_010.html"
+    },
+    {
+      "value": "5",
+      "scope": "minimum length for letter-size pieces 1/4\" thick or less",
+      "evidence_url": "https://about.usps.com/postal-bulletin/2007/html/pb22218/kit1_010.html"
+    },
+    {
+      "value": "0.007",
+      "scope": "minimum thickness for letter-size pieces",
+      "evidence_url": "https://about.usps.com/postal-bulletin/2007/html/pb22218/kit1_010.html"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\$0\\.17\\s+(?:nonmachinable\\s+)?surcharge(?![^]{0,80}(?:2007|May\\s+2007|historical|then))",
+      "reason": "The $0.17 surcharge is the 2007 historical rate; the current surcharge is $0.49. Block any mention of $0.17 surcharge that is not explicitly framed as the 2007/historical figure."
+    },
+    {
+      "forbid": "nonmachinable surcharge applies to (?:postcards|large envelopes|flats|packages)",
+      "reason": "False per USPS: the nonmachinable surcharge applies ONLY to First-Class Mail letters, not postcards, flats, or packages."
+    },
+    {
+      "forbid": "aspect ratio (?:of )?(?:less than 1\\.3|more than 2\\.5) (?:makes it|makes the letter) machinable",
+      "reason": "Inverted claim: aspect ratio outside 1.3–2.5 makes a piece NONmachinable, not machinable."
+    },
+    {
+      "forbid": "(?:envelope )?windows (?:in envelopes )?make (?:a |the )?(?:letter|mailpiece|mail) nonmachinable",
+      "reason": "USPS explicitly states paper-envelope windows do NOT make a mailpiece nonmachinable; only plastic/non-paper surfaces do."
+    },
+    {
+      "forbid": "we (?:can|will) (?:fill out|complete) (?:your )?(?:USPS|certified mail|COA|forwarding) forms? for you",
+      "reason": "Store rule: staff does not fill out USPS/Certified Mail/COA forms for customers (docs/SOURCE_OF_TRUTH.md §2)."
+    },
+    {
+      "forbid": "guaranteed (?:same-hour|in under (?:two|3) minutes)|in two minutes|under 3 minutes",
+      "reason": "Forbidden quantitative turnaround promises; only 'most visits are done in under ten minutes' is approved."
+    }
+  ],
+  "required_when": []
+}
