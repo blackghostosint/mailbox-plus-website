@@ -1,13 +1,12 @@
-import { trackEvent } from './analytics';
 import { copyToClipboard } from './clipboard';
 import type { PageCleanup } from './dom-utils';
 
 export type ExternalSharePlatform = 'x' | 'facebook' | 'linkedin' | 'nextdoor';
-export type CopyCaptionPlatform = 'instagram' | 'tiktok';
+type CopyCaptionPlatform = 'instagram' | 'tiktok';
 export type SocialSharePlatform = ExternalSharePlatform | CopyCaptionPlatform;
 export type CopyActionKind = 'link' | 'caption';
 
-export interface SocialPlatformMetadata {
+interface SocialPlatformMetadata {
   id: SocialSharePlatform;
   label: string;
   kind: 'external' | 'copy';
@@ -15,7 +14,7 @@ export interface SocialPlatformMetadata {
   svgPath: string;
 }
 
-export interface SocialShareUrlOptions {
+interface SocialShareUrlOptions {
   url: string;
   text?: string;
   xText?: string;
@@ -25,20 +24,9 @@ export interface SocialShareUrlOptions {
 
 export type SocialShareUrls = Record<ExternalSharePlatform, string>;
 
-export interface SocialShareAnalyticsConfig {
-  contentType: string;
-  itemId: string;
-}
-
-export interface BindSocialShareOptions {
-  root?: ParentNode;
-  analytics?: SocialShareAnalyticsConfig;
-  getShareUrl?: () => string;
-}
-
 export const SOCIAL_SHARE_SVG_VIEWBOX = '0 0 24 24';
 
-export const SOCIAL_PLATFORM_ICON_PATHS: Record<SocialSharePlatform, string> = {
+const SOCIAL_PLATFORM_ICON_PATHS: Record<SocialSharePlatform, string> = {
   x: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
   facebook:
     'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
@@ -137,45 +125,20 @@ export function buildSocialShareUrls(options: SocialShareUrlOptions): SocialShar
 }
 
 /**
- * Binds click listeners for social share copy buttons (and optional GA4 share events)
+ * Binds click listeners for social share copy buttons
  * and returns a PageCleanup callback suitable for `onPageLifecycle`.
  */
-export function bindSocialShareCopyHandlers(options: BindSocialShareOptions = {}): PageCleanup {
-  const root = options.root ?? (typeof document !== 'undefined' ? document : undefined);
-  if (!root) {
+export function bindSocialShareCopyHandlers(): PageCleanup {
+  if (typeof document === 'undefined') {
     return () => {};
   }
 
-  const { analytics, getShareUrl } = options;
   const cleanups: Array<() => void> = [];
 
-  if (analytics) {
-    const shareBtns = root.querySelectorAll('.share-btn[data-share-method]');
-    shareBtns.forEach((btn) => {
-      const onClick = () => {
-        trackEvent('share', {
-          method: btn.getAttribute('data-share-method') || 'unknown',
-          content_type: analytics.contentType,
-          item_id: analytics.itemId,
-        });
-      };
-      btn.addEventListener('click', onClick);
-      cleanups.push(() => btn.removeEventListener('click', onClick));
-    });
-  }
-
-  const copyLinkBtns = root.querySelectorAll('.copy-link-btn, [id^="copy-link-btn"]');
+  const copyLinkBtns = document.querySelectorAll('.copy-link-btn, [id^="copy-link-btn"]');
   copyLinkBtns.forEach((btn) => {
     const onClick = () => {
-      if (analytics) {
-        trackEvent('share', {
-          method: 'copy_link',
-          content_type: analytics.contentType,
-          item_id: analytics.itemId,
-        });
-      }
-      const urlToCopy =
-        getShareUrl?.() ?? (typeof window !== 'undefined' ? window.location.href : '');
+      const urlToCopy = typeof window !== 'undefined' ? window.location.href : '';
       if (urlToCopy) {
         void copyToClipboard(urlToCopy);
       }
@@ -184,18 +147,11 @@ export function bindSocialShareCopyHandlers(options: BindSocialShareOptions = {}
     cleanups.push(() => btn.removeEventListener('click', onClick));
   });
 
-  const copyCaptionBtns = root.querySelectorAll(
+  const copyCaptionBtns = document.querySelectorAll(
     '.copy-caption-btn, .share-copy-btn, [id^="copy-caption-btn"]'
   );
   copyCaptionBtns.forEach((btn) => {
     const onClick = () => {
-      if (analytics) {
-        trackEvent('share', {
-          method: 'copy_caption',
-          content_type: analytics.contentType,
-          item_id: analytics.itemId,
-        });
-      }
       const text = btn.getAttribute('data-copy') || '';
       if (text) {
         void copyToClipboard(text);
