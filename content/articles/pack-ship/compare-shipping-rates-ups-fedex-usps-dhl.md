@@ -1,6 +1,6 @@
 ---
-title: 'How to Compare Shipping Rates From UPS, FedEx, USPS, and DHL (Without Guessing)'
-description: 'A published rate chart cannot price your box. Billable weight, zone, and service tier move each carrier differently — here is how to get four real numbers and pick the right one.'
+title: 'Compare Shipping Rates: UPS vs FedEx vs USPS vs DHL on Your Box'
+description: 'UPS, FedEx, USPS, and DHL price every box differently — weight, zone, and surcharges pull each rate apart. How to compare all four live rates, side by side, on your actual box.'
 slug: 'compare-shipping-rates-ups-fedex-usps-dhl'
 category: 'pack-ship'
 intentKey: 'compare-shipping-rates-ups-fedex-usps-dhl'
@@ -18,7 +18,7 @@ keywords:
     'dimensional weight shipping cost',
     'pack and ship near me',
   ]
-quickAnswer: 'A published rate chart cannot price your box: every carrier bills on billable weight — the greater of actual weight and dimensional weight (length x width x height divided by 139 for UPS daily rates and FedEx) — plus zone, speed, and surcharges. Compare fairly: weigh and measure the packed box, hold the service tier constant, confirm what each quote includes, then pick from live rates pulled side by side at one counter.'
+quickAnswer: 'Comparing shipping rates starts with your box, not a chart. FedEx bills on the greater of actual weight and dimensional weight (length x width x height divided by 139); UPS uses 139 for Daily Rates and 166 for Retail Rates. Zone, speed, and surcharges also apply, and the billable-weight rules differ by carrier and service. Weigh and measure the packed box, hold the service tier constant, then compare all four live rates pulled side by side at one counter.'
 relatedServices:
   [
     '/pack-ship/',
@@ -47,9 +47,9 @@ faqs:
 
 ## Short Answer
 
-You cannot compare UPS, FedEx, USPS, and DHL from a chart — not because the charts are hidden, but because none of them describes _your_ box. Every one of the four carriers prices a shipment on billable weight, distance, service speed, and surcharges, and each weighs those factors differently. Change the box — not even the destination, just the box — and the winner changes.
+You can compare UPS, FedEx, USPS, and DHL — just not from a published chart, because none of them prices _your_ box. Billable weight, distance, service speed, and surcharges all shape the quote, but the billable-weight rules differ by carrier and service. They just weigh those factors differently, so the winner changes with the box — not even the destination, just the box.
 
-The comparison that actually works takes four pieces of information you already have or can get at any counter: what the packed box weighs, how big it is, when it has to arrive, and what the quote includes. Do that, and four confusing rate cards turn into one clear decision. This article shows you exactly how — including the dimensional-weight math both UPS and FedEx publish, and where each carrier's official rate information lives.
+You need four numbers, and you already have them or can get them at any counter: what the packed box weighs, how big it is, when it has to be there, and what the quote actually includes. Four numbers, four carriers, one honest answer — including the dimensional-weight math UPS and FedEx publish, and where each carrier's official rate information lives.
 
 ## The Rate-Chart Problem
 
@@ -130,8 +130,8 @@ No chart to second-guess, no quote-chasing across town, no wondering whether the
 
 ## Bring the Box, We'll Bring the Rates
 
-You do not need to know which carrier should win before you walk in — that is literally what the comparison is for. Bring the box, packed or unpacked, to Mailbox Plus at **7554 Fredle Drive, Concord Township, OH 44077** — just off Crile Road, minutes from SR-44 and I-90. We will put it on the scale and show you all four carriers' live rates side by side.
+Comparing UPS, FedEx, USPS, and DHL is the whole point of our counter — and you do not need to pick a winner before you walk in. Bring the box, packed or unpacked, to Mailbox Plus at **7554 Fredle Drive, Concord Township, OH 44077** — just off Crile Road, minutes from SR-44 and I-90. We put it on the scale and show you all four carriers' live rates side by side.
 
-If you ship regularly and want the comparison + packing operation behind your business, our [professional packing services](/pack-ship/professional-packing/) and [custom box making](/pack-ship/custom-box-making/) cover the dimensional-weight side of the equation. And if the quotes you are comparing include surcharge season, our [FedEx demand surcharge breakdown](/articles/fedex-demand-surcharges-2026/) and [ground options for heavy boxes](/articles/cheapest-way-to-ship-heavy-boxes-ground-options/) explain the line items most charts skip.
+If you ship regularly and want the comparison plus the packing operation behind your business, our [professional packing services](/pack-ship/professional-packing/) and [custom box making](/pack-ship/custom-box-making/) cover the dimensional-weight side of the equation. And if the quotes you are comparing include surcharge season, our [FedEx demand surcharge breakdown](/articles/fedex-demand-surcharges-2026/) and [ground options for heavy boxes](/articles/cheapest-way-to-ship-heavy-boxes-ground-options/) explain the line items most charts skip.
 
-One counter. Four carriers. Your box, priced live.
+Bring the half-taped box and the doubt with it — that part is exactly what we are here for. We weigh it, tape it shut, and print the label. You look at four live prices and pick one. One counter, four carriers, your box priced live.
