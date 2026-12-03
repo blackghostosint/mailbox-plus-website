@@ -1,7 +1,5 @@
 /* global process */
-import type { CTA } from '../types/services';
 import type { SiteConfig } from '../types/siteConfig';
-import { CANONICAL_R2_BASE_URL } from '../lib/media';
 
 export function getNetlifyContext(): string | undefined {
   if (typeof import.meta !== 'undefined' && import.meta.env) {
@@ -56,22 +54,6 @@ export function getSiteDomain(): string {
   return 'https://mailboxplusohio.com';
 }
 
-function getR2BaseUrl(): string {
-  const envUrl =
-    (typeof import.meta !== 'undefined' && import.meta.env
-      ? import.meta.env.VITE_R2_PUBLIC_BASE_URL
-      : undefined) ||
-    (typeof process !== 'undefined' && process.env
-      ? process.env.VITE_R2_PUBLIC_BASE_URL
-      : undefined);
-
-  if (envUrl && envUrl.trim() !== '') {
-    return envUrl.trim().replace(/\/$/, '');
-  }
-
-  return CANONICAL_R2_BASE_URL;
-}
-
 export const siteConfig: SiteConfig = {
   name: 'Mailbox Plus',
   legalName: 'Mailbox Plus of Ohio, LLC',
@@ -82,26 +64,6 @@ export const siteConfig: SiteConfig = {
     return getSiteDomain();
   },
   logo: '/mailbox_plus_logo.webp',
-  favicon: {
-    get default(): string {
-      return `${getR2BaseUrl()}/favicon_io/favicon-32x32.png`;
-    },
-    get appleTouch(): string {
-      return `${getR2BaseUrl()}/favicon_io/apple-touch-icon.png`;
-    },
-    get android192(): string {
-      return `${getR2BaseUrl()}/favicon_io/android-chrome-192x192.png`;
-    },
-    get android512(): string {
-      return `${getR2BaseUrl()}/favicon_io/android-chrome-512x512.png`;
-    },
-    get icon16(): string {
-      return `${getR2BaseUrl()}/favicon_io/favicon-16x16.png`;
-    },
-    get icon32(): string {
-      return `${getR2BaseUrl()}/favicon_io/favicon-32x32.png`;
-    },
-  },
   contact: {
     phone: '440-709-1946',
     email: 'help@mailboxplusohio.com',
@@ -211,18 +173,6 @@ export const siteConfig: SiteConfig = {
     'local shipping center',
     'small business shipping support',
   ],
-  deliveryAddress: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Concord Township',
-    addressRegion: 'OH',
-    addressCountry: 'US',
-  },
-  premierSignupUrl: 'https://mailbox-plus-loyalty-card.web.app/#/register?campaign=website-signup',
-  premierSignupModalEnabled: false,
-
-  // Source of Truth fields
-  foundingYear: 2024,
-  openingDate: '2025-05-05',
 
   // Google Business Profile review data for LocalBusiness schema
   aggregateRating: {
@@ -235,35 +185,13 @@ export const siteConfig: SiteConfig = {
 
 export const fullAddressSingleLine = `${siteConfig.contact.address.street}, ${siteConfig.contact.address.city}, ${siteConfig.contact.address.state} ${siteConfig.contact.address.zip}`;
 
-export const fullAddressMultiLine = `${siteConfig.contact.address.street}\n${siteConfig.contact.address.city}, ${siteConfig.contact.address.state} ${siteConfig.contact.address.zip}`;
-
 export const phoneFormatted = `(${siteConfig.contact.phone.slice(0, 3)}) ${siteConfig.contact.phone.slice(4)}`;
 
 export const phoneTelLink = `tel:${siteConfig.contact.phone.replace(/[^0-9]/g, '')}`;
-
-export const storeHoursList = [
-  `Monday - Friday: ${siteConfig.hours.monday}`,
-  `Saturday: ${siteConfig.hours.saturday}`,
-  `Sunday: ${siteConfig.hours.sunday}`,
-];
-
-export const formattedHoursList = storeHoursList;
 
 export const hoursSummary = `Mon-Fri: ${siteConfig.hours.monday}, Sat: ${siteConfig.hours.saturday}, Sun: ${siteConfig.hours.sunday}`;
 
 siteConfig.phoneFormatted = phoneFormatted;
 siteConfig.phoneTelLink = phoneTelLink;
 siteConfig.fullAddressSingleLine = fullAddressSingleLine;
-siteConfig.fullAddressMultiLine = fullAddressMultiLine;
-siteConfig.storeHoursList = storeHoursList;
-siteConfig.formattedHoursList = formattedHoursList;
 siteConfig.hoursSummary = hoursSummary;
-
-export const defaultCTA: CTA = {
-  title: 'Ready to get started?',
-  subtitle: 'Stop in today or message us—let us handle your package!',
-  buttonText: 'Visit Us in Concord Township',
-  buttonLink: '/contact-us',
-  variant: 'brand',
-  align: 'center',
-};
