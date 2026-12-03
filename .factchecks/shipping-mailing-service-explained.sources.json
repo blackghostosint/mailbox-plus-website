@@ -309,39 +309,39 @@
   ],
   "scope_rules": [
     {
-      "pattern": "\\$?7\\.90|\\$?11\\.00|\\$?12\\.90|\\$?35\\.65|\\$?11\\.12",
+      "forbid": "\\$?7\\.90|\\$?11\\.00|\\$?12\\.90|\\$?35\\.65|\\$?11\\.12",
       "reason": "Legacy pre-October-2026 USPS prices are STALE - rejected; current Notice 123 (eff. 2026-10-04) figures only"
     },
     {
-      "pattern": "two minute|2 minute|under three minutes|under 3 minutes|three minutes|in minutes|about a minute|in a minute|takes a minute",
+      "forbid": "two minute|2 minute|under three minutes|under 3 minutes|three minutes|in minutes|about a minute|in a minute|takes a minute",
       "reason": "Unreceipted counter-speed promises are banned (Rule 3 / SoT section 7.1); the ONLY approved timing claim is 'most visits are done in under ten minutes' (PR #725)"
     },
     {
-      "pattern": "publish no|none of them publish|no price list|no posted list",
+      "forbid": "publish no|none of them publish|no price list|no posted list",
       "reason": "Negative carrier-capability claims require official UPS/FedEx receipts (SoT section 6); this article carries none - describe the quote process instead"
     },
     {
-      "pattern": "ten thousand|thousands of|decades",
+      "forbid": "ten thousand|thousands of|decades",
       "reason": "Unverifiable volume/tenure counts banned (SoT section 7.1)"
     },
     {
-      "pattern": "cheapest|best price|lowest price",
+      "forbid": "cheapest|best price|lowest price",
       "reason": "We do NOT compete on lowest price (SoT section 2); superlatives banned"
     },
     {
-      "pattern": "guaranteed delivery|never fails|every time",
+      "forbid": "guaranteed delivery|never fails|every time",
       "reason": "Unqualified guarantees banned (SoT section 2)"
     },
     {
-      "pattern": "suite",
+      "forbid": "suite",
       "reason": "PMB designator must never be 'Suite' - legacy 'commercial suite' per-FinCEN copy may not name Mailbox Plus as a suite provider"
     },
     {
-      "pattern": "international shipment|handle your international|customs form for you",
+      "forbid": "international shipment|handle your international|customs form for you",
       "reason": "Store accepts pre-labeled international drop-offs ONLY - NO in-store international processing (owner confirmed 2026-11-21)"
     },
     {
-      "pattern": "ups store handles ups|ups and only ups",
+      "forbid": "ups store handles ups|ups and only ups",
       "reason": "Categorical third-party claims banned; store is independent multi-carrier"
     }
   ],
