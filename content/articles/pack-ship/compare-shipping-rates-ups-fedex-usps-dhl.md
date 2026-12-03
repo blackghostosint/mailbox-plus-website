@@ -18,7 +18,7 @@ keywords:
     'dimensional weight shipping cost',
     'pack and ship near me',
   ]
-quickAnswer: 'Comparing shipping rates starts with your box, not a chart. UPS, FedEx, USPS, and DHL all bill on billable weight — the greater of actual weight and dimensional weight (length x width x height divided by 139 for UPS daily rates and FedEx) — plus zone, speed, and surcharges. Weigh and measure the packed box, hold the service tier constant, then compare all four live rates pulled side by side at one counter.'
+quickAnswer: 'Comparing shipping rates starts with your box, not a chart. FedEx bills on the greater of actual weight and dimensional weight (length x width x height divided by 139); UPS uses 139 for Daily Rates and 166 for Retail Rates. Zone, speed, and surcharges also apply, and the billable-weight rules differ by carrier and service. Weigh and measure the packed box, hold the service tier constant, then compare all four live rates pulled side by side at one counter.'
 relatedServices:
   [
     '/pack-ship/',
@@ -47,7 +47,7 @@ faqs:
 
 ## Short Answer
 
-You can compare UPS, FedEx, USPS, and DHL — just not from a published chart, because none of them prices _your_ box. Each of the four carriers bills on the same things: billable weight, distance, service speed, and surcharges. They just weigh those factors differently, so the winner changes with the box — not even the destination, just the box.
+You can compare UPS, FedEx, USPS, and DHL — just not from a published chart, because none of them prices _your_ box. Billable weight, distance, service speed, and surcharges all shape the quote, but the billable-weight rules differ by carrier and service. They just weigh those factors differently, so the winner changes with the box — not even the destination, just the box.
 
 You need four numbers, and you already have them or can get them at any counter: what the packed box weighs, how big it is, when it has to be there, and what the quote actually includes. Four numbers, four carriers, one honest answer — including the dimensional-weight math UPS and FedEx publish, and where each carrier's official rate information lives.
 
