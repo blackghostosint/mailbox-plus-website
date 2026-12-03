@@ -11,14 +11,6 @@ export interface SiteConfig {
   description: string;
   domain: string;
   logo: string;
-  favicon: {
-    default: string;
-    appleTouch: string;
-    android192: string;
-    android512: string;
-    icon16: string;
-    icon32: string;
-  };
   contact: {
     phone: string;
     email: string;
@@ -40,28 +32,14 @@ export interface SiteConfig {
   mapUrl?: string; // ✅ added for schema.ts
   areaServed?: string[]; // ✅ added for schema.ts
   knowsAbout?: string[]; // ✅ added for schema.ts
-  deliveryAddress?: {
-    // ✅ added for tracking schema
-    '@type': 'PostalAddress';
-    addressLocality: string;
-    addressRegion: string;
-    addressCountry: string;
-  };
-  premierSignupUrl?: string; // ✅ added for Premier signup modal
-  premierSignupModalEnabled?: boolean;
   aggregateRating?: {
     ratingValue: number;
     reviewCount: number;
     bestRating: number;
     worstRating: number;
   }; // ✅ added for LocalBusiness schema
-  foundingYear?: number; // ✅ Source of Truth founding year
-  openingDate?: string; // ✅ Source of Truth official opening date (ISO format)
   phoneFormatted?: string;
   phoneTelLink?: string;
   fullAddressSingleLine?: string;
-  fullAddressMultiLine?: string;
-  storeHoursList?: string[];
-  formattedHoursList?: string[];
   hoursSummary?: string;
 }

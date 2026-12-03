@@ -21,14 +21,6 @@ const mockSiteConfig: SiteConfig = {
   description: 'Full-service packing, shipping, and mailbox rental.',
   domain: 'https://mailboxplusohio.com',
   logo: '/images/logo.png',
-  favicon: {
-    default: '/favicon.ico',
-    appleTouch: '/apple-touch-icon.png',
-    android192: '/android-chrome-192x192.png',
-    android512: '/android-chrome-512x512.png',
-    icon16: '/favicon-16x16.png',
-    icon32: '/favicon-32x32.png',
-  },
   contact: {
     phone: '(440) 350-1900',
     email: 'info@mailboxplusohio.com',
@@ -60,12 +52,6 @@ const mockSiteConfig: SiteConfig = {
   mapUrl: 'https://maps.google.com/?q=Mailbox+Plus',
   areaServed: ['Concord Township', 'Painesville', 'Mentor'],
   knowsAbout: ['Shipping', 'Notary', 'Mailbox Rental'],
-  deliveryAddress: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Concord Township',
-    addressRegion: 'OH',
-    addressCountry: 'US',
-  },
   aggregateRating: {
     ratingValue: 4.9,
     reviewCount: 120,
@@ -181,7 +167,6 @@ describe('getLocalBusinessSchema', () => {
       description: 'Desc',
       domain: 'https://mailboxplusohio.com',
       logo: '/logo.png',
-      favicon: mockSiteConfig.favicon,
       contact: {
         phone: '123-456-7890',
         email: 'test@example.com',

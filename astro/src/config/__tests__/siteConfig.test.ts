@@ -5,13 +5,9 @@ import {
   getNetlifyContext,
   getSiteDomain,
   fullAddressSingleLine,
-  fullAddressMultiLine,
   phoneFormatted,
   phoneTelLink,
-  storeHoursList,
-  formattedHoursList,
   hoursSummary,
-  defaultCTA,
 } from '../siteConfig';
 
 describe('siteConfig module', () => {
@@ -135,11 +131,6 @@ describe('siteConfig module', () => {
       expect(siteConfig.fullAddressSingleLine).toBe(fullAddressSingleLine);
     });
 
-    it('formats fullAddressMultiLine correctly', () => {
-      expect(fullAddressMultiLine).toBe('7554 Fredle Drive\nConcord Township, OH 44077');
-      expect(siteConfig.fullAddressMultiLine).toBe(fullAddressMultiLine);
-    });
-
     it('formats phoneFormatted correctly', () => {
       expect(phoneFormatted).toBe('(440) 709-1946');
       expect(siteConfig.phoneFormatted).toBe(phoneFormatted);
@@ -150,65 +141,9 @@ describe('siteConfig module', () => {
       expect(siteConfig.phoneTelLink).toBe(phoneTelLink);
     });
 
-    it('exports correct storeHoursList and formattedHoursList', () => {
-      expect(storeHoursList).toEqual([
-        'Monday - Friday: 9:00 AM - 6:00 PM',
-        'Saturday: 9:00 AM - 2:00 PM',
-        'Sunday: Closed',
-      ]);
-      expect(formattedHoursList).toEqual(storeHoursList);
-      expect(siteConfig.storeHoursList).toEqual(storeHoursList);
-      expect(siteConfig.formattedHoursList).toEqual(storeHoursList);
-    });
-
     it('formats hoursSummary correctly', () => {
       expect(hoursSummary).toBe('Mon-Fri: 9:00 AM - 6:00 PM, Sat: 9:00 AM - 2:00 PM, Sun: Closed');
       expect(siteConfig.hoursSummary).toBe(hoursSummary);
-    });
-  });
-
-  describe('defaultCTA', () => {
-    it('contains all required fields and valid relative button link', () => {
-      expect(defaultCTA.title).toBe('Ready to get started?');
-      expect(defaultCTA.buttonText).toBe('Visit Us in Concord Township');
-      expect(defaultCTA.buttonLink).toBe('/contact-us');
-      expect(defaultCTA.variant).toBe('brand');
-      expect(defaultCTA.align).toBe('center');
-    });
-  });
-
-  describe('siteConfig.favicon getters', () => {
-    const CANONICAL_R2_BASE_URL = 'https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev';
-
-    it('returns canonical R2 CDN favicon URLs when VITE_R2_PUBLIC_BASE_URL is missing', () => {
-      vi.stubEnv('VITE_R2_PUBLIC_BASE_URL', '');
-      expect(siteConfig.favicon.default).toBe(
-        `${CANONICAL_R2_BASE_URL}/favicon_io/favicon-32x32.png`
-      );
-      expect(siteConfig.favicon.appleTouch).toBe(
-        `${CANONICAL_R2_BASE_URL}/favicon_io/apple-touch-icon.png`
-      );
-      expect(siteConfig.favicon.android192).toBe(
-        `${CANONICAL_R2_BASE_URL}/favicon_io/android-chrome-192x192.png`
-      );
-      expect(siteConfig.favicon.android512).toBe(
-        `${CANONICAL_R2_BASE_URL}/favicon_io/android-chrome-512x512.png`
-      );
-      expect(siteConfig.favicon.icon16).toBe(
-        `${CANONICAL_R2_BASE_URL}/favicon_io/favicon-16x16.png`
-      );
-      expect(siteConfig.favicon.icon32).toBe(
-        `${CANONICAL_R2_BASE_URL}/favicon_io/favicon-32x32.png`
-      );
-    });
-
-    it('uses custom VITE_R2_PUBLIC_BASE_URL when defined', () => {
-      vi.stubEnv('VITE_R2_PUBLIC_BASE_URL', 'https://custom-r2.dev/');
-      expect(siteConfig.favicon.default).toBe('https://custom-r2.dev/favicon_io/favicon-32x32.png');
-      expect(siteConfig.favicon.appleTouch).toBe(
-        'https://custom-r2.dev/favicon_io/apple-touch-icon.png'
-      );
-      expect(siteConfig.favicon.icon32).toBe('https://custom-r2.dev/favicon_io/favicon-32x32.png');
     });
   });
 });
