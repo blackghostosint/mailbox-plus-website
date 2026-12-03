@@ -34,6 +34,7 @@ article-inbox/*.md
 *.txt
 !public/llms.txt
 !public/llms-full.txt
+.pr-body.md
 *report.json
 *report.md
 *REPORT.md
