@@ -129,6 +129,6 @@ So here's the whole thing in four lines for the morning you're having:
 - **Expect a new lock, not a new key.** The Postal Service keeps no duplicates — if every key is gone, the lock and keys come at your expense with no established fee.
 - **Bridge the gap with us.** Locked out and waiting? We can receive your packages — $10.00 per package as a walk-in, $5.00 per package overage for PMB holders, with a $1.00 per-package-per-day storage fee after 5 days.
 
-Or skip the next lockout entirely. A private mailbox at Mailbox Plus means the person who can get you into your box is standing a few feet away, during store hours — no property manager who's "in a meeting," no unpredictable lock fee. It's month-to-month, no term commitment, cancel anytime, personal tiers from $15.
+Or skip the next lockout entirely. A private mailbox at Mailbox Plus means our staff can help if you're locked out during store hours (Monday–Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–2:00 PM) — call 440-709-1946. It's month-to-month, no term commitment, cancel anytime, personal tiers from $15.
 
 Come in knowing nothing: 7554 Fredle Drive, Concord Township, in Gristmill Village next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. Call (440) 709-1946, or just walk in during store hours and we'll set you up at the counter. Your mail shouldn't stay locked behind a key you lost years ago.
