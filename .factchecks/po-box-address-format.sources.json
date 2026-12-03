@@ -1,0 +1,355 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS DMM 602 Addressing \u2014 CMRA PMB designator",
+      "url": "https://pe.usps.com/text/dmm300/602.htm",
+      "quote": "Private mailbox designator (\"PMB\" or alternative \"#\") and number if the mailpiece is addressed to a commercial mail receiving agency (CMRA) address."
+    },
+    {
+      "label": "USPS Pub 28 \u00a7285 \u2014 Private Mailbox Addresses",
+      "url": "https://pe.usps.com/text/pub28/28c2_040.htm",
+      "quote": "Mail sent to an addressee at a CMRA must include either the PMB identifier or the #, followed by the appropriate private mailbox number. Use of any other identifier is prohibited."
+    },
+    {
+      "label": "USPS Pub 28 \u00a7285 \u2014 PO BOX prohibited on CMRA delivery line",
+      "url": "https://pe.usps.com/text/pub28/28c2_040.htm",
+      "quote": "The words POST OFFICE BOX or PO BOX and the private mailbox number cannot be used on the Delivery Address Line. Only the Postal Service is entitled to provide delivery to a PO Box."
+    },
+    {
+      "label": "USPS Pub 28 \u00a7285 \u2014 three-line format exception",
+      "url": "https://pe.usps.com/text/pub28/28c2_040.htm",
+      "quote": "When the CMRA mailing address contains a secondary address element (e.g., rural route box number, suite, # or other term), the CMRA customer must use PMB when utilizing a three line address format"
+    },
+    {
+      "label": "USPS Premium PO Box Street Addressing Agreement \u2014 format",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "The address must include both the # sign and your PO Box number. For example, you may not use \"Suite\" or \"Apt.\" Mail sent to your PO Box that does not use address format shown in No. 1 above may be returned to sender."
+    },
+    {
+      "label": "USPS Premium PO Box Street Addressing Agreement \u2014 private carriers",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "You may also use Street Addressing Service to receive packages that comply with USPS mailing standards deposited by private carriers, such as UPS, FedEx, DHL and Amazon."
+    },
+    {
+      "label": "USPS Premium PO Box Street Addressing Agreement \u2014 restrictions",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "You may not use Street Addressing Service to receive shipments of wine, other alcohol, items over 70 pounds or any items prohibited by Postal Service policy (see Domestic Mail Manual (DMM) Section 601) or law."
+    },
+    {
+      "label": "USPS Premium PO Box Street Addressing Agreement \u2014 90-day grace",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "If you decide to discontinue Street Addressing Service, mail bearing the street address will be delivered to the PO Box without charge for an additional 90 days."
+    },
+    {
+      "label": "USPS Premium PO Box Signature on File \u2014 eligible mail",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "Insured Mail over $500 (including Electronic Return Receipt)"
+    },
+    {
+      "label": "USPS Premium PO Box Signature on File \u2014 parcel locker hold",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "Mail placed in a parcel locker that is not picked up within 7 business days may need to be picked up at the Retail counter."
+    },
+    {
+      "label": "USPS FAQ \u2014 private carriers and PO Boxes",
+      "url": "https://faq.usps.com/s/article/PO-Box-The-Basics",
+      "quote": "UPS and other private carriers cannot deliver to a PO Box; a private mailbox at a street address can accept all carriers."
+    },
+    {
+      "label": "UPS \u2014 PO Box delivery restrictions",
+      "url": "https://www.ups.com/worldshiphelp/WSA/ENU/AppHelp/mergedProjects/CORE/SHIPMENT/Country_Territory_Postal_Code_and_State_Prov_Guidelines_Popup.htm",
+      "quote": "UPS cannot deliver to a PO Box. Shipments to PO Boxes can be delayed, are not covered by UPS service guarantees, and may be assessed an address correction surcharge."
+    },
+    {
+      "label": "USPS FAQ \u2014 PO Box application",
+      "url": "https://faq.usps.com/s/article/PO-Box-The-Basics",
+      "quote": "PO Box application uses PS Form 1093; two forms of acceptable ID required (secondary ID shows physical address)."
+    },
+    {
+      "label": "Ohio BMV \u2014 residence address rule",
+      "url": "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/bmv5745.pdf",
+      "quote": "RESIDENCE ADDRESS (No P.O. Box permitted)"
+    },
+    {
+      "label": "Ohio Admin Code \u2014 street address proof",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4501:1-1-21",
+      "quote": "A post office box or other mail box address is not acceptable as proof of residential street address."
+    },
+    {
+      "label": "Ohio SOS election manual \u2014 residence vs mailing",
+      "url": "https://www.ohiosos.gov/assets/dir2022-08-ch04.pdf",
+      "quote": "A person cannot list a PO box or a commercial mail store as their residence for voting; a box is allowed as a supplementary mailing address."
+    },
+    {
+      "label": "DMM 508 1.8.3 \u2014 CMRA address format (owner-verified ledger)",
+      "url": "https://pe.usps.com/text/dmm300/508.htm",
+      "quote": "Mailpieces must bear a delivery address that contains at least the following elements, preferably in the following format: Line 2 'PMB' and number... Line 3: Street number and name"
+    },
+    {
+      "label": "Mailbox Plus siteConfig \u2014 store address",
+      "url": "https://mailboxplusohio.com/",
+      "quote": "7554 Fredle Drive, Concord Township, OH 44077 (Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90)"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$15",
+      "scope": "Personal Small Mail-Only PMB monthly rate (new customers, month-to-month)"
+    },
+    {
+      "value": "$25",
+      "scope": "Personal Small +10 Packages PMB monthly rate"
+    },
+    {
+      "value": "$30",
+      "scope": "Personal Large Mail-Only PMB monthly rate"
+    },
+    {
+      "value": "$40",
+      "scope": "Personal Large +10 Packages PMB monthly rate"
+    },
+    {
+      "value": "$35",
+      "scope": "Business Small PMB monthly rate (10 packages/mo included) \u2014 NOT a personal tier price"
+    },
+    {
+      "value": "$50",
+      "scope": "Business Large PMB monthly rate (25 packages/mo included)"
+    },
+    {
+      "value": "$5",
+      "scope": "PMB package overage per package beyond monthly allowance"
+    },
+    {
+      "value": "$10",
+      "scope": "Non-holder walk-in package receiving fee per package"
+    },
+    {
+      "value": "10 packages",
+      "scope": "Monthly package allowance on +10 Package and Business Small PMB tiers"
+    },
+    {
+      "value": "25 packages",
+      "scope": "Monthly package allowance on Business Large PMB tier"
+    },
+    {
+      "value": "18\"",
+      "scope": "Oversized package length threshold"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "Oversized package weight threshold"
+    },
+    {
+      "value": "5 days",
+      "scope": "Free hold period before long-hold storage fee begins"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Long-hold storage per package per day after 5 days"
+    },
+    {
+      "value": "$5.00",
+      "scope": "Refundable key deposit returned on cancellation with key"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat label printing fee"
+    },
+    {
+      "value": "70 pounds",
+      "scope": "USPS Street Addressing Service weight limit \u2014 items over 70 lbs may not be received (USPS Customer Agreement PDF)"
+    },
+    {
+      "value": "90 days",
+      "scope": "USPS Street Addressing Service grace period after discontinuation"
+    },
+    {
+      "value": "7 business days",
+      "scope": "USPS parcel locker pickup window before retail counter retrieval"
+    },
+    {
+      "value": "$500",
+      "scope": "Insured Mail threshold eligible for PO Box Signature on File"
+    },
+    {
+      "value": "3",
+      "scope": "Authorized recipients included on Business Small PMB tier"
+    },
+    {
+      "value": "234",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "123",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1093",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "508",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1.8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "601",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4501",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "21",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b7554\\s+Fredle\\s+(?:Dr\\.?|Drive)\\s*,?\\s*(?:Suite|Ste\\.?)\\s*\\d+\\b",
+      "reason": "Never format Mailbox Plus PMB addresses with 'Suite' \u2014 use '#' or 'PMB' (SOURCE_OF_TRUTH \u00a74, banned-pmb-suite-format)."
+    },
+    {
+      "forbid": "\\b(?:PO\\s*Box|P\\.?O\\.?\\s*Box)\\s*\\d+\\b(?=[^|]{0,80}(?:Fredle|Mailbox\\s+Plus|PMB\\s*\\d))",
+      "reason": "Pub 28 \u00a7285: 'PO BOX' cannot be used on a CMRA delivery address line \u2014 never present a Mailbox Plus PMB as a PO Box number."
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned phrasing \u2014 use 'no term commitment' (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b30[- ]day\\s+risk[- ]free\\b",
+      "reason": "Unapproved guarantee/offer language (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup)\\b",
+      "reason": "No 24/7 access claims \u2014 store hours only (SOURCE_OF_TRUTH \u00a71, \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:from|starting\\s+at)\\s+\\$35\\s*(?:\\/|\\s*per\\s*)mo(?:nth)?\\b(?![^|]{0,60}business)",
+      "reason": "$35/mo is Business Small only; personal PMBs start at $15/mo (banned-personal-35-anchor)."
+    },
+    {
+      "forbid": "\\$30\\s*(?:\\/|\\s*per\\s*)month\\s+unlimited\\b|\\$30\\/mo\\s+unlimited\\b",
+      "reason": "Invented receiving fee \u2014 non-holder is $10/pkg, overage $5/pkg (banned-invented-unlimited-receiving)."
+    },
+    {
+      "forbid": "\\$1\\.25\\s*(?:\\/|\\s*per\\s*)(?:lb|pound)\\b",
+      "reason": "Stale shredding price \u2014 canonical is $1.00/lb (banned-stale-shredding-price)."
+    },
+    {
+      "forbid": "\\b(?:route|rt\\.?|sr|oh)[- ]?306\\b",
+      "reason": "Store is not on Route 306 \u2014 use 'just off Crile Road, minutes from SR-44 and I-90' (banned-route-306)."
+    },
+    {
+      "forbid": "\\bcapital\\s+plaza\\b",
+      "reason": "Wrong plaza name \u2014 store is in Gristmill Village (banned-capital-plaza)."
+    },
+    {
+      "forbid": "\\bpet\\s+supplies\\s+plus\\b",
+      "reason": "Wrong neighbor \u2014 store is next to Pub Frato (banned-pet-supplies-plus)."
+    },
+    {
+      "forbid": "\\bvinted\\s+go\\b",
+      "reason": "Never 'Vinted Go' \u2014 use 'Vinted (via SpeedX, FedEx, or USPS)' (banned-vinted-go)."
+    },
+    {
+      "forbid": "\\bpassport\\s+photos?\\b",
+      "reason": "Passport photos are NOT offered in store (banned-passport-photos)."
+    },
+    {
+      "forbid": "\\bplus\\s+points\\b",
+      "reason": "Rewards / Plus Points are NOT live (banned-plus-points)."
+    },
+    {
+      "forbid": "\\bwe\\s+are\\s+mail\\s+experts\\b",
+      "reason": "Use 'we are package experts, not your attorneys\u2026 we cannot give legal advice' (banned-mail-experts)."
+    },
+    {
+      "forbid": "\\b(?:physical\\s+fax\\s+machine|printed\\s+confirmation\\s+slip)\\b",
+      "reason": "Fax is digital send/receive only (banned-physical-fax)."
+    },
+    {
+      "forbid": "\\b(?:no\\s+door\\s+tag\\s+will\\s+ever|never\\s+get\\s+a\\s+door\\s+tag)\\b",
+      "reason": "No absolute door-tag guarantees (banned-no-door-tag-ever)."
+    },
+    {
+      "forbid": "\\b(?:under\\s+3\\s+minutes|in\\s+two\\s+minutes|guaranteed\\s+same[- ]hour)\\b",
+      "reason": "No invented turnaround promises (SOURCE_OF_TRUTH \u00a77.1)."
+    },
+    {
+      "forbid": "\\b(?:cheapest|lowest\\s+price)\\b",
+      "reason": "Superlatives forbidden \u2014 store competes on trust/convenience, not lowest price (SOURCE_OF_TRUTH \u00a77.1)."
+    }
+  ],
+  "required_when": []
+}
