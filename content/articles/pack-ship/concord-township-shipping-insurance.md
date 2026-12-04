@@ -1,86 +1,109 @@
 ---
-title: 'Shipping Something Valuable From Concord Township? The Carrier Only Covers $100.'
-description: 'Standard carrier liability caps most lost or damaged shipments at $100. Mailbox Plus in Concord Township offers third-party declared-value coverage through Marsh — up to $50,000 per package.'
+title: "Concord Township Shipping Insurance: What the $100 Default Doesn't Cover"
+description: 'USPS, UPS, and FedEx all default to a $100 limit — and declared value is not insurance. What actually protects a high-value shipment from Concord Township, plus what real insurance covers.'
 slug: 'concord-township-shipping-insurance'
 category: 'pack-ship'
 intentKey: 'concord-township-shipping-insurance'
 pubDate: '2026-09-16T09:00:00-04:00'
+lastModified: '2026-12-02T09:00:00-05:00'
 status: 'published'
 image: 'articles/pack-ship/concord-township-shipping-insurance-featured.webp'
-imageAlt: 'Valuable items being carefully packed with protective foam at a clean packing station. Close-up, professional, detailed — Mailbox Plus packing and shipping in Concord Township, OH.'
+imageAlt: 'A wristwatch packed in protective foam inside a shipping box at a packing counter — secure packing for high-value shipments at Mailbox Plus Concord Township, OH'
 location: 'concord-township'
+articleType: 'guide'
+quickAnswer: >-
+  The $100 that comes with any carrier label is not insurance — it is a liability default.
+  USPS includes up to $100 of insurance in the price of Ground Advantage and Priority Mail; UPS
+  caps released value at $100 unless you declare more; FedEx builds a $100 limit of liability
+  into the rate. Declared value raises that ceiling — $0.90 per $100 at UPS — but it is not
+  insurance either. Third-party insurance through Marsh reaches $50,000 per package.
 keywords:
   [
+    'shipping insurance',
     'concord township shipping insurance',
-    'concord township ohio valuable shipping',
-    'concord township package insurance',
+    'declared value',
+    'high value shipping',
   ]
-relatedServices: ['/specialty/insurance/', '/pack-ship/professional-packing/']
-author: 'Mailbox Plus Team'
+relatedServices:
+  [
+    '/specialty/insurance/',
+    '/pack-ship/professional-packing/',
+    '/articles/ups-declared-value-vs-shipping-insurance/',
+  ]
+faqs:
+  - question: 'Is shipping insurance automatically included with the carrier?'
+    answer: 'Only up to a point, and the point is $100. USPS includes up to $100 of insurance in the price of Ground Advantage, Priority Mail, and Priority Mail Express. UPS caps its released value at $100 unless you declare more in writing, and FedEx builds a standard $100 limit of liability into its rate. Above that, you are into declared value or separate insurance.'
+  - question: 'What does declared value actually cover?'
+    answer: "It raises the carrier's maximum liability for the shipment — nothing more. FedEx states it directly: declared value is not shipping insurance. It does not guarantee a payout, it requires you to prove the loss, and claims can still be denied for packing that fails the carrier's published standards."
+  - question: 'How much does it cost to declare a higher value at UPS?'
+    answer: "Per UPS's retail rate card, $0.90 for each $100 — or portion of $100 — of declared value above the first $100, with a $2.70 minimum. So a $1,500 declaration adds $12.60 to the label. The fee raises the liability ceiling; it does not buy a policy."
+  - question: 'Can I insure a package worth more than $10,000?'
+    answer: "Not reliably through the carrier's default path — carriers cap fragile categories (FedEx normally limits jewelry to $1,000 per package, and UPS's insurance structure tops jewelry at $500). Our counter offers third-party insurance through Marsh with coverage available up to $50,000 per package when the packing meets the policy's standard."
+  - question: 'Why do shipping insurance claims get denied?'
+    answer: "Three recurring reasons, all written into the carriers' own terms: packing that fails their published standards (UPS references the ISTA transit-test projects), missing proof of value such as a receipt or invoice, and missed filing deadlines — UPS deems claims waived if they are not made within nine months of delivery."
+author: 'Reviewed by Frank Schwarz, COO'
 ---
 
-## The Direct Opening
+## The Verdict Before the Story
 
-You have a box that matters. Maybe it's a guitar you sold online, a piece of equipment for your shop, or a family item heading to your daughter in another state. It's worth $800. Maybe $2,000. You want the same thing everyone wants when they hand it over: if it gets lost or broken, you get its real value back.
+The label says your package is covered. It isn't. Every major carrier ships your box under a $100 default, and the "declared value" option that raises it is liability on paper, not insurance in the bank.
 
-What you actually get from the carrier, unless you did something extra, is a reimbursement limit of $100. That's it. One hundred dollars against a $1,500 replacement — a $1,400 gap you eat.
+What actually protects a $1,500 shipment is a real policy — third-party insurance, priced on the value you declare, standing behind packing that meets its own standard. Our counter in Concord Township sells exactly that: coverage through Marsh, an established insurer, available up to $50,000 per package when the packing meets the policy's standard. Here is where the phrase "fully covered" quietly breaks, and how to close the gap before you hand anything across a counter.
 
-Here's how it works: at Mailbox Plus in Concord Township, we offer third-party declared-value coverage through Marsh, an established insurer, and we pack the box ourselves so the coverage actually holds when you need it. [See what our shipping insurance covers.](/specialty/insurance/)
+## The Default Nobody Read
 
-## The $100 Cap
+![A high-value wristwatch prepared for secure shipment on a packing bench](articles/store-library/packing/jewelry-watch-01.webp)
 
-The mechanism working against you isn't a scam. It's a default, and defaults are powerful precisely because nobody reads them.
+Start with the number, because all three carriers picked the same one.
 
-Every major carrier builds a standard limit of liability into its base rate. At FedEx, the first $100 of value is included in the shipping rate as part of their standard $100 limit of liability — anything above that requires you to declare the value and pay a fee. UPS states it plainly: if you don't declare the value at the time of the transaction, your maximum reimbursement is $100. USPS limits its built-in coverage on barcoded packages to $100 of maximum liability as well.
+USPS includes up to $100 of insurance in the price of Ground Advantage, Priority Mail, and Priority Mail Express. UPS, unless you declare a greater value in writing, records your package's "released value" as no greater than US$100 — its ceiling for liability without that declaration. FedEx builds "the first $100 of value" into its rate as a "standard $100 limit of liability."
 
-Three carriers, same number. That's not a coincidence — it's the industry default, and it assumes your shipment is ordinary. When yours isn't, the default quietly transfers the risk from the carrier to you.
+No conspiracy there — it's a market default, and defaults win because nobody reads them. For a box of t-shirts, $100 is fine. The trouble starts the day your box is not ordinary — a watch, a phone, a vintage guitar, shop equipment — and the default quietly caps your replacement at the price of one mediocre dinner.
 
-And here's the part that stings later: even the $100 isn't automatic. Claims get denied for packaging the carrier judged insufficient, for items on the excluded list, for paperwork that missed a deadline. The cap isn't just low — it's a door that can close before you ever reach the number.
+## Declared Value Is Not Insurance
 
-## The Denial Letter Comes After You've Already Lost the Box
+Here is the part that costs people four figures, and it's printed in the carriers' own words.
 
-You hear the tape gun's squeal as you seal the last flap. You peel the backing off the label, stick it on, and set the box by the door, where it sits for a day or two before the carrier pickup. Then the tracking stops moving. You refresh it. Still nothing. A week later the carrier confirms it: lost, or delivered damaged, and the photos the buyer sends make your stomach drop.
+FedEx says it outright: "Declared value is not shipping insurance." Declaring a value raises the carrier's maximum liability for the shipment — "the maximum liability... in connection with the shipment of that package," as FedEx puts it. Exposure above your declared number reverts to you. Under UPS's terms, the fee is $0.90 for each $100 (or portion) of declared value beyond the first $100, with a $2.70 minimum — so a $1,500 declaration adds $12.60 to a UPS label. That's the whole transaction on the receipt.
 
-Now you're the one doing the work. You dig up the receipt that proves what the item was worth. You file the claim. You wait. And then comes the letter — the one that offers $100, or denies it outright because of how it was packed. You did everything the counter asked of you, and you're out $1,400 anyway.
+But a ceiling is not a promise. Declared value changes the most the carrier will consider paying; it does not guarantee payment. UPS's terms even route that extra money through an insurance company — UPS remits the valuation charges "as a premium for shipper's interest insurance," with that insurer's liability capped at $50,000 per package on UPS's domestic structure, $500 for jewelry. You pay for cover; what arrives is a raised ceiling with conditions attached. ([We broke down the full declared-value trade at UPS here](/articles/ups-declared-value-vs-shipping-insurance/).)
 
-The reason it feels personal is that the claim process was never designed for you. It was designed to pay out the ordinary case and screen out everything else. You, the person with the genuinely valuable item, are the everything-else.
+Either way — the default or the declaration — the fine print holds the exits. And the exits are where four-figure shipments die.
 
-## Paying for Protection Should Actually Buy Protection
+## Where Claims Go to Die
 
-When you pay to ship something, the price should reflect the risk. If your box is worth $1,500 and you're willing to pay a fair fee to protect it, the system should take your money and give you real protection — not a $100 ceiling hiding in the terms of service.
+Read any carrier's terms and the denial categories come pre-written. [Professional packing](/pack-ship/professional-packing/) is the condition the coverage hangs on.
 
-And protection should mean something when the worst happens. A real declared value, documented at the counter. A claim process with a human who already knows your package. Proof-of-value rules that make sense — a receipt or an invoice, not an interrogation.
+Packing is first. UPS's terms carve out "improperly packed or wrapped" shipments and hold the shipper to published standards — its reference standard is ISTA Projects 1 & 1A, the same transit tests labs use. FedEx puts the burden on you too: as the shipper, "it's your responsibility to prove any actual damages." If the carrier concludes the box failed the standard before the network did, the claim dies and the ceiling never matters.
 
-That's not asking too much. It's what insurance is supposed to be.
+Then the clock. UPS's terms state that claims not made within nine months of delivery are "deemed waived" — file late and the coverage is gone without argument.
 
-## The Counter Where Nobody Waves Your Box Through
+And the category traps: carriers cap fragile or high-theft categories by class. FedEx normally limits jewelry to $1,000 per package on declared value; UPS's insurance structure tops jewelry out at $500. A watch buyer with a $3,000 timepiece and a $1,000 cap has the same problem as a seed seller with no cap at all — the number printed on the label was never the number that pays. (That's exactly why [shipping jewelry the ordinary way](/articles/how-to-ship-jewelry-safely/) keeps running into caps.)
 
-At Mailbox Plus, we're an independent shipping store at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We're not a franchise running a quota, so nobody at our counter is rewarded for waving your box through without the conversation.
+Layer that against what $100 of "included insurance" buys on a USPS label, and you can see the shape of it: purchasable coverage exists across all of it, but the ceiling, the conditions, and the clock are each set by the party you'd be claiming against. A $1,500 item with a $12.60 declaration fee carries the same one-sided paperwork as the $30 mug.
 
-That conversation is the whole point. We ask what's in the box and what it's worth. If the answer is "more than $100," we talk about declared-value coverage through Marsh, our third-party insurer — coverage up to $50,000 per package when we do the packing. Marsh handles claims for shipments from thousands of businesses, and most claims are processed within two to four weeks once the documentation is in.
+## What a Real Policy Changes
 
-We also tell you the parts other places skip. Coverage requires professional packing by our staff — that's not a sales line, it's a policy term, because improperly packed boxes are the number-one reason claims fail. You'll need proof of value: a sales receipt, an invoice, or an appraisal. And there are exclusions — prohibited items, concealed damage not reported promptly. Knowing those rules before you ship is what turns a piece of paper into actual protection.
+The fix is to stop asking the carrier to cover a loss it wrote itself out of. Move the risk off their paperwork entirely.
 
-## Three Steps From Gamble to Covered
+Our counter offers third-party shipping insurance through Marsh, an established insurer — coverage available up to $50,000 per package when the packing meets the policy's standard. Two things in that sentence do the work. First, an insurer issues the policy and stands behind the claim; protection is the product, not a waiver of liability you negotiate upward. Second, packing is a policy condition, not an upsell — coverage is only available up to that ceiling when the contents meet the standard, which is why we pack high-value items ourselves, professionally, instead of hoping your box passes.
 
-1. **Bring in the item and the proof of value.** The receipt, invoice, or appraisal that shows what it's worth.
-2. **We pack it professionally and record the declared value.** Our [professional packing](/pack-ship/professional-packing/) meets the standard the policy requires, and the declared amount determines your coverage.
-3. **You ship with real protection and a clear path if anything goes wrong.** If the package is lost or damaged, tell us — we help you through the Marsh claim process with the documentation already in order.
+We also take the paperwork seriously, because claims are won and lost on it. You bring proof of value — a receipt, an invoice, an appraisal. We box it, cushion it, record what it's worth, and quote you the coverage cost at the counter, exactly, before you decide anything. If the worst ever happens, you tell us, and Marsh handles the claim with your documentation already in order.
 
-## What You Risk by Not Acting
+Nobody here waves your box through to keep a line moving. We pack it to the standard, record the value, and quote the coverage before you decide anything — the friction stays on our side of the counter. We're authorized for USPS, UPS, FedEx, and DHL — four carriers we compare on live rates at the same counter — and then, above that, an actual policy.
 
-**Money.** Ship a $1,500 item unprotected and a loss costs you $1,400 out of pocket — after you've already paid for the shipping. The fee for declared-value coverage is priced on the value you declare, and you'll know it exactly before you commit. That's a fair price for closing a four-figure gap.
+## Three Steps From a Gamble to a Covered Shipment
 
-**Time.** A claim without coverage is weeks of your life: forms, appeals, documentation, a denial letter written in fine print. And even a covered claim takes two to four weeks — the difference is whether those weeks end in reimbursement or in nothing.
+1. **Bring the item and the proof of value.** The receipt, invoice, or appraisal that shows what it's worth — bring what you have, even if it's just the listing price.
+2. **We pack it to the standard and record the declared value.** Professional packing is the policy condition and the point of the visit; coverage is quoted on the value you declare.
+3. **You walk out with the risk on paper.** A receipt with no hiding in the fine print — what's covered, at what value, and where the claim goes if anything happens.
 
-**The item itself, twice.** Losing a valuable shipment hurts once when the box goes missing and again when the check arrives for a tenth of its worth. You feel both. The first one nobody can prevent entirely — loss and damage happen in any network of trucks and sorting belts. The second one is a choice.
+That's the entire homework. No studying carrier terms at midnight, no comparing insurance riders on your phone at the counter.
 
-## Walking Out With the Risk Off Your Hands
+## What Staying Uncovered Actually Costs
 
-You pull into Gristmill Village off Crile Road and park in front of the store, Pub Frato on one side. You carry the box in — or just carry the item, because packing is our job. We ask what it is, what it's worth, and where it's going. You hand over the receipt. We pack it properly, record the declared value, quote you the coverage cost, and hand you a receipt that says your $1,500 shipment is protected at $1,500.
+Run the scenario once and the pricing stops feeling like a negotiation. Your $1,500 item ships — you've paid for the label, the packing, the drive. The box stops moving. The photos come in. Without a policy, you're filing against a $100 ceiling with the packing standard as the carrier's defense and a filing deadline behind it — and the $12.60 you might have spent on a declaration fee was the cheapest thing in the transaction that didn't protect you. You don't lose the item once when it breaks; you lose it a second time when the settlement arrives at a tenth of its worth. The first loss is the network's. The second is a paperwork choice — and it is the one thing you can take off your plate before the box ever leaves the counter.
 
-The whole thing takes a few minutes. You walk out with the same box you came in with — except now, if it disappears somewhere between Concord Township and its destination, the loss is the insurer's problem, not yours. That's what shipping something valuable should feel like.
+## Your Next Errand in Concord Township
 
-## Come See Us in Concord Township
-
-Come by whenever you're ready. Bring the item — and if you have the receipt, great; if not, tell us what it is and we'll figure out the proof of value together. We'll pack it, declare it, and protect it at its real value through Marsh. You just walk out lighter than you came in. Mailbox Plus, 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato. Open Monday through Friday 9 AM to 6 PM, Saturday 9 AM to 2 PM.
+Skip the whole loop: bring us the item — packed or unpacked, receipt or no receipt — and we handle the packing, the declared value, and the quote, then hand you one receipt that says your item is covered at its real value. The next time that box rolls away on a truck, your day keeps moving. Mailbox Plus, 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. Open Monday through Friday 9 AM to 6 PM and Saturday 9 AM to 2 PM.
