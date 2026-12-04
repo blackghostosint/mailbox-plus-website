@@ -57,7 +57,7 @@ export function getPrefixedKey(key: string, prefix?: string): string {
  * Safely resolves the native Storage object (sessionStorage or localStorage).
  * Returns null if storage is unavailable, disabled, or throws DOM/Security errors.
  */
-export function getNativeStorage(type: StorageType = 'session'): Storage | null {
+function getNativeStorage(type: StorageType = 'session'): Storage | null {
   if (typeof window === 'undefined') {
     return null;
   }
