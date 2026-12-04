@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { describe, expect, it } from 'vitest';
 import {
   competitivePages,
@@ -6,6 +7,7 @@ import {
   slugifyCity,
   type CompetitiveCarrierType,
 } from '../config/services/competitive';
+import mainCompetitivePagesSnapshot from './__snapshots__/competitive-pages-main.snapshot.json';
 
 const ALL_CARRIERS: CompetitiveCarrierType[] = [
   'fedex-drop-off',
@@ -184,7 +186,31 @@ describe('competitive service factory builder', () => {
     expect(page.headJsonLd).toEqual(customSchema);
   });
 
+  it('defaults post-office-alternative dash separator to an em dash (\\u2014) when omitted', () => {
+    const defaultDashPage = createCompetitiveService({
+      carrier: 'post-office-alternative',
+      municipality: 'Willoughby',
+    });
+
+    expect(defaultDashPage.serviceName).toBe('Post Office Alternative \u2014 Willoughby');
+    expect(defaultDashPage.cta?.title).toBe('Visit Us \u2014 Willoughby Is Just Minutes Away');
+    expect(defaultDashPage.heroSubtitle).toContain('\u2014');
+    expect(JSON.stringify(defaultDashPage)).not.toContain('---');
+
+    const legacyTripleHyphenPage = createCompetitiveService({
+      carrier: 'post-office-alternative',
+      municipality: 'Willoughby',
+      postOfficeVariant: { dash: '---' },
+    });
+    expect(legacyTripleHyphenPage.cta?.title).toBe('Visit Us --- Willoughby Is Just Minutes Away');
+  });
+
   describe('competitivePages barrel export', () => {
+    it('enforces 100% zero-diff deepStrictEqual parity against the committed main snapshot across all 60 routes', () => {
+      expect(competitivePages).toHaveLength(60);
+      assert.deepStrictEqual(competitivePages, mainCompetitivePagesSnapshot);
+    });
+
     it('exports all 60 active competitive routes with unique IDs and trailing-slash canonical URLs', () => {
       expect(competitivePages).toHaveLength(60);
 
@@ -236,8 +262,15 @@ describe('competitive service factory builder', () => {
       expect(byId.get('ups-store-alternative-fairport-harbor')?.pageTitle).toBe(
         'UPS Store Alternative in Fairport Harbor | Mailbox Plus'
       );
-      expect(byId.get('post-office-alternative-fairport-harbor')?.serviceName).toBe(
+      const fairportPostOffice = byId.get('post-office-alternative-fairport-harbor');
+      expect(fairportPostOffice?.serviceName).toBe(
         'Post Office Alternative \u2014 Fairport Harbor'
+      );
+      expect(fairportPostOffice?.metaDescription).toBe(
+        'Fairport Harbor Post Office closes at 4:30PM. Mailbox Plus is your Post Office Alternative with all 4 carriers — open later, walk-in notary, faster service.'
+      );
+      expect(fairportPostOffice?.heroSubtitle).toBe(
+        'Lake Erie village \u2014 seasonal tourism doubles population. Post office has limited hours (8:30-4:30). Only USPS available. No UPS Store or FedEx.'
       );
       expect(byId.get('mailbox-rental-eastlake')?.category).toBe('mailbox-rentals');
       expect(byId.get('package-receiving-lake-county')?.city).toBe('Concord Township');

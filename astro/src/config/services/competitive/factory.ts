@@ -573,7 +573,7 @@ function buildPostOfficeAlternativeTemplate(
   variant: PostOfficeVariantOptions | undefined
 ): CarrierTemplateOutput {
   const { city, distanceMiles, highwayRoutes } = params;
-  const d = variant?.dash ?? '---';
+  const d = variant?.dash ?? '\u2014';
   const pageTitle = `Post Office Alternative in ${city}, OH | Mailbox Plus`;
   const driveMinutes = Math.max(6, Math.round(distanceMiles * 1.1));
 

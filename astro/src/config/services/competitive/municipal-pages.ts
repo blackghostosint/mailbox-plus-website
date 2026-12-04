@@ -400,7 +400,6 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
     metaDescription:
       'Fairport Harbor Post Office closes at 4:30PM. Mailbox Plus is your Post Office Alternative with all 4 carriers — open later, walk-in notary, faster service.',
     postOfficeVariant: {
-      dash: '\u2014',
       heroSubtitle:
         'Lake Erie village \u2014 seasonal tourism doubles population. Post office has limited hours (8:30-4:30). Only USPS available. No UPS Store or FedEx.',
       introLeadParagraph:
