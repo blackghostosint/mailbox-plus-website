@@ -1,0 +1,373 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Priority Mail product page (live fetch)",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Priority Mail\u00ae service includes tracking and delivery in 2-3 days1. Check delivery time estimates with the USPS Service Standards Map. Priority Mail Flat Rate\u00ae products let you ship packages up to 70 lbs to any state at the same price. Ship from Post Office\u2122 locations or online from your home or business. Prices start at $11.50 at a Post Office."
+    },
+    {
+      "label": "USPS Priority Mail \u2014 flat rate terms (live fetch)",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Pay the same price for mailpieces weighing up to 70 lbs going anywhere in the U.S. ... When sealing a Flat Rate Envelope or Box, the container flaps must be able to close within the normal folds."
+    },
+    {
+      "label": "USPS Priority Mail \u2014 weight/zone terms and fees (live fetch)",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Pay for your package based on how much it weighs and how far it's going (the zone). Maximum weight is 70 lbs. ... Maximum combined length and girth (girth is the distance around the thickest part) is 108 inches."
+    },
+    {
+      "label": "USPS Priority Mail \u2014 DIM weight and nonstandard fees (live fetch)",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Dimensional (DIM) weight rates apply to large, lightweight packages. If your package is larger than 1 cubic foot (1,728 cubic inches): Multiply Length x Width x Height and divide by 139 to get the DIM weight in pounds. ... Between 22 and 30 inches long: add $4.50 ... More than 30 inches long: add $21.00 ... More than 2 cubic feet (3,456 cubic inches): add $35.00 ... USPS Flat Rate packaging is exempt from all Nonstandard Fees"
+    },
+    {
+      "label": "USPS Priority Mail \u2014 handling fees and label delivery (live fetch)",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Live Animal and Perishable Handling Fee: If you're sending live animals or other perishable items like food or plants, you'll need to pay an extra $15.00 handling fee. HAZMAT Handling Fee: If you're sending Hazardous Materials (HAZMAT), you'll need to pay an extra $7.50 handling fee."
+    },
+    {
+      "label": "USPS Priority Mail \u2014 insurance and surcharge policy (live fetch)",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Includes USPS Tracking\u00ae4 and up to $100 of insurance5 with most shipments6 (restrictions apply) ... No surcharges for fuel; residential or rural delivery; or Saturday7 delivery"
+    },
+    {
+      "label": "USPS Priority Mail International (live fetch)",
+      "url": "https://www.usps.com/international/priority-mail-international.htm",
+      "quote": "Flat Rate option: Ship using free Flat Rate Boxes and Envelopes (envelopes and small boxes up to 4 lbs, medium and large boxes up to 20 lbs), starting at $32.65. Or ship by weight: For packages up to 70 lbs, prices vary by destination country price group and start at $43.55."
+    },
+    {
+      "label": "USPS 2009 Postal Bulletin \u2014 flat-rate concept (live fetch)",
+      "url": "https://about.usps.com/postal-bulletin/2009/pb22265/html/info1_004.htm",
+      "quote": "Priority Mail\u00ae service offers a variety of Flat-Rate Boxes and Envelopes that ship for the same price to any domestic address, regardless of how much they weigh or how far they're going. ... One price regardless of weight or distance, up to 70 pounds."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$11.50",
+      "scope": "Priority Mail retail prices start at $11.50 at a Post Office (per live usps.com fetch 2026-11; supersedes stale $11.00 ledger value)"
+    },
+    {
+      "value": "70 lbs",
+      "scope": "Priority Mail Flat Rate products ship packages up to 70 lbs to any state at the same price; also max weight for weight/zone Priority Mail"
+    },
+    {
+      "value": "2",
+      "scope": "lower endpoint of Priority Mail '2-3 days' delivery estimate (domestic, contiguous US per current service standards)"
+    },
+    {
+      "value": "3 days",
+      "scope": "upper endpoint of Priority Mail '2-3 days' delivery estimate (domestic, contiguous US per current service standards)"
+    },
+    {
+      "value": "108 inches",
+      "scope": "maximum combined length and girth for weight/zone Priority Mail packages"
+    },
+    {
+      "value": "139",
+      "scope": "DIM weight divisor: multiply L x W x H and divide by 139"
+    },
+    {
+      "value": "1,728 cubic inches",
+      "scope": "1 cubic foot threshold above which DIM weight rates apply"
+    },
+    {
+      "value": "1 cubic foot",
+      "scope": "DIM weight threshold for large lightweight packages"
+    },
+    {
+      "value": "22",
+      "scope": "lower endpoint of nonstandard-fee length band (22-30 inches long: add $4.50)"
+    },
+    {
+      "value": "30 inches",
+      "scope": "upper endpoint of 22-30 inch nonstandard band; packages more than 30 inches long add $21.00"
+    },
+    {
+      "value": "$4.50",
+      "scope": "nonstandard fee for packages between 22 and 30 inches long, or nonstandard shape/material"
+    },
+    {
+      "value": "$21.00",
+      "scope": "nonstandard fee for packages more than 30 inches long"
+    },
+    {
+      "value": "$35.00",
+      "scope": "nonstandard fee for packages more than 2 cubic feet (3,456 cubic inches)"
+    },
+    {
+      "value": "3,456 cubic inches",
+      "scope": "2 cubic feet volume threshold for the $35.00 nonstandard fee"
+    },
+    {
+      "value": "2 cubic feet",
+      "scope": "volume threshold for the $35.00 nonstandard fee (applies in all cases)"
+    },
+    {
+      "value": "$15.00",
+      "scope": "Live Animal and Perishable Handling Fee for live animals or perishables"
+    },
+    {
+      "value": "$7.50",
+      "scope": "HAZMAT Handling Fee for hazardous materials"
+    },
+    {
+      "value": "$1.65",
+      "scope": "USPS Label Delivery service extra charge per label (outbound label printed and delivered)"
+    },
+    {
+      "value": "$100",
+      "scope": "up to $100 of insurance included with most Priority Mail shipments (restrictions apply)"
+    },
+    {
+      "value": "12.2 inches",
+      "scope": "USPS rounding example: 12.2 inches calculated as 13 inches for DIM weight"
+    },
+    {
+      "value": "13",
+      "scope": "rounded-up whole inch in USPS DIM measurement example"
+    },
+    {
+      "value": "150 miles",
+      "scope": "Priority Mail Next Day reach: within 150 miles of participating USPS locations (NSA business service only)"
+    },
+    {
+      "value": "60",
+      "scope": "Priority Mail Next Day available in more than 60 markets (NSA business service only)"
+    },
+    {
+      "value": "6",
+      "scope": "lower endpoint of Priority Mail International '6-10 business days' delivery estimate"
+    },
+    {
+      "value": "10 business days",
+      "scope": "upper endpoint of Priority Mail International delivery estimate"
+    },
+    {
+      "value": "180 countries",
+      "scope": "Priority Mail International ships to about 180 countries"
+    },
+    {
+      "value": "$32.65",
+      "scope": "Priority Mail International Flat Rate starting price (at Post Office & online)"
+    },
+    {
+      "value": "$31.61",
+      "scope": "Priority Mail International Flat Rate Envelope/Small Flat Rate Box Commercial Base price"
+    },
+    {
+      "value": "$43.55",
+      "scope": "Priority Mail International by-weight starting price (up to 70 lbs, varies by destination price group)"
+    },
+    {
+      "value": "4 lbs",
+      "scope": "max weight for Priority Mail International Flat Rate Envelopes and Small Flat Rate Boxes"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "max weight for Priority Mail International Medium and Large Flat Rate Boxes"
+    },
+    {
+      "value": "$33.75",
+      "scope": "Priority Mail International Small Flat Rate Box price at Post Office & online"
+    },
+    {
+      "value": "$61.80",
+      "scope": "Priority Mail International Medium Flat Rate Box price at Post Office & online"
+    },
+    {
+      "value": "$75.15",
+      "scope": "Priority Mail International Large Flat Rate Box price at Post Office & online"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus label printing service, flat fee (customer emails PDF; owner-approved store fact)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal / tape-check service fee (owner-approved store fact)"
+    },
+    {
+      "value": "$12.90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$11.12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$11.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$35.65",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "130",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "108",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "17",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2027",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "272",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "25",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "728",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "456",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "150",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "180",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "20",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:always|definitely|guaranteed)\\s+(?:be\\s+)?cheaper\\b",
+      "reason": "Flat Rate vs weight/zone pricing is weight-, size-, and zone-dependent; forbid absolute 'always cheaper' claims. Pattern targets affirmative violations only and will not match compliant hedged copy ('often cheaper', 'usually cheaper')."
+    },
+    {
+      "forbid": "\\$11\\.00\\b",
+      "reason": "Stale Priority Mail starting price. Live usps.com fetch (2026-11) shows 'Prices start at $11.50 at a Post Office' \u2014 the $11.00 ledger value must not appear in copy."
+    },
+    {
+      "forbid": "\\$12\\.90\\b|\\$11\\.12\\b",
+      "reason": "Flat Rate Envelope retail/commercial prices were NOT present in this cycle's fetched_web_sources; LIVE CARRIER RULE forbids publishing carrier rates not backed by a live official fetch."
+    },
+    {
+      "forbid": "(?<!n['\u2019]t\\s(?:the\\s)?|not\\s(?:the\\s)?|never\\s(?:the\\s)?|no\\s(?:the\\s)?|hardly\\s(?:the\\s)?)cheapest",
+      "reason": "Superlative ban ('cheapest') per SOURCE_OF_TRUTH \u00a77, with negation lookbehind so compliant negated guidance ('isn't always the cheapest option', 'not the cheapest') is not flagged."
+    },
+    {
+      "forbid": "\\bany country at the same (?:domestic )?price\\b",
+      "reason": "Domestic Flat Rate pricing applies to any STATE, not any country; international Flat Rate is a separate Priority Mail International product with its own prices ($32.65+) and weight caps (4/20 lbs)."
+    },
+    {
+      "forbid": "(?<!not\\s|no\\s|isn['\u2019]t\\s|aren['\u2019]t\\s)guaranteed delivery",
+      "reason": "Priority Mail delivery estimates (2-3 days) are estimates, not guarantees; forbid affirmative 'guaranteed delivery' claims while allowing compliant negated phrasing ('Priority Mail is not guaranteed delivery')."
+    },
+    {
+      "forbid": "\\bwe (?:set|control|beat|undercut) (?:usps|carrier|priority|post office) (?:rates|prices)\\b",
+      "reason": "Carriers dictate rates and surcharges, not Mailbox Plus (SOURCE_OF_TRUTH \u00a72); exact affirmative phrase match avoids flagging compliant 'carriers dictate surcharges, not Mailbox Plus' copy."
+    },
+    {
+      "forbid": "\\b(?:your|our|any) own box[^.]{0,30}flat[- ]rate (?:price|pricing)\\b",
+      "reason": "Flat Rate pricing requires USPS Flat Rate packaging; a customer's own box pays weight/zone pricing. Targets affirmative violations only."
+    },
+    {
+      "forbid": "\\b2-3 days\\b[^.]{0,40}\\b(?:alaska|hawaii|guam|puerto rico|american samoa|usvi|u\\.s\\. virgin islands)\\b",
+      "reason": "Per USPS service notice (postalpro.usps.com/node/15616, ledger-confirmed), Priority Mail to/from AK, HI, and territories now carries longer expectations (2-4 days; 2-6 days for Guam/CMI/FM/MH/PW); forbid blanket 2-3 day claims tied to those destinations."
+    },
+    {
+      "forbid": "\\bflat rate (?:box|envelope)[^.]{0,40}\\bup to 20 lbs\\b|\\bflat rate (?:box|envelope)[^.]{0,40}\\bup to 4 lbs\\b",
+      "reason": "The 4 lbs / 20 lbs caps apply to Priority Mail INTERNATIONAL Flat Rate only; domestic Flat Rate allows up to 70 lbs. Forbid conflating the international caps with domestic Flat Rate."
+    }
+  ],
+  "required_when": []
+}
