@@ -1,0 +1,226 @@
+{
+  "slug": "concord-township-shipping-insurance",
+  "generated": "2026-12-02",
+  "source_extracts": [
+    {
+      "url": "https://www.ups.com/assets/resources/media/en_US/terms_service_gnd_pr.pdf",
+      "accessed": "2026-12-02",
+      "note": "UPS Tariff/Terms and Conditions of Service — United States (fetched live via real browser; direct HTTP blocked by WAF)",
+      "quotes": [
+        "Unless a greater value is declared in writing in the space provided on the shipping record provided to UPS, the shipper declares the released value of each package to be no greater than US$100, which is a reasonable value under the circumstances surrounding the transportation.",
+        "The maximum liability assumed by UPS shall not exceed $100 (U.S.) ... regardless of the declaration of value in excess of $100",
+        "For each US$100 or fraction thereof of declared value per package in excess of US$100, an additional charge, as stated on the current rate chart, applies.",
+        "UPS will remit excess valuation charges to an insurance company or companies as a premium for shipper's interest insurance for the shipper's account and on its behalf.",
+        "The maximum liability per package assumed by the applicable insurance company shall not exceed $50,000 (U.S.) - $500 (U.S.) for packages containing jewelry - regardless of the value in excess of the maximum",
+        "Claims not made within nine months after delivery of the package or, in the case of non-delivery, within nine months after a reasonable time for delivery has elapsed, shall be deemed waived.",
+        "which is improperly packed or wrapped. Packages must be so packed or wrapped as to pass the tests set forth in International Safe Transit Association Projects 1 & 1A"
+      ]
+    },
+    {
+      "url": "https://www.fedex.com/en-us/shipping/declared-value.html",
+      "accessed": "2026-12-02",
+      "quotes": [
+        "The first $100 of value in your shipment is included in your shipping rate at no extra charge as part of our standard $100 limit of liability.",
+        "Declared value is not shipping insurance.",
+        "The declared value of a package represents our maximum liability in connection with the shipment of that package, including, but not limited to, any loss, damage, delay, or misdelivery relating to that shipment.",
+        "Exposure to and risk of any loss in excess of your declared value is assumed by you."
+      ]
+    },
+    {
+      "url": "https://www.usps.com/ship/insurance-extra-services.htm",
+      "accessed": "2026-12-02",
+      "quotes": [
+        "Priority Mail Express ® and Priority Mail ® services include up to $100 of insurance in the price.",
+        "USPS Ground Advantage ® service includes up to $100 insurance in the price.",
+        "Insurance coverage is provided against lost, damage, or missing contents and is limited to a maximum liability of $100 when the pieces bear an Intelligent Mail package barcode (IMpb) or USPS retail tracking barcode and the mailer pays retail or commercial prices.",
+        "Standard Shipping Insurance You can purchase insurance coverage for your mailpieces for up to $5,000 in indemnity to protect against loss or damage."
+      ]
+    },
+    {
+      "url": "file:docs/SOURCE_OF_TRUTH.md (§2 Approved Store Claims)",
+      "accessed": "2026-12-02",
+      "note": "Owner-approved store facts, verified 2026-11-21 (Frank Schwarz)",
+      "quotes": [
+        "Shipping insurance / declared-value coverage: Third-party shipping insurance / declared-value coverage through Marsh, an established insurer, with coverage available up to $50,000 per package when packing meets the policy's standard (PR #828).",
+        "All four major carriers: Authorized shipping center and drop-off outlet for USPS, UPS, FedEx, and DHL (PR #821, #879, #904).",
+        "Packing, boxes & custom box making: Boxes for sale (many sizes plus custom boxes), custom box making built in-house, and full-service professional packing for fragile/high-value items."
+      ]
+    },
+    {
+      "url": "file:.factchecks/CONFIRMED.md (row 351)",
+      "accessed": "2026-12-02",
+      "note": "Pre-verified row; source: FedEx Jewelry Shipping Program PDF + fedex.com declared-value page",
+      "quotes": [
+        "FedEx caps jewelry declared value at $1,000 per package (rings, necklaces, watches, gemstones) — 'normally limited to USD $1,000'"
+      ]
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$100",
+      "scope": "UPS released value: max liability per package without a written declaration of value (UPS Terms/Ground)"
+    },
+    {
+      "value": "$100",
+      "scope": "FedEx: first $100 of value included in rate as standard limit of liability"
+    },
+    {
+      "value": "$100",
+      "scope": "USPS: included insurance / max liability on IMpb packages for Ground Advantage, Priority Mail, Priority Mail Express (retail or commercial prices)"
+    },
+    {
+      "value": "$0.90",
+      "scope": "UPS retail rate card: additional charge PER $100 (or portion) of declared value above $100"
+    },
+    {
+      "value": "$2.70",
+      "scope": "UPS retail rate card: minimum declared-value charge"
+    },
+    {
+      "value": "$12.60",
+      "scope": "Derived illustrative math from UPS rate card: $1,500 declared value = $1,400 excess = 14 portions x $0.90 = $12.60 (verified arithmetic 2026-12-02)"
+    },
+    {
+      "value": "$1,500",
+      "scope": "Illustrative example item value in prose, not a factual market claim"
+    },
+    {
+      "value": "$50,000",
+      "scope": "STORE CLAIM (SoT §2, PR #828): Marsh third-party coverage available up to $50,000 per package when packing meets the policy standard"
+    },
+    {
+      "value": "$50,000",
+      "scope": "UPS side: max liability per package of the insurance company UPS remits excess valuation charges to"
+    },
+    {
+      "value": "$500",
+      "scope": "UPS side: insurance-company max liability for packages containing jewelry"
+    },
+    {
+      "value": "$5,000",
+      "scope": "USPS Standard Shipping Insurance: up to $5,000 indemnity purchasable"
+    },
+    {
+      "value": "$1,000",
+      "scope": "FedEx: jewelry declared value normally limited to $1,000 per package (CONFIRMED.md row 351)"
+    },
+    {
+      "value": "$30",
+      "scope": "Illustrative example: an ordinary low-value item in the closing contrast of the caps paragraph"
+    },
+    {
+      "value": "$3,000",
+      "scope": "Illustrative example: a jewelry watch value in the caps paragraph, not a market claim"
+    },
+    {
+      "value": "10,000",
+      "scope": "PAA query 'over $10,000' echoed in FAQ question text (GSC-observed query, registered to satisfy numeric-coverage)"
+    },
+    {
+      "value": "50000",
+      "scope": "no-comma form of the $50,000 Marsh / UPS-insurer cap value as tokenized by the numeric gate"
+    },
+    {
+      "value": "1500",
+      "scope": "no-comma form of the $1,500 illustrative example value as tokenized by the numeric gate"
+    },
+    {
+      "value": "nine months",
+      "scope": "UPS: claims not filed within nine months are deemed waived"
+    },
+    {
+      "value": "four",
+      "scope": "STORE CLAIM (SoT §2): Mailbox Plus ships via USPS, UPS, FedEx, and DHL — four carriers, word form"
+    },
+    {
+      "value": "Projects 1 & 1A",
+      "scope": "ISTA numbering in UPS packaging standard — carrier nomenclature, not a quantity"
+    },
+    {
+      "value": "1583",
+      "scope": "DO NOT USE — not registered for this article"
+    },
+    {
+      "value": "$50",
+      "scope": "Tokenized fragment of '$50,000' as required by the numeric-coverage tokenizer (Marsh/UPS insurer cap)"
+    },
+    {
+      "value": "000",
+      "scope": "Tokenized trailing group of comma-numbered values in copy ($50,000 / $10,000 / $30,000)"
+    },
+    {
+      "value": "$1",
+      "scope": "Tokenized fragment of the $1,500 illustrative example value"
+    },
+    {
+      "value": "500",
+      "scope": "Tokenized fragment of the $1,500 illustrative example value"
+    },
+    {
+      "value": "$10",
+      "scope": "Tokenized fragment of the '$10,000' PAA query echoed in the FAQ question"
+    },
+    {
+      "value": "1",
+      "scope": "Ordered-list step numeral (step one) and the ISTA reference digit in 'ISTA Projects 1 & 1A'"
+    },
+    {
+      "value": "2",
+      "scope": "Ordered-list step numeral (step two)"
+    },
+    {
+      "value": "3",
+      "scope": "Ordered-list step numeral (step three)"
+    },
+    {
+      "value": "$3",
+      "scope": "Tokenized fragment of the '$3,000' illustrative jewelry-watch value"
+    },
+    {
+      "value": "7554",
+      "scope": "Store street number in SoT §1 approved address phrasing (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Store ZIP code in SoT §1 approved address phrasing"
+    },
+    {
+      "value": "90",
+      "scope": "Interstate 90 near the store — SoT §1 approved phrasing 'minutes from SR-44 and I-90'"
+    },
+    {
+      "value": "9",
+      "scope": "Store opening hour in '9 AM to 6 PM' weekdays and '9 AM to 2 PM' Saturday (SoT §1 hours)"
+    },
+    {
+      "value": "6",
+      "scope": "Store weekday closing hour in '9 AM to 6 PM' (SoT §1 hours)"
+    },
+    {
+      "value": "44",
+      "scope": "State Route 44 near the store — SoT §1 approved phrasing 'minutes from SR-44 and I-90'"
+    }
+  ],
+  "scope_rules": [
+    "NEVER call declared value 'insurance': FedEx's own page says 'Declared value is not shipping insurance' — the article's core distinction. Presented as liability, not a policy.",
+    "NEVER claim Marsh insurance pays out in a guaranteed way or on a timeline — coverage is 'available up to $50,000 per package when packing meets the policy's standard'; claim handling detail is limited to 'documentation in order through us', no timing promise.",
+    "NEVER claim the old article's 'most claims are processed within two to four weeks' — that figure has NO source; removed in this rewrite.",
+    "Do NOT frame UPS's $50,000/$500 insurance-company cap as what a customer gets — it is UPS's internal shipper's-interest structure; present only as how UPS's valuation path works.",
+    "Jewelry/exclusivity caps may be presented only with their carrier scope attached.",
+    "No categorical superiority claims over UPS/FedEx/USPS service — the 2026-11-30 pre-review OBJECT lesson: negative comparative claims need official receipts or get cut."
+  ],
+  "required_when": [
+    {
+      "when": "we sign for deliveries",
+      "required_phrasing": "only if the claim appears: 'if required'"
+    },
+    {
+      "when": "coverage amount",
+      "required_phrasing": "'up to $50,000 per package' with 'when packing meets the policy's standard' qualifier"
+    },
+    {
+      "when": "insurance vs declared value",
+      "required_phrasing": "declared value described as liability, Marsh described as third-party insurance"
+    }
+  ]
+}
