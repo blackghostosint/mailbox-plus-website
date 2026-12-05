@@ -108,7 +108,6 @@ export default [
       '*.config.{js,ts,mjs,cjs}',
       '*.config.js',
       '*.config.ts',
-      'convert-images.cjs',
     ],
     languageOptions: {
       globals: {

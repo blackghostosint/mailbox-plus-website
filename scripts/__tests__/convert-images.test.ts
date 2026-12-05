@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import path from 'node:path';
 import fs from 'node:fs';
 import sharp from 'sharp';
-import { convertImages, INPUT_FILE, WEBP_OUTPUT, AVIF_OUTPUT } from '../../convert-images.cjs';
+import { convertImages, INPUT_FILE, WEBP_OUTPUT, AVIF_OUTPUT } from '../convert-images.mjs';
 
 describe('convert-images module', () => {
   const tmpDir = path.resolve(process.cwd(), 'scripts/__test_convert_images_tmp__');
