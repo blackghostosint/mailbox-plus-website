@@ -53,7 +53,7 @@ describe('Header.astro container rendering', () => {
   it('renders logo image with proper source and alt attributes', async () => {
     const result = await container.renderToString(Header);
 
-    expect(result).toContain('src="/logo.webp"');
+    expect(result).toContain('src="/logo.svg"');
     expect(result).toContain('alt="Mailbox Plus - Concord Township, OH"');
     expect(result).toContain('href="/"');
   });

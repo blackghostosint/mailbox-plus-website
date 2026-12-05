@@ -137,7 +137,7 @@ See [docs/DESIGN_PHASE1_SPEC.md](./docs/DESIGN_PHASE1_SPEC.md) for the design sp
 - Use `getServiceImageUrl()` from `astro/src/lib/media.ts` for image paths
 - Article featured images should be ~400×225 WebP at 16:9 aspect ratio
 - Use `<SmartImage>` component with `priority` on LCP/hero images, lazy otherwise
-- Run `npm run images:convert` to convert root image assets (`logo.png`) into WebP (`public/logo.webp`) and AVIF (`public/logo.avif`) formats
+- `public/logo.svg` is the canonical logo master. Run `npm run images:convert` to regenerate its WebP (`public/logo.webp`) and AVIF (`public/logo.avif`) derivatives for structured data and fallback use.
 
 ### Real-Store Photo Processing
 

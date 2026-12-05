@@ -23,7 +23,7 @@ describe('convert-images module', () => {
   });
 
   it('exports default input and output file paths', () => {
-    expect(INPUT_FILE).toContain('logo.png');
+    expect(INPUT_FILE).toContain('logo.svg');
     expect(WEBP_OUTPUT).toContain('logo.webp');
     expect(AVIF_OUTPUT).toContain('logo.avif');
   });
