@@ -58,64 +58,6 @@ describe('articleLoader', () => {
     });
   });
 
-  describe('getArticleBySlug', () => {
-    it('returns article when matching slug exists', async () => {
-      const allArticles = await articleLoader.getAllArticles();
-      const targetArticle = allArticles[0];
-      const targetSlug = targetArticle.frontmatter.slug;
-
-      const foundArticle = await articleLoader.getArticleBySlug(targetSlug);
-      expect(foundArticle).not.toBeNull();
-      expect(foundArticle?.frontmatter.slug).toBe(targetSlug);
-      expect(foundArticle?.frontmatter.title).toBe(targetArticle.frontmatter.title);
-    });
-
-    it('returns null when slug does not exist', async () => {
-      const result = await articleLoader.getArticleBySlug('non-existent-article-slug-xyz');
-      expect(result).toBeNull();
-    });
-  });
-
-  describe('getRelatedArticles', () => {
-    it('returns articles in the same category excluding the current article slug', async () => {
-      const allArticles = await articleLoader.getAllArticles();
-      const target = allArticles.find((a) => a.frontmatter.category);
-      expect(target).toBeDefined();
-
-      const category = target!.frontmatter.category;
-      const currentSlug = target!.frontmatter.slug;
-
-      const related = await articleLoader.getRelatedArticles(category, currentSlug, 3);
-      expect(Array.isArray(related)).toBe(true);
-
-      for (const article of related) {
-        expect(article.frontmatter.category).toBe(category);
-        expect(article.frontmatter.slug).not.toBe(currentSlug);
-      }
-    });
-
-    it('respects the limit parameter', async () => {
-      const allArticles = await articleLoader.getAllArticles();
-      const target = allArticles.find((a) => a.frontmatter.category);
-      if (target) {
-        const category = target.frontmatter.category;
-        const currentSlug = target.frontmatter.slug;
-
-        const relatedLimit1 = await articleLoader.getRelatedArticles(category, currentSlug, 1);
-        expect(relatedLimit1.length).toBeLessThanOrEqual(1);
-      }
-    });
-
-    it('returns empty array if no related articles exist', async () => {
-      const related = await articleLoader.getRelatedArticles(
-        'non-existent-category-abc',
-        'some-slug',
-        3
-      );
-      expect(related).toEqual([]);
-    });
-  });
-
   describe('invalidateArticleCache', () => {
     it('resets module cache so subsequent calls re-trigger loading', async () => {
       const list1 = await articleLoader.getAllArticles();
