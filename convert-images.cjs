@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 
-const INPUT_FILE = path.resolve(__dirname, 'logo.png');
+const INPUT_FILE = path.resolve(__dirname, 'public', 'logo.svg');
 const WEBP_OUTPUT = path.resolve(__dirname, 'public', 'logo.webp');
 const AVIF_OUTPUT = path.resolve(__dirname, 'public', 'logo.avif');
 

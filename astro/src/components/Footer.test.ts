@@ -15,7 +15,7 @@ describe('Footer.astro container rendering', () => {
 
     expect(result).toContain(siteConfig.name);
     expect(result).toContain('Concord Township, Painesville, Mentor, and all of Lake County, Ohio');
-    expect(result).toContain('/logo.webp');
+    expect(result).toContain('/logo.svg');
     // Escaped apostrophe in tagline "Shipping shouldn't cost you an hour."
     expect(result).toMatch(/Shipping shouldn(&#39;|')t cost you an hour\./);
   });

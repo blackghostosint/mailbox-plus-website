@@ -63,7 +63,7 @@ export const siteConfig: SiteConfig = {
   get domain(): string {
     return getSiteDomain();
   },
-  logo: '/mailbox_plus_logo.webp',
+  logo: '/logo.webp',
   contact: {
     phone: '440-709-1946',
     email: 'help@mailboxplusohio.com',

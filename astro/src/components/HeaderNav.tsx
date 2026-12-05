@@ -209,7 +209,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ navigation, directionsHref
         {children || (
           <a href="/" className="flex items-center space-x-2">
             <img
-              src="/logo.webp"
+              src="/logo.svg"
               alt="Mailbox Plus - Concord Township, OH"
               width="256"
               height="80"
