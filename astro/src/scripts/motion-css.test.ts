@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
+import {
+  checkCssContent,
+  extractReducedMotionBlock,
+} from '../../../scripts/check-reduced-motion.ts';
 
 // Lint guard for the Task 3 motion layer (DESIGN_PHASE1_SPEC §1.3–1.4): the shared
 // micro-interaction + reveal CSS may only move things with transform/opacity, and
@@ -67,5 +71,51 @@ describe('motion layer CSS (global.css)', () => {
     }
     expect(lastBlock).toMatch(/transition-duration:\s*0\.01ms !important/);
     expect(lastBlock).toMatch(/opacity:\s*1 !important/);
+  });
+
+  it('omits dead animation rule groups while keeping active animations and reduced-motion checks', () => {
+    const removedPatterns = [
+      /@keyframes fade-in(?![-\w])/,
+      /@keyframes fade-out-down(?![-\w])/,
+      /@keyframes cta-pulse(?![-\w])/,
+      /@keyframes shimmer(?![-\w])/,
+      /\.animate-fade-in(?![-\w])/,
+      /\.animate-fade-out-down(?![-\w])/,
+      /\.animate-cta-pulse(?![-\w])/,
+      /\.animate-shimmer(?![-\w])/,
+      /\.stagger-group\.in-view(?![-\w])/,
+      /\.btn-secondary(?![-\w])/,
+      /\.btn-ghost(?![-\w])/,
+    ];
+    for (const pattern of removedPatterns) {
+      expect(css).not.toMatch(pattern);
+    }
+
+    for (const activeRule of [
+      '@keyframes fade-in-up',
+      '@keyframes toastFadeInOut',
+      '.copy-toast',
+      '.animate-fade-in-up',
+      '.stagger-group > *',
+    ]) {
+      expect(css).toContain(activeRule);
+    }
+
+    const layeredReducedMotion = extractReducedMotionBlock(css);
+    expect(layeredReducedMotion).not.toBeNull();
+    for (const activeSelector of [
+      'a:hover',
+      'button:hover',
+      '.btn:hover',
+      '.btn-primary:hover',
+      '.card:hover',
+      '.animate-fade-in-up',
+      '.stagger-group > *',
+      '.copy-toast',
+    ]) {
+      expect(layeredReducedMotion).toContain(activeSelector);
+    }
+
+    expect(checkCssContent(css, 'global.css')).toEqual([]);
   });
 });
