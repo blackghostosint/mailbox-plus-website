@@ -186,22 +186,4 @@ export const articleLoader = {
     }
     return articlesPromise;
   },
-
-  getArticleBySlug: async (slug: string): Promise<Article | null> => {
-    // Reuse the cached/all-loaded list instead of scanning files sequentially
-    const allArticles = await articleLoader.getAllArticles();
-    return allArticles.find((a) => a.frontmatter.slug === slug) ?? null;
-  },
-
-  getRelatedArticles: async (
-    category: string,
-    currentSlug: string,
-    limit = 3
-  ): Promise<Article[]> => {
-    // Reuses the cache via getAllArticles
-    const allArticles = await articleLoader.getAllArticles();
-    return allArticles
-      .filter((a) => a.frontmatter.category === category && a.frontmatter.slug !== currentSlug)
-      .slice(0, limit);
-  },
 };
