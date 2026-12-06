@@ -85,11 +85,9 @@ export const CONSUMER_MAILBOX_TIERS: readonly ConsumerMailboxPricingTier[] = [
     stripSummary: 'All 4 carriers · we sign for you',
     stripCtaLabel: 'Choose $25 →',
     bullets: [...SHARED_CONSUMER_PACKAGE_BULLETS, 'Best for frequent online shoppers'],
-    // Pre-existing main copy (#385): $25 / 10 pkgs = $2.50/pkg (83¢ was $25 / 30 days).
-    // Preserved verbatim for zero-diff refactor parity under AGENTS.md Rules 3 & 6
-    // pending owner sign-off on corrected per-package copy or line removal.
+    // $25/mo ÷ 10 included packages = $2.50 per package.
     valueMathHtml:
-      "At 10 packages a month, that's <strong>about 83¢ per package</strong> — less than the gas to drive to the depot once.",
+      "At 10 packages a month, that's <strong>about $2.50 per package</strong> — less than the gas to drive to the depot once.",
     ctaLabel: 'Choose Small +10 →',
   },
   {
@@ -121,11 +119,9 @@ export const CONSUMER_MAILBOX_TIERS: readonly ConsumerMailboxPricingTier[] = [
     stripSummary: 'Everything, room for it all',
     stripCtaLabel: 'Choose $40 →',
     bullets: [...SHARED_CONSUMER_PACKAGE_BULLETS, 'Room for everything'],
-    // Pre-existing main copy (#385): $40 / 10 pkgs = $4.00/pkg ($1 was $10 add-on / 10 pkgs).
-    // Preserved verbatim for zero-diff refactor parity under AGENTS.md Rules 3 & 6
-    // pending owner sign-off on corrected per-package copy or line removal.
+    // $40/mo ÷ 10 included packages = $4.00 per package.
     valueMathHtml:
-      "At 10 packages a month, that's <strong>about $1 per package</strong> — for a signature, a secure shelf, and a text the second it lands.",
+      "At 10 packages a month, that's <strong>about $4.00 per package</strong> — for a signature, a secure shelf, and a text the second it lands.",
     ctaLabel: 'Choose Large +10 →',
   },
 ];
