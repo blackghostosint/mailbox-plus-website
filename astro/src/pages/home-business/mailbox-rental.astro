@@ -51,6 +51,10 @@ const webPageSchema = getWebPageSchema(siteConfig, {
     { name: 'Mailbox Rental', url: '/home-business/mailbox-rental/' },
   ],
 });
+// Note: BaseLayout.astro currently prepends pageMeta['/home-business/mailbox-rental'].schema
+// (#service-mailbox-rental without offers) ahead of propsSchema, and getSchemaGraph() keeps
+// the first-seen @id — so this Service node's offers/serviceOutput are shadowed in rendered
+// JSON-LD on origin/main and preserved as-is here for zero-diff refactor parity.
 const serviceSchema = getServiceSchema(siteConfig, {
   serviceName: service.serviceName,
   url: canonical,

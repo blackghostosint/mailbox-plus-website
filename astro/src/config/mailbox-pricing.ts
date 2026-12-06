@@ -85,6 +85,9 @@ export const CONSUMER_MAILBOX_TIERS: readonly ConsumerMailboxPricingTier[] = [
     stripSummary: 'All 4 carriers · we sign for you',
     stripCtaLabel: 'Choose $25 →',
     bullets: [...SHARED_CONSUMER_PACKAGE_BULLETS, 'Best for frequent online shoppers'],
+    // Pre-existing main copy (#385): $25 / 10 pkgs = $2.50/pkg (83¢ was $25 / 30 days).
+    // Preserved verbatim for zero-diff refactor parity under AGENTS.md Rules 3 & 6
+    // pending owner sign-off on corrected per-package copy or line removal.
     valueMathHtml:
       "At 10 packages a month, that's <strong>about 83¢ per package</strong> — less than the gas to drive to the depot once.",
     ctaLabel: 'Choose Small +10 →',
@@ -118,6 +121,9 @@ export const CONSUMER_MAILBOX_TIERS: readonly ConsumerMailboxPricingTier[] = [
     stripSummary: 'Everything, room for it all',
     stripCtaLabel: 'Choose $40 →',
     bullets: [...SHARED_CONSUMER_PACKAGE_BULLETS, 'Room for everything'],
+    // Pre-existing main copy (#385): $40 / 10 pkgs = $4.00/pkg ($1 was $10 add-on / 10 pkgs).
+    // Preserved verbatim for zero-diff refactor parity under AGENTS.md Rules 3 & 6
+    // pending owner sign-off on corrected per-package copy or line removal.
     valueMathHtml:
       "At 10 packages a month, that's <strong>about $1 per package</strong> — for a signature, a secure shelf, and a text the second it lands.",
     ctaLabel: 'Choose Large +10 →',
@@ -209,6 +215,16 @@ export function buildConsumerMailboxOffers(
   ];
 }
 
+/**
+ * Builds the 6-item Schema.org Offer list passed to `getServiceSchema` in
+ * `home-business/mailbox-rental.astro`.
+ *
+ * Note: On `origin/main` (and preserved for zero-diff parity), `BaseLayout.astro`
+ * prepends `pageMeta['/home-business/mailbox-rental'].schema` (`#service-mailbox-rental`
+ * without `offers`) ahead of `propsSchema`, and `getSchemaGraph()` deduplicates by
+ * first-seen `@id` — so these offers are currently shadowed in rendered JSON-LD until
+ * `BaseLayout` / `getSchemaGraph` schema precedence is updated in a separate PR.
+ */
 export function buildBusinessMailboxOffers(): MailboxSchemaOffer[] {
   const tierOffers = BUSINESS_MAILBOX_TIERS.map((tier) =>
     createSchemaOffer(tier.schemaOfferName, tier.monthlyPrice)

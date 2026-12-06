@@ -283,36 +283,47 @@ describe('mailbox-pricing canonical module', () => {
       normalizeMailboxMainHtml(sampleHtml)
     );
   });
+
+  it('fails closed when built dist route HTML is absent', () => {
+    expect(() =>
+      readBuiltRouteHtml('/private-mailbox-rental/', '/tmp/non-existent-mailbox-dist-dir')
+    ).toThrow(/Run `npm run build` before running mailbox route parity tests/);
+  });
 });
 
-describe.skipIf(!fs.existsSync(distRoot))(
-  'mailbox funnel routes zero-diff HTML and JSON-LD parity vs origin/main',
-  () => {
-    it.each(MAILBOX_FUNNEL_ROUTES)(
-      'renders identical head metadata, JSON-LD, and normalized main HTML on %s',
-      (route: MailboxRoutePath) => {
-        const htmlPath = path.join(distRoot, route.slice(1), 'index.html');
-        expect(fs.existsSync(htmlPath)).toBe(true);
-
-        const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
-        const expected = mainMailboxRoutesSnapshot.routes[route];
-
-        assert.deepStrictEqual(extractRouteHeadMeta(rawHtml), expected.headMeta);
-        assert.deepStrictEqual(extractRouteJsonLd(rawHtml), expected.jsonLd);
-        assert.deepStrictEqual(normalizeMailboxMainHtml(rawHtml), expected.normalizedMainHtml);
-      }
+function readBuiltRouteHtml(route: string, rootDir: string = distRoot): string {
+  const relativeRoute = route.replace(/^\/+/, '');
+  const htmlPath = path.join(rootDir, relativeRoute, 'index.html');
+  if (!fs.existsSync(htmlPath)) {
+    throw new Error(
+      `Fail-closed parity check: missing built HTML at ${htmlPath}. Run \`npm run build\` before running mailbox route parity tests.`
     );
-
-    it('keeps checkout script bundled on sales pages and excluded from /thank-you/', () => {
-      const thankYouHtml = fs.readFileSync(path.join(distRoot, 'thank-you/index.html'), 'utf-8');
-      expect(thankYouHtml).not.toContain('checkout-btn');
-      expect(thankYouHtml).toContain('id="what-to-bring"');
-
-      for (const salesRoute of ['private-mailbox-rental', 'home-business/mailbox-rental']) {
-        const salesHtml = fs.readFileSync(path.join(distRoot, salesRoute, 'index.html'), 'utf-8');
-        expect(salesHtml).toContain('checkout-btn');
-        expect(salesHtml).toContain('id="pricing"');
-      }
-    });
   }
-);
+  return fs.readFileSync(htmlPath, 'utf-8');
+}
+
+describe('mailbox funnel routes zero-diff HTML and JSON-LD parity vs origin/main', () => {
+  it.each(MAILBOX_FUNNEL_ROUTES)(
+    'renders identical head metadata, JSON-LD, and normalized main HTML on %s',
+    (route: MailboxRoutePath) => {
+      const rawHtml = readBuiltRouteHtml(route);
+      const expected = mainMailboxRoutesSnapshot.routes[route];
+
+      assert.deepStrictEqual(extractRouteHeadMeta(rawHtml), expected.headMeta);
+      assert.deepStrictEqual(extractRouteJsonLd(rawHtml), expected.jsonLd);
+      assert.deepStrictEqual(normalizeMailboxMainHtml(rawHtml), expected.normalizedMainHtml);
+    }
+  );
+
+  it('keeps checkout script bundled on sales pages and excluded from /thank-you/', () => {
+    const thankYouHtml = readBuiltRouteHtml('/thank-you/');
+    expect(thankYouHtml).not.toContain('checkout-btn');
+    expect(thankYouHtml).toContain('id="what-to-bring"');
+
+    for (const salesRoute of ['/private-mailbox-rental/', '/home-business/mailbox-rental/']) {
+      const salesHtml = readBuiltRouteHtml(salesRoute);
+      expect(salesHtml).toContain('checkout-btn');
+      expect(salesHtml).toContain('id="pricing"');
+    }
+  });
+});

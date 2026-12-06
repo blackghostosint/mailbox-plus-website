@@ -40,28 +40,53 @@ test.describe('Private Mailbox Reservation Flow', () => {
   // Regression guard (2026-10-21 incident): Astro 7.4 changed the default
   // envPrefix, which silently compiled the reCAPTCHA site key to an empty
   // object in the client bundle. CI stayed green because the tier tests mock
-  // create-checkout. This test asserts the REAL built chunk carries an
-  // inlined site key — if env inlining regresses, this fails.
-  test('checkout chunk inlines the reCAPTCHA site key (env inlining guard)', async ({ page }) => {
+  // create-checkout. Walk the page's real /_astro/*.js module graph to find
+  // whichever bundle implements /.netlify/functions/create-checkout (whether
+  // Rollup splits a shared chunk or inlines into the component entry script)
+  // and assert it carries an inlined site key.
+  test('checkout bundle inlines the reCAPTCHA site key (env inlining guard)', async ({ page }) => {
     await page.goto('/private-mailbox-rental/');
+    await expect(page.locator('#pricing .checkout-btn').first()).toHaveAttribute(
+      'data-checkout-initialized',
+      'true'
+    );
 
-    // Find the checkout chunk referenced by the page's module graph.
-    const chunkUrl = await page.evaluate(async () => {
-      const scripts = [...document.querySelectorAll('script[src]')]
+    const checkoutBundle = await page.evaluate(async () => {
+      const queue = [...document.querySelectorAll('script[src]')]
         .map((s) => (s as HTMLScriptElement).src)
         .filter((s) => s.includes('/_astro/'));
-      for (const src of scripts) {
-        const code = await (await fetch(src)).text();
-        const match = code.match(/checkout\.[A-Za-z0-9_-]+\.js/);
-        if (match) return new URL(match[0], src).href;
+      const visited = new Set<string>();
+      const importPattern = /(?:from\s*|import\s*\(\s*)['"]([^'"]+\.js)['"]/g;
+
+      while (queue.length > 0) {
+        const url = queue.shift()!;
+        if (visited.has(url)) continue;
+        visited.add(url);
+
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const code = await res.text();
+        if (code.includes('/.netlify/functions/create-checkout')) {
+          return { url, code };
+        }
+
+        for (const match of code.matchAll(importPattern)) {
+          const nextUrl = new URL(match[1], url).href;
+          if (nextUrl.includes('/_astro/') && !visited.has(nextUrl)) {
+            queue.push(nextUrl);
+          }
+        }
       }
       return null;
     });
-    expect(chunkUrl, 'checkout chunk referenced from page scripts').toBeTruthy();
 
-    const chunk = await (await page.request.get(chunkUrl!)).text();
-    const siteKey = chunk.match(/['"`](6L[A-Za-z0-9_-]{30,})['"`]/);
-    expect(siteKey, 'reCAPTCHA site key inlined into the bundle').toBeTruthy();
-    expect(chunk).not.toContain('{}.VITE_RECAPTCHA_SITE_KEY');
+    expect(
+      checkoutBundle,
+      'bundle targeting /.netlify/functions/create-checkout reachable from page scripts'
+    ).toBeTruthy();
+
+    const siteKey = checkoutBundle!.code.match(/['"`](6L[A-Za-z0-9_-]{30,})['"`]/);
+    expect(siteKey, 'reCAPTCHA site key inlined into the checkout bundle').toBeTruthy();
+    expect(checkoutBundle!.code).not.toContain('{}.VITE_RECAPTCHA_SITE_KEY');
   });
 });
