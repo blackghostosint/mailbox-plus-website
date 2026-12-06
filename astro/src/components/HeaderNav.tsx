@@ -207,13 +207,16 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ navigation, directionsHref
       {/* Main row: logo, desktop nav, quick actions, mobile toggle */}
       <div className="flex items-center justify-between gap-2 sm:gap-6 xl:gap-4 h-20">
         {children || (
-          <a href="/" className="flex items-center space-x-2">
+          <a
+            href="/"
+            className="flex items-center space-x-2 bg-white rounded-lg px-3 py-1.5 shadow-sm"
+          >
             <img
               src="/logo.svg"
               alt="Mailbox Plus - Concord Township, OH"
               width="256"
               height="80"
-              className="h-12 w-auto object-contain brightness-0 invert"
+              className="h-9 sm:h-12 xl:h-10 w-auto object-contain"
             />
           </a>
         )}
