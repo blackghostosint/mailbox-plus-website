@@ -7,6 +7,7 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/mailbox-funnel.css';
+import MailboxFinalCta from '../components/mailbox/MailboxFinalCta.astro';
 import OutboundLink from '../components/ui/OutboundLink.astro';
 import { siteConfig, phoneFormatted, phoneTelLink, fullAddressSingleLine } from '../config/siteConfig';
 
@@ -178,14 +179,13 @@ const storeHours = [
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="final-cta">
-    <div class="container text-center">
-      <h2>Welcome to Mailbox Plus.</h2>
-      <p>We can't wait to hand you your key. See you at the counter.</p>
-      <a class="btn btn-gold btn-lg" href="/private-mailbox-rental/">Back to Mailbox Rental →</a>
-    </div>
-  </section>
+  <MailboxFinalCta
+    variant="thank-you"
+    heading="Welcome to Mailbox Plus."
+    body="We can't wait to hand you your key. See you at the counter."
+    ctaHref="/private-mailbox-rental/"
+    ctaLabel="Back to Mailbox Rental →"
+  />
   </div>
 
   <script>

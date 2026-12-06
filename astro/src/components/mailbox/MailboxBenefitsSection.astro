@@ -1,0 +1,51 @@
+---
+export type MailboxBenefitIcon = 'map-pin' | 'lock' | 'card' | 'cube';
+
+export interface MailboxBenefitItem {
+  icon: MailboxBenefitIcon;
+  titleHtml: string;
+  bodyHtml: string;
+}
+
+export interface Props {
+  eyebrow: string;
+  heading: string;
+  description?: string;
+  items: readonly MailboxBenefitItem[];
+}
+
+const { eyebrow, heading, description, items } = Astro.props;
+
+const BENEFIT_ICON_PATHS: Record<MailboxBenefitIcon, readonly string[]> = {
+  'map-pin': [
+    'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z',
+    'M15 11a3 3 0 11-6 0 3 3 0 016 0z',
+  ],
+  lock: [
+    'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+  ],
+  card: [
+    'M3 10h18M7 15h2m4 0h4M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+  ],
+  cube: ['M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
+};
+---
+
+<section id="benefits">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{eyebrow}</div>
+      <h2>{heading}</h2>
+      {description && <p>{description}</p>}
+    </div>
+    <div class="grid-3">
+      {items.map((item) => (
+        <div class="card">
+          <div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">{BENEFIT_ICON_PATHS[item.icon].map((d) => <path stroke-linecap="round" stroke-linejoin="round" d={d}/>)}</svg></div>
+          <h3 set:html={item.titleHtml} />
+          <p set:html={item.bodyHtml} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

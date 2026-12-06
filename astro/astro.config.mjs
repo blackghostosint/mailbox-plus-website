@@ -60,6 +60,15 @@ export default defineConfig({
     envPrefix: ['PUBLIC_', 'VITE_'],
     build: {
       assetsInlineLimit: 0,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.replace(/\\/g, '/').endsWith('/src/lib/checkout.ts')) {
+              return 'checkout';
+            }
+          },
+        },
+      },
     },
   },
   integrations: [

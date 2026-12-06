@@ -1,0 +1,58 @@
+---
+import StarRating from '../ui/StarRating.astro';
+
+export interface Props {
+  headingHtml: string;
+  subheadHtml: string;
+  proofHtml: string;
+  labelTag: string;
+  recipientName: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  trustText?: string;
+}
+
+const {
+  headingHtml,
+  subheadHtml,
+  proofHtml,
+  labelTag,
+  recipientName,
+  ctaHref = '#pricing',
+  ctaLabel = 'Get Your Lake County Address →',
+  trustText = 'Rated by your Concord Township neighbors',
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="trust-pill">
+        <StarRating
+          activeColor="fill-[var(--color-accent-gold)] text-[var(--color-accent-gold)]"
+          inactiveColor="fill-white/25 text-white/25"
+        />
+        <span>{trustText}</span>
+      </div>
+      <h1 set:html={headingHtml} />
+      <p class="subhead" set:html={subheadHtml} />
+      <div class="hero-ctas">
+        <a class="btn btn-gold btn-lg" href={ctaHref}>{ctaLabel}</a>
+      </div>
+      <p class="hero-proof" set:html={proofHtml} />
+    </div>
+    <div class="label-wrap">
+      <div class="label-stamp">Real Street Address</div>
+      <div class="label-card">
+        <div class="tag">{labelTag}</div>
+        <div class="addr-name">{recipientName}</div>
+        <div class="addr-line">7554 Fredle Dr #234</div>
+        <div class="addr-city">Concord Township, OH 44077</div>
+        <div class="addr-badge">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Not a P.O. Box
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

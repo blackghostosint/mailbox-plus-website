@@ -1,0 +1,38 @@
+---
+export type MailboxFinalCtaVariant = 'consumer' | 'business' | 'thank-you';
+
+export interface Props {
+  heading: string;
+  body: string;
+  ctaHref: string;
+  ctaLabel: string;
+  id?: string;
+  backHref?: string;
+  backLabelHtml?: string;
+  variant?: MailboxFinalCtaVariant;
+}
+
+const {
+  heading,
+  body,
+  ctaHref,
+  ctaLabel,
+  id,
+  backHref,
+  backLabelHtml,
+  variant = 'business',
+} = Astro.props;
+
+const containerClass = variant === 'consumer' ? 'container' : 'container text-center';
+---
+
+<section class="final-cta" id={id}>
+  <div class={containerClass}>
+    <h2 set:html={heading} />
+    <p set:html={body} />
+    <a class="btn btn-gold btn-lg" href={ctaHref}>{ctaLabel}</a>
+    {backHref && backLabelHtml && (
+      <p class="cta-back"><a href={backHref} set:html={backLabelHtml} /></p>
+    )}
+  </div>
+</section>

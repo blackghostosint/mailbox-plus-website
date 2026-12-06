@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildConsumerMailboxOffers } from '../config/mailbox-pricing';
 import { siteConfig, phoneFormatted, phoneTelLink, fullAddressSingleLine } from '../config/siteConfig';
 import { getServiceSchema } from '../utils/schema';
 
@@ -7,13 +8,7 @@ const serviceSchema = getServiceSchema(siteConfig, {
   serviceName: 'Private Mailbox Rental',
   url: '/mailbox-rental-concord-ohio/',
   areaServed: ['Concord Township, OH'],
-  offers: [
-    { name: 'Private Mailbox - Small Mail Only', price: '15.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Private Mailbox - Small +10 Packages', price: '25.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Private Mailbox - Large Mail Only', price: '30.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Private Mailbox - Large +10 Packages', price: '40.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Key Deposit (Refundable)', price: '5.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-  ],
+  offers: buildConsumerMailboxOffers({ includeUsageFees: false }),
 });
 ---
 <BaseLayout

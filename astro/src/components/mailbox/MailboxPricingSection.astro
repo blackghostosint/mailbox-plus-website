@@ -1,0 +1,47 @@
+---
+import type { MailboxPricingTier } from '../../config/mailbox-pricing';
+
+export interface Props {
+  tiers: readonly MailboxPricingTier[];
+  noteHtml: string;
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+}
+
+const {
+  tiers,
+  noteHtml,
+  eyebrow = 'Transparent pricing — what you see is what you pay',
+  heading = 'Pick your box. No surprises, no lock-in.',
+  description = 'Month-to-month. Cancel anytime. No 3-month or 6-month terms, no discount games — just honest flat pricing.',
+} = Astro.props;
+---
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{eyebrow}</div>
+      <h2>{heading}</h2>
+      <p>{description}</p>
+    </div>
+    <div class="pricing-grid">
+      {tiers.map((tier) => (
+        <div class:list={['price-card', { featured: tier.featured }]}>
+          {tier.featured && <div class="price-flag">Most Popular</div>}
+          <div class="tier">{tier.name}</div>
+          <div class="price">{`$${tier.monthlyPrice}`}<span>/mo</span></div>
+          <div class="per">{tier.per}</div>
+          <ul set:html={tier.bullets.map((bullet) => `<li>${bullet}</li>`).join('')} />
+          {tier.valueMathHtml && <p class="value-math" set:html={tier.valueMathHtml} />}
+          <a
+            class:list={['btn', tier.featured ? 'btn-warm' : 'btn-outline', 'checkout-btn']}
+            href="/contact-us/"
+            data-tier={tier.tierKey}
+          >{tier.ctaLabel}</a>
+        </div>
+      ))}
+    </div>
+    <p class="price-note" set:html={noteHtml} />
+  </div>
+</section>

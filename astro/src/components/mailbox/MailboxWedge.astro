@@ -1,0 +1,25 @@
+---
+export interface Props {
+  items: readonly [string, string, string, string];
+}
+
+const { items } = Astro.props;
+
+const WEDGE_ICON_PATHS = [
+  'M13 10V3L4 14h7v7l9-11h-7z',
+  'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+  'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+  'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+] as const;
+---
+
+<div class="wedge">
+  <div class="container wedge-inner">
+    {items.map((label, idx) => (
+      <div class="wedge-item">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d={WEDGE_ICON_PATHS[idx]}/></svg>
+        {label}
+      </div>
+    ))}
+  </div>
+</div>

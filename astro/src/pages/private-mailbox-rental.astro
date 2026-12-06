@@ -8,7 +8,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/mailbox-funnel.css';
 import FaqAccordion from '../components/FaqAccordion.astro';
-import StarRating from '../components/ui/StarRating.astro';
+import MailboxBenefitsSection, {
+  type MailboxBenefitItem,
+} from '../components/mailbox/MailboxBenefitsSection.astro';
+import MailboxCheckoutScript from '../components/mailbox/MailboxCheckoutScript.astro';
+import MailboxFinalCta from '../components/mailbox/MailboxFinalCta.astro';
+import MailboxHero from '../components/mailbox/MailboxHero.astro';
+import MailboxPricingSection from '../components/mailbox/MailboxPricingSection.astro';
+import MailboxStorySection, {
+  type MailboxStoryBlock,
+} from '../components/mailbox/MailboxStorySection.astro';
+import MailboxWedge from '../components/mailbox/MailboxWedge.astro';
+import {
+  CONSUMER_MAILBOX_TIERS,
+  CONSUMER_PRICING_NOTE_HTML,
+  buildConsumerMailboxOffers,
+} from '../config/mailbox-pricing';
 import { siteConfig } from '../config/siteConfig';
 import { getPageMeta } from '../config/pageMeta';
 import { getWebPageSchema, getServiceSchema, getFAQSchema } from '../utils/schema';
@@ -32,196 +47,121 @@ const serviceSchema = getServiceSchema(siteConfig, {
   serviceName: 'Private Mailbox Rental',
   url: canonical,
   // Consumer 4-tier matrix (month-to-month only, new customers) + flat fees
-  offers: [
-    { name: 'Private Mailbox - Small Mail Only', price: '15.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Private Mailbox - Small +10 Packages', price: '25.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Private Mailbox - Large Mail Only', price: '30.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Private Mailbox - Large +10 Packages', price: '40.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Package Overage', price: '5.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Oversized Package Fee', price: '5.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Storage Fee (per day after 5 days)', price: '1.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-    { name: 'Key Deposit (Refundable)', price: '5.00', currency: 'USD', availability: 'https://schema.org/InStock' },
-  ],
+  offers: buildConsumerMailboxOffers({ includeUsageFees: true }),
   areaServed: siteConfig.areaServed,
   category: 'mailbox-rentals',
   serviceOutput: 'Private mailbox rental with real street address, package receiving, and mail services at Mailbox Plus Concord Township',
 });
 const faqSchema = getFAQSchema(siteConfig, faqs);
+
+const wedgeItems = [
+  'No 12-month lock-in',
+  '10+ packages/mo on +10 plans',
+  'Text + email alerts on $25+ plans',
+  'We sign deliveries on +10 plans',
+] as const;
+
+const benefitItems: readonly MailboxBenefitItem[] = [
+  {
+    icon: 'map-pin',
+    titleHtml: 'A real street address',
+    bodyHtml:
+      'Not a P.O. Box number. Your Mailbox Plus address is a legitimate Concord Township street address — and on +10 Package plans, all 4 carriers deliver to it, every time.',
+  },
+  {
+    icon: 'lock',
+    titleHtml: 'Your home stays private',
+    bodyHtml:
+      "Your home address never goes on another package or form again. We notify you within 4 hours — so you don't have to think about the mail at all.",
+  },
+  {
+    icon: 'card',
+    titleHtml: 'Packages off your porch',
+    bodyHtml:
+      'No more &ldquo;left at front door&rdquo; photos, no more racing home, no more watching a delivery truck from the window. On +10 Package plans, your packages are signed for and held behind a locked counter.',
+  },
+];
+
+const storyBlocks: readonly MailboxStoryBlock[] = [
+  {
+    kicker: 'The problem nobody warns you about',
+    headingHtml: "The delivery system assumes you're home at 2 p.m.",
+    paragraphsHtml: [
+      "&ldquo;Out for delivery&rdquo; at 9 a.m. means you're on the hook all day. Leave the office early. Cancel the errand. Keep one eye on the tracking app. Then, the one time you don't check — <em>&ldquo;We attempted delivery. Package will be available for pickup.&rdquo;</em>",
+      "That's not a delivery. That's a second job nobody asked for.",
+    ],
+    emoji: '📱',
+    visualStrongHtml: '9 a.m.: &ldquo;Out for delivery.&rdquo; 5 p.m.: &ldquo;Back at the depot.&rdquo;',
+    visualTextHtml: 'The delivery system runs on its schedule, not yours.',
+  },
+  {
+    kicker: 'Why it grinds on you',
+    headingHtml: 'You check the tracking app more than your email',
+    paragraphsHtml: [
+      '9 a.m. — out for delivery. Noon — refresh. 2 p.m. — your heart skips when the status changes. 4 p.m. — nothing. Tomorrow the whole loop starts again.',
+      "It's not that you're anxious — it's that the system never fits your life. You have a job, errands, a family. The carrier has a delivery window. Those two things don't line up, so the tracking app becomes your second screen.",
+    ],
+    emoji: '☀️',
+    visualStrongHtml: 'The 9-to-5 tracking loop',
+    visualTextHtml: 'Refresh at lunch. Refresh at 3. Refresh before you leave. Repeat all week.',
+  },
+  {
+    kicker: "The part you can't control",
+    headingHtml: 'When it finally arrives, it sits on your porch',
+    paragraphsHtml: [
+      'And there it stays — visible to every passing car, every neighbor, every porch pirate. The delivery photo confirms it: &ldquo;Package left at front door.&rdquo; Now it\'s a race between you getting home and someone else grabbing it first.',
+      'Rain. Theft. The &ldquo;I\'ll grab it when I get home&rdquo; that turns into &ldquo;it\'s gone.&rdquo; Your porch is the most public mailbox you could possibly have.',
+    ],
+    emoji: '🏡',
+    visualStrongHtml: 'Front porch: the most public mailbox',
+    visualTextHtml: 'Every box you order sits in plain sight until you get home.',
+  },
+];
 ---
 
 <BaseLayout canonical={canonical} ogImage="/og/private-mailbox-rental.png" schema={[webPageSchema, serviceSchema, faqSchema]}>
   <div class="mailbox-funnel">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div>
-        <div class="trust-pill">
-          <StarRating
-            activeColor="fill-[var(--color-accent-gold)] text-[var(--color-accent-gold)]"
-            inactiveColor="fill-white/25 text-white/25"
-          />
-          <span>Rated by your Concord Township neighbors</span>
-        </div>
-        <h1>Stop Checking Your Phone for Another &ldquo;Missed Delivery&rdquo;</h1>
-        <p class="subhead">Your packages should be waiting for you — not for thieves. A real Concord Township street address, all 4 carriers, from <strong>$15/month</strong>. We sign for your deliveries, so the next alert you get is the one that says &ldquo;ready for pickup.&rdquo;</p>
-        <div class="hero-ctas">
-          <a class="btn btn-gold btn-lg" href="#pricing">Get Your Lake County Address →</a>
-        </div>
-        <p class="hero-proof"><strong>Completely risk-free.</strong> Month-to-month. Cancel anytime. · Setup in ~10 minutes — <strong>your address is active the same day.</strong></p>
-      </div>
-      <div class="label-wrap">
-        <div class="label-stamp">Real Street Address</div>
-        <div class="label-card">
-          <div class="tag">Where your packages will wait for you</div>
-          <div class="addr-name">Your Name</div>
-          <div class="addr-line">7554 Fredle Dr #234</div>
-          <div class="addr-city">Concord Township, OH 44077</div>
-          <div class="addr-badge">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Not a P.O. Box
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <MailboxHero
+    headingHtml="Stop Checking Your Phone for Another &ldquo;Missed Delivery&rdquo;"
+    subheadHtml="Your packages should be waiting for you — not for thieves. A real Concord Township street address, all 4 carriers, from <strong>$15/month</strong>. We sign for your deliveries, so the next alert you get is the one that says &ldquo;ready for pickup.&rdquo;"
+    proofHtml="<strong>Completely risk-free.</strong> Month-to-month. Cancel anytime. · Setup in ~10 minutes — <strong>your address is active the same day.</strong>"
+    labelTag="Where your packages will wait for you"
+    recipientName="Your Name"
+  />
 
   <!-- ============ PRICING STRIP (ABOVE THE FOLD) ============ -->
   <section class="price-strip" aria-label="Pricing at a glance">
     <div class="container">
       <div class="strip-grid">
-        <div class="strip-card">
-          <div class="tier">Small · Mail Only</div>
-          <div class="price">$15<span>/mo</span></div>
-          <div class="mini">Mail behind the counter</div>
-          <a class="btn btn-outline checkout-btn" href="/contact-us/" data-tier="small_mail_only">Choose $15 →</a>
-        </div>
-        <div class="strip-card featured">
-          <div class="price-flag">Most Popular</div>
-          <div class="tier">Small · +10 Packages</div>
-          <div class="price">$25<span>/mo</span></div>
-          <div class="mini">All 4 carriers · we sign for you</div>
-          <a class="btn btn-warm checkout-btn" href="/contact-us/" data-tier="small_packages10">Choose $25 →</a>
-        </div>
-        <div class="strip-card">
-          <div class="tier">Large · Mail Only</div>
-          <div class="price">$30<span>/mo</span></div>
-          <div class="mini">Roomier box, same security</div>
-          <a class="btn btn-outline checkout-btn" href="/contact-us/" data-tier="large_mail_only">Choose $30 →</a>
-        </div>
-        <div class="strip-card">
-          <div class="tier">Large · +10 Packages</div>
-          <div class="price">$40<span>/mo</span></div>
-          <div class="mini">Everything, room for it all</div>
-          <a class="btn btn-outline checkout-btn" href="/contact-us/" data-tier="large_packages10">Choose $40 →</a>
-        </div>
+        {CONSUMER_MAILBOX_TIERS.map((tier) => (
+          <div class:list={['strip-card', { featured: tier.featured }]}>
+            {tier.featured && <div class="price-flag">Most Popular</div>}
+            <div class="tier">{tier.name}</div>
+            <div class="price">{`$${tier.monthlyPrice}`}<span>/mo</span></div>
+            <div class="mini">{tier.stripSummary}</div>
+            <a
+              class:list={['btn', tier.featured ? 'btn-warm' : 'btn-outline', 'checkout-btn']}
+              href="/contact-us/"
+              data-tier={tier.tierKey}
+            >{tier.stripCtaLabel}</a>
+          </div>
+        ))}
       </div>
       <p class="strip-note">Every mailbox starts with a one-time, in-person USPS Form 1583 ID check — bring two IDs when you pick up your key; we handle the rest. Month-to-month, cancel anytime. <a href="#pricing">Full plan details ↓</a></p>
     </div>
   </section>
 
-  <!-- ============ REINFORCEMENT WEDGE ============ -->
-  <div class="wedge">
-    <div class="container wedge-inner">
-      <div class="wedge-item">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        No 12-month lock-in
-      </div>
-      <div class="wedge-item">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        10+ packages/mo on +10 plans
-      </div>
-      <div class="wedge-item">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Text + email alerts on $25+ plans
-      </div>
-      <div class="wedge-item">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        We sign deliveries on +10 plans
-      </div>
-    </div>
-  </div>
+  <MailboxWedge items={wedgeItems} />
 
-  <!-- ============ BENEFITS (solution grid) ============ -->
-  <section id="benefits">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">What you get</div>
-        <h2>Your mail, handled so you never think about it</h2>
-        <p>Every plan includes the things that actually protect your packages, your privacy, and your time.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
-          <h3>A real street address</h3>
-          <p>Not a P.O. Box number. Your Mailbox Plus address is a legitimate Concord Township street address — and on +10 Package plans, all 4 carriers deliver to it, every time.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
-          <h3>Your home stays private</h3>
-          <p>Your home address never goes on another package or form again. We notify you within 4 hours — so you don't have to think about the mail at all.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h2m4 0h4M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
-          <h3>Packages off your porch</h3>
-          <p>No more &ldquo;left at front door&rdquo; photos, no more racing home, no more watching a delivery truck from the window. On +10 Package plans, your packages are signed for and held behind a locked counter.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <MailboxBenefitsSection
+    eyebrow="What you get"
+    heading="Your mail, handled so you never think about it"
+    description="Every plan includes the things that actually protect your packages, your privacy, and your time."
+    items={benefitItems}
+  />
 
-  <!-- ============ STORY: The missed-delivery loop ============ -->
-  <section class="pt-0">
-    <div class="container">
-      <div class="story-block">
-        <div>
-          <div class="kicker">The problem nobody warns you about</div>
-          <h3>The delivery system assumes you're home at 2 p.m.</h3>
-          <p>&ldquo;Out for delivery&rdquo; at 9 a.m. means you're on the hook all day. Leave the office early. Cancel the errand. Keep one eye on the tracking app. Then, the one time you don't check — <em>&ldquo;We attempted delivery. Package will be available for pickup.&rdquo;</em></p>
-          <p>That's not a delivery. That's a second job nobody asked for.</p>
-        </div>
-        <div class="story-visual">
-          <div class="inner">
-            <div class="visual-emoji">📱</div>
-            <strong>9 a.m.: &ldquo;Out for delivery.&rdquo; 5 p.m.: &ldquo;Back at the depot.&rdquo;</strong>
-            <p>The delivery system runs on its schedule, not yours.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="story-block">
-        <div class="story-visual">
-          <div class="inner">
-            <div class="visual-emoji">☀️</div>
-            <strong>The 9-to-5 tracking loop</strong>
-            <p>Refresh at lunch. Refresh at 3. Refresh before you leave. Repeat all week.</p>
-          </div>
-        </div>
-        <div>
-          <div class="kicker">Why it grinds on you</div>
-          <h3>You check the tracking app more than your email</h3>
-          <p>9 a.m. — out for delivery. Noon — refresh. 2 p.m. — your heart skips when the status changes. 4 p.m. — nothing. Tomorrow the whole loop starts again.</p>
-          <p>It's not that you're anxious — it's that the system never fits your life. You have a job, errands, a family. The carrier has a delivery window. Those two things don't line up, so the tracking app becomes your second screen.</p>
-        </div>
-      </div>
-
-      <div class="story-block">
-        <div>
-          <div class="kicker">The part you can't control</div>
-          <h3>When it finally arrives, it sits on your porch</h3>
-          <p>And there it stays — visible to every passing car, every neighbor, every porch pirate. The delivery photo confirms it: &ldquo;Package left at front door.&rdquo; Now it's a race between you getting home and someone else grabbing it first.</p>
-          <p>Rain. Theft. The &ldquo;I'll grab it when I get home&rdquo; that turns into &ldquo;it's gone.&rdquo; Your porch is the most public mailbox you could possibly have.</p>
-        </div>
-        <div class="story-visual">
-          <div class="inner">
-            <div class="visual-emoji">🏡</div>
-            <strong>Front porch: the most public mailbox</strong>
-            <p>Every box you order sits in plain sight until you get home.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <MailboxStorySection blocks={storyBlocks} />
 
   <!-- ============ COMPETITIVE COMPARISON ============ -->
   <section class="banded">
@@ -281,75 +221,7 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
     </div>
   </section>
 
-  <!-- ============ PRICING (NEW 4-TIER MATRIX) ============ -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Transparent pricing — what you see is what you pay</div>
-        <h2>Pick your box. No surprises, no lock-in.</h2>
-        <p>Month-to-month. Cancel anytime. No 3-month or 6-month terms, no discount games — just honest flat pricing.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="tier">Small · Mail Only</div>
-          <div class="price">$15<span>/mo</span></div>
-          <div class="per">No lock-in · Cancel anytime</div>
-          <ul>
-            <li>Real street address (not a PO Box)</li>
-            <li>Your box + unit number</li>
-            <li>Secure, behind the counter</li>
-          </ul>
-          <a class="btn btn-outline checkout-btn" href="/contact-us/" data-tier="small_mail_only">Choose Small Mail Only →</a>
-        </div>
-        <div class="price-card featured">
-          <div class="price-flag">Most Popular</div>
-          <div class="tier">Small · +10 Packages</div>
-          <div class="price">$25<span>/mo</span></div>
-          <div class="per">No lock-in · Cancel anytime</div>
-          <ul>
-            <li>Real street address (not a PO Box)</li>
-            <li><strong>All 4 carriers deliver</strong></li>
-            <li><strong>We sign for packages</strong></li>
-            <li><strong>10+ packages included</strong></li>
-            <li>Beyond that: $5 per package</li>
-            <li><strong>Text + email alerts</strong> for every item</li>
-            <li>Best for frequent online shoppers</li>
-          </ul>
-          <p class="value-math">At 10 packages a month, that's <strong>about 83¢ per package</strong> — less than the gas to drive to the depot once.</p>
-          <a class="btn btn-warm checkout-btn" href="/contact-us/" data-tier="small_packages10">Choose Small +10 →</a>
-        </div>
-        <div class="price-card">
-          <div class="tier">Large · Mail Only</div>
-          <div class="price">$30<span>/mo</span></div>
-          <div class="per">No lock-in · Cancel anytime</div>
-          <ul>
-            <li>Real street address (not a PO Box)</li>
-            <li>Your box + unit number</li>
-            <li>Roomier box for bulk mail</li>
-            <li>Secure, behind the counter</li>
-          </ul>
-          <a class="btn btn-outline checkout-btn" href="/contact-us/" data-tier="large_mail_only">Choose Large Mail Only →</a>
-        </div>
-        <div class="price-card">
-          <div class="tier">Large · +10 Packages</div>
-          <div class="price">$40<span>/mo</span></div>
-          <div class="per">No lock-in · Cancel anytime</div>
-          <ul>
-            <li>Real street address (not a PO Box)</li>
-            <li><strong>All 4 carriers deliver</strong></li>
-            <li><strong>We sign for packages</strong></li>
-            <li><strong>10+ packages included</strong></li>
-            <li>Beyond that: $5 per package</li>
-            <li><strong>Text + email alerts</strong> for every item</li>
-            <li>Room for everything</li>
-          </ul>
-          <p class="value-math">At 10 packages a month, that's <strong>about $1 per package</strong> — for a signature, a secure shelf, and a text the second it lands.</p>
-          <a class="btn btn-outline checkout-btn" href="/contact-us/" data-tier="large_packages10">Choose Large +10 →</a>
-        </div>
-      </div>
-      <p class="price-note">+10 Package tiers include 10+ packages/month, then $5 per package. Oversized packages (over 18" or 20 lbs): $5 flat. Held longer than 5 days: $1/day. Key deposit: $5 refundable. Existing customers keep their current rate — this pricing is for new customers.</p>
-    </div>
-  </section>
+  <MailboxPricingSection tiers={CONSUMER_MAILBOX_TIERS} noteHtml={CONSUMER_PRICING_NOTE_HTML} />
 
   <!-- ============ WHICH SIZE IS RIGHT FOR YOU ============ -->
   <section>
@@ -516,15 +388,15 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="final-cta">
-    <div class="container">
-      <h2>Never Miss Another Delivery. Never Check the Tracking App Again.</h2>
-      <p>Real street address. All 4 carriers. From $15/month. Completely risk-free.</p>
-      <a class="btn btn-gold btn-lg" href="#pricing">Get Your Lake County Address →</a>
-      <p class="cta-back"><a href="#pricing">← Compare plans &amp; pricing again</a></p>
-    </div>
-  </section>
+  <MailboxFinalCta
+    variant="consumer"
+    heading="Never Miss Another Delivery. Never Check the Tracking App Again."
+    body="Real street address. All 4 carriers. From $15/month. Completely risk-free."
+    ctaHref="#pricing"
+    ctaLabel="Get Your Lake County Address →"
+    backHref="#pricing"
+    backLabelHtml="← Compare plans &amp; pricing again"
+  />
 
   <div class="carrier-row">
     <span class="cap">All 4 carriers deliver to you:</span>
@@ -535,12 +407,7 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
   </div>
   </div>
 
-  <script>
-    import { initCheckoutButtons } from '../lib/checkout';
-    import { onPageLifecycle } from '../lib/dom-utils';
-
-    onPageLifecycle(initCheckoutButtons);
-  </script>
+  <MailboxCheckoutScript />
 
 </BaseLayout>
 
@@ -572,10 +439,6 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
   .compare td.win-col { background: rgba(247,200,42,.10); }
   .compare .check { color: var(--color-accent-warm); font-weight: 700; }
   .compare .x { color: var(--color-text-muted); }
-
-  /* Pricing value math */
-  .value-math { font-size: 13px; color: var(--color-text-muted); margin: 0 0 12px; line-height: 1.45; }
-  .value-math strong { color: var(--color-text-primary); }
 
   /* Pricing strip (above the fold) */
   .price-strip { background: var(--color-bg-primary); padding: 40px 0 34px; }
@@ -634,13 +497,6 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
   .narrow { max-width: 760px; }
   .narrow h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; margin-bottom: 16px; }
   .narrow p { color: var(--color-text-secondary); font-size: 17px; }
-
-  /* Final CTA divergent overrides */
-  .final-cta { background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary) 55%, var(--color-primary-deep)); padding: 72px 0; text-align: center; }
-  .final-cta h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 12px; }
-  .final-cta p { max-width: 600px; margin: 0 auto 30px; }
-  .cta-back { margin-top: 18px !important; margin-bottom: 0 !important; }
-  .cta-back a { color: rgba(255,255,255,.85); font-weight: 600; }
 
   /* Carrier row */
   .carrier-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; align-items: center; padding: 40px 0; }
