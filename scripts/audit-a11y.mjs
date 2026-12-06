@@ -2,14 +2,10 @@ import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { fileURLToPath } from 'node:url';
 import { resolveDistDir } from './lib/dist-path.mjs';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
 import { loadDistRoutes } from './lib/route-registry.ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const _ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = resolveDistDir();
 const BATCH_SIZE = 2;
 
@@ -68,17 +64,6 @@ const PREFERRED_REPRESENTATIVES = {
   [CATEGORIES.INTERACTIVE]: ['/ask-mailbox-plus/'],
   [CATEGORIES.UNCATEGORIZED]: [],
 };
-
-const CATEGORIES_LIST_FOR_SAMPLING = [
-  'articles',
-  'service-area',
-  'guide',
-  'copy-print',
-  'pack-ship',
-  'home-business',
-  'specialty',
-  'rewards',
-];
 
 function parseArgs(args = process.argv.slice(2)) {
   const { values } = parseScriptArgs(
@@ -210,39 +195,6 @@ function selectRepresentativeRoutes(categorizedRoutes) {
       selected.add(routes[0]);
     }
   }
-  return Array.from(selected);
-}
-
-function selectSampledRoutes(allRoutes) {
-  const routeSet = new Set(allRoutes);
-  const selected = new Set();
-
-  for (const utilPath of UTILITY_ROUTES) {
-    if (routeSet.has(utilPath)) {
-      selected.add(utilPath);
-    }
-  }
-
-  for (const interactivePath of INTERACTIVE_ROUTES) {
-    if (routeSet.has(interactivePath)) {
-      selected.add(interactivePath);
-    }
-  }
-
-  for (const cat of CATEGORIES_LIST_FOR_SAMPLING) {
-    const prefix = '/' + cat + '/';
-    const catRoutes = allRoutes.filter((r) => r === prefix || r.startsWith(prefix));
-    if (catRoutes.length > 0) {
-      const indexRoute = catRoutes.find((r) => r === prefix);
-      const subRoute = catRoutes.find((r) => r !== prefix);
-      if (indexRoute) selected.add(indexRoute);
-      if (subRoute) selected.add(subRoute);
-      if (!indexRoute && !subRoute && catRoutes[0]) {
-        selected.add(catRoutes[0]);
-      }
-    }
-  }
-
   return Array.from(selected);
 }
 
@@ -818,7 +770,6 @@ export {
   evaluateBatchResult,
   runAxeCliBatch,
   discoverRoutes,
-  selectSampledRoutes,
   categorizeRoute,
   selectRepresentativeRoutes,
   parseArgs,

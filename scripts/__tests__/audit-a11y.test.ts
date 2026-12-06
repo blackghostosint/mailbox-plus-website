@@ -6,7 +6,6 @@ import {
   parseArgs,
   categorizeRoute,
   selectRepresentativeRoutes,
-  selectSampledRoutes,
   evaluateBatchResult,
   saveAuditReport,
   discoverRoutes,
@@ -185,30 +184,6 @@ Testing http://127.0.0.1:4173/ ...
       const result = evaluateBatchResult({ code: 1, stdout, stderr }, 2);
       expect(result.type).toBe('CLI_ERROR');
       expect(result.message).toContain('chrome not reachable');
-    });
-  });
-
-  describe('selectSampledRoutes', () => {
-    it('samples standalone utility pages and category representative routes', () => {
-      const routes = [
-        '/',
-        '/accessibility/',
-        '/contact-us/',
-        '/articles/',
-        '/articles/first-article/',
-        '/articles/second-article/',
-        '/service-area/',
-        '/service-area/mentor/',
-      ];
-      const sampled = selectSampledRoutes(routes);
-      expect(sampled).toContain('/');
-      expect(sampled).toContain('/accessibility/');
-      expect(sampled).toContain('/contact-us/');
-      expect(sampled).toContain('/articles/');
-      expect(sampled).toContain('/articles/first-article/');
-      expect(sampled).toContain('/service-area/');
-      expect(sampled).toContain('/service-area/mentor/');
-      expect(sampled.length).toBeLessThan(routes.length);
     });
   });
 
