@@ -1,15 +1,15 @@
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
-import { GoogleGenerativeAI } from '@google/generative-ai';
 import dotenv from 'dotenv';
 import { getWorkspaceRoot, atomicWriteJsonSync } from './lib/workspace-paths.ts';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
 import {
-  buildCacheKey,
+  collectKbCorpusItems,
   EMBEDDING_MODEL,
   FALLBACK_RESPONSE,
   type KnowledgeBase,
 } from '../knowledge/retrieval-core.js';
+import { resolveEmbeddingModel, runEmbeddingBatch } from '../knowledge/embedding-pipeline.js';
 import { retrievalTests } from '../knowledge/retrieval-test-suite.js';
 
 const ROOT = getWorkspaceRoot();
@@ -44,27 +44,11 @@ export function extractUniqueTexts(
 ): Map<string, TaskItem> {
   const taskMap = new Map<string, TaskItem>();
 
-  if (kbData?.entries) {
-    for (const entry of kbData.entries) {
-      if (entry.title) {
-        taskMap.set(entry.title, { taskType: 'RETRIEVAL_DOCUMENT', entryId: entry.id });
-      }
-      if (entry.searchText) {
-        taskMap.set(entry.searchText, { taskType: 'RETRIEVAL_DOCUMENT', entryId: entry.id });
-      }
-      if (entry.questionVariants) {
-        for (const variant of entry.questionVariants) {
-          taskMap.set(variant, { taskType: 'RETRIEVAL_QUERY', entryId: entry.id });
-        }
-      }
-    }
-  }
-
-  if (testCases) {
-    for (const testCase of testCases) {
-      if (testCase?.query && !taskMap.has(testCase.query)) {
-        taskMap.set(testCase.query, { taskType: 'RETRIEVAL_QUERY' });
-      }
+  for (const item of collectKbCorpusItems(kbData, testCases)) {
+    if (item.field !== 'testQuery') {
+      taskMap.set(item.text, { taskType: item.taskType, entryId: item.entryId });
+    } else if (!taskMap.has(item.text)) {
+      taskMap.set(item.text, { taskType: item.taskType });
     }
   }
 
@@ -98,61 +82,34 @@ export async function generateEmbeddings(
     delayMs = 0,
   } = options;
 
-  if (!genAIClient && !apiKey) {
-    throw new Error('GEMINI_API_KEY environment variable is not set.');
-  }
-
-  let model: any;
-  if (genAIClient) {
-    model =
-      typeof genAIClient.getGenerativeModel === 'function'
-        ? genAIClient.getGenerativeModel({ model: EMBEDDING_MODEL })
-        : genAIClient;
-  } else {
-    const genAI = new GoogleGenerativeAI(apiKey!);
-    model = genAI.getGenerativeModel({ model: EMBEDDING_MODEL });
-  }
+  const model = resolveEmbeddingModel({ genAIClient, apiKey });
 
   const kbData: KnowledgeBase = kb || JSON.parse(readFileSync(KB_PATH, 'utf-8'));
   const taskMap = extractUniqueTexts(kbData, testCases);
-  const uniqueTexts = Array.from(taskMap.keys());
+  const generatedAt = new Date().toISOString();
+
+  const tasks = Array.from(taskMap.entries()).map(([text, { taskType, entryId }]) => ({
+    text,
+    taskType,
+    entryId,
+  }));
+
+  const embeddings = await runEmbeddingBatch({
+    model,
+    tasks,
+    includeContentRole: true,
+    validateVector: false,
+    errorPolicy: 'log',
+    delayMs,
+  });
 
   const result: EmbeddingResult = {
     metadata: {
       model: EMBEDDING_MODEL,
-      generatedAt: new Date().toISOString(),
+      generatedAt,
     },
-    embeddings: {},
+    embeddings,
   };
-
-  let _count = 0;
-  for (const text of uniqueTexts) {
-    _count++;
-    const { taskType, entryId } = taskMap.get(text)!;
-    const taskKey = buildCacheKey(taskType, text);
-
-    try {
-      const embeddingResponse = await model.embedContent({
-        content: { role: 'user', parts: [{ text }] },
-        taskType: taskType as any,
-      });
-
-      if (embeddingResponse && embeddingResponse.embedding && embeddingResponse.embedding.values) {
-        const values = embeddingResponse.embedding.values;
-        result.embeddings[taskKey] = values;
-        result.embeddings[text] = values;
-        if (entryId) {
-          result.embeddings[buildCacheKey(entryId, text)] = values;
-        }
-      }
-    } catch (error) {
-      console.error(`Error embedding text: ${(error as Error).message}`);
-    }
-
-    if (delayMs > 0) {
-      await new Promise((r) => setTimeout(r, delayMs));
-    }
-  }
 
   if (writeToDisk) {
     const out = outputPath || OUTPUT_PATH;

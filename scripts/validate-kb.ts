@@ -7,8 +7,8 @@ import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
 import {
   EMBEDDING_MODEL,
   FALLBACK_RESPONSE,
-  buildCacheKey,
   validateEmbeddingSnapshot,
+  verifyCorpusVectorCoverage,
 } from '../knowledge/retrieval-core.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -243,32 +243,13 @@ export function validateKb(
 
   // Verify embedding coverage for every entry in kb.entries.json
   if (parsedEntries.length > 0) {
-    for (const entry of parsedEntries) {
-      const textsToCheck: Array<{ text: string; label: string }> = [];
-
-      if (entry.title) {
-        textsToCheck.push({ text: entry.title, label: 'title' });
-      }
-      if (entry.searchText) {
-        textsToCheck.push({ text: entry.searchText, label: 'searchText' });
-      }
-      if (Array.isArray(entry.questionVariants)) {
-        for (const variant of entry.questionVariants) {
-          if (variant) {
-            textsToCheck.push({ text: variant, label: 'questionVariant' });
-          }
-        }
-      }
-
-      for (const { text, label } of textsToCheck) {
-        const key = buildCacheKey(entry.id, text);
-        if (!validatedVectors[key]) {
-          errors.push(
-            `❌ Missing embedding key for entry '${entry.id}' [${label}]: "${text}" (key: '${key}')`
-          );
-        }
-      }
-    }
+    const coverage = verifyCorpusVectorCoverage({ entries: parsedEntries }, validatedVectors, {
+      includeFallbackKeys: false,
+      testCases: [],
+      formatMissing: (item) =>
+        `❌ Missing embedding key for entry '${item.entryId}' [${item.field}]: "${item.text}" (key: '${item.primaryKey}')`,
+    });
+    errors.push(...coverage.missing);
   }
 
   return {

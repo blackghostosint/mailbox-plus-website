@@ -76,6 +76,34 @@ export interface SnapshotValidationResult {
   vectors: Record<string, number[]>;
 }
 
+export type EmbeddingTaskType = 'RETRIEVAL_DOCUMENT' | 'RETRIEVAL_QUERY';
+
+export type CorpusItemField = 'title' | 'searchText' | 'questionVariant' | 'testQuery';
+
+export interface CorpusQueryInput {
+  query: string;
+}
+
+export interface KbCorpusItem {
+  text: string;
+  taskType: EmbeddingTaskType;
+  field: CorpusItemField;
+  entryId?: string;
+  primaryKey: string;
+}
+
+export interface VectorCoverageOptions {
+  includeFallbackKeys?: boolean;
+  testCases?: ReadonlyArray<CorpusQueryInput>;
+  formatMissing?: (item: KbCorpusItem) => string;
+  formatInvalid?: (item: KbCorpusItem, error: string, matchedKey: string) => string;
+}
+
+export interface VectorCoverageResult {
+  valid: boolean;
+  missing: string[];
+}
+
 /**
  * Validates a single vector embedding: must be an array of exactly EMBEDDING_DIMENSION (768) finite numbers.
  */
@@ -187,6 +215,128 @@ export function validateEmbeddingSnapshot(
  */
 export function buildCacheKey(prefixOrTaskType: string, text: string): string {
   return `${prefixOrTaskType}::${text}`;
+}
+
+// ========================================
+// Corpus Enumeration & Vector Coverage
+// ========================================
+
+/**
+ * Enumerates KB entry fields (title, searchText, questionVariants) and optional
+ * benchmark test case queries in deterministic order.
+ */
+export function collectKbCorpusItems(
+  kbData?: KnowledgeBase | null,
+  testCases: ReadonlyArray<CorpusQueryInput> | null = []
+): KbCorpusItem[] {
+  const items: KbCorpusItem[] = [];
+
+  if (Array.isArray(kbData?.entries)) {
+    for (const entry of kbData.entries) {
+      if (entry.title) {
+        items.push({
+          text: entry.title,
+          taskType: 'RETRIEVAL_DOCUMENT',
+          field: 'title',
+          entryId: entry.id,
+          primaryKey: buildCacheKey(entry.id, entry.title),
+        });
+      }
+      if (entry.searchText) {
+        items.push({
+          text: entry.searchText,
+          taskType: 'RETRIEVAL_DOCUMENT',
+          field: 'searchText',
+          entryId: entry.id,
+          primaryKey: buildCacheKey(entry.id, entry.searchText),
+        });
+      }
+      if (Array.isArray(entry.questionVariants)) {
+        for (const variant of entry.questionVariants) {
+          if (variant) {
+            items.push({
+              text: variant,
+              taskType: 'RETRIEVAL_QUERY',
+              field: 'questionVariant',
+              entryId: entry.id,
+              primaryKey: buildCacheKey(entry.id, variant),
+            });
+          }
+        }
+      }
+    }
+  }
+
+  if (Array.isArray(testCases)) {
+    for (const testCase of testCases) {
+      if (testCase?.query) {
+        items.push({
+          text: testCase.query,
+          taskType: 'RETRIEVAL_QUERY',
+          field: 'testQuery',
+          primaryKey: buildCacheKey('RETRIEVAL_QUERY', testCase.query),
+        });
+      }
+    }
+  }
+
+  return items;
+}
+
+function defaultFormatMissingCoverage(item: KbCorpusItem): string {
+  if (item.field === 'testQuery') {
+    return `Benchmark test query missing embedding: "${item.text}"`;
+  }
+  if (item.field === 'questionVariant') {
+    return `Entry [${item.entryId}] missing questionVariant embedding: "${item.text}"`;
+  }
+  return `Entry [${item.entryId}] missing document embedding for: "${item.text.substring(0, 40)}..."`;
+}
+
+/**
+ * Verifies vector coverage across KB entries and optional benchmark test queries,
+ * supporting either strict entry-scoped cache keys or taskType/raw-text fallback keys.
+ */
+export function verifyCorpusVectorCoverage(
+  kbData: KnowledgeBase,
+  cache: Record<string, unknown>,
+  options: VectorCoverageOptions = {}
+): VectorCoverageResult {
+  const { includeFallbackKeys = true, testCases = [] } = options;
+  const formatMissing = options.formatMissing ?? defaultFormatMissingCoverage;
+  const formatInvalid =
+    options.formatInvalid ??
+    ((item: KbCorpusItem, error: string) => `${formatMissing(item)} (invalid vector: ${error})`);
+
+  const missing: string[] = [];
+  const items = collectKbCorpusItems(kbData, testCases);
+
+  for (const item of items) {
+    const candidateKeys = !includeFallbackKeys
+      ? [item.primaryKey]
+      : item.field === 'testQuery'
+        ? [item.primaryKey, item.text]
+        : [item.primaryKey, buildCacheKey(item.taskType, item.text), item.text];
+
+    const foundKey = candidateKeys.find(
+      (key) => Object.prototype.hasOwnProperty.call(cache, key) && cache[key] !== undefined
+    );
+
+    if (!foundKey) {
+      missing.push(formatMissing(item));
+      continue;
+    }
+
+    const check = validateVector(cache[foundKey], foundKey);
+    if (!check.valid) {
+      missing.push(formatInvalid(item, check.error ?? 'Invalid vector', foundKey));
+    }
+  }
+
+  return {
+    valid: missing.length === 0,
+    missing,
+  };
 }
 
 // ========================================

@@ -9,12 +9,15 @@ import {
   MODEL_NAME,
   buildCacheKey,
   calculateCandidateSimilarity,
+  collectKbCorpusItems,
   cosineSimilarity,
   evaluateRetrievalCandidates,
   retrieveAnswerCore,
   validateEmbeddingSnapshot,
   validateVector,
+  verifyCorpusVectorCoverage,
   type KBEntry,
+  type KnowledgeBase,
   type EmbeddingCache,
 } from './retrieval-core';
 
@@ -533,6 +536,213 @@ describe('knowledge/retrieval-core', () => {
       const result = retrieveAnswerCore(queryVec, [entryWithEmptyFields], cache);
       expect(result.matched).toBe(true);
       expect(result.faqId).toBe('faq-empty');
+    });
+  });
+
+  describe('collectKbCorpusItems', () => {
+    const sampleKb: KnowledgeBase = {
+      entries: [
+        {
+          id: 'faq-shipping',
+          title: 'Shipping Carriers',
+          searchText: 'fedex ups usps shipping carriers',
+          questionVariants: ['Which carriers do you work with?', 'Do you ship UPS?'],
+          answer: 'We ship with FedEx, UPS, and USPS.',
+        },
+        {
+          id: 'faq-sparse',
+          title: '',
+          searchText: 'only search text present',
+          questionVariants: ['', 'Valid question?'],
+          answer: 'Answer.',
+        },
+      ],
+    };
+
+    it('enumerates title, searchText, questionVariants, and testCases in deterministic order', () => {
+      const items = collectKbCorpusItems(sampleKb, [
+        { query: 'Benchmark query 1' },
+        { query: '' },
+        { query: 'Which carriers do you work with?' },
+      ]);
+
+      expect(items).toEqual([
+        {
+          text: 'Shipping Carriers',
+          taskType: 'RETRIEVAL_DOCUMENT',
+          field: 'title',
+          entryId: 'faq-shipping',
+          primaryKey: 'faq-shipping::Shipping Carriers',
+        },
+        {
+          text: 'fedex ups usps shipping carriers',
+          taskType: 'RETRIEVAL_DOCUMENT',
+          field: 'searchText',
+          entryId: 'faq-shipping',
+          primaryKey: 'faq-shipping::fedex ups usps shipping carriers',
+        },
+        {
+          text: 'Which carriers do you work with?',
+          taskType: 'RETRIEVAL_QUERY',
+          field: 'questionVariant',
+          entryId: 'faq-shipping',
+          primaryKey: 'faq-shipping::Which carriers do you work with?',
+        },
+        {
+          text: 'Do you ship UPS?',
+          taskType: 'RETRIEVAL_QUERY',
+          field: 'questionVariant',
+          entryId: 'faq-shipping',
+          primaryKey: 'faq-shipping::Do you ship UPS?',
+        },
+        {
+          text: 'only search text present',
+          taskType: 'RETRIEVAL_DOCUMENT',
+          field: 'searchText',
+          entryId: 'faq-sparse',
+          primaryKey: 'faq-sparse::only search text present',
+        },
+        {
+          text: 'Valid question?',
+          taskType: 'RETRIEVAL_QUERY',
+          field: 'questionVariant',
+          entryId: 'faq-sparse',
+          primaryKey: 'faq-sparse::Valid question?',
+        },
+        {
+          text: 'Benchmark query 1',
+          taskType: 'RETRIEVAL_QUERY',
+          field: 'testQuery',
+          primaryKey: 'RETRIEVAL_QUERY::Benchmark query 1',
+        },
+        {
+          text: 'Which carriers do you work with?',
+          taskType: 'RETRIEVAL_QUERY',
+          field: 'testQuery',
+          primaryKey: 'RETRIEVAL_QUERY::Which carriers do you work with?',
+        },
+      ]);
+    });
+
+    it('handles nullish or empty KB and testCases inputs safely', () => {
+      expect(collectKbCorpusItems(undefined, undefined)).toEqual([]);
+      expect(collectKbCorpusItems({ entries: [] }, [])).toEqual([]);
+      expect(collectKbCorpusItems(null, null)).toEqual([]);
+    });
+  });
+
+  describe('verifyCorpusVectorCoverage', () => {
+    const validVec = new Array(768).fill(0.05);
+    const sampleKb: KnowledgeBase = {
+      entries: [
+        {
+          id: 'kb-01',
+          title: 'Mailbox Rental',
+          searchText: 'private mailbox rental street address',
+          questionVariants: ['How do I rent a mailbox?'],
+          answer: 'Visit us in store with two IDs.',
+        },
+      ],
+    };
+    const sampleTests = [{ query: 'Can I rent a PMB?' }];
+
+    it('enforces strict entry-scoped keys when includeFallbackKeys is false', () => {
+      // Populate only taskType and raw-text fallback keys, omitting kb-01::<text>
+      const fallbackOnlyCache: EmbeddingCache = {
+        'RETRIEVAL_DOCUMENT::Mailbox Rental': validVec,
+        'Mailbox Rental': validVec,
+        'RETRIEVAL_DOCUMENT::private mailbox rental street address': validVec,
+        'RETRIEVAL_QUERY::How do I rent a mailbox?': validVec,
+      };
+
+      const strictResult = verifyCorpusVectorCoverage(sampleKb, fallbackOnlyCache, {
+        includeFallbackKeys: false,
+        testCases: [],
+        formatMissing: (item) =>
+          `Missing '${item.entryId}' [${item.field}]: "${item.text}" (key: '${item.primaryKey}')`,
+      });
+
+      expect(strictResult.valid).toBe(false);
+      expect(strictResult.missing).toEqual([
+        `Missing 'kb-01' [title]: "Mailbox Rental" (key: 'kb-01::Mailbox Rental')`,
+        `Missing 'kb-01' [searchText]: "private mailbox rental street address" (key: 'kb-01::private mailbox rental street address')`,
+        `Missing 'kb-01' [questionVariant]: "How do I rent a mailbox?" (key: 'kb-01::How do I rent a mailbox?')`,
+      ]);
+
+      // Populate exact entry-scoped keys
+      const strictCache: EmbeddingCache = {
+        'kb-01::Mailbox Rental': validVec,
+        'kb-01::private mailbox rental street address': validVec,
+        'kb-01::How do I rent a mailbox?': validVec,
+      };
+
+      const strictPass = verifyCorpusVectorCoverage(sampleKb, strictCache, {
+        includeFallbackKeys: false,
+        testCases: [],
+      });
+      expect(strictPass).toEqual({ valid: true, missing: [] });
+    });
+
+    it('accepts taskType and raw-text fallback keys when includeFallbackKeys is true', () => {
+      const fallbackCache: EmbeddingCache = {
+        'RETRIEVAL_DOCUMENT::Mailbox Rental': validVec,
+        'private mailbox rental street address': validVec,
+        'RETRIEVAL_QUERY::How do I rent a mailbox?': validVec,
+        'Can I rent a PMB?': validVec,
+      };
+
+      const result = verifyCorpusVectorCoverage(sampleKb, fallbackCache, {
+        includeFallbackKeys: true,
+        testCases: sampleTests,
+      });
+
+      expect(result).toEqual({ valid: true, missing: [] });
+    });
+
+    it('reports default missing messages for entry documents, variants, and benchmark queries', () => {
+      const result = verifyCorpusVectorCoverage(
+        sampleKb,
+        {},
+        {
+          includeFallbackKeys: true,
+          testCases: sampleTests,
+        }
+      );
+
+      expect(result.valid).toBe(false);
+      expect(result.missing).toEqual([
+        'Entry [kb-01] missing document embedding for: "Mailbox Rental..."',
+        'Entry [kb-01] missing document embedding for: "private mailbox rental street address..."',
+        'Entry [kb-01] missing questionVariant embedding: "How do I rent a mailbox?"',
+        'Benchmark test query missing embedding: "Can I rent a PMB?"',
+      ]);
+    });
+
+    it('detects invalid vector dimensions and non-finite elements in matched keys', () => {
+      const shortVec = new Array(128).fill(0.1);
+      const nanVec = new Array(768).fill(0.1);
+      nanVec[3] = NaN;
+
+      const badCache: EmbeddingCache = {
+        'kb-01::Mailbox Rental': shortVec,
+        'kb-01::private mailbox rental street address': validVec,
+        'RETRIEVAL_QUERY::How do I rent a mailbox?': nanVec,
+        'RETRIEVAL_QUERY::Can I rent a PMB?': validVec,
+      };
+
+      const result = verifyCorpusVectorCoverage(sampleKb, badCache, {
+        includeFallbackKeys: true,
+        testCases: sampleTests,
+      });
+
+      expect(result.valid).toBe(false);
+      expect(result.missing).toHaveLength(2);
+      expect(result.missing[0]).toContain(
+        'Invalid vector dimension for key "kb-01::Mailbox Rental": expected 768, got 128'
+      );
+      expect(result.missing[1]).toContain(
+        'Invalid vector element for key "RETRIEVAL_QUERY::How do I rent a mailbox?" at index 3'
+      );
     });
   });
 });

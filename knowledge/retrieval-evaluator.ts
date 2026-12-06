@@ -9,7 +9,6 @@ import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { GoogleGenerativeAI } from '@google/generative-ai';
 import {
   retrievalTests,
   getTestStats,
@@ -18,20 +17,23 @@ import {
 } from './retrieval-test-suite.js';
 import {
   EMBEDDING_MODEL,
-  EMBEDDING_DIMENSION,
-  FALLBACK_RESPONSE,
   MINIMUM_SIMILARITY,
   buildCacheKey,
-  cosineSimilarity,
+  collectKbCorpusItems,
   calculateCandidateSimilarity,
   retrieveAnswerCore,
-  validateVector,
   validateEmbeddingSnapshot,
-  type KBEntry,
+  verifyCorpusVectorCoverage,
   type KnowledgeBase,
   type EmbeddingCache,
   type RetrievalResult,
 } from './retrieval-core.js';
+import {
+  delay,
+  requestEmbeddingVector,
+  resolveEmbeddingModel,
+  type EmbeddingModelLike,
+} from './embedding-pipeline.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -47,12 +49,10 @@ export const allowSkip =
   process.env.ALLOW_SKIP_RETRIEVAL_TESTS === 'true' ||
   process.env.ALLOW_SKIP === '1';
 
-let genAI: GoogleGenerativeAI | null = null;
-let embeddingModel: any = null;
+let embeddingModel: EmbeddingModelLike | null = null;
 
 if (!isOfflineMode) {
-  genAI = new GoogleGenerativeAI(GEMINI_API_KEY!);
-  embeddingModel = genAI.getGenerativeModel({ model: EMBEDDING_MODEL });
+  embeddingModel = resolveEmbeddingModel({ apiKey: GEMINI_API_KEY! });
 }
 
 export const kbPath = join(__dirname, 'kb.entries.json');
@@ -126,28 +126,19 @@ export async function generateEmbedding(
     );
   }
 
-  try {
-    const result = await embeddingModel.embedContent({
-      content: { parts: [{ text }] },
-      taskType,
-    });
+  const values = await requestEmbeddingVector({
+    model: embeddingModel!,
+    text,
+    taskType,
+    includeContentRole: false,
+    validateVector: true,
+    validationContext: 'Gemini API Response',
+    errorPolicy: 'rethrow',
+    delayMs: 0,
+  });
 
-    if (!result.embedding || !result.embedding.values) {
-      throw new Error('Invalid embedding response from Gemini API');
-    }
-
-    const values = result.embedding.values;
-    const check = validateVector(values, buildCacheKey(taskType, text), 'Gemini API Response');
-    if (!check.valid) {
-      throw new Error(`Invalid embedding vector returned from Gemini API: ${check.error}`);
-    }
-
-    embeddingCache[buildCacheKey(taskType, text)] = values;
-    return values;
-  } catch (error) {
-    console.error(`Failed to generate embedding for text: "${text.substring(0, 50)}..."`);
-    throw error;
-  }
+  embeddingCache[buildCacheKey(taskType, text)] = values!;
+  return values!;
 }
 
 export function verifyVectorCoverage(
@@ -155,54 +146,10 @@ export function verifyVectorCoverage(
   tests: TestCase[] = retrievalTests,
   cache: EmbeddingCache = embeddingCache
 ): { valid: boolean; missing: string[] } {
-  const missing: string[] = [];
-
-  const checkKeys = (cacheKeys: string[], label: string) => {
-    const foundKey = cacheKeys.find((k) => cache[k] !== undefined);
-    if (!foundKey) {
-      missing.push(label);
-      return;
-    }
-    const vec = cache[foundKey];
-    const check = validateVector(vec, foundKey);
-    if (!check.valid) {
-      missing.push(`${label} (invalid vector: ${check.error})`);
-    }
-  };
-
-  for (const entry of kbData.entries) {
-    for (const variant of entry.questionVariants) {
-      const cacheKey1 = buildCacheKey(entry.id, variant);
-      const cacheKey2 = buildCacheKey('RETRIEVAL_QUERY', variant);
-      checkKeys(
-        [cacheKey1, cacheKey2, variant],
-        `Entry [${entry.id}] missing questionVariant embedding: "${variant}"`
-      );
-    }
-
-    const documentTexts = [entry.searchText, entry.title].filter(Boolean);
-    for (const text of documentTexts) {
-      const cacheKey1 = buildCacheKey(entry.id, text);
-      const cacheKey2 = buildCacheKey('RETRIEVAL_DOCUMENT', text);
-      checkKeys(
-        [cacheKey1, cacheKey2, text],
-        `Entry [${entry.id}] missing document embedding for: "${text.substring(0, 40)}..."`
-      );
-    }
-  }
-
-  for (const testCase of tests) {
-    const cacheKey1 = buildCacheKey('RETRIEVAL_QUERY', testCase.query);
-    checkKeys(
-      [cacheKey1, testCase.query],
-      `Benchmark test query missing embedding: "${testCase.query}"`
-    );
-  }
-
-  return {
-    valid: missing.length === 0,
-    missing,
-  };
+  return verifyCorpusVectorCoverage(kbData, cache, {
+    includeFallbackKeys: true,
+    testCases: tests,
+  });
 }
 
 export async function buildEmbeddingCache(): Promise<void> {
@@ -246,37 +193,16 @@ export async function buildEmbeddingCache(): Promise<void> {
     return;
   }
 
-  let newEmbeddings = 0;
-  for (const entry of kb.entries) {
-    for (const variant of entry.questionVariants) {
-      const cacheKey = buildCacheKey(entry.id, variant);
-      if (!embeddingCache[cacheKey]) {
-        const embedding = await generateEmbedding(variant, 'RETRIEVAL_QUERY');
-        embeddingCache[cacheKey] = embedding;
-        newEmbeddings++;
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      }
-    }
+  for (const item of collectKbCorpusItems(kb, retrievalTests)) {
+    const isCached =
+      item.field === 'testQuery'
+        ? Boolean(embeddingCache[item.primaryKey] || embeddingCache[item.text])
+        : Boolean(embeddingCache[item.primaryKey]);
 
-    const documentTexts = [entry.searchText, entry.title].filter(Boolean);
-    for (const text of documentTexts) {
-      const cacheKey = buildCacheKey(entry.id, text);
-      if (!embeddingCache[cacheKey]) {
-        const embedding = await generateEmbedding(text, 'RETRIEVAL_DOCUMENT');
-        embeddingCache[cacheKey] = embedding;
-        newEmbeddings++;
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      }
-    }
-  }
-
-  for (const testCase of retrievalTests) {
-    const cacheKey = buildCacheKey('RETRIEVAL_QUERY', testCase.query);
-    if (!embeddingCache[cacheKey] && !embeddingCache[testCase.query]) {
-      const embedding = await generateEmbedding(testCase.query, 'RETRIEVAL_QUERY');
-      embeddingCache[cacheKey] = embedding;
-      newEmbeddings++;
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    if (!isCached) {
+      const embedding = await generateEmbedding(item.text, item.taskType);
+      embeddingCache[item.primaryKey] = embedding;
+      await delay(100);
     }
   }
 
