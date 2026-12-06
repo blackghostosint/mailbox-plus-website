@@ -1,0 +1,47 @@
+---
+export interface MailboxStoryBlock {
+  kicker: string;
+  headingHtml: string;
+  paragraphsHtml: readonly string[];
+  emoji: string;
+  visualStrongHtml: string;
+  visualTextHtml: string;
+}
+
+export interface Props {
+  blocks: readonly MailboxStoryBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+<section class="pt-0">
+  <div class="container">
+    {blocks.map((block, index) => {
+      const columnOrder = index % 2 === 1 ? (['visual', 'text'] as const) : (['text', 'visual'] as const);
+      return (
+        <div class="story-block">
+          {columnOrder.map((part) =>
+            part === 'visual' ? (
+              <div class="story-visual">
+                <div class="inner">
+                  <div class="visual-emoji">{block.emoji}</div>
+                  <strong set:html={block.visualStrongHtml} />
+                  <p set:html={block.visualTextHtml} />
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div class="kicker" set:html={block.kicker} />
+                <h3 set:html={block.headingHtml} />
+                {block.paragraphsHtml.map((paragraphHtml) => (
+                  <p set:html={paragraphHtml} />
+                ))}
+              </div>
+            )
+          )}
+        </div>
+      );
+    })}
+  </div>
+</section>
