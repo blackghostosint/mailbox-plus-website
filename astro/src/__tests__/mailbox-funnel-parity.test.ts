@@ -35,12 +35,35 @@ type MailboxRoutePath = (typeof MAILBOX_FUNNEL_ROUTES)[number];
 const SHOW_COMMENT_NODE_FILTER = 128;
 const SHOW_TEXT_NODE_FILTER = 4;
 
-function normalizeMailboxHtml(rawHtml: string): string {
+const GLOBAL_SCHEMA_IDS = new Set([
+  'https://mailboxplusohio.com#localbusiness',
+  'https://mailboxplusohio.com#website',
+]);
+
+export interface RouteHeadMeta {
+  title: string;
+  description: string | null;
+  canonical: string | null;
+  robots: string | null;
+  ogTitle: string | null;
+  ogDescription: string | null;
+  ogUrl: string | null;
+  ogImage: string | null;
+  ogImageWidth: string | null;
+  ogImageHeight: string | null;
+}
+
+function normalizeMailboxMainHtml(rawHtml: string): string {
   const win = new Window();
   win.document.write(rawHtml);
   const doc = win.document;
+  const mainEl = doc.querySelector('main#main-content');
+  if (!mainEl) {
+    win.close();
+    throw new Error('Expected <main id="main-content"> in rendered route HTML');
+  }
 
-  const commentWalker = doc.createTreeWalker(doc, SHOW_COMMENT_NODE_FILTER);
+  const commentWalker = doc.createTreeWalker(mainEl, SHOW_COMMENT_NODE_FILTER);
   type HappyNode = NonNullable<ReturnType<typeof commentWalker.nextNode>>;
   const comments: HappyNode[] = [];
   let currentComment = commentWalker.nextNode();
@@ -52,7 +75,7 @@ function normalizeMailboxHtml(rawHtml: string): string {
     comment.parentNode?.removeChild(comment);
   }
 
-  for (const el of Array.from(doc.querySelectorAll('*'))) {
+  for (const el of [mainEl, ...Array.from(mainEl.querySelectorAll('*'))]) {
     for (const attr of Array.from(el.attributes)) {
       const attrValue = attr.value ?? '';
       if (attr.name.startsWith('data-astro-cid-')) {
@@ -61,17 +84,15 @@ function normalizeMailboxHtml(rawHtml: string): string {
         el.setAttribute('uid', '[uid]');
       } else if (attr.name === 'data-astro-transition-persist') {
         el.setAttribute('data-astro-transition-persist', '[persist]');
-      } else if (attr.name === 'href' || attr.name === 'src') {
-        if (attrValue.startsWith('/_astro/') && attrValue.endsWith('.css')) {
-          el.setAttribute(attr.name, '/_astro/[asset].css');
-        } else if (attrValue.startsWith('/_astro/') && attrValue.endsWith('.js')) {
-          el.setAttribute(attr.name, '/_astro/[asset].js');
-        }
+      } else if (attrValue.startsWith('/_astro/') && attrValue.endsWith('.css')) {
+        el.setAttribute(attr.name, '/_astro/[asset].css');
+      } else if (attrValue.startsWith('/_astro/') && attrValue.endsWith('.js')) {
+        el.setAttribute(attr.name, '/_astro/[asset].js');
       }
     }
   }
 
-  const textWalker = doc.createTreeWalker(doc, SHOW_TEXT_NODE_FILTER);
+  const textWalker = doc.createTreeWalker(mainEl, SHOW_TEXT_NODE_FILTER);
   const emptyTextNodes: HappyNode[] = [];
   let textNode = textWalker.nextNode();
   while (textNode) {
@@ -90,16 +111,47 @@ function normalizeMailboxHtml(rawHtml: string): string {
     node.parentNode?.removeChild(node);
   }
 
-  const serialized = doc.documentElement.outerHTML;
+  const serialized = mainEl.outerHTML;
   win.close();
   return serialized;
+}
+
+function extractRouteHeadMeta(rawHtml: string): RouteHeadMeta {
+  const win = new Window();
+  win.document.write(rawHtml);
+  const doc = win.document;
+  const getMeta = (selector: string): string | null =>
+    doc.head.querySelector(selector)?.getAttribute('content') ?? null;
+
+  const meta: RouteHeadMeta = {
+    title: doc.title,
+    description: getMeta('meta[name="description"]'),
+    canonical: doc.head.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
+    robots: getMeta('meta[name="robots"]'),
+    ogTitle: getMeta('meta[property="og:title"]'),
+    ogDescription: getMeta('meta[property="og:description"]'),
+    ogUrl: getMeta('meta[property="og:url"]'),
+    ogImage: getMeta('meta[property="og:image"]'),
+    ogImageWidth: getMeta('meta[property="og:image:width"]'),
+    ogImageHeight: getMeta('meta[property="og:image:height"]'),
+  };
+  win.close();
+  return meta;
 }
 
 function extractRouteJsonLd(rawHtml: string): unknown[] {
   const win = new Window();
   win.document.write(rawHtml);
   const scripts = Array.from(win.document.querySelectorAll('script[type="application/ld+json"]'));
-  const parsed: unknown[] = scripts.map((el) => JSON.parse(el.textContent || '{}'));
+  const parsed: unknown[] = scripts.flatMap((el) => {
+    const data = JSON.parse(el.textContent || '{}') as Record<string, unknown>;
+    if (Array.isArray(data['@graph'])) {
+      return (data['@graph'] as Record<string, unknown>[]).filter(
+        (node) => typeof node['@id'] !== 'string' || !GLOBAL_SCHEMA_IDS.has(node['@id'])
+      );
+    }
+    return [data];
+  });
   win.close();
   return parsed;
 }
@@ -174,13 +226,70 @@ describe('mailbox-pricing canonical module', () => {
       mainMailboxRoutesSnapshot.offers.consumerWithUsageFees
     );
   });
+  it('isolates route parity from global Header/Footer shell and #localbusiness mutations while catching main content changes', () => {
+    const sampleHtml = `<!DOCTYPE html><html lang="en"><head>
+      <title>Sample Title</title>
+      <meta name="description" content="Sample description">
+      <link rel="canonical" href="https://mailboxplusohio.com/private-mailbox-rental/">
+      <meta property="og:title" content="Sample Title">
+      <meta property="og:description" content="Sample description">
+      <meta property="og:url" content="https://mailboxplusohio.com/private-mailbox-rental/">
+      <meta property="og:image" content="https://mailboxplusohio.com/og/private-mailbox-rental.png">
+      <script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'LocalBusiness',
+            '@id': 'https://mailboxplusohio.com#localbusiness',
+            name: 'Old Shell',
+          },
+          {
+            '@type': 'WebSite',
+            '@id': 'https://mailboxplusohio.com#website',
+            name: 'Mailbox Plus',
+          },
+          {
+            '@type': 'Service',
+            '@id': 'https://mailboxplusohio.com#service-private-mailbox-rental',
+            name: 'Private Mailbox Rental',
+          },
+        ],
+      })}</script>
+    </head><body>
+      <header><astro-island uid="abc" component-url="/_astro/HeaderNav.oldHash.js"><a href="/" class="old-logo">Logo</a></astro-island></header>
+      <main id="main-content" data-astro-cid-xyz=""><div class="mailbox-funnel"><!-- comment --><astro-island uid="123" component-url="/_astro/Widget.abc123.js"></astro-island><h1>Stop Checking Your Phone</h1></div></main>
+      <footer>Old Footer</footer>
+    </body></html>`;
+
+    const updatedShellHtml = sampleHtml
+      .replace('Old Shell', 'New Shell Review Count 99')
+      .replace('HeaderNav.oldHash.js', 'HeaderNav.newHash.js')
+      .replace('class="old-logo"', 'class="bg-white rounded-lg px-3 py-1.5 shadow-sm"')
+      .replace('Old Footer', 'New Footer 2027')
+      .replace('Widget.abc123.js', 'Widget.def456.js');
+
+    assert.deepStrictEqual(
+      extractRouteHeadMeta(updatedShellHtml),
+      extractRouteHeadMeta(sampleHtml)
+    );
+    assert.deepStrictEqual(extractRouteJsonLd(updatedShellHtml), extractRouteJsonLd(sampleHtml));
+    assert.deepStrictEqual(
+      normalizeMailboxMainHtml(updatedShellHtml),
+      normalizeMailboxMainHtml(sampleHtml)
+    );
+
+    const mutatedMainHtml = updatedShellHtml.replace('Stop Checking Your Phone', 'Mutated Heading');
+    expect(normalizeMailboxMainHtml(mutatedMainHtml)).not.toBe(
+      normalizeMailboxMainHtml(sampleHtml)
+    );
+  });
 });
 
 describe.skipIf(!fs.existsSync(distRoot))(
   'mailbox funnel routes zero-diff HTML and JSON-LD parity vs origin/main',
   () => {
     it.each(MAILBOX_FUNNEL_ROUTES)(
-      'renders identical JSON-LD and normalized HTML on %s',
+      'renders identical head metadata, JSON-LD, and normalized main HTML on %s',
       (route: MailboxRoutePath) => {
         const htmlPath = path.join(distRoot, route.slice(1), 'index.html');
         expect(fs.existsSync(htmlPath)).toBe(true);
@@ -188,8 +297,9 @@ describe.skipIf(!fs.existsSync(distRoot))(
         const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
         const expected = mainMailboxRoutesSnapshot.routes[route];
 
+        assert.deepStrictEqual(extractRouteHeadMeta(rawHtml), expected.headMeta);
         assert.deepStrictEqual(extractRouteJsonLd(rawHtml), expected.jsonLd);
-        assert.deepStrictEqual(normalizeMailboxHtml(rawHtml), expected.normalizedHtml);
+        assert.deepStrictEqual(normalizeMailboxMainHtml(rawHtml), expected.normalizedMainHtml);
       }
     );
 
