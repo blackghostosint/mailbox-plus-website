@@ -22,18 +22,38 @@ export default getViteConfig({
         test: {
           name: 'unit',
           environment: 'node',
-          environmentMatchGlobs: [
-            ['**/*.test.tsx', 'happy-dom'],
-            ['**/*.spec.tsx', 'happy-dom'],
-          ],
           globals: true,
           include: [
-            'astro/src/**/*.{test,spec}.{ts,tsx}',
-            'netlify/functions/**/*.{test,spec}.{ts,tsx}',
-            'shared/**/*.{test,spec}.{ts,tsx}',
-            'scripts/__tests__/**/*.{test,spec}.{ts,tsx}',
-            'scripts/lib/__tests__/**/*.{test,spec}.{ts,tsx}',
-            'scripts/verify/__tests__/**/*.{test,spec}.{ts,tsx}',
+            'astro/src/**/*.{test,spec}.ts',
+            'netlify/functions/**/*.{test,spec}.ts',
+            'shared/**/*.{test,spec}.ts',
+            'scripts/__tests__/**/*.{test,spec}.ts',
+            'scripts/lib/__tests__/**/*.{test,spec}.ts',
+            'scripts/verify/__tests__/**/*.{test,spec}.ts',
+          ],
+          exclude: [
+            'scripts/__tests__/audit-a11y.test.ts',
+            'scripts/seo/__tests__/**',
+            'knowledge/__tests__/**',
+            '**/node_modules/**',
+            '**/dist/**',
+            '**/tests/e2e/**',
+          ],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'unit-dom',
+          environment: 'happy-dom',
+          globals: true,
+          include: [
+            'astro/src/**/*.{test,spec}.tsx',
+            'netlify/functions/**/*.{test,spec}.tsx',
+            'shared/**/*.{test,spec}.tsx',
+            'scripts/__tests__/**/*.{test,spec}.tsx',
+            'scripts/lib/__tests__/**/*.{test,spec}.tsx',
+            'scripts/verify/__tests__/**/*.{test,spec}.tsx',
           ],
           exclude: [
             'scripts/__tests__/audit-a11y.test.ts',
