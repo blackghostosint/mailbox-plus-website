@@ -1,0 +1,69 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS free shipping supplies FAQ",
+      "url": "https://faq.usps.com/s/article/Ordering-Free-Shipping-Supplies",
+      "quote": "Priority Mail Express and Priority Mail packaging provided by the Postal Service can only be used for the class of mail specified on the box; misuse may be a violation of federal law."
+    },
+    {
+      "label": "UPS WorldShip help — postal guidelines",
+      "url": "https://www.ups.com/worldshiphelp/WSA/ENU/AppHelp/mergedProjects/CORE/SHIPMENT/Country_Territory_Postal_Code_and_State_Prov_Guidelines_Popup.htm",
+      "quote": "UPS cannot deliver to a PO Box."
+    },
+    {
+      "label": "FedEx shipping FAQs (via archive; live page bot-blocked to automated checkers)",
+      "url": "https://www.fedex.com/en-us/shipping/faqs.html",
+      "quote": "FedEx Ground Economy (formerly FedEx SmartPost) uses USPS for final delivery, the only FedEx service that reaches domestic PO Boxes; it is a contract-only service."
+    },
+    {
+      "label": "USPS CMRA FAQ",
+      "url": "https://faq.usps.com/s/article/Commercial-Mail-Receiving-Agency-CMRA",
+      "quote": "A commercial mail receiving agency provides a street address; USPS delivers all CMRA customer mail to the CMRA."
+    },
+    {
+      "label": "Mailbox Plus store of record (docs/SOURCE_OF_TRUTH.md, verified 2026-11-21)",
+      "url": "https://mailboxplusohio.com/",
+      "quote": "Address: 7554 Fredle Drive, Concord Township, OH 44077 — Approved phrasing for articles: \"just off Crile Road, minutes from SR-44 and I-90\""
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "1",
+      "scope": "count of FedEx services that reach domestic PO Boxes (Ground Economy only, receipt row 3)"
+    },
+    { "value": "2", "scope": "How-It-Works step ordinal (list marker, not a claim)" },
+    { "value": "3", "scope": "How-It-Works step ordinal (list marker, not a claim)" },
+    {
+      "value": "7554",
+      "scope": "store street number, 7554 Fredle Drive (docs/SOURCE_OF_TRUTH.md)"
+    },
+    {
+      "value": "44",
+      "scope": "SR-44 road number in approved location phrasing (docs/SOURCE_OF_TRUTH.md)"
+    },
+    {
+      "value": "90",
+      "scope": "I-90 road number in approved location phrasing (docs/SOURCE_OF_TRUTH.md)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "(suite|ste)\\s*(number|#)?\\s*\\d",
+      "reason": "PMB designator must be PMB or #, never Suite (DMM 508.1.8.3)"
+    },
+    {
+      "forbid": "route\\s*306",
+      "reason": "OH-306 does not touch Fredle Drive; approved access-road phrasing is Crile Road (SOT strict rule)"
+    },
+    {
+      "forbid": "works? on every form|any form",
+      "reason": "third-party acceptance of PMB street addresses cannot be categorical"
+    }
+  ],
+  "required_when": [
+    {
+      "trigger": "sign for (your|the) deliver",
+      "must_include": "when a carrier requires it"
+    }
+  ]
+}
