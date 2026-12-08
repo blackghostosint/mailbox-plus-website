@@ -1,65 +1,41 @@
 import fs from 'fs';
 import { resolveDistDir, getHtmlFiles } from '../lib/dist-path.mjs';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
+import { extractJsonLdBlocks, traverseJsonLd } from '../lib/jsonld-utils.mjs';
 
 export function validateJsonLdContent(content) {
   let totalScriptsChecked = 0;
   let totalFailures = 0;
   let hasErrors = false;
 
-  const scriptRegex =
-    /<script\s+[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi;
+  function validateValue(value) {
+    if (typeof value !== 'string') return;
+    let isValid = false;
+    if (!value.startsWith('/')) {
+      try {
+        const parsedUrl = new URL(value);
+        if (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:') {
+          isValid = true;
+        }
+      } catch (_e) {
+        // Invalid URL string
+      }
+    }
+    if (!isValid) {
+      hasErrors = true;
+      totalFailures++;
+    }
+  }
 
-  const matches = [...content.matchAll(scriptRegex)];
-
-  for (const match of matches) {
+  for (const block of extractJsonLdBlocks(content)) {
     totalScriptsChecked++;
-    const scriptContent = match[1].trim();
-
-    let json;
-    try {
-      json = JSON.parse(scriptContent);
-    } catch (_err) {
+    if (!block.ok) {
       hasErrors = true;
       totalFailures++;
       continue;
     }
 
-    function validateValue(value) {
-      if (typeof value !== 'string') return;
-      let isValid = false;
-      if (!value.startsWith('/')) {
-        try {
-          const parsedUrl = new URL(value);
-          if (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:') {
-            isValid = true;
-          }
-        } catch (_e) {
-          // Invalid URL string
-        }
-      }
-      if (!isValid) {
-        hasErrors = true;
-        totalFailures++;
-      }
-    }
-
-    function traverse(obj) {
-      if (!obj || typeof obj !== 'object') return;
-      if (Array.isArray(obj)) {
-        obj.forEach((item) => traverse(item));
-        return;
-      }
-      for (const key of Object.keys(obj)) {
-        const val = obj[key];
-        if (key === '@id' || key === 'url' || key === 'contentUrl') {
-          validateValue(val);
-        }
-        traverse(val);
-      }
-    }
-
-    traverse(json);
+    traverseJsonLd(block.data, ['@id', 'url', 'contentUrl'], validateValue);
   }
 
   return {

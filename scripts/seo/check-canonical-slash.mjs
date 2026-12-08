@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { resolveDistDir, getHtmlFiles } from '../lib/dist-path.mjs';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
+import { extractJsonLdBlocks, traverseJsonLd } from '../lib/jsonld-utils.mjs';
 
 const TARGET_HOST = 'mailboxplusohio.com';
 
@@ -11,9 +12,6 @@ export function validateCanonicalHtml(content, targetHost = TARGET_HOST) {
   const linkRegex = /<link\s+([^>]+)>/gi;
   const relCanonicalRegex = /rel=["']canonical["']/i;
   const hrefRegex = /href=["']([^"']+)["']/i;
-
-  const scriptRegex =
-    /<script\s+[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi;
 
   // --- A) Parse rel=canonical ---
   const linkMatches = [...content.matchAll(linkRegex)];
@@ -50,58 +48,38 @@ export function validateCanonicalHtml(content, targetHost = TARGET_HOST) {
   }
 
   // --- B) Parse JSON-LD ---
-  const scriptMatches = [...content.matchAll(scriptRegex)];
-  for (const match of scriptMatches) {
-    const scriptContent = match[1].trim();
-    let json;
+  function validateJsonLdValue(value) {
+    if (typeof value !== 'string') return;
+    let parsedUrl;
     try {
-      json = JSON.parse(scriptContent);
-    } catch (_err) {
+      parsedUrl = new URL(value);
+    } catch (_e) {
+      return;
+    }
+
+    if (parsedUrl.host !== targetHost) return;
+    const pathname = parsedUrl.pathname;
+    const hasFileExtension = /\.(webp|png|jpg|jpeg|svg|gif|ico|xml|pdf|json|css|js)$/i.test(
+      pathname
+    );
+    if (hasFileExtension) return;
+
+    if (pathname.length > 1 && pathname !== '/') {
+      if (!pathname.endsWith('/')) {
+        hasErrors = true;
+        totalFailures++;
+      }
+    }
+  }
+
+  for (const block of extractJsonLdBlocks(content)) {
+    if (!block.ok) {
       hasErrors = true;
       totalFailures++;
       continue;
     }
 
-    function validateJsonLdValue(value) {
-      if (typeof value !== 'string') return;
-      let parsedUrl;
-      try {
-        parsedUrl = new URL(value);
-      } catch (_e) {
-        return;
-      }
-
-      if (parsedUrl.host !== targetHost) return;
-      const pathname = parsedUrl.pathname;
-      const hasFileExtension = /\.(webp|png|jpg|jpeg|svg|gif|ico|xml|pdf|json|css|js)$/i.test(
-        pathname
-      );
-      if (hasFileExtension) return;
-
-      if (pathname.length > 1 && pathname !== '/') {
-        if (!pathname.endsWith('/')) {
-          hasErrors = true;
-          totalFailures++;
-        }
-      }
-    }
-
-    function traverse(obj) {
-      if (!obj || typeof obj !== 'object') return;
-      if (Array.isArray(obj)) {
-        obj.forEach((item) => traverse(item));
-        return;
-      }
-      for (const key of Object.keys(obj)) {
-        const val = obj[key];
-        if (key === '@id' || key === 'url') {
-          validateJsonLdValue(val);
-        }
-        traverse(val);
-      }
-    }
-
-    traverse(json);
+    traverseJsonLd(block.data, ['@id', 'url'], validateJsonLdValue);
   }
 
   return { ok: !hasErrors, failures: totalFailures };

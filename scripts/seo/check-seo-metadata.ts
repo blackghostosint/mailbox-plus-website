@@ -3,6 +3,7 @@ import path from 'node:path';
 import { resolveDistDir } from '../lib/dist-path.mjs';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import { walkFiles } from '../lib/fs-traversal.ts';
+import { extractJsonLdBlocks } from '../lib/jsonld-utils.mjs';
 
 if (!process.env.VITE_R2_PUBLIC_BASE_URL) {
   process.env.VITE_R2_PUBLIC_BASE_URL = 'https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev';
@@ -187,31 +188,45 @@ export function validateHtmlTitleAndDescription(
     }
   }
 
-  const jsonLdRegex = /<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi;
-  for (const match of html.matchAll(jsonLdRegex)) {
-    const rawJson = match[1].trim();
-    try {
-      const parsed = JSON.parse(rawJson);
-      const graph = parsed['@graph'] || (Array.isArray(parsed) ? parsed : [parsed]);
-      for (const node of graph) {
-        if (node && typeof node === 'object' && node['@type'] === 'WebPage') {
-          const wpName = node.name ? decodeHtml(String(node.name).trim()) : undefined;
-          const wpDesc = node.description ? decodeHtml(String(node.description).trim()) : undefined;
+  for (const block of extractJsonLdBlocks(html)) {
+    if (!block.ok) {
+      errors.push('failed to parse JSON-LD script tag');
+      continue;
+    }
 
-          if (wpName && wpName !== expectedWpName) {
-            errors.push(
-              `WebPage JSON-LD name mismatch.\n  Expected (pageMeta.ts): "${expectedWpName}"\n  WebPage.name (JSON-LD): "${wpName}"`
-            );
-          }
-          if (wpDesc && wpDesc !== expectedWpDesc) {
-            errors.push(
-              `WebPage JSON-LD description mismatch.\n  Expected (pageMeta.ts):       "${expectedWpDesc}"\n  WebPage.description (JSON-LD): "${wpDesc}"`
-            );
-          }
+    const parsed = block.data;
+    const parsedObj =
+      parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null;
+    const graph =
+      parsedObj && Array.isArray(parsedObj['@graph'])
+        ? (parsedObj['@graph'] as unknown[])
+        : Array.isArray(parsed)
+          ? parsed
+          : [parsed];
+
+    for (const node of graph) {
+      if (
+        node &&
+        typeof node === 'object' &&
+        (node as Record<string, unknown>)['@type'] === 'WebPage'
+      ) {
+        const wpNode = node as Record<string, unknown>;
+        const wpName = wpNode.name ? decodeHtml(String(wpNode.name).trim()) : undefined;
+        const wpDesc = wpNode.description
+          ? decodeHtml(String(wpNode.description).trim())
+          : undefined;
+
+        if (wpName && wpName !== expectedWpName) {
+          errors.push(
+            `WebPage JSON-LD name mismatch.\n  Expected (pageMeta.ts): "${expectedWpName}"\n  WebPage.name (JSON-LD): "${wpName}"`
+          );
+        }
+        if (wpDesc && wpDesc !== expectedWpDesc) {
+          errors.push(
+            `WebPage JSON-LD description mismatch.\n  Expected (pageMeta.ts):       "${expectedWpDesc}"\n  WebPage.description (JSON-LD): "${wpDesc}"`
+          );
         }
       }
-    } catch (_e) {
-      errors.push('failed to parse JSON-LD script tag');
     }
   }
 
