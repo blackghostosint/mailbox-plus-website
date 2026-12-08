@@ -14,6 +14,10 @@ describe('SEO Metadata Verification Check', () => {
     const { ogImageChecks, imageObjectSchemaChecks } = discoverServiceMetadata();
     expect(ogImageChecks.length).toBeGreaterThan(0);
     expect(imageObjectSchemaChecks.length).toBeGreaterThan(0);
+    expect(ogImageChecks).toContainEqual({
+      route: 'copy-print',
+      expectedOgImage: '/og/copy-print.png',
+    });
   });
 
   describe('decodeHtml', () => {

@@ -241,8 +241,10 @@ export function checkSeoMetadata(distDir?: string) {
 
   // 1. Static page route discovery and pageMeta registration verification
   const staticPages = discoverStaticPageRoutes();
+  const checkedRoutes = new Set<string>();
 
   for (const page of staticPages) {
+    checkedRoutes.add(page.routePath);
     const pageContent = fs.readFileSync(page.filePath, 'utf8');
 
     // Check for duplicate inline title/description props on <BaseLayout>
@@ -286,7 +288,47 @@ export function checkSeoMetadata(distDir?: string) {
     }
   }
 
-  // 2. Service metadata ogImage and ImageObject checks
+  // 2. Dynamic service route HTML metadata verification against pageMeta.ts
+  let dynamicServiceCount = 0;
+  for (const service of services) {
+    if (!service || !service.slug) continue;
+    const cleanSlug = service.slug.replace(/^\/+/, '').replace(/\/+$/, '');
+    if (!cleanSlug) continue;
+
+    const routePath = `/${cleanSlug}/`;
+    if (checkedRoutes.has(routePath)) continue;
+    checkedRoutes.add(routePath);
+    dynamicServiceCount++;
+
+    const meta = getPageMeta(routePath);
+    if (!meta || !meta.title || !meta.description) {
+      console.error(
+        `❌ FAIL: Dynamic service route "${routePath}" lacks a complete entry in pageMeta.ts`
+      );
+      errors++;
+      continue;
+    }
+
+    const htmlFile = path.join(dir, cleanSlug, 'index.html');
+    if (!fs.existsSync(htmlFile)) {
+      console.error(
+        `❌ FAIL: Expected build output HTML "${htmlFile}" for dynamic service route "${routePath}" does not exist`
+      );
+      errors++;
+      continue;
+    }
+
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    const htmlRes = validateHtmlTitleAndDescription(html, meta);
+    if (!htmlRes.ok) {
+      for (const err of htmlRes.errors) {
+        console.error(`❌ FAIL: "${routePath}" ${err}`);
+        errors++;
+      }
+    }
+  }
+
+  // 3. Service metadata ogImage and ImageObject checks
   const { ogImageChecks, imageObjectSchemaChecks } = discoverServiceMetadata();
 
   for (const item of ogImageChecks) {
@@ -323,6 +365,7 @@ export function checkSeoMetadata(distDir?: string) {
   return {
     ok: errors === 0,
     errors,
+    dynamicServiceCount,
     ogImageCount: ogImageChecks.length,
     imageObjectCount: imageObjectSchemaChecks.length,
   };
