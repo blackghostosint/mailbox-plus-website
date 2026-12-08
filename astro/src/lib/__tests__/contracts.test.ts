@@ -78,12 +78,9 @@ import {
   isValidCheckoutUrl,
   SendEmailSuccessSchema,
   ReviewsSuccessSchema,
-  ReviewDtoSchema,
   VerifySessionSuccessSchema,
   CspReportRequestSchema,
-  CspReportSuccessSchema,
   HealthSuccessSchema,
-  ErrorResponseSchema,
 } from '../contracts';
 
 describe('Cross-Boundary Endpoint Contract Test Suite', () => {
@@ -186,7 +183,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
       expect(result.data.url).toBe('https://checkout.stripe.com/c/pay/cs_test_123');
     });
 
-    it('returns backward-compatible ErrorResponseSchema on invalid request body via client helper', async () => {
+    it('returns backward-compatible error envelope on invalid request body via client helper', async () => {
       let thrownError: ApiClientError | undefined;
       try {
         await createCheckoutSession('invalid_tier_name');
@@ -198,8 +195,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
     it('detects schema drift if serverless function output structure is altered', () => {
@@ -316,8 +312,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
     it('detects schema drift if serverless function output structure is altered', () => {
@@ -347,21 +342,37 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
       expect(parsed.success).toBe(false);
     });
 
-    it('accepts valid http and https schemes and empty authorUri in ReviewDtoSchema', () => {
-      expect(ReviewDtoSchema.safeParse({ authorUri: 'https://maps.google.com/123' }).success).toBe(
-        true
-      );
-      expect(ReviewDtoSchema.safeParse({ authorUri: 'http://maps.google.com/123' }).success).toBe(
-        true
-      );
-      expect(ReviewDtoSchema.safeParse({ authorUri: '' }).success).toBe(true);
-      expect(ReviewDtoSchema.safeParse({}).success).toBe(true);
+    it('accepts valid http and https schemes and empty authorUri in ReviewsSuccessSchema', () => {
+      const wrapReview = (review: Record<string, unknown>) => ({
+        ok: true,
+        data: { rating: 5, userRatingCount: 1, reviews: [review] },
+      });
+      expect(
+        ReviewsSuccessSchema.safeParse(wrapReview({ authorUri: 'https://maps.google.com/123' }))
+          .success
+      ).toBe(true);
+      expect(
+        ReviewsSuccessSchema.safeParse(wrapReview({ authorUri: 'http://maps.google.com/123' }))
+          .success
+      ).toBe(true);
+      expect(ReviewsSuccessSchema.safeParse(wrapReview({ authorUri: '' })).success).toBe(true);
+      expect(ReviewsSuccessSchema.safeParse(wrapReview({})).success).toBe(true);
     });
 
-    it('rejects unsafe URI schemes in ReviewDtoSchema', () => {
-      expect(ReviewDtoSchema.safeParse({ authorUri: 'javascript:alert(1)' }).success).toBe(false);
-      expect(ReviewDtoSchema.safeParse({ authorUri: 'data:text/html,test' }).success).toBe(false);
-      expect(ReviewDtoSchema.safeParse({ authorUri: 'ftp://example.com' }).success).toBe(false);
+    it('rejects unsafe URI schemes in ReviewsSuccessSchema', () => {
+      const wrapReview = (review: Record<string, unknown>) => ({
+        ok: true,
+        data: { rating: 5, userRatingCount: 1, reviews: [review] },
+      });
+      expect(
+        ReviewsSuccessSchema.safeParse(wrapReview({ authorUri: 'javascript:alert(1)' })).success
+      ).toBe(false);
+      expect(
+        ReviewsSuccessSchema.safeParse(wrapReview({ authorUri: 'data:text/html,test' })).success
+      ).toBe(false);
+      expect(
+        ReviewsSuccessSchema.safeParse(wrapReview({ authorUri: 'ftp://example.com' })).success
+      ).toBe(false);
     });
   });
 
@@ -397,8 +408,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
     it('detects schema drift if response boolean field is renamed', () => {
@@ -428,7 +438,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      expect(CspReportSuccessSchema.safeParse(response).success).toBe(true);
+      expect(response).toBeNull();
     });
 
     it('handles valid flat CSP report request via apiFetch', async () => {
@@ -441,7 +451,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      expect(CspReportSuccessSchema.safeParse(response).success).toBe(true);
+      expect(response).toBeNull();
     });
 
     it('handles valid modern report-to array payload via apiFetch', async () => {
@@ -463,7 +473,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      expect(CspReportSuccessSchema.safeParse(response).success).toBe(true);
+      expect(response).toBeNull();
     });
 
     it('handles valid modern report-to single item payload via apiFetch', async () => {
@@ -482,7 +492,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      expect(CspReportSuccessSchema.safeParse(response).success).toBe(true);
+      expect(response).toBeNull();
     });
 
     it('rejects empty array [] and returns 400 Bad Request', async () => {
@@ -501,8 +511,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
     it('rejects empty object {} and returns 400 Bad Request', async () => {
@@ -521,8 +530,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
     it('rejects garbage object with unknown keys and returns 400 Bad Request', async () => {
@@ -541,8 +549,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
     it('rejects { "csp-report": {} } and returns 400 Bad Request', async () => {
@@ -561,11 +568,10 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
 
-    it('returns ErrorResponseSchema on malformed JSON payload', async () => {
+    it('returns error envelope on malformed JSON payload', async () => {
       let thrownError: ApiClientError | undefined;
       try {
         await apiFetch('/.netlify/functions/csp-report', {
@@ -581,8 +587,7 @@ describe('Cross-Boundary Endpoint Contract Test Suite', () => {
 
       expect(thrownError).toBeDefined();
       expect(thrownError?.status).toBe(400);
-      const parsed = ErrorResponseSchema.safeParse(thrownError?.data);
-      expect(parsed.success).toBe(true);
+      expect(thrownError?.data).toEqual({ ok: false, error: expect.any(String) });
     });
   });
 

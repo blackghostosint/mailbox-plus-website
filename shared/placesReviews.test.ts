@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ReviewsSuccessDataSchema } from '../astro/src/lib/contracts/index.js';
+import { ReviewsSuccessSchema } from '../astro/src/lib/contracts/index.js';
 import {
   PLACES_PLACE_ID,
   PLACES_API_URL,
@@ -90,8 +90,11 @@ describe('placesReviews (shared module)', () => {
       expect(Number.isFinite(Date.parse(transformed.fetchedAt))).toBe(true);
       expect('note' in transformed).toBe(false);
 
-      const parsed = ReviewsSuccessDataSchema.parse({ ...transformed, source: 'live' });
-      expect(parsed.reviews).toHaveLength(1);
+      const parsed = ReviewsSuccessSchema.parse({
+        ok: true,
+        data: { ...transformed, source: 'live' },
+      });
+      expect(parsed.data.reviews).toHaveLength(1);
     });
 
     it('applies standard fallbacks for missing authorAttribution, blank names, and invalid ratings', () => {
