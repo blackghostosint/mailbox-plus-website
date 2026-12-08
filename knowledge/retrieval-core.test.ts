@@ -268,6 +268,12 @@ describe('knowledge/retrieval-core', () => {
       expect(cosineSimilarity(vOpposite1, vOpposite2)).toBeCloseTo(-1.0, 5);
     });
 
+    it('calculates exact cosine similarity for parallel scalar-multiple vectors', () => {
+      const v1 = [1, 2, 3];
+      const v2 = [2, 4, 6];
+      expect(cosineSimilarity(v1, v2)).toBeCloseTo(1.0, 5);
+    });
+
     it('handles zero-magnitude vectors gracefully without division by zero errors', () => {
       const zeroVec = [0, 0, 0];
       const nonZeroVec = [1, 2, 3];

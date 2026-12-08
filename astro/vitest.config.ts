@@ -29,6 +29,7 @@ export default getViteConfig({
           include: [
             'src/**/*.{test,spec}.ts',
             '../netlify/functions/**/*.{test,spec}.ts',
+            '../shared/**/*.{test,spec}.ts',
             '../scripts/**/*.{test,spec}.ts',
             '../knowledge/**/*.{test,spec}.ts',
           ],
@@ -50,6 +51,7 @@ export default getViteConfig({
           include: [
             'src/**/*.{test,spec}.tsx',
             '../netlify/functions/**/*.{test,spec}.tsx',
+            '../shared/**/*.{test,spec}.tsx',
             '../scripts/**/*.{test,spec}.tsx',
             '../knowledge/**/*.{test,spec}.tsx',
           ],

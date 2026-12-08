@@ -29,6 +29,11 @@ describe('escapeHtml (shared utility)', () => {
     expect(escapeHtml('Hex &#x27; and &#123; and &nbsp;')).toBe('Hex &#x27; and &#123; and &nbsp;');
   });
 
+  it('preserves standard plain text without HTML special characters', () => {
+    const plainText = 'John Doe (440) 555-0123 help@mailboxplusohio.com';
+    expect(escapeHtml(plainText)).toBe(plainText);
+  });
+
   it('coerces non-null primitives (numbers, booleans) to valid string representations', () => {
     expect(escapeHtml(12345)).toBe('12345');
     expect(escapeHtml(0)).toBe('0');

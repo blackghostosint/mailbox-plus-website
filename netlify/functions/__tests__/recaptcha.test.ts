@@ -31,6 +31,14 @@ describe('withRecaptcha middleware and verifyRecaptchaToken', () => {
       expect(await verifyRecaptchaToken('valid_token')).toBe(false);
     });
 
+    it('returns false if RECAPTCHA_SECRET_KEY is missing, even if VITE_RECAPTCHA_SECRET_KEY is set', async () => {
+      delete process.env.RECAPTCHA_SECRET_KEY;
+      process.env.VITE_RECAPTCHA_SECRET_KEY = 'vite_secret_456';
+
+      const result = await verifyRecaptchaToken('test_token');
+      expect(result).toBe(false);
+    });
+
     it('returns true when Google siteverify returns success true', async () => {
       fetchMock.mockResolvedValueOnce({
         ok: true,
@@ -44,7 +52,7 @@ describe('withRecaptcha middleware and verifyRecaptchaToken', () => {
         expect.objectContaining({
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: expect.stringContaining('response=valid_token'),
+          body: 'secret=test_recaptcha_secret_key&response=valid_token&remoteip=1.2.3.4',
         })
       );
     });

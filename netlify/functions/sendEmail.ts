@@ -16,7 +16,7 @@
 import { Resend } from 'resend';
 import { withRecaptcha } from './lib/recaptcha';
 import { withCors, jsonResponse, jsonError, DEFAULT_ALLOWED_ORIGINS } from './lib/cors';
-import { escapeHtml } from './lib/escapeHtml';
+import { escapeHtml } from '../../shared/escapeHtml.js';
 import { logger } from './lib/logger';
 import { SendEmailRequestSchema, SendEmailSuccessSchema } from './lib/contracts';
 import { getFallbackCustomerName } from './lib/fallbacks';
