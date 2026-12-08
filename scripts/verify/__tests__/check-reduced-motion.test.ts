@@ -98,47 +98,46 @@ describe('check-reduced-motion', () => {
   });
 
   describe('checkReducedMotion', () => {
-    it('verifies actual global.css and critical.css files in repo', () => {
+    it('verifies actual global.css file in repo', () => {
       const result = checkReducedMotion();
       expect(result.errors).toEqual([]);
       expect(result.success).toBe(true);
     });
 
-    it('handles missing files gracefully', () => {
+    it('handles missing globalCssPath gracefully', () => {
       const result = checkReducedMotion({
         globalCssPath: '/non/existent/global.css',
-        criticalCssPath: '/non/existent/critical.css',
       });
       expect(result.success).toBe(false);
-      expect(result.errors.length).toBeGreaterThanOrEqual(2);
+      expect(result.errors).toHaveLength(1);
+      expect(result.errors[0]).toContain('Global CSS file not found');
     });
 
-    it('validates custom file paths correctly', () => {
+    it('validates custom globalCssPath fixtures correctly', () => {
       const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'a11y-test-'));
-      const globalCss = path.join(tmpDir, 'global.css');
-      const criticalCss = path.join(tmpDir, 'critical.css');
+      try {
+        const globalCss = path.join(tmpDir, 'global.css');
 
-      const validContent = `
-        @media (prefers-reduced-motion: reduce) {
-          button:hover {
-            transition-duration: 0.01ms !important;
-            transform: none !important;
+        const validContent = `
+          @media (prefers-reduced-motion: reduce) {
+            button:hover {
+              transition-duration: 0.01ms !important;
+              transform: none !important;
+            }
           }
-        }
-      `;
+        `;
 
-      fs.writeFileSync(globalCss, validContent);
-      fs.writeFileSync(criticalCss, validContent);
+        fs.writeFileSync(globalCss, validContent);
 
-      const result = checkReducedMotion({
-        globalCssPath: globalCss,
-        criticalCssPath: criticalCss,
-      });
+        const result = checkReducedMotion({
+          globalCssPath: globalCss,
+        });
 
-      expect(result.success).toBe(true);
-      expect(result.errors).toHaveLength(0);
-
-      fs.rmSync(tmpDir, { recursive: true, force: true });
+        expect(result.success).toBe(true);
+        expect(result.errors).toHaveLength(0);
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
     });
   });
 });

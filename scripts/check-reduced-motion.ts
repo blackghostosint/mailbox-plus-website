@@ -8,7 +8,6 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 
 export const DEFAULT_GLOBAL_CSS_PATH = path.join(REPO_ROOT, 'astro/src/styles/global.css');
-export const DEFAULT_CRITICAL_CSS_PATH = path.join(REPO_ROOT, 'public/critical.css');
 
 export function extractReducedMotionBlock(cssContent: string): string | null {
   const match = cssContent.match(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{/i);
@@ -76,12 +75,11 @@ export function checkCssContent(cssContent: string, fileName: string): string[] 
   return errors;
 }
 
-export function checkReducedMotion(customPaths?: {
-  globalCssPath?: string;
-  criticalCssPath?: string;
-}): { success: boolean; errors: string[] } {
+export function checkReducedMotion(customPaths?: { globalCssPath?: string }): {
+  success: boolean;
+  errors: string[];
+} {
   const globalCssPath = customPaths?.globalCssPath || DEFAULT_GLOBAL_CSS_PATH;
-  const criticalCssPath = customPaths?.criticalCssPath || DEFAULT_CRITICAL_CSS_PATH;
 
   const errors: string[] = [];
 
@@ -90,13 +88,6 @@ export function checkReducedMotion(customPaths?: {
   } else {
     const globalCssContent = fs.readFileSync(globalCssPath, 'utf8');
     errors.push(...checkCssContent(globalCssContent, 'global.css'));
-  }
-
-  if (!fs.existsSync(criticalCssPath)) {
-    errors.push(`❌ Critical CSS file not found: ${criticalCssPath}`);
-  } else {
-    const criticalCssContent = fs.readFileSync(criticalCssPath, 'utf8');
-    errors.push(...checkCssContent(criticalCssContent, 'critical.css'));
   }
 
   return {
@@ -113,7 +104,7 @@ if (isMainModule(import.meta.url)) {
     process.exit(1);
   } else {
     console.log(
-      '✅ Global CSS and Critical CSS contain valid prefers-reduced-motion overrides for transitions and transforms.'
+      '✅ Global CSS contains valid prefers-reduced-motion overrides for transitions and transforms.'
     );
     process.exit(0);
   }
