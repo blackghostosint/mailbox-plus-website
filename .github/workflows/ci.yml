@@ -17,8 +17,12 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Job ceiling: GitHub's default is 360 min. Slow/hung hosted runners have
+  # pinned PRs for 40-50 min (2026-11-06, -11-09, -12-08); 60 min clears the
+  # observed legitimate worst case (41.8 min, PR #1078) and bounds the hang.
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: read
       pull-requests: read
@@ -280,6 +284,7 @@ jobs:
     needs: build-and-test
     if: needs.build-and-test.outputs.code_changed == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -350,6 +355,7 @@ jobs:
     if: github.event_name == 'schedule'
     needs: build-and-test
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -414,6 +420,7 @@ jobs:
   secret-scanning:
     name: Secret Scanning (Gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -428,6 +435,7 @@ jobs:
   codeql-analysis:
     name: CodeQL Static Security Analysis
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       actions: read
       contents: read
