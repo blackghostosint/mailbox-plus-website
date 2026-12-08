@@ -13,7 +13,6 @@ export const coreServices: Service[] = [
   {
     id: 'pack-ship',
     internalLink: packShipPillar?.internalLink,
-    anchorText: packShipPillar?.anchorText,
     category: 'core',
     city: 'Concord Township',
     serviceName: 'Pack & Ship',
@@ -193,7 +192,6 @@ export const coreServices: Service[] = [
   {
     id: 'copy-print',
     internalLink: copyPrintPillar?.internalLink,
-    anchorText: copyPrintPillar?.anchorText,
     category: 'core',
     city: 'Concord Township',
     serviceName: 'Copy & Print',

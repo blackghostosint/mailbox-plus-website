@@ -14,20 +14,6 @@ export const amazonReturnsService: Service = {
     ],
     priority: false,
   },
-  anchorText: {
-    exact: ['Amazon Returns', 'Amazon Return Drop-Off', 'Return Amazon Package'],
-    lsi: [
-      'Amazon return center',
-      'return drop-off',
-      'Amazon return service',
-      'Amazon returns made easy',
-    ],
-    geo: [
-      'Amazon returns in Concord Township',
-      'Amazon drop-off near Mentor',
-      'Amazon return center in Lake County',
-    ],
-  },
   category: 'additional-services',
   ogImage: '/og/amazon-returns.png',
   city: 'Concord Township',

@@ -36,9 +36,7 @@ describe('services-helpers', () => {
         expect(service).toBeDefined();
         expect(pillar).toBeDefined();
         expect(service?.internalLink).toBeDefined();
-        expect(service?.anchorText).toBeDefined();
         expect(service?.internalLink).toEqual(pillar?.internalLink);
-        expect(service?.anchorText).toEqual(pillar?.anchorText);
       }
     });
   });

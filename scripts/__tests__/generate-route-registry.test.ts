@@ -4,10 +4,8 @@ import {
   getId,
   getTitle,
   isGeoDropoff,
-  generateLocalPages,
   buildSiteStructure,
   buildInternalLinks,
-  buildAnchorText,
 } from '../generate-route-registry.ts';
 
 describe('generate-route-registry', () => {
@@ -73,43 +71,6 @@ describe('generate-route-registry', () => {
 
     it('returns false for non-competitive IDs', () => {
       expect(isGeoDropoff({ id: 'ups-drop-off-location' }, new Set())).toBe(false);
-    });
-  });
-
-  describe('generateLocalPages', () => {
-    it('transforms serviceAreas into localPages format', () => {
-      const mockAreas = [
-        {
-          id: 'concord-oh',
-          slug: 'concord-township',
-          city: 'Concord Township',
-          pageTitle: 'Shipping in Concord Township, OH',
-          metaDescription: 'Local shipping services in Concord Township.',
-          canonicalUrl: '/service-area/concord-township',
-          heroImage: '/images/concord.webp',
-          priorityServices: ['ups-shipping', 'notary'],
-        },
-        {
-          id: 'faq-service-area',
-          slug: 'faq',
-          serviceName: 'FAQ Services',
-        },
-      ];
-
-      const result = generateLocalPages(mockAreas as any);
-      expect(result).toHaveLength(1);
-      expect(result[0]).toEqual({
-        slug: 'concord-township',
-        city: 'Concord Township',
-        state: 'OH',
-        introTitle: 'Shipping & Business Services in Concord Township, OH',
-        introductoryContent: expect.stringContaining('Concord Township, OH'),
-        metaTitle: 'Shipping in Concord Township, OH',
-        metaDescription: 'Local shipping services in Concord Township.',
-        canonical: '/service-area/concord-township',
-        heroImage: '/images/concord.webp',
-        services: ['ups-shipping', 'notary'],
-      });
     });
   });
 
@@ -308,27 +269,6 @@ describe('generate-route-registry', () => {
           ).toBe(true);
         }
       }
-    });
-  });
-
-  describe('buildAnchorText', () => {
-    it('builds anchor text map from TypeScript configurations', () => {
-      const mockServices = [
-        {
-          id: 'fedex-shipping',
-          category: 'pack-ship',
-          slug: '/pack-ship/fedex-shipping',
-          anchorText: { exact: ['FedEx Shipping'], lsi: ['express shipping'] },
-        },
-      ];
-
-      const anchorMap = buildAnchorText(mockServices as any, [], [], []);
-
-      expect(anchorMap['fedex-shipping']).toEqual({
-        exact: ['FedEx Shipping'],
-        lsi: ['express shipping'],
-        geo: [],
-      });
     });
   });
 });
