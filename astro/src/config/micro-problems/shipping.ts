@@ -911,20 +911,6 @@ export const shippingMicroProblems: Service[] = [
       ],
       priority: false,
     },
-    anchorText: {
-      exact: ['Chewy Prescription Mail-In', 'Chewy Pharmacy Prescription Drop-Off'],
-      lsi: [
-        'mail pet prescription',
-        'Chewy Rx drop-off',
-        'ship prescription to Chewy',
-        'pet medication mail-in',
-      ],
-      geo: [
-        'Chewy prescription drop-off in Concord Township',
-        'mail pet prescription near Mentor',
-        'Chewy Pharmacy mail-in in Lake County',
-      ],
-    },
     category: 'micro-problem',
     city: 'Concord Township',
     serviceName: 'Chewy Prescription Mail-In',

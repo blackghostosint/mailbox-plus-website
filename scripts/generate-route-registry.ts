@@ -4,7 +4,6 @@ import prettier from 'prettier';
 import { loadMicroProblems } from './lib/micro-problems-loader.ts';
 import { toRouteKey } from '../astro/src/utils/url-normalization.ts';
 import { services } from '../astro/src/config/services.js';
-import { serviceAreas } from '../astro/src/config/serviceAreas.js';
 import { competitivePages } from '../astro/src/config/services/competitive/index.js';
 import {
   pillarConfigs,
@@ -18,9 +17,7 @@ export { loadMicroProblems };
 
 const ROOT_DIR = getWorkspaceRoot();
 const SITE_STRUCTURE_PATH = path.join(ROOT_DIR, 'astro/src/data/siteStructure.json');
-const LOCAL_PAGES_PATH = path.join(ROOT_DIR, 'astro/src/data/localPages.json');
 const INTERNAL_LINKS_PATH = path.join(ROOT_DIR, 'astro/src/data/internalLinks.json');
-const ANCHOR_TEXT_PATH = path.join(ROOT_DIR, 'astro/src/data/anchorText.json');
 
 export const formatUrl = (url: string): string => {
   if (url.startsWith('http://') || url.startsWith('https://')) {
@@ -58,26 +55,6 @@ export const isGeoDropoff = (
     id.includes('drop-off') || id.includes('happy-returns') || id.startsWith('package-receiving')
   );
 };
-
-export function generateLocalPages(areas = serviceAreas) {
-  return areas
-    .filter((area) => !area.id.startsWith('faq-'))
-    .map((area) => {
-      const city = area.city || area.serviceName.replace(/ Services$/, '');
-      return {
-        slug: area.slug,
-        city: city,
-        state: 'OH',
-        introTitle: `Shipping & Business Services in ${city}, OH`,
-        introductoryContent: `Mailbox Plus is proud to be the trusted shipping and business services partner for the residents and businesses of <strong>${city}, OH</strong>. We are conveniently located just a short drive away, offering a reliable alternative for all your FedEx, UPS, and USPS needs.`,
-        metaTitle: area.pageTitle || '',
-        metaDescription: area.metaDescription || '',
-        canonical: area.canonicalUrl || `/service-area/${area.slug}`,
-        heroImage: area.heroImage || `/images/${area.slug}.webp`,
-        services: area.priorityServices || [],
-      };
-    });
-}
 
 export function buildSiteStructure(
   servicesList = services,
@@ -294,62 +271,14 @@ export function buildInternalLinks(
   return internalLinksMap;
 }
 
-export function buildAnchorText(
-  servicesList = services,
-  pillarConfigsList = pillarConfigs,
-  subSupportingList = subSupportingConfigs,
-  standaloneSeoList = standaloneSeoLandingConfigs
-) {
-  const anchorTextMap: Record<string, { exact?: string[]; lsi?: string[]; geo?: string[] }> = {};
-
-  const registerAnchorText = (
-    id: string,
-    anchorText?: { exact?: string[]; lsi?: string[]; geo?: string[] }
-  ) => {
-    if (
-      anchorText &&
-      (anchorText.exact?.length || anchorText.lsi?.length || anchorText.geo?.length)
-    ) {
-      anchorTextMap[id] = {
-        exact: anchorText.exact || [],
-        lsi: anchorText.lsi || [],
-        geo: anchorText.geo || [],
-      };
-    }
-  };
-
-  for (const p of pillarConfigsList) {
-    registerAnchorText(p.id, p.anchorText);
-  }
-
-  for (const sub of subSupportingList) {
-    registerAnchorText(sub.id, sub.anchorText);
-  }
-
-  for (const seo of standaloneSeoList) {
-    registerAnchorText(seo.id, seo.anchorText);
-  }
-
-  for (const s of servicesList) {
-    const id = getId(s.id);
-    registerAnchorText(id, s.anchorText);
-  }
-
-  return anchorTextMap;
-}
-
 export async function generateRouteRegistry(options?: {
-  localPagesPath?: string;
   siteStructurePath?: string;
   internalLinksPath?: string;
-  anchorTextPath?: string;
   write?: boolean;
 }) {
   const startTime = performance.now();
-  const localPagesPath = options?.localPagesPath || LOCAL_PAGES_PATH;
   const siteStructurePath = options?.siteStructurePath || SITE_STRUCTURE_PATH;
   const internalLinksPath = options?.internalLinksPath || INTERNAL_LINKS_PATH;
-  const anchorTextPath = options?.anchorTextPath || ANCHOR_TEXT_PATH;
   const shouldWrite = options?.write ?? true;
 
   let existingInternalLinks: Record<
@@ -373,7 +302,6 @@ export async function generateRouteRegistry(options?: {
   const postServices = compIdx === -1 ? [] : services.slice(compIdx);
   const combinedServices = [...preServices, ...dynamicMicroProblems, ...postServices];
 
-  const localPages = generateLocalPages();
   const siteStructure = buildSiteStructure(combinedServices);
   const internalLinks = buildInternalLinks(
     combinedServices,
@@ -383,7 +311,6 @@ export async function generateRouteRegistry(options?: {
     siteStructure,
     existingInternalLinks
   );
-  const anchorText = buildAnchorText(combinedServices);
 
   if (shouldWrite) {
     const fmt = async (p: string, data: unknown) =>
@@ -395,27 +322,21 @@ export async function generateRouteRegistry(options?: {
         parser: 'json',
         filepath: p,
       });
-    const formattedLocalPages = await fmt(localPagesPath, localPages);
     const formattedSiteStructure = await fmt(siteStructurePath, siteStructure);
     const formattedInternalLinks = await fmt(internalLinksPath, internalLinks);
-    const formattedAnchorText = await fmt(anchorTextPath, anchorText);
 
-    atomicWriteFileSync(localPagesPath, formattedLocalPages);
     atomicWriteFileSync(siteStructurePath, formattedSiteStructure);
     atomicWriteFileSync(internalLinksPath, formattedInternalLinks);
-    atomicWriteFileSync(anchorTextPath, formattedAnchorText);
 
     const duration = (performance.now() - startTime).toFixed(2);
     console.log(`✅ Route registries emitted successfully in ${duration}ms!`);
-    console.log(`   - ${localPagesPath} (${localPages.length} local pages)`);
     console.log(
       `   - ${siteStructurePath} (${siteStructure.pillars.reduce((acc, p) => acc + p.children.length, 0)} pillar items, ${siteStructure['seo-landing'].length} seo-landings)`
     );
     console.log(`   - ${internalLinksPath} (${Object.keys(internalLinks).length} internal links)`);
-    console.log(`   - ${anchorTextPath} (${Object.keys(anchorText).length} anchor text entries)`);
   }
 
-  return { localPages, siteStructure, internalLinks, anchorText };
+  return { siteStructure, internalLinks };
 }
 
 if (isMainModule(import.meta.url)) {
