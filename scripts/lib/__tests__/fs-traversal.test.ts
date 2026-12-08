@@ -91,6 +91,59 @@ describe('fs-traversal', () => {
       }).not.toThrow();
       expect(visited).toEqual([]);
     });
+
+    it('returns empty array when root path is a regular file or broken symlink', () => {
+      const regularFile = path.join(tempDir, 'single.txt');
+      fs.writeFileSync(regularFile, 'hello');
+      expect(walkFiles(regularFile)).toEqual([]);
+
+      const brokenRoot = path.join(tempDir, 'broken-root-link');
+      try {
+        fs.symlinkSync(path.join(tempDir, 'missing-target'), brokenRoot, 'dir');
+      } catch {
+        return;
+      }
+      expect(walkFiles(brokenRoot)).toEqual([]);
+    });
+
+    it('traverses symlinked directories and handles symlinked files, broken symlinks, and cycles', () => {
+      const realDir = path.join(tempDir, 'real-dir');
+      fs.mkdirSync(realDir, { recursive: true });
+
+      const insideFile = path.join(realDir, 'inside.html');
+      fs.writeFileSync(insideFile, '<html>inside</html>');
+
+      const symlinkDir = path.join(tempDir, 'linked-dir.html');
+      try {
+        fs.symlinkSync(realDir, symlinkDir, 'dir');
+      } catch {
+        return;
+      }
+
+      const siblingAlias = path.join(tempDir, 'sibling-alias');
+      fs.symlinkSync(realDir, siblingAlias, 'dir');
+
+      const symlinkFile = path.join(tempDir, 'file-alias.html');
+      fs.symlinkSync(insideFile, symlinkFile, 'file');
+
+      const brokenSymlink = path.join(tempDir, 'broken.html');
+      fs.symlinkSync(path.join(tempDir, 'does-not-exist.html'), brokenSymlink, 'file');
+
+      const selfCycle = path.join(realDir, 'self-cycle');
+      fs.symlinkSync(realDir, selfCycle, 'dir');
+
+      const parentCycle = path.join(realDir, 'parent-cycle');
+      fs.symlinkSync(tempDir, parentCycle, 'dir');
+
+      const files = walkFiles(tempDir, { extensions: ['.html'], ignoreDirs: [] });
+
+      expect(files).toContain(insideFile);
+      expect(files).toContain(path.join(symlinkDir, 'inside.html'));
+      expect(files).toContain(path.join(siblingAlias, 'inside.html'));
+      expect(files).toContain(symlinkFile);
+      expect(files).not.toContain(brokenSymlink);
+      expect(files).not.toContain(symlinkDir);
+    });
   });
 
   describe('directory exclusions and ignoreDirs', () => {
