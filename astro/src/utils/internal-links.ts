@@ -1,10 +1,8 @@
 import internalLinks from '../data/internalLinks.json';
-import anchorText from '../data/anchorText.json';
 import { toCanonicalUrlPath } from './url-normalization';
 import { hashString } from './hash-helpers';
 import { getInternalLinkNode, getParentPillarByServiceId } from './site-registry';
 
-type AnchorVariant = 'exact' | 'lsi' | 'geo';
 export type ServiceId = keyof typeof internalLinks;
 
 /**
@@ -24,36 +22,6 @@ export const getInternalLink = (serviceId: string) => {
   const node = getInternalLinkNode(serviceId);
   if (!node) return null;
   return { ...node, url: normalizeHref(node.url) };
-};
-
-export const getAnchorText = (
-  serviceId: string,
-  variant: AnchorVariant = 'exact',
-  context: string = ''
-): string => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const anchors = (anchorText as any)[serviceId];
-  if (!anchors) {
-    // Fallback to title if no specific anchors defined
-    const link = getInternalLink(serviceId);
-    return link ? link.title : serviceId;
-  }
-
-  const variants = (anchors[variant] || anchors['exact']) as string[];
-  if (!variants || variants.length === 0) {
-    const link = getInternalLink(serviceId);
-    return link ? link.title : serviceId;
-  }
-
-  /**
-   * Performance Optimization: Use deterministic selection instead of Math.random()
-   * to prevent React hydration mismatches and ensure UI consistency.
-   * Context (like current path) is included to allow rotation across different pages.
-   */
-  const seed = serviceId + variant + context;
-  const hash = hashString(seed);
-  const index = Math.abs(hash) % variants.length;
-  return variants[index];
 };
 
 export const getRelatedServices = (serviceId: ServiceId) => {

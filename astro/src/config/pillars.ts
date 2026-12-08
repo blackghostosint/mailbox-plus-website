@@ -1,4 +1,4 @@
-import type { AnchorTextConfig, InternalLinkConfig } from '../types/services';
+import type { InternalLinkConfig } from '../types/services';
 
 export interface PillarConfig {
   id: string;
@@ -7,7 +7,6 @@ export interface PillarConfig {
   description: string;
   categoryFilter?: string | string[];
   internalLink?: InternalLinkConfig;
-  anchorText?: AnchorTextConfig;
 }
 
 export interface SubSupportingConfig {
@@ -15,7 +14,6 @@ export interface SubSupportingConfig {
   url: string;
   title: string;
   internalLink?: InternalLinkConfig;
-  anchorText?: AnchorTextConfig;
 }
 
 export interface StandaloneSeoLandingConfig {
@@ -23,7 +21,6 @@ export interface StandaloneSeoLandingConfig {
   url: string;
   title: string;
   internalLink?: InternalLinkConfig;
-  anchorText?: AnchorTextConfig;
 }
 
 export const pillarConfigs: PillarConfig[] = [
@@ -57,11 +54,6 @@ export const pillarConfigs: PillarConfig[] = [
       ],
       priority: true,
     },
-    anchorText: {
-      exact: ['Pack & Ship', 'Packing and Shipping'],
-      lsi: ['shipping services', 'parcel delivery', 'shipping store', 'send a package'],
-      geo: ['shipping store in Concord Township', 'pack and ship near Mentor'],
-    },
   },
   {
     id: 'copy-print',
@@ -82,21 +74,6 @@ export const pillarConfigs: PillarConfig[] = [
         'office-depot-alternative-concord-township',
       ],
       priority: true,
-    },
-    anchorText: {
-      exact: ['Copy & Print', 'Copy and Print Services', 'Printing Center'],
-      lsi: [
-        'printing services',
-        'copy center',
-        'digital printing',
-        'professional printing',
-        'document solutions',
-      ],
-      geo: [
-        'copy and print in Concord Township',
-        'printing center near Mentor',
-        'copy services in Lake County',
-      ],
     },
   },
   {
@@ -122,20 +99,6 @@ export const pillarConfigs: PillarConfig[] = [
         'every-door-direct-mail',
       ],
       priority: true,
-    },
-    anchorText: {
-      exact: ['Home & Business Services', 'Business Services Center'],
-      lsi: [
-        'small business services',
-        'office services',
-        'business support',
-        'professional services',
-      ],
-      geo: [
-        'business services in Concord Township',
-        'office services near Mentor',
-        'home business solutions in Lake County',
-      ],
     },
   },
   {
@@ -167,20 +130,6 @@ export const pillarConfigs: PillarConfig[] = [
         'document-scanning',
       ],
       priority: true,
-    },
-    anchorText: {
-      exact: ['Specialty Services', 'Specialized Business Services'],
-      lsi: [
-        'specialty business solutions',
-        'professional fingerprinting',
-        'shipping insurance',
-        'unique business services',
-      ],
-      geo: [
-        'specialty services in Concord Township',
-        'specialized services near Mentor',
-        'business services in Lake County',
-      ],
     },
   },
   {

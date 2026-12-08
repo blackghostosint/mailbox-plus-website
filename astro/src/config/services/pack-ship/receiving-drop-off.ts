@@ -19,15 +19,6 @@ export const receivingDropOffServices: Service[] = [
       ],
       priority: false,
     },
-    anchorText: {
-      exact: ['Package Drop-Offs', 'Drop Off Packages'],
-      lsi: ['carrier drop-off', 'shipping drop-off', 'package acceptance', 'parcel drop location'],
-      geo: [
-        'package drop-off in Concord Township',
-        'drop off packages near Mentor',
-        'shipping drop-off in Lake County',
-      ],
-    },
     category: 'pack-ship',
     city: 'Concord Township',
     serviceName: 'Package Drop-Offs',
@@ -161,21 +152,6 @@ export const receivingDropOffServices: Service[] = [
         'ship-an-item-that-needs-extra-protection-or-padding-in-concord-township',
       ],
       priority: false,
-    },
-    anchorText: {
-      exact: ['Package Receiving', 'Parcel Receiving', 'Accept Packages'],
-      lsi: [
-        'receive packages',
-        'package holding',
-        'secure package acceptance',
-        'mail and package receiving',
-        'package notification',
-      ],
-      geo: [
-        'package receiving in Concord Township',
-        'receive packages near Mentor',
-        'package holding in Lake County',
-      ],
     },
     category: 'pack-ship',
     city: 'Concord Township',
