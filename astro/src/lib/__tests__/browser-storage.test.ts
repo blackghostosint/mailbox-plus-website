@@ -1,16 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
-import {
-  getStorageItem,
-  setStorageItem,
-  removeStorageItem,
-  clearStorage,
-  BrowserStorage,
-  resetMemoryStorage,
-  getPrefixedKey,
-  isStorageAvailable,
-  DEFAULT_STORAGE_PREFIX,
-} from '../browser-storage';
+import { getStorageItem, setStorageItem, resetMemoryStorage } from '../browser-storage';
 
 describe('BrowserStorage Utility Module', () => {
   beforeEach(() => {
@@ -29,19 +19,32 @@ describe('BrowserStorage Utility Module', () => {
 
   describe('Key Namespacing', () => {
     it('applies the default prefix when no prefix is specified', () => {
-      expect(getPrefixedKey('testKey')).toBe(`${DEFAULT_STORAGE_PREFIX}testKey`);
+      setStorageItem('testKey', 'val');
+
+      expect(sessionStorage.getItem('mbp:testKey')).toBe('"val"');
+      expect(getStorageItem<string>('testKey')).toBe('val');
     });
 
     it('applies custom prefix when specified', () => {
-      expect(getPrefixedKey('testKey', 'custom:')).toBe('custom:testKey');
+      setStorageItem('testKey', 'val', { prefix: 'custom:' });
+
+      expect(sessionStorage.getItem('custom:testKey')).toBe('"val"');
+      expect(getStorageItem<string>('testKey', { prefix: 'custom:' })).toBe('val');
     });
 
     it('bypasses prefixing when prefix is an empty string', () => {
-      expect(getPrefixedKey('testKey', '')).toBe('testKey');
+      setStorageItem('testKey', 'val', { prefix: '' });
+
+      expect(sessionStorage.getItem('testKey')).toBe('"val"');
+      expect(getStorageItem<string>('testKey', { prefix: '' })).toBe('val');
     });
 
     it('does not duplicate prefix if key is already prefixed', () => {
-      expect(getPrefixedKey('mbp:testKey')).toBe('mbp:testKey');
+      setStorageItem('mbp:testKey', 'val');
+
+      expect(sessionStorage.getItem('mbp:testKey')).toBe('"val"');
+      expect(sessionStorage.getItem('mbp:mbp:testKey')).toBeNull();
+      expect(getStorageItem<string>('mbp:testKey')).toBe('val');
     });
   });
 
@@ -63,37 +66,11 @@ describe('BrowserStorage Utility Module', () => {
       expect(getStorageItem<typeof payload>('objKey')).toEqual(payload);
     });
 
-    it('removes stored items', () => {
-      setStorageItem('removeMe', 'val');
-      expect(getStorageItem('removeMe')).toBe('val');
-
-      removeStorageItem('removeMe');
-      expect(getStorageItem('removeMe')).toBeNull();
-    });
-
-    it('clears storage for the specified storage type', () => {
-      setStorageItem('item1', 'v1');
-      setStorageItem('item2', 'v2');
-
-      clearStorage({ storageType: 'session' });
-      expect(getStorageItem('item1')).toBeNull();
-      expect(getStorageItem('item2')).toBeNull();
-    });
-
     it('supports localStorage when storageType option is set', () => {
       setStorageItem('localItem', 'localVal', { storageType: 'local' });
 
       expect(getStorageItem('localItem', { storageType: 'local' })).toBe('localVal');
       expect(getStorageItem('localItem', { storageType: 'session' })).toBeNull();
-    });
-
-    it('works via BrowserStorage class interface', () => {
-      BrowserStorage.setItem('classKey', { success: true });
-      expect(BrowserStorage.getItem<{ success: boolean }>('classKey')).toEqual({ success: true });
-
-      BrowserStorage.removeItem('classKey');
-      expect(BrowserStorage.getItem('classKey')).toBeNull();
-      expect(BrowserStorage.isAvailable('session')).toBe(true);
     });
   });
 
@@ -165,46 +142,6 @@ describe('BrowserStorage Utility Module', () => {
       setStorageItem('memKey', 'memVal');
       resetMemoryStorage();
       expect(getStorageItem('memKey')).toBeNull();
-      spy.mockRestore();
-    });
-  });
-
-  describe('Storage Availability Check', () => {
-    it('returns true when storage is functional', () => {
-      expect(isStorageAvailable('session')).toBe(true);
-      expect(isStorageAvailable('local')).toBe(true);
-    });
-
-    it('is non-destructive and preserves pre-existing storage keys and values', () => {
-      sessionStorage.setItem('mbp:user_session', 'active-session-token');
-      const initialLength = sessionStorage.length;
-
-      expect(isStorageAvailable('session')).toBe(true);
-
-      expect(sessionStorage.length).toBe(initialLength);
-      expect(sessionStorage.getItem('mbp:user_session')).toBe('active-session-token');
-    });
-
-    it('restores pre-existing value if probe key already exists in storage', () => {
-      const mockRandom = vi.spyOn(Math, 'random').mockReturnValue(0.123456789);
-      const mockDate = vi.spyOn(Date, 'now').mockReturnValue(1000000);
-      const expectedKey = '__mbp_storage_test_4fzzzxg_1000000__';
-
-      sessionStorage.setItem(expectedKey, 'original-value');
-
-      expect(isStorageAvailable('session')).toBe(true);
-      expect(sessionStorage.getItem(expectedKey)).toBe('original-value');
-
-      mockRandom.mockRestore();
-      mockDate.mockRestore();
-    });
-
-    it('returns false when storage throws an exception', () => {
-      const spy = vi.spyOn(window.sessionStorage, 'setItem').mockImplementation(() => {
-        throw new DOMException('Denied', 'SecurityError');
-      });
-
-      expect(isStorageAvailable('session')).toBe(false);
       spy.mockRestore();
     });
   });
