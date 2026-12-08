@@ -207,6 +207,7 @@ export const coreServices: Service[] = [
     heroSubtitle:
       'Get professional printing done right — business cards, flyers, document printing, posters, and more. Real people who know paper. No self-serve kiosks.',
     heroImage: getServiceImageUrl('/images/document-printing.webp'),
+    ogImage: '/og/copy-print.png',
     featuresTitle: 'Why Choose Mailbox Plus for Printing?',
     featuresSubtitle: 'Because your project deserves more than a machine with a jammed paper tray.',
     hideCarrierLogos: true,

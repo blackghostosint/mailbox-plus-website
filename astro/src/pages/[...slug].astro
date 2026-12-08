@@ -1,0 +1,18 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { services } from '../config/services';
+import type { Service } from '../types/services';
+import { resolveDynamicServicePaths } from '../utils/slug-routing';
+
+export async function getStaticPaths() {
+  return resolveDynamicServicePaths(services);
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<ServiceLayout service={service} />
