@@ -38,7 +38,7 @@ const icbm = routeMeta?.icbm || `${siteConfig.geo.lat}, ${siteConfig.geo.lng}`;
 // explicitly pass `canonical` use it; otherwise default to the current page
 // URL so no indexable page ships without a canonical (GSC flags such pages
 // as "Duplicate without user-selected canonical" when alternate URL forms
-// exist). noindex pages (404, accept-invite) get no canonical.
+// exist). noindex pages (404) get no canonical.
 const canonicalUrl = canonical
   ? toCanonicalUrl(canonical)
   : noindex

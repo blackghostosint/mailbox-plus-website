@@ -35,7 +35,6 @@ export const DEFAULT_ALLOWED_EXACT = [
   '/about-us',
   '/services',
   '/tracking',
-  '/accept-invite',
   '/after-signup',
   '/pickup-hours',
   '/shipping-partners',

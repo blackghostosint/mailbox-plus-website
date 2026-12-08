@@ -67,9 +67,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/404') &&
-        !page.includes('/accept-invite') &&
         !page.includes('/after-signup') &&
-        !page.includes('/rewards') &&
         !page.includes('/terms') &&
         !page.includes('/privacy'),
       serialize(item) {
