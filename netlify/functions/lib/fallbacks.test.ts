@@ -12,6 +12,8 @@ import {
   getStripeSecretKey,
   getRecaptchaMinScore,
   getEnvironmentContext,
+  isDevelopmentOrTestEnvironment,
+  isLocalDevelopmentEnvironment,
   getTierConfig,
   getFallbackProductName,
   getFallbackAmount,
@@ -92,6 +94,71 @@ describe('Centralized Fallbacks & Utility Functions', () => {
     it('falls back to "unknown" when CONTEXT is missing', () => {
       delete process.env.CONTEXT;
       expect(getEnvironmentContext()).toBe('unknown');
+    });
+  });
+
+  describe('isDevelopmentOrTestEnvironment & isLocalDevelopmentEnvironment', () => {
+    beforeEach(() => {
+      delete process.env.NETLIFY_DEV;
+      delete process.env.CONTEXT;
+      delete process.env.NODE_ENV;
+      delete process.env.VITEST;
+    });
+
+    it('returns true when NETLIFY_DEV is "true" or "1"', () => {
+      process.env.NETLIFY_DEV = 'true';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(true);
+
+      process.env.NETLIFY_DEV = '1';
+      process.env.NODE_ENV = 'production';
+      process.env.CONTEXT = 'production';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(true);
+    });
+
+    it('returns false when NODE_ENV is "production" even if VITEST is set', () => {
+      process.env.NODE_ENV = 'production';
+      process.env.VITEST = 'true';
+      expect(isDevelopmentOrTestEnvironment()).toBe(false);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(false);
+    });
+
+    it('returns true for test runners only when includeTestRunners is enabled', () => {
+      process.env.NODE_ENV = 'test';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(false);
+
+      delete process.env.NODE_ENV;
+      process.env.VITEST = 'true';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(false);
+    });
+
+    it('returns false for non-development Netlify CONTEXT unless running under a test runner', () => {
+      process.env.CONTEXT = 'deploy-preview';
+      process.env.NODE_ENV = 'development';
+      expect(isDevelopmentOrTestEnvironment()).toBe(false);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(false);
+
+      process.env.NODE_ENV = 'test';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(false);
+    });
+
+    it('returns true when NODE_ENV is "development" and CONTEXT is unset or "development"', () => {
+      process.env.NODE_ENV = 'development';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(true);
+
+      process.env.CONTEXT = 'development';
+      expect(isDevelopmentOrTestEnvironment()).toBe(true);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(true);
+    });
+
+    it('defaults to false when all environment variables are unset', () => {
+      expect(isDevelopmentOrTestEnvironment()).toBe(false);
+      expect(isLocalDevelopmentEnvironment({ includeTestRunners: false })).toBe(false);
     });
   });
 

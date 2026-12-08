@@ -1,6 +1,6 @@
 import { logger } from './logger';
 import { checkRateLimit, getClientIp, type RateLimitOptions } from './rate-limiter';
-import { getSiteUrl, DEFAULT_SITE_URL } from './fallbacks';
+import { getSiteUrl, DEFAULT_SITE_URL, isLocalDevelopmentEnvironment } from './fallbacks';
 
 export const DEFAULT_CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
@@ -18,27 +18,7 @@ export interface CorsOptions {
 }
 
 export function isDevelopmentEnvironment(): boolean {
-  const netlifyDev = process.env.NETLIFY_DEV?.toLowerCase();
-  const context = process.env.CONTEXT?.toLowerCase();
-  const nodeEnv = process.env.NODE_ENV?.toLowerCase();
-
-  // NETLIFY_DEV='true' explicitly indicates local Netlify dev server execution
-  if (netlifyDev === 'true' || netlifyDev === '1') {
-    return true;
-  }
-
-  // Remote Netlify execution contexts (production, deploy-preview, branch-deploy, staging, etc.) are non-development
-  if (context && context !== 'development') {
-    return false;
-  }
-
-  // NODE_ENV='development' indicates local dev environment
-  if (nodeEnv === 'development') {
-    return true;
-  }
-
-  // Non-development or ambiguous execution contexts default securely to production origin filtering
-  return false;
+  return isLocalDevelopmentEnvironment({ includeTestRunners: false });
 }
 
 export function isLoopbackOrigin(origin: string | RegExp): boolean {
@@ -323,28 +303,11 @@ function getEffectiveCorsHeaders(
   };
 }
 
-/**
- * Creates a JSON Response object with explicit Content-Type: application/json header.
- * Enforces top-level response envelope structure { ok: true, data: T }.
- */
-export function jsonResponse(data: unknown, init: number | ResponseInit = 200): Response {
+function createJsonResponse(payload: unknown, init: number | ResponseInit): Response {
   const options: ResponseInit = typeof init === 'number' ? { status: init } : { ...init };
   const headers = new Headers(options.headers);
   if (!headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
-  }
-
-  let payload: unknown;
-  if (
-    data !== null &&
-    typeof data === 'object' &&
-    'ok' in data &&
-    (data as Record<string, unknown>).ok === true &&
-    'data' in data
-  ) {
-    payload = data;
-  } else {
-    payload = { ok: true, data };
   }
 
   return new Response(JSON.stringify(payload), {
@@ -354,18 +317,27 @@ export function jsonResponse(data: unknown, init: number | ResponseInit = 200): 
 }
 
 /**
+ * Creates a JSON Response object with explicit Content-Type: application/json header.
+ * Enforces top-level response envelope structure { ok: true, data: T }.
+ */
+export function jsonResponse(data: unknown, init: number | ResponseInit = 200): Response {
+  const payload =
+    data !== null &&
+    typeof data === 'object' &&
+    'ok' in data &&
+    (data as Record<string, unknown>).ok === true &&
+    'data' in data
+      ? data
+      : { ok: true, data };
+
+  return createJsonResponse(payload, init);
+}
+
+/**
  * Creates a standardized JSON error Response object with { ok: false, error: message } body.
  */
 export function jsonError(message: string, init: number | ResponseInit = 400): Response {
-  const options: ResponseInit = typeof init === 'number' ? { status: init } : { ...init };
-  const headers = new Headers(options.headers);
-  if (!headers.has('Content-Type')) {
-    headers.set('Content-Type', 'application/json');
-  }
-  return new Response(JSON.stringify({ ok: false, error: message }), {
-    ...options,
-    headers,
-  });
+  return createJsonResponse({ ok: false, error: message }, init);
 }
 
 export type WebHandler = (request: Request, context?: any) => Promise<Response> | Response;

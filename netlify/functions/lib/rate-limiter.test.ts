@@ -257,6 +257,40 @@ describe('rate-limiter', () => {
 
     it('returns unknown when no IP headers are present', () => {
       expect(getClientIp({})).toBe('unknown');
+      expect(getClientIp(new Headers())).toBe('unknown');
+    });
+
+    it('falls back to client-ip with identical trimming across plain records and Fetch Headers', () => {
+      const recordHeaders = {
+        'X-Forwarded-For': '1.1.1.1, 2.2.2.2',
+        'Client-IP': '  198.51.100.77  ',
+      };
+      const fetchHeaders = new Headers({
+        'X-Forwarded-For': '1.1.1.1, 2.2.2.2',
+        'Client-IP': '  198.51.100.77  ',
+      });
+
+      expect(getClientIp(recordHeaders)).toBe('198.51.100.77');
+      expect(getClientIp(fetchHeaders)).toBe('198.51.100.77');
+    });
+
+    it('matches mixed-case x-nf-client-connection-ip and trims whitespace across plain records and Fetch Headers', () => {
+      const recordHeaders = {
+        'X-NF-Client-Connection-IP': '  203.0.113.42  ',
+        'Client-IP': '3.3.3.3',
+      };
+      const fetchHeaders = new Headers({
+        'X-NF-Client-Connection-IP': '  203.0.113.42  ',
+        'Client-IP': '3.3.3.3',
+      });
+
+      expect(getClientIp(recordHeaders)).toBe('203.0.113.42');
+      expect(getClientIp(fetchHeaders)).toBe('203.0.113.42');
+    });
+
+    it('returns unknown when x-forwarded-for contains only whitespace or commas across plain records and Fetch Headers', () => {
+      expect(getClientIp({ 'X-Forwarded-For': ' , , ' })).toBe('unknown');
+      expect(getClientIp(new Headers({ 'X-Forwarded-For': ' , , ' }))).toBe('unknown');
     });
   });
 });

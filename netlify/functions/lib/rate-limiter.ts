@@ -25,6 +25,66 @@ export interface RateLimitResult {
   storageError?: boolean;
 }
 
+function createHeaderReader(
+  headers: Record<string, string | undefined> | Headers
+): (name: string) => string | null | undefined {
+  if (headers && typeof (headers as Headers).get === 'function') {
+    const h = headers as Headers;
+    return (name: string) => h.get(name);
+  }
+
+  const normalized: Record<string, string> = {};
+  for (const [key, val] of Object.entries((headers as Record<string, string | undefined>) || {})) {
+    if (val) normalized[key.toLowerCase()] = String(val);
+  }
+
+  return (name: string) => normalized[name];
+}
+
+interface SlidingWindowEvaluation {
+  validTimestamps: number[];
+  updatedTimestamps?: number[];
+  result: RateLimitResult;
+}
+
+function evaluateSlidingWindow(
+  timestamps: number[],
+  now: number,
+  windowMs: number,
+  maxRequests: number
+): SlidingWindowEvaluation {
+  const windowStart = now - windowMs;
+  const validTimestamps = Array.isArray(timestamps)
+    ? timestamps.filter((ts) => typeof ts === 'number' && ts > windowStart)
+    : [];
+
+  if (validTimestamps.length >= maxRequests) {
+    const oldest = validTimestamps[0] || now;
+    const resetMs = Math.max(0, oldest + windowMs - now);
+    return {
+      validTimestamps,
+      result: {
+        allowed: false,
+        count: validTimestamps.length,
+        remaining: 0,
+        resetMs,
+      },
+    };
+  }
+
+  const updatedTimestamps = [...validTimestamps, now];
+  return {
+    validTimestamps,
+    updatedTimestamps,
+    result: {
+      allowed: true,
+      count: updatedTimestamps.length,
+      remaining: maxRequests - updatedTimestamps.length,
+      resetMs: windowMs,
+    },
+  };
+}
+
 /**
  * Case-insensitively extracts the true client IP address from Netlify function headers.
  * Prioritizes Netlify Edge trusted headers ('x-nf-client-connection-ip' and 'client-ip')
@@ -33,38 +93,17 @@ export interface RateLimitResult {
  * Supports both Fetch API Headers objects and plain Record<string, string | undefined> header maps.
  */
 export function getClientIp(headers: Record<string, string | undefined> | Headers = {}): string {
-  if (headers && typeof (headers as Headers).get === 'function') {
-    const h = headers as Headers;
-    const xNfIp = h.get('x-nf-client-connection-ip');
-    if (xNfIp) return xNfIp.trim();
-    const clientIp = h.get('client-ip');
-    if (clientIp) return clientIp.trim();
-    const xForwardedFor = h.get('x-forwarded-for');
-    if (xForwardedFor) {
-      const parts = xForwardedFor
-        .split(',')
-        .map((p) => p.trim())
-        .filter(Boolean);
-      if (parts.length > 0) return parts[parts.length - 1];
-    }
-    return 'unknown';
-  }
+  const getHeader = createHeaderReader(headers);
 
-  const normalized: Record<string, string> = {};
-  for (const [key, val] of Object.entries((headers as Record<string, string | undefined>) || {})) {
-    if (val) normalized[key.toLowerCase()] = String(val);
-  }
+  const xNfIp = getHeader('x-nf-client-connection-ip');
+  if (xNfIp) return xNfIp.trim();
 
-  if (normalized['x-nf-client-connection-ip']) {
-    return normalized['x-nf-client-connection-ip'].trim();
-  }
+  const clientIp = getHeader('client-ip');
+  if (clientIp) return clientIp.trim();
 
-  if (normalized['client-ip']) {
-    return normalized['client-ip'].trim();
-  }
-
-  if (normalized['x-forwarded-for']) {
-    const parts = normalized['x-forwarded-for']
+  const xForwardedFor = getHeader('x-forwarded-for');
+  if (xForwardedFor) {
+    const parts = xForwardedFor
       .split(',')
       .map((p) => p.trim())
       .filter(Boolean);
@@ -117,80 +156,43 @@ export async function checkRateLimit(
       timestamps = memoryStore.get(key) || [];
     }
 
-    const windowStart = now - windowMs;
-    const validTimestamps = Array.isArray(timestamps)
-      ? timestamps.filter((ts) => typeof ts === 'number' && ts > windowStart)
-      : [];
+    const evaluation = evaluateSlidingWindow(timestamps, now, windowMs, maxRequests);
 
-    if (validTimestamps.length === 0) {
+    if (evaluation.validTimestamps.length === 0) {
       memoryStore.delete(key);
     } else {
-      memoryStore.set(key, validTimestamps);
+      memoryStore.set(key, evaluation.validTimestamps);
     }
 
-    if (validTimestamps.length >= maxRequests) {
-      const oldest = validTimestamps[0] || now;
-      const resetMs = Math.max(0, oldest + windowMs - now);
-      return {
-        allowed: false,
-        count: validTimestamps.length,
-        remaining: 0,
-        resetMs,
-      };
+    if (!evaluation.result.allowed || !evaluation.updatedTimestamps) {
+      return evaluation.result;
     }
 
-    validTimestamps.push(now);
-    memoryStore.set(key, validTimestamps);
+    memoryStore.set(key, evaluation.updatedTimestamps);
 
     try {
-      await storeAdapter.set(key, validTimestamps);
+      await storeAdapter.set(key, evaluation.updatedTimestamps);
     } catch {
       // Swallow write failure in local dev or unit test mode
     }
 
-    return {
-      allowed: true,
-      count: validTimestamps.length,
-      remaining: maxRequests - validTimestamps.length,
-      resetMs: windowMs,
-    };
+    return evaluation.result;
   }
 
   // Production Serverless Execution: Fail-Closed Persistent Storage Mode
   try {
     const cached = await storeAdapter.get(key);
-    if (Array.isArray(cached)) {
-      timestamps = cached;
-    } else {
-      timestamps = [];
+    timestamps = Array.isArray(cached) ? cached : [];
+
+    const evaluation = evaluateSlidingWindow(timestamps, now, windowMs, maxRequests);
+
+    if (!evaluation.result.allowed || !evaluation.updatedTimestamps) {
+      return evaluation.result;
     }
 
-    const windowStart = now - windowMs;
-    const validTimestamps = Array.isArray(timestamps)
-      ? timestamps.filter((ts) => typeof ts === 'number' && ts > windowStart)
-      : [];
+    await storeAdapter.set(key, evaluation.updatedTimestamps);
 
-    if (validTimestamps.length >= maxRequests) {
-      const oldest = validTimestamps[0] || now;
-      const resetMs = Math.max(0, oldest + windowMs - now);
-      return {
-        allowed: false,
-        count: validTimestamps.length,
-        remaining: 0,
-        resetMs,
-      };
-    }
-
-    validTimestamps.push(now);
-
-    await storeAdapter.set(key, validTimestamps);
-
-    return {
-      allowed: true,
-      count: validTimestamps.length,
-      remaining: maxRequests - validTimestamps.length,
-      resetMs: windowMs,
-    };
+    return evaluation.result;
   } catch (err) {
     logger.error('Netlify Blobs rate limit persistent storage error in production', {
       key,

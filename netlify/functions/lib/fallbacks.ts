@@ -126,16 +126,24 @@ export function getEnvironmentContext(): string {
   );
 }
 
+export interface LocalEnvironmentOptions {
+  includeTestRunners?: boolean;
+}
+
 /**
- * Evaluates whether the current execution context is local development or test runner mode.
- * Returns true for local dev (NETLIFY_DEV='true'/'1', NODE_ENV='development') and unit test runners (NODE_ENV='test' or VITEST, unless NODE_ENV='production').
- * Returns false for Netlify serverless production/deploy environments (production, deploy-preview, branch-deploy, etc.) or when NODE_ENV='production'.
+ * Evaluates whether the current execution context is a local development (and optionally test runner) environment.
+ * Returns true for local dev (NETLIFY_DEV='true'/'1', NODE_ENV='development') and optionally unit test runners
+ * (NODE_ENV='test' or VITEST) when includeTestRunners is true.
+ * Returns false for Netlify serverless production/deploy environments (production, deploy-preview, branch-deploy, etc.)
+ * or when NODE_ENV='production' (unless NETLIFY_DEV is explicitly enabled).
  */
-export function isDevelopmentOrTestEnvironment(): boolean {
+export function isLocalDevelopmentEnvironment(options?: LocalEnvironmentOptions): boolean {
+  const includeTestRunners = options?.includeTestRunners ?? false;
   const netlifyDev = process.env.NETLIFY_DEV?.toLowerCase();
   const context = process.env.CONTEXT?.toLowerCase();
   const nodeEnv = process.env.NODE_ENV?.toLowerCase();
 
+  // NETLIFY_DEV='true'/'1' explicitly indicates local Netlify dev server execution
   if (netlifyDev === 'true' || netlifyDev === '1') {
     return true;
   }
@@ -144,24 +152,28 @@ export function isDevelopmentOrTestEnvironment(): boolean {
     return false;
   }
 
-  if (
-    context &&
-    context !== 'development' &&
-    nodeEnv !== 'test' &&
-    typeof process.env.VITEST === 'undefined'
-  ) {
+  const isTestRunner =
+    includeTestRunners && (nodeEnv === 'test' || typeof process.env.VITEST !== 'undefined');
+
+  // Remote Netlify execution contexts (production, deploy-preview, branch-deploy, staging, etc.) are non-development
+  if (context && context !== 'development' && !isTestRunner) {
     return false;
   }
 
-  if (
-    nodeEnv === 'development' ||
-    nodeEnv === 'test' ||
-    typeof process.env.VITEST !== 'undefined'
-  ) {
+  if (nodeEnv === 'development' || isTestRunner) {
     return true;
   }
 
   return false;
+}
+
+/**
+ * Evaluates whether the current execution context is local development or test runner mode.
+ * Returns true for local dev (NETLIFY_DEV='true'/'1', NODE_ENV='development') and unit test runners (NODE_ENV='test' or VITEST, unless NODE_ENV='production').
+ * Returns false for Netlify serverless production/deploy environments (production, deploy-preview, branch-deploy, etc.) or when NODE_ENV='production'.
+ */
+export function isDevelopmentOrTestEnvironment(): boolean {
+  return isLocalDevelopmentEnvironment({ includeTestRunners: true });
 }
 
 /**
