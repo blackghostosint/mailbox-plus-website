@@ -11,9 +11,10 @@
  *
  * Exit 0 = clean. Exit 1 = one or more Source of Truth violations found.
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEFAULT_IGNORE_DIRS, walkFiles } from '../lib/fs-traversal.ts';
 import { loadFactsRules, scanTextForFactsViolations } from './lib/facts-rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -59,29 +60,23 @@ export function scanTextForSotViolations(filePath, content, rules = SOT_RULES) {
   return scanTextForFactsViolations(filePath, content, rules);
 }
 
-function collectFilesRecursive(dir, exts, out = []) {
-  if (!existsSync(dir)) return out;
-  for (const entry of readdirSync(dir)) {
-    const full = path.join(dir, entry);
-    const st = statSync(full);
-    if (st.isDirectory()) {
-      if (entry === '__tests__' || entry === 'node_modules') continue;
-      collectFilesRecursive(full, exts, out);
-    } else if (exts.some((ext) => entry.endsWith(ext))) {
-      out.push(full);
-    }
-  }
-  return out;
-}
-
 export function runSotCheck({ root = DEFAULT_ROOT, files = [], all = false } = {}) {
   const rulesRoot = existsSync(path.join(root, 'content', 'facts.json')) ? root : DEFAULT_ROOT;
   const rules = loadSotRules(rulesRoot);
   const targets = [];
   if (all) {
-    targets.push(...collectFilesRecursive(path.join(root, 'content', 'articles'), ['.md', '.mdx']));
+    const ignoreDirs = [...DEFAULT_IGNORE_DIRS, '__tests__'];
     targets.push(
-      ...collectFilesRecursive(path.join(root, 'astro', 'src', 'config'), ['.ts', '.js'])
+      ...walkFiles(path.join(root, 'content', 'articles'), {
+        extensions: ['.md', '.mdx'],
+        ignoreDirs,
+      })
+    );
+    targets.push(
+      ...walkFiles(path.join(root, 'astro', 'src', 'config'), {
+        extensions: ['.ts', '.js'],
+        ignoreDirs,
+      })
     );
     const kbPath = path.join(root, 'knowledge', 'kb.entries.json');
     if (existsSync(kbPath)) targets.push(kbPath);

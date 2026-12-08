@@ -1,7 +1,16 @@
-import { existsSync, readFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { scanTextForSotViolations } from '../check-source-of-truth.mjs';
+import { runSotCheck, scanTextForSotViolations } from '../check-source-of-truth.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 
@@ -86,5 +95,59 @@ Visit us off Route 306 with no annual contract and 24/7 access.
     expect(ids.has('banned-route-306')).toBe(true);
     expect(ids.has('banned-no-annual-contract')).toBe(true);
     expect(ids.has('banned-24-7-access')).toBe(true);
+  });
+
+  it('runSotCheck traverses symlinked directories, excludes __tests__, and skips broken or circular symlinks', () => {
+    const tempRoot = mkdtempSync(path.join(os.tmpdir(), 'sot-walker-'));
+    try {
+      const articlesDir = path.join(tempRoot, 'content', 'articles');
+      const linkedTargetDir = path.join(tempRoot, 'linked-articles');
+      const configDir = path.join(tempRoot, 'astro', 'src', 'config');
+      const configTestsDir = path.join(configDir, '__tests__');
+
+      mkdirSync(articlesDir, { recursive: true });
+      mkdirSync(linkedTargetDir, { recursive: true });
+      mkdirSync(configTestsDir, { recursive: true });
+
+      writeFileSync(
+        path.join(articlesDir, 'clean.md'),
+        'Find us in Gristmill Village next to Pub Frato.\n'
+      );
+      writeFileSync(
+        path.join(linkedTargetDir, 'linked.md'),
+        'Personal mailboxes start at $15/month.\n'
+      );
+      writeFileSync(path.join(configDir, 'site.ts'), 'export const name = "Mailbox Plus";\n');
+      writeFileSync(
+        path.join(configTestsDir, 'ignored.test.ts'),
+        'export const fixture = "24/7 access off Route 306";\n'
+      );
+
+      let symlinksSupported = true;
+      try {
+        symlinkSync(linkedTargetDir, path.join(articlesDir, 'symlinked-dir'), 'dir');
+        symlinkSync(
+          path.join(tempRoot, 'missing-article.md'),
+          path.join(articlesDir, 'broken.md'),
+          'file'
+        );
+        symlinkSync(articlesDir, path.join(articlesDir, 'cycle-dir'), 'dir');
+        symlinkSync(
+          path.join(tempRoot, 'missing-config.ts'),
+          path.join(configDir, 'broken.ts'),
+          'file'
+        );
+        symlinkSync(configDir, path.join(configDir, 'cycle-config'), 'dir');
+      } catch {
+        symlinksSupported = false;
+      }
+
+      const result = runSotCheck({ root: tempRoot, all: true });
+      expect(result.success).toBe(true);
+      expect(result.violations).toEqual([]);
+      expect(result.scannedCount).toBe(symlinksSupported ? 3 : 2);
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
   });
 });
