@@ -226,8 +226,7 @@ describe('Astro View Transitions page lifecycle governance', () => {
       (f) =>
         (f.endsWith('.ts') || f.endsWith('.tsx')) &&
         !f.includes('__tests__') &&
-        !/\.(test|spec)\.[jt]sx?$/.test(f) &&
-        path.basename(f) !== 'dom-utils.ts'
+        !/\.(test|spec)\.[jt]sx?$/.test(f)
     );
     const offendingTs: string[] = [];
     for (const file of prodTsFiles) {
