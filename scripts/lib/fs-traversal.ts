@@ -95,11 +95,19 @@ export function walkMdFiles(dir: string, options: TraversalOptions = {}): string
   });
 }
 
-function tryIsFile(filePath: string): boolean {
+function tryStat(filePath: string): fs.Stats | null {
   try {
-    return fs.statSync(filePath).isFile();
+    return fs.statSync(filePath);
   } catch {
-    return false;
+    return null;
+  }
+}
+
+function getCanonicalPath(dirPath: string): string {
+  try {
+    return fs.realpathSync(dirPath);
+  } catch {
+    return path.resolve(dirPath);
   }
 }
 
@@ -111,7 +119,7 @@ function walkFilesInternal(
   if (!dir) return;
 
   try {
-    if (!fs.existsSync(dir)) return;
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return;
   } catch {
     return;
   }
@@ -129,7 +137,15 @@ function walkFilesInternal(
     ? new Set(options.ignoreFiles.map((f) => f.toLowerCase()))
     : null;
 
-  function traverse(currentDir: string): void {
+  function traverse(currentDir: string, ancestors: Set<string>): void {
+    const canonicalDir = getCanonicalPath(currentDir);
+    if (ancestors.has(canonicalDir)) {
+      return;
+    }
+
+    const nextAncestors = new Set(ancestors);
+    nextAncestors.add(canonicalDir);
+
     let entries: fs.Dirent[];
     try {
       entries = fs.readdirSync(currentDir, { withFileTypes: true });
@@ -139,8 +155,19 @@ function walkFilesInternal(
 
     for (const entry of entries) {
       const fullPath = path.join(currentDir, entry.name);
+      let isDir = entry.isDirectory();
+      let isFile = entry.isFile();
 
-      if (entry.isDirectory()) {
+      if (entry.isSymbolicLink()) {
+        const stat = tryStat(fullPath);
+        if (!stat) {
+          continue;
+        }
+        isDir = stat.isDirectory();
+        isFile = stat.isFile();
+      }
+
+      if (isDir) {
         const lowerName = entry.name.toLowerCase();
         if (ignoreDirSet.has(lowerName)) {
           continue;
@@ -159,8 +186,8 @@ function walkFilesInternal(
           }
         }
 
-        traverse(fullPath);
-      } else if (entry.isFile() || (entry.isSymbolicLink() && tryIsFile(fullPath))) {
+        traverse(fullPath, nextAncestors);
+      } else if (isFile) {
         const lowerName = entry.name.toLowerCase();
 
         // Check ignoreFiles
@@ -186,5 +213,5 @@ function walkFilesInternal(
     }
   }
 
-  traverse(dir);
+  traverse(dir, new Set());
 }
