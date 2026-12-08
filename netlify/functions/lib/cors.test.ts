@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   withCors,
   jsonResponse,
+  jsonError,
   DEFAULT_ALLOWED_ORIGINS,
   isDevelopmentEnvironment,
   getDefaultAllowedOrigins,
@@ -71,6 +72,49 @@ describe('CORS Middleware Utility', () => {
       expect(res.headers.get('Content-Type')).toBe('text/plain');
       expect(res.headers.get('Access-Control-Allow-Origin')).toBe('*');
       expect(await res.text()).toBe('Hello World');
+    });
+
+    it('builds standardized JSON error responses with default status, numeric status, and custom ResponseInit headers', async () => {
+      const defaultErr = jsonError('Invalid input');
+      expect(defaultErr.status).toBe(400);
+      expect(defaultErr.headers.get('Content-Type')).toBe('application/json');
+      expect(await defaultErr.json()).toEqual({ ok: false, error: 'Invalid input' });
+
+      const statusErr = jsonError('Not found', 404);
+      expect(statusErr.status).toBe(404);
+      expect(statusErr.headers.get('Content-Type')).toBe('application/json');
+      expect(await statusErr.json()).toEqual({ ok: false, error: 'Not found' });
+
+      const initErr = jsonError('Unauthorized', {
+        status: 401,
+        headers: {
+          'Cache-Control': 'no-store',
+          'Content-Type': 'application/problem+json',
+        },
+      });
+      expect(initErr.status).toBe(401);
+      expect(initErr.headers.get('Cache-Control')).toBe('no-store');
+      expect(initErr.headers.get('Content-Type')).toBe('application/problem+json');
+      expect(await initErr.json()).toEqual({ ok: false, error: 'Unauthorized' });
+    });
+
+    it('wraps raw jsonResponse values without double-wrapping existing { ok: true, data } envelopes', async () => {
+      const wrappedRaw = jsonResponse({ id: 1 }, 201);
+      expect(wrappedRaw.status).toBe(201);
+      expect(wrappedRaw.headers.get('Content-Type')).toBe('application/json');
+      expect(await wrappedRaw.json()).toEqual({ ok: true, data: { id: 1 } });
+
+      const preWrapped = jsonResponse(
+        { ok: true, data: { id: 2 } },
+        {
+          status: 200,
+          headers: { 'Content-Type': 'application/vnd.api+json', 'X-Custom': 'yes' },
+        }
+      );
+      expect(preWrapped.status).toBe(200);
+      expect(preWrapped.headers.get('Content-Type')).toBe('application/vnd.api+json');
+      expect(preWrapped.headers.get('X-Custom')).toBe('yes');
+      expect(await preWrapped.json()).toEqual({ ok: true, data: { id: 2 } });
     });
 
     it('catches unhandled thrown errors and returns sanitized HTTP 500 JSON response with CORS headers', async () => {
