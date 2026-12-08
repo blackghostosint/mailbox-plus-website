@@ -18,14 +18,9 @@ export interface StorageOptions {
 /**
  * Type union of known application storage keys for IDE autocomplete and type safety.
  */
-export type KnownStorageKey =
-  | `purchase_fired_${string}`
-  | 'user_session'
-  | 'checkout_cart'
-  | 'analytics_client_id'
-  | (string & {});
+export type KnownStorageKey = `purchase_fired_${string}` | (string & {});
 
-export const DEFAULT_STORAGE_PREFIX = 'mbp:';
+const DEFAULT_STORAGE_PREFIX = 'mbp:';
 
 // Module-scoped in-memory storage fallbacks for restricted browser environments
 const memorySessionStore = new Map<string, string>();
@@ -46,7 +41,7 @@ export function resetMemoryStorage(): void {
 /**
  * Generates the namespaced storage key with the configured prefix.
  */
-export function getPrefixedKey(key: string, prefix?: string): string {
+function getPrefixedKey(key: string, prefix?: string): string {
   const effectivePrefix = prefix !== undefined ? prefix : DEFAULT_STORAGE_PREFIX;
   if (!effectivePrefix) return key;
   if (key.startsWith(effectivePrefix)) return key;
@@ -67,29 +62,6 @@ function getNativeStorage(type: StorageType = 'session'): Storage | null {
     return storage;
   } catch {
     return null;
-  }
-}
-
-/**
- * Returns true if browser storage of the given type is functional and accessible.
- */
-export function isStorageAvailable(type: StorageType = 'session'): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    const storage = type === 'local' ? window.localStorage : window.sessionStorage;
-    if (!storage) return false;
-    const testKey = `__mbp_storage_test_${Math.random().toString(36).slice(2)}_${Date.now()}__`;
-    const existingValue = storage.getItem(testKey);
-    storage.setItem(testKey, testKey);
-    const readValue = storage.getItem(testKey);
-    if (existingValue !== null) {
-      storage.setItem(testKey, existingValue);
-    } else {
-      storage.removeItem(testKey);
-    }
-    return readValue === testKey;
-  } catch {
-    return false;
   }
 }
 
@@ -155,78 +127,4 @@ export function setStorageItem<T = unknown>(
   // Always update in-memory store to guarantee consistent fallback state
   getMemoryStore(storageType).set(prefixedKey, serialized);
   return true;
-}
-
-/**
- * Removes an item from browser storage and in-memory fallback.
- */
-export function removeStorageItem(
-  key: KnownStorageKey | string,
-  options?: StorageOptions
-): boolean {
-  const storageType = options?.storageType ?? 'session';
-  const prefixedKey = getPrefixedKey(key, options?.prefix);
-
-  try {
-    const nativeStorage = getNativeStorage(storageType);
-    if (nativeStorage) {
-      nativeStorage.removeItem(prefixedKey);
-    }
-  } catch {
-    // Suppress storage DOM exceptions
-  }
-
-  getMemoryStore(storageType).delete(prefixedKey);
-  return true;
-}
-
-/**
- * Clears all items from browser storage and in-memory fallback.
- */
-export function clearStorage(options?: StorageOptions): void {
-  const storageType = options?.storageType ?? 'session';
-
-  try {
-    const nativeStorage = getNativeStorage(storageType);
-    if (nativeStorage) {
-      nativeStorage.clear();
-    }
-  } catch {
-    // Suppress storage DOM exceptions
-  }
-
-  getMemoryStore(storageType).clear();
-}
-
-/**
- * Unified class interface encapsulating browser storage interactions.
- */
-export class BrowserStorage {
-  static getItem<T = unknown>(key: KnownStorageKey | string, options?: StorageOptions): T | null {
-    return getStorageItem<T>(key, options);
-  }
-
-  static setItem<T = unknown>(
-    key: KnownStorageKey | string,
-    value: T,
-    options?: StorageOptions
-  ): boolean {
-    return setStorageItem<T>(key, value, options);
-  }
-
-  static removeItem(key: KnownStorageKey | string, options?: StorageOptions): boolean {
-    return removeStorageItem(key, options);
-  }
-
-  static clear(options?: StorageOptions): void {
-    clearStorage(options);
-  }
-
-  static isAvailable(type?: StorageType): boolean {
-    return isStorageAvailable(type);
-  }
-
-  static resetMemoryFallback(): void {
-    resetMemoryStorage();
-  }
 }
