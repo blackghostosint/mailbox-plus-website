@@ -24,20 +24,6 @@ export const mailboxRentalServices: Service[] = [
       ],
       priority: true,
     },
-    anchorText: {
-      exact: ['Mailbox Rental', 'Private Mailbox Rental', 'Rent a Mailbox'],
-      lsi: [
-        'secure mailbox',
-        'business address service',
-        'receive packages securely',
-        'street address mailbox',
-      ],
-      geo: [
-        'mailbox rental in Concord Township',
-        'private mailbox near Mentor',
-        'business mailbox in Lake County',
-      ],
-    },
     category: 'mailbox-rentals',
     city: 'Concord Township',
     serviceName: 'Mailbox Rental',
@@ -221,21 +207,6 @@ export const mailboxRentalServices: Service[] = [
         'private-mailbox-rental-concord-township',
       ],
       priority: false,
-    },
-    anchorText: {
-      exact: ['Digital Mailbox Rental', 'Virtual Mailbox', 'Online Mailbox'],
-      lsi: [
-        'digital mail',
-        'virtual mailing address',
-        'online mail management',
-        'mail scanning',
-        'digital mailbox service',
-      ],
-      geo: [
-        'digital mailbox in Concord Township',
-        'virtual mailbox near Mentor',
-        'online mailbox in Lake County',
-      ],
     },
     category: 'mailbox-rentals',
     city: 'Concord Township',
