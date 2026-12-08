@@ -12,12 +12,12 @@
 
 | Control                | Implementation                                                                  | Location                                                          |
 | ---------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| CSP Headers            | Strict policy without unsafe-inline script-src                                  | `netlify.toml:84-95`                                              |
-| HSTS                   | 2 years, includeSubDomains, preload                                             | `netlify.toml:83`                                                 |
-| X-Frame-Options        | DENY (clickjacking)                                                             | `netlify.toml:79`                                                 |
-| X-Content-Type-Options | nosniff                                                                         | `netlify.toml:80`                                                 |
-| Referrer-Policy        | strict-origin-when-cross-origin                                                 | `netlify.toml:81`                                                 |
-| Permissions-Policy     | camera/mic/geo disabled                                                         | `netlify.toml:82`                                                 |
+| CSP Headers            | Strict policy without unsafe-inline script-src                                  | `netlify.toml:78-89`                                              |
+| HSTS                   | 2 years, includeSubDomains, preload                                             | `netlify.toml:77`                                                 |
+| X-Frame-Options        | DENY (clickjacking)                                                             | `netlify.toml:73`                                                 |
+| X-Content-Type-Options | nosniff                                                                         | `netlify.toml:74`                                                 |
+| Referrer-Policy        | strict-origin-when-cross-origin                                                 | `netlify.toml:75`                                                 |
+| Permissions-Policy     | camera/mic/geo disabled                                                         | `netlify.toml:76`                                                 |
 | Rate Limiting          | Function-level sliding window rate limiting via Netlify Blobs & memory fallback | `netlify/functions/lib/rate-limiter.ts`                           |
 | Error tracking         | Sentry with PII scrubbing                                                       | `astro/src/lib/dom-error.ts`                                      |
 | Input sanitization     | reCAPTCHA on forms                                                              | `astro/src/pages/contact-us.astro`                                |
