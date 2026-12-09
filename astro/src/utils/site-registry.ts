@@ -30,7 +30,6 @@ export const toPathKey = toRouteKey;
 
 // O(1) Map Indices
 const serviceByIdMap = new Map<string, Service>();
-const serviceBySlugMap = new Map<string, Service>();
 const pillarByIdMap = new Map<string, PillarNode>();
 const pillarByUrlMap = new Map<string, PillarNode>();
 const childByUrlMap = new Map<string, ChildNode>();
@@ -43,9 +42,6 @@ export const parentPillarByServiceIdMap = new Map<string, PillarNode>();
 // Single-pass indexing over services.ts
 for (const s of services) {
   serviceByIdMap.set(s.id, s);
-  if (s.slug) {
-    serviceBySlugMap.set(s.slug, s);
-  }
 }
 
 // Single-pass indexing over siteStructure.json
@@ -110,8 +106,6 @@ for (const [id, data] of Object.entries(
 
 // O(1) Accessor Functions
 export const getServiceById = (id: string): Service | undefined => serviceByIdMap.get(id);
-
-export const getServiceBySlug = (slug: string): Service | undefined => serviceBySlugMap.get(slug);
 
 export const getInternalLinkNode = (id: string): InternalLinkNode | undefined =>
   internalLinkMap.get(id);

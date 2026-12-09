@@ -366,6 +366,3 @@ httpClient.post = <T = unknown>(
     body: isStringOrForm ? (body as string | FormData | URLSearchParams) : JSON.stringify(body),
   });
 };
-
-export const httpGet = httpClient.get;
-export const httpPost = httpClient.post;

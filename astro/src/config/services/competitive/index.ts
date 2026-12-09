@@ -17,16 +17,13 @@ import { competePages as privateMailboxRentalLakeCounty } from './private-mailbo
 import { competePages as shipAReturnWithStrictSizeOrWeightLimits } from './ship-a-return-with-strict-size-or-weight-limits';
 import { competePages as shippingCentersWilloughbyOhio } from './shipping-centers-willoughby-ohio';
 
-export {
-  createCompetitiveService,
-  LAKE_COUNTY_MUNICIPALITIES,
-  slugifyCity,
-  type CompetitiveCarrierType,
-  type CompetitiveServiceInput,
-  type LakeCountyMunicipality,
-  type MunicipalParams,
-  type PostOfficeVariantOptions,
-  type UpsStoreVariantOptions,
+export type {
+  CompetitiveCarrierType,
+  CompetitiveServiceInput,
+  LakeCountyMunicipality,
+  MunicipalParams,
+  PostOfficeVariantOptions,
+  UpsStoreVariantOptions,
 } from './factory';
 
 /**

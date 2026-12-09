@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { apiFetch, apiGet, apiPost, ApiClientError } from '../api-client';
+import { apiFetch, ApiClientError } from '../api-client';
 
 describe('api-client module', () => {
   beforeEach(() => {
@@ -188,7 +188,7 @@ describe('api-client module', () => {
     });
   });
 
-  it('apiGet and apiPost helper functions wrap method and headers correctly', async () => {
+  it('apiFetch.get and apiFetch.post helper methods wrap method and headers correctly', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
@@ -197,7 +197,7 @@ describe('api-client module', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    const getPromise = apiGet('/api/data');
+    const getPromise = apiFetch.get('/api/data');
     await vi.runAllTimersAsync();
     await getPromise;
 
@@ -208,7 +208,7 @@ describe('api-client module', () => {
       })
     );
 
-    const postPromise = apiPost('/api/data', { foo: 'bar' });
+    const postPromise = apiFetch.post('/api/data', { foo: 'bar' });
     await vi.runAllTimersAsync();
     await postPromise;
 
