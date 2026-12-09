@@ -1,13 +1,14 @@
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
   normalizeValue,
   parseDocsTokens,
   parseDeprecatedTokens,
   parseCssTokens,
   scanTemplateTokens,
+  scanStyleAttributesAndClasses,
   checkDesignTokens,
 } from '../check-design-tokens.ts';
 
@@ -129,6 +130,88 @@ body {
       expect(scanned.has('--color-text-primary')).toBe(true);
       expect(scanned.has('--local-var')).toBe(false);
       expect(scanned.has('--color-ignored')).toBe(false);
+    });
+  });
+
+  describe('scanStyleAttributesAndClasses', () => {
+    let tempDir: string;
+
+    afterEach(() => {
+      if (tempDir && fs.existsSync(tempDir)) {
+        fs.rmSync(tempDir, { recursive: true, force: true });
+      }
+    });
+
+    it('reports hardcoded hex classes and inline style violations while ignoring test files', () => {
+      tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'style-scan-test-'));
+      const nestedDir = path.join(tempDir, 'components');
+      const testsDir = path.join(tempDir, '__tests__');
+      fs.mkdirSync(nestedDir);
+      fs.mkdirSync(testsDir);
+
+      fs.writeFileSync(
+        path.join(nestedDir, 'Card.astro'),
+        [
+          `<div class="bg-[#123456]">Hex class</div>`,
+          `<p style="color: #abcdef">Hex inline style</p>`,
+          `<span style="margin-top: 8px">Static inline style</span>`,
+        ].join('\n')
+      );
+      fs.writeFileSync(
+        path.join(nestedDir, 'Widget.tsx'),
+        [
+          `export const A = () => <div style={{ color: '#ff0000' }} />;`,
+          `export const B = () => <div style={{ backgroundColor: 'red' }} />;`,
+        ].join('\n')
+      );
+      fs.writeFileSync(
+        path.join(nestedDir, 'Card.test.ts'),
+        `const ignored = '<div class="bg-[#111111]" style="color: #222222" />';`
+      );
+      fs.writeFileSync(
+        path.join(nestedDir, 'Widget.spec.tsx'),
+        `export const Ignored = () => <div style={{ color: '#333333' }} />;`
+      );
+      fs.writeFileSync(
+        path.join(testsDir, 'Fixture.astro'),
+        `<div class="text-[#444444]">Ignored dir</div>`
+      );
+
+      const errors = scanStyleAttributesAndClasses(tempDir, tempDir);
+      expect(errors).toHaveLength(5);
+      expect(
+        errors.some(
+          (e) =>
+            e.includes('Hardcoded hex class in components/Card.astro:1') &&
+            e.includes('bg-[#123456]')
+        )
+      ).toBe(true);
+      expect(
+        errors.some((e) =>
+          e.includes('Hardcoded hex value in inline style attribute in components/Card.astro:2')
+        )
+      ).toBe(true);
+      expect(
+        errors.some((e) =>
+          e.includes('Static inline style attribute bypass in components/Card.astro:3')
+        )
+      ).toBe(true);
+      expect(
+        errors.some((e) =>
+          e.includes('Hardcoded hex value in JSX style object in components/Widget.tsx:1')
+        )
+      ).toBe(true);
+      expect(
+        errors.some((e) => e.includes('Static inline style object in components/Widget.tsx:2'))
+      ).toBe(true);
+      expect(errors.some((e) => e.includes('Card.test.ts'))).toBe(false);
+      expect(errors.some((e) => e.includes('Widget.spec.tsx'))).toBe(false);
+      expect(errors.some((e) => e.includes('Fixture.astro'))).toBe(false);
+    });
+
+    it('returns an empty array when srcDir does not exist', () => {
+      const missingDir = path.join(os.tmpdir(), `non-existent-style-scan-${Date.now()}`);
+      expect(scanStyleAttributesAndClasses(missingDir)).toEqual([]);
     });
   });
 
@@ -311,6 +394,41 @@ body {
       const result = checkDesignTokens(docsPath, cssPath, srcDir);
       expect(result.errors).toEqual([]);
       expect(result.success).toBe(true);
+    });
+
+    it('reads each matched template file in srcDir only once per audit', () => {
+      tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-tokens-single-read-'));
+      const docsPath = path.join(tempDir, 'DESIGN_SYSTEM.md');
+      const cssPath = path.join(tempDir, 'global.css');
+      const srcDir = path.join(tempDir, 'src');
+      fs.mkdirSync(srcDir);
+
+      fs.writeFileSync(
+        docsPath,
+        '| Token | Value |\n| --- | --- |\n| `--color-primary` | `#285a8e` |'
+      );
+      fs.writeFileSync(cssPath, ':root { --color-primary: #285a8e; }');
+
+      const astroFile = path.join(srcDir, 'Hero.astro');
+      const tsxFile = path.join(srcDir, 'Button.tsx');
+      const testFile = path.join(srcDir, 'Button.test.tsx');
+      fs.writeFileSync(astroFile, `<div class="text-[var(--color-primary)]">Hero</div>`);
+      fs.writeFileSync(tsxFile, `export const Button = () => <button>Click</button>;`);
+      fs.writeFileSync(testFile, `export const ignored = '<div class="bg-[#000000]" />';`);
+
+      const readSpy = vi.spyOn(fs, 'readFileSync');
+      try {
+        const result = checkDesignTokens(docsPath, cssPath, srcDir);
+        expect(result.success).toBe(true);
+        expect(result.errors).toEqual([]);
+
+        const readPaths = readSpy.mock.calls.map(([filePath]) => String(filePath));
+        expect(readPaths.filter((p) => p === astroFile)).toHaveLength(1);
+        expect(readPaths.filter((p) => p === tsxFile)).toHaveLength(1);
+        expect(readPaths.filter((p) => p === testFile)).toHaveLength(0);
+      } finally {
+        readSpy.mockRestore();
+      }
     });
   });
 });
