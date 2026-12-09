@@ -246,6 +246,38 @@ export function validateImageObjectSchema(html: string): boolean {
   return html.includes('"@type":"ImageObject"') || html.includes('"@type": "ImageObject"');
 }
 
+function validateRouteMetadata(
+  routePath: string,
+  resolveHtmlFile: () => string,
+  missingMetaLabel: string,
+  missingHtmlRouteLabel: string
+): number {
+  const meta = getPageMeta(routePath);
+  if (!meta || !meta.title || !meta.description) {
+    console.error(`❌ FAIL: ${missingMetaLabel} lacks a complete entry in pageMeta.ts`);
+    return 1;
+  }
+
+  const htmlFile = resolveHtmlFile();
+  if (!fs.existsSync(htmlFile)) {
+    console.error(
+      `❌ FAIL: Expected build output HTML "${htmlFile}" ${missingHtmlRouteLabel} does not exist`
+    );
+    return 1;
+  }
+
+  const html = fs.readFileSync(htmlFile, 'utf8');
+  const htmlRes = validateHtmlTitleAndDescription(html, meta);
+  if (!htmlRes.ok) {
+    for (const err of htmlRes.errors) {
+      console.error(`❌ FAIL: "${routePath}" ${err}`);
+    }
+    return htmlRes.errors.length;
+  }
+
+  return 0;
+}
+
 export function checkSeoMetadata(distDir?: string) {
   const dir = distDir || resolveDistDir();
   if (!fs.existsSync(dir)) {
@@ -273,34 +305,12 @@ export function checkSeoMetadata(distDir?: string) {
       }
     }
 
-    // Confirm entry in pageMeta.ts
-    const meta = getPageMeta(page.routePath);
-    if (!meta || !meta.title || !meta.description) {
-      console.error(
-        `❌ FAIL: Static route "${page.routePath}" (${page.relPath}) lacks a complete entry in pageMeta.ts`
-      );
-      errors++;
-      continue;
-    }
-
-    // Inspect rendered HTML file in dist/
-    const htmlFile = resolveHtmlPath(dir, page.relPath);
-    if (!fs.existsSync(htmlFile)) {
-      console.error(
-        `❌ FAIL: Expected build output HTML "${htmlFile}" for route "${page.routePath}" does not exist`
-      );
-      errors++;
-      continue;
-    }
-
-    const html = fs.readFileSync(htmlFile, 'utf8');
-    const htmlRes = validateHtmlTitleAndDescription(html, meta);
-    if (!htmlRes.ok) {
-      for (const err of htmlRes.errors) {
-        console.error(`❌ FAIL: "${page.routePath}" ${err}`);
-        errors++;
-      }
-    }
+    errors += validateRouteMetadata(
+      page.routePath,
+      () => resolveHtmlPath(dir, page.relPath),
+      `Static route "${page.routePath}" (${page.relPath})`,
+      `for route "${page.routePath}"`
+    );
   }
 
   // 2. Dynamic service route HTML metadata verification against pageMeta.ts
@@ -315,32 +325,12 @@ export function checkSeoMetadata(distDir?: string) {
     checkedRoutes.add(routePath);
     dynamicServiceCount++;
 
-    const meta = getPageMeta(routePath);
-    if (!meta || !meta.title || !meta.description) {
-      console.error(
-        `❌ FAIL: Dynamic service route "${routePath}" lacks a complete entry in pageMeta.ts`
-      );
-      errors++;
-      continue;
-    }
-
-    const htmlFile = path.join(dir, cleanSlug, 'index.html');
-    if (!fs.existsSync(htmlFile)) {
-      console.error(
-        `❌ FAIL: Expected build output HTML "${htmlFile}" for dynamic service route "${routePath}" does not exist`
-      );
-      errors++;
-      continue;
-    }
-
-    const html = fs.readFileSync(htmlFile, 'utf8');
-    const htmlRes = validateHtmlTitleAndDescription(html, meta);
-    if (!htmlRes.ok) {
-      for (const err of htmlRes.errors) {
-        console.error(`❌ FAIL: "${routePath}" ${err}`);
-        errors++;
-      }
-    }
+    errors += validateRouteMetadata(
+      routePath,
+      () => path.join(dir, cleanSlug, 'index.html'),
+      `Dynamic service route "${routePath}"`,
+      `for dynamic service route "${routePath}"`
+    );
   }
 
   // 3. Service metadata ogImage and ImageObject checks
