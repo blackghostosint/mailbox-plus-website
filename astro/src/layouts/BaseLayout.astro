@@ -18,12 +18,35 @@ export interface Props {
   schema?: unknown | unknown[];
   /** 'calm' = tier-3 pages (articles): CSS micro-interactions only, no scroll reveals. */
   motion?: 'full' | 'calm';
+  /** Disables GA4 and Meta Pixel trackers on this route. */
+  disableTrackers?: boolean;
+  /** Omits the Meta Pixel <noscript> fallback image beacon on this route. */
+  disablePixelNoscript?: boolean;
 }
 
-const { title, description, canonical, noindex, ogImage, schema, motion = 'full' } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  noindex,
+  ogImage,
+  schema,
+  motion = 'full',
+  disableTrackers = false,
+  disablePixelNoscript = false,
+} = Astro.props;
 const siteUrl = siteConfig.domain;
 
 const pathname = Astro.url.pathname;
+const normalizedPathname = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const trackersDisabled =
+  Boolean(disableTrackers) ||
+  normalizedPathname === '/accessibility/' ||
+  normalizedPathname === '/contact-us/';
+const showPixelNoscript =
+  !trackersDisabled &&
+  !disablePixelNoscript &&
+  normalizedPathname !== '/thank-you/';
 const routeMeta = getPageMeta(pathname);
 
 const resolvedTitle = title || routeMeta?.title || siteConfig.name;
@@ -92,7 +115,12 @@ const ogImageHeight = ogImage ? undefined : '630';
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="h-full" data-motion-tier={motion === 'calm' ? 'calm' : undefined}>
+<html
+  lang="en"
+  class="h-full"
+  data-motion-tier={motion === 'calm' ? 'calm' : undefined}
+  data-disable-trackers={trackersDisabled ? 'true' : undefined}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -127,10 +155,16 @@ const ogImageHeight = ogImage ? undefined : '630';
     <!-- Deferred Third-Party Analytics (GA4 + Meta Pixel): loads on first
          interaction or after a 3s timer — never during first paint. -->
     <script>
-      import { initAnalytics } from '../lib/analytics';
+      import {
+        captureCheckoutSessionId,
+        initAnalytics,
+        isTrackersDisabled,
+        trackPageView,
+      } from '../lib/analytics';
       import { onPageLifecycle } from '../lib/dom-utils';
       import { loadMotion } from '../scripts/motion-loader';
 
+      captureCheckoutSessionId();
       initAnalytics();
 
       // Scroll-reveal module (DESIGN_PHASE1_SPEC §4 Task 3): lazy chunk, fetched only
@@ -139,44 +173,31 @@ const ogImageHeight = ogImage ? undefined : '630';
 
       // View Transitions analytics re-binding (DESIGN_PHASE1_SPEC §6):
       // SPA-style navigation can silently drop GA4/Meta Pixel pageviews.
-      // Re-fire page_view on every client-side navigation.
-      // This bundled module executes ONCE per full page load, so the listener
-      // is registered exactly once and module-scoped variables persist across
-      // client-side navigations.
+      // Re-fire sanitized page_view on every client-side navigation unless trackers are disabled.
       let firstLoad = true;
 
       onPageLifecycle(() => {
         // First-load guard: astro:page-load fires on BOTH initial load AND client-side
-        // navigations. initAnalytics() already sends a pageview on initial load via
-        // gtag('config', ..., { send_page_view: isNA }), so skip the first event.
+        // navigations. initAnalytics() already handled the initial load.
         if (firstLoad) {
           firstLoad = false;
           return;
         }
 
-        // Analytics loads lazily (3s/first-interaction), so on navigations before
-        // analytics loads, the handler must no-op silently. Edge case: if user navigates
-        // BEFORE analytics loads, that navigation produces no pageview — acceptable,
-        // same as current GA4 behavior where analytics isn't loaded yet.
-        if (typeof window !== 'undefined' && window.gtag && window.fbq) {
-          // Timezone-gated GA4 page_view (matches initAnalytics logic)
-          const tz =
-            typeof Intl !== 'undefined' && Intl.DateTimeFormat
-              ? Intl.DateTimeFormat().resolvedOptions().timeZone
-              : null;
-          const isNA = tz ? tz.startsWith('America/') || tz === 'Pacific/Honolulu' : false;
+        captureCheckoutSessionId();
 
-          if (isNA && window.gtag) {
-            window.gtag('event', 'page_view', {
-              page_path: window.location.pathname,
-              page_title: document.title,
-            });
-          }
-
-          if (window.fbq) {
-            window.fbq('track', 'PageView');
-          }
+        if (isTrackersDisabled()) {
+          return;
         }
+
+        // If the initial load was on a tracker-disabled route (e.g. /contact-us/),
+        // initialize analytics now that the user navigated to a tracked route.
+        if (typeof window !== 'undefined' && (!window.gtag || !window.fbq)) {
+          initAnalytics();
+          return;
+        }
+
+        trackPageView();
       });
     </script>
     <!-- Subscribe with Google / Google Preferred Sources removed 2026-10-05:
@@ -184,12 +205,16 @@ const ogImageHeight = ogImage ? undefined : '630';
          every page for a feature not used on this site. See PSI audit. -->
   </head>
   <body class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans min-h-screen flex flex-col">
-    <!-- Meta Pixel Code (noscript) -->
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1684128789653811&ev=PageView&noscript=1"
-      alt=""
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    {showPixelNoscript && (
+      <>
+        <!-- Meta Pixel Code (noscript) -->
+        <noscript><img height="1" width="1" style="display:none"
+          src="https://www.facebook.com/tr?id=1684128789653811&ev=PageView&noscript=1"
+          alt=""
+        /></noscript>
+        <!-- End Meta Pixel Code -->
+      </>
+    )}
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--color-primary)] focus:text-white focus:rounded focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-border-strong)]"

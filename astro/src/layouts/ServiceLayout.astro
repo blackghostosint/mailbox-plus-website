@@ -20,6 +20,8 @@ export interface Props {
   breadcrumbsBaseUrl?: string;
   breadcrumbsLabel?: string;
   ogImage?: string;
+  disableTrackers?: boolean;
+  disablePixelNoscript?: boolean;
 }
 
 // Core service → competitor alternative page mapping
@@ -30,7 +32,14 @@ const competitorAlternatives: Record<string, { title: string; url: string }> = {
   'printing-services-concord-township': { title: 'Staples Printing Alternative', url: '/staples-printing-alternative-concord-township/' },
 };
 
-const { service, breadcrumbsBaseUrl, breadcrumbsLabel, ogImage: ogImageProp } = Astro.props;
+const {
+  service,
+  breadcrumbsBaseUrl,
+  breadcrumbsLabel,
+  ogImage: ogImageProp,
+  disableTrackers = false,
+  disablePixelNoscript = false,
+} = Astro.props;
 const rawOgImage = ogImageProp || service.ogImage;
 const ogImage = rawOgImage
   ? (rawOgImage.startsWith('/og/') ? rawOgImage : getServiceImageUrl(rawOgImage))
@@ -69,7 +78,16 @@ const carriers = [
 ];
 ---
 
-<BaseLayout title={service.pageTitle} description={service.metaDescription} canonical={service.canonicalUrl || service.slug} noindex={service.robots === 'noindex, nofollow'} ogImage={ogImage} schema={schemas}>
+<BaseLayout
+  title={service.pageTitle}
+  description={service.metaDescription}
+  canonical={service.canonicalUrl || service.slug}
+  noindex={service.robots === 'noindex, nofollow'}
+  ogImage={ogImage}
+  schema={schemas}
+  disableTrackers={disableTrackers}
+  disablePixelNoscript={disablePixelNoscript}
+>
 
   <!-- Breadcrumbs (semantic & accessible) -->
   <nav aria-label="Breadcrumb" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
