@@ -3,10 +3,10 @@ import {
   executeTest,
   generateMarkdownReport,
   verifyVectorCoverage,
-} from './retrieval-test-runner.js';
+  type TestExecutionResult,
+} from './retrieval-evaluator.js';
 import type { TestCase } from './retrieval-test-suite.js';
 import type { KnowledgeBase, EmbeddingCache, RetrievalResult } from './retrieval-core.js';
-import type { TestExecutionResult } from './retrieval-evaluator.js';
 
 describe('Retrieval Test Runner Unit Tests', () => {
   describe('executeTest()', () => {

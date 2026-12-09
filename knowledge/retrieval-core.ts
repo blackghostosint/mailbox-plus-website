@@ -12,9 +12,7 @@
 
 export const EMBEDDING_MODEL = 'text-embedding-004';
 export const EMBEDDING_DIMENSION = 768;
-export const MODEL_NAME = EMBEDDING_MODEL;
 export const MINIMUM_SIMILARITY = 0.78;
-export const MAX_QUESTION_LENGTH = 500;
 export const AMBIGUITY_GAP_THRESHOLD = 0.1;
 
 export const FALLBACK_RESPONSE =
@@ -70,7 +68,7 @@ export interface RetrievalResult {
   refusalReason?: string;
 }
 
-export interface SnapshotValidationResult {
+interface SnapshotValidationResult {
   valid: boolean;
   errors: string[];
   vectors: Record<string, number[]>;
@@ -78,13 +76,13 @@ export interface SnapshotValidationResult {
 
 export type EmbeddingTaskType = 'RETRIEVAL_DOCUMENT' | 'RETRIEVAL_QUERY';
 
-export type CorpusItemField = 'title' | 'searchText' | 'questionVariant' | 'testQuery';
+type CorpusItemField = 'title' | 'searchText' | 'questionVariant' | 'testQuery';
 
-export interface CorpusQueryInput {
+interface CorpusQueryInput {
   query: string;
 }
 
-export interface KbCorpusItem {
+interface KbCorpusItem {
   text: string;
   taskType: EmbeddingTaskType;
   field: CorpusItemField;
@@ -92,14 +90,14 @@ export interface KbCorpusItem {
   primaryKey: string;
 }
 
-export interface VectorCoverageOptions {
+interface VectorCoverageOptions {
   includeFallbackKeys?: boolean;
   testCases?: ReadonlyArray<CorpusQueryInput>;
   formatMissing?: (item: KbCorpusItem) => string;
   formatInvalid?: (item: KbCorpusItem, error: string, matchedKey: string) => string;
 }
 
-export interface VectorCoverageResult {
+interface VectorCoverageResult {
   valid: boolean;
   missing: string[];
 }

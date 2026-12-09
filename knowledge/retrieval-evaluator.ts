@@ -20,7 +20,6 @@ import {
   MINIMUM_SIMILARITY,
   buildCacheKey,
   collectKbCorpusItems,
-  calculateCandidateSimilarity,
   retrieveAnswerCore,
   validateEmbeddingSnapshot,
   verifyCorpusVectorCoverage,
@@ -55,18 +54,18 @@ if (!isOfflineMode) {
   embeddingModel = resolveEmbeddingModel({ apiKey: GEMINI_API_KEY! });
 }
 
-export const kbPath = join(__dirname, 'kb.entries.json');
-export function loadKB(): KnowledgeBase {
+const kbPath = join(__dirname, 'kb.entries.json');
+function loadKB(): KnowledgeBase {
   if (existsSync(kbPath)) {
     return JSON.parse(readFileSync(kbPath, 'utf-8'));
   }
   return { entries: [] };
 }
 
-export const kb: KnowledgeBase = loadKB();
+const kb: KnowledgeBase = loadKB();
 
-export const CACHE_FILE = join(__dirname, '.embedding-cache.json');
-export const SNAPSHOT_FILE = join(__dirname, 'embeddings.json');
+const CACHE_FILE = join(__dirname, '.embedding-cache.json');
+const SNAPSHOT_FILE = join(__dirname, 'embeddings.json');
 export const embeddingCache: EmbeddingCache = {};
 
 export function loadEmbeddingsFile(filePath: string): number {
@@ -103,7 +102,7 @@ export function loadAllEmbeddings(): number {
   return Object.keys(embeddingCache).length;
 }
 
-export async function generateEmbedding(
+async function generateEmbedding(
   text: string,
   taskType: string = 'RETRIEVAL_DOCUMENT'
 ): Promise<number[]> {
@@ -217,17 +216,7 @@ export async function buildEmbeddingCache(): Promise<void> {
   writeFileSync(CACHE_FILE, JSON.stringify(cacheData, null, 2), 'utf-8');
 }
 
-export async function calculateSimilarity(
-  query: string,
-  entryId: string,
-  entryTexts: string[]
-): Promise<number> {
-  const queryEmbedding = await generateEmbedding(query, 'RETRIEVAL_QUERY');
-  const cacheKeys = entryTexts.map((text) => buildCacheKey(entryId, text));
-  return calculateCandidateSimilarity(queryEmbedding, cacheKeys, embeddingCache, true);
-}
-
-export async function retrieveAnswer(query: string): Promise<RetrievalResult> {
+async function retrieveAnswer(query: string): Promise<RetrievalResult> {
   const queryEmbedding = await generateEmbedding(query, 'RETRIEVAL_QUERY');
   return retrieveAnswerCore(queryEmbedding, kb.entries, embeddingCache, {
     globalMinSimilarity: MINIMUM_SIMILARITY,
@@ -359,29 +348,4 @@ export function generateMarkdownReport(results: TestExecutionResult[]): string {
   }
 
   return report;
-}
-
-export async function evaluateAllTests(): Promise<{
-  results: TestExecutionResult[];
-  report: string;
-  passed: number;
-  failed: number;
-}> {
-  loadAllEmbeddings();
-  await buildEmbeddingCache();
-
-  const results: TestExecutionResult[] = [];
-  for (const testCase of retrievalTests) {
-    const result = await executeTest(testCase);
-    results.push(result);
-  }
-
-  const report = generateMarkdownReport(results);
-  const reportPath = join(__dirname, 'RETRIEVAL_TEST_REPORT.md');
-  writeFileSync(reportPath, report, 'utf-8');
-
-  const passed = results.filter((r) => r.passed).length;
-  const failed = results.filter((r) => !r.passed).length;
-
-  return { results, report, passed, failed };
 }

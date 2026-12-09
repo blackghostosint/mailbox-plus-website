@@ -4,9 +4,7 @@ import {
   EMBEDDING_DIMENSION,
   EMBEDDING_MODEL,
   FALLBACK_RESPONSE,
-  MAX_QUESTION_LENGTH,
   MINIMUM_SIMILARITY,
-  MODEL_NAME,
   buildCacheKey,
   calculateCandidateSimilarity,
   collectKbCorpusItems,
@@ -26,9 +24,7 @@ describe('knowledge/retrieval-core', () => {
     it('exports expected retrieval constants and default configurations', () => {
       expect(EMBEDDING_MODEL).toBe('text-embedding-004');
       expect(EMBEDDING_DIMENSION).toBe(768);
-      expect(MODEL_NAME).toBe('text-embedding-004');
       expect(MINIMUM_SIMILARITY).toBe(0.78);
-      expect(MAX_QUESTION_LENGTH).toBe(500);
       expect(AMBIGUITY_GAP_THRESHOLD).toBe(0.1);
       expect(FALLBACK_RESPONSE).toBe(
         "I don't have that information. Please contact the store directly or visit us in person."
