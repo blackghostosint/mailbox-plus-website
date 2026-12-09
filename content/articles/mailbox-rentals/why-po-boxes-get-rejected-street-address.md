@@ -1,6 +1,10 @@
 ---
-title: 'Why Banks, the DMV, and the IRS Reject PO Boxes'
-description: 'Banks, the DMV, the IRS, and insurance companies want a street address, not a PO box. Here is why — and the honest fix that actually works.'
+title: "Can You Put a PO Box on Your Driver's License? The Rule and the Fix"
+description: "No — a driver's license needs a residence street address, not a PO box. Banks, insurers, and the IRS apply the same rule. Why forms reject PO boxes — the fix."
+articleType: 'guide'
+quickAnswer: >-
+  No. State DMVs require a residence street address on a driver's license — Ohio's BMV won't accept a PO box, and proving residency takes two documents from different sources. Banks must collect a street address under federal CIP rules (31 CFR 1020.220), insurers rate on the car's garaging address, and the IRS blocks PO boxes on Form SS-4. The fix: use a private mailbox with a real street address for anything that isn't USPS-only mail.
+lastModified: '2026-12-09T09:30:00-05:00'
 slug: 'why-po-boxes-get-rejected-street-address'
 category: 'mailbox-rentals'
 intentKey: 'why-po-boxes-get-rejected-street-address'
@@ -111,7 +115,7 @@ Here are the "can you use a PO box for X" questions people actually type — ans
 
 ### 9. Can you use a PO box for a business address — Amazon, eBay, Etsy, licenses?
 
-**Only if the platform accepts it — and many won't.** Online marketplaces and licensing agencies increasingly want a verifiable street address, especially for seller verification and business licenses. A "PO Box" return address gets flagged, delayed, or rejected in verification flows. A private mailbox gives you a formatted street address — 7554 Fredle Drive, Suite (or PMB) 123-style — that passes the same street-address checks a real office address passes.
+**Only if the platform accepts it — and many won't.** Online marketplaces and licensing agencies increasingly want a verifiable street address, especially for seller verification and business licenses. A "PO Box" return address gets flagged, delayed, or rejected in verification flows. A private mailbox gives you a formatted street address — 7554 Fredle Drive #123-style (PMB works too) — that passes the same street-address checks a real office address passes.
 
 ### 10. Can you use a PO box for UPS, FedEx, or DHL packages?
 
