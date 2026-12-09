@@ -1,0 +1,337 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS — Rent a PO Box (usps.com/manage/po-boxes.htm)",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "quote": "Keep your personal or small business mail safe with a Post Office Box™ (PO Box™), a locked mailbox within a Post Office™ facility."
+    },
+    {
+      "label": "USPS — Rent a PO Box, sizes & terms",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "quote": "Get your mail on your schedule, your way, with a range of PO Box sizes and rental terms of 3-, 6-, and 12-months."
+    },
+    {
+      "label": "USPS — Rent a PO Box, size count",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "quote": "Most Post Offices have 5 PO Box sizes, depending on availability*. Sizes range from extra small (XS – Size 1) to extra large (XL – Size 5)."
+    },
+    {
+      "label": "USPS — Rent a PO Box, box depth",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "quote": "*Note: The depth of most PO Boxes is 14.75\". All sizes not available in all locations. Prices differ depending on your location."
+    },
+    {
+      "label": "USPS — Rent a PO Box, ID requirement",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "quote": "Print your completed form and bring it to the Post Office counter where your box is located, along with **2** forms of acceptable U.S. identification (within 30 days of submitting your online application)."
+    },
+    {
+      "label": "USPS FAQ — PO Box service increments",
+      "url": "https://faq.usps.com/articles/FAQ/PO-Box-The-Basics",
+      "quote": "PO Box service is provided in 3-month (requires an automatic recurring payment by credit card), 6-month (semi-annual), or 12-month (annual) increments."
+    },
+    {
+      "label": "USPS FAQ — lobby vs business hours",
+      "url": "https://faq.usps.com/articles/FAQ/PO-Box-The-Basics",
+      "quote": "Many Post Office lobbies are open 24 hours per day, 7 days per week, so be sure to check the lobby hours when selecting a PO Box online."
+    },
+    {
+      "label": "USPS postal bulletin — PO Boxes Online key deposit",
+      "url": "https://about.usps.com/postal-bulletin/2008/html/pb22239/html/POBoxkit_004.html",
+      "quote": "When opening a new PO Box online, you will pay the 6- or 12-month fee plus $2.00 for the key deposit. Two keys are provided with every new box."
+    },
+    {
+      "label": "USPS postal bulletin — PO Boxes Online ID rules",
+      "url": "https://about.usps.com/postal-bulletin/2008/html/pb22239/html/POBoxkit_004.html",
+      "quote": "You must present two items of valid ID to the Post Office; one item must contain a photograph. Social Security cards, credit cards, and birth certificates are unacceptable as ID."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "2 forms of acceptable U.S. identification",
+      "scope": "PO Box application (PS Form 1093), USPS requirement — one primary + one secondary ID; primary must contain a photograph"
+    },
+    {
+      "value": "30 days",
+      "scope": "Window for presenting IDs at the Post Office after submitting an online PO Box application (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "3-month increment",
+      "scope": "PO Box service payment period; requires automatic recurring payment by credit card (faq.usps.com)"
+    },
+    {
+      "value": "6-month increment",
+      "scope": "PO Box service semi-annual payment period (faq.usps.com)"
+    },
+    {
+      "value": "12-month increment",
+      "scope": "PO Box service annual payment period (faq.usps.com)"
+    },
+    {
+      "value": "5 PO Box sizes",
+      "scope": "Most Post Offices; XS–Size 1 through XL–Size 5, availability varies (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "14.75 inches",
+      "scope": "Depth of most PO Boxes (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "$2.00 key deposit",
+      "scope": "USPS PO Boxes Online new-box key deposit; two keys provided per new box (about.usps.com postal bulletin)"
+    },
+    {
+      "value": "3\" x 5.5\"",
+      "scope": "XS / Size 1 PO Box dimensions; holds 10–15 letters and 3 rolled magazines (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "5\" x 5.5\"",
+      "scope": "S / Size 2 PO Box dimensions; holds 15+ letters, 5 rolled magazines, or 1 Small Priority Mail Flat Rate Box (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "5.5\" x 11\"",
+      "scope": "M / Size 3 PO Box dimensions; allows large envelopes/magazines stacked and 2 Small Priority Mail Flat Rate Boxes (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "11\" x 11\"",
+      "scope": "L / Size 4 PO Box dimensions; holds Small and Medium Priority Mail Flat Rate Boxes plus 10–15 letters (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "12\" x 22.5\"",
+      "scope": "XL / Size 5 PO Box dimensions; big enough for multiple packages (usps.com/manage/po-boxes.htm)"
+    },
+    {
+      "value": "$21",
+      "scope": "Approximate 3-month fee for the smallest PO Box at local post offices per USPS Notice 123 retail fee schedule (ledger-confirmed; writer must live-pull pe.usps.com/text/dmm300/Notice123.htm at draft time)"
+    },
+    {
+      "value": "$7",
+      "scope": "Low end of rough USPS PO Box monthly fee range ($7–$90+) depending on box size and fee group per Notice 123 (register low endpoint; live-pull at draft time)"
+    },
+    {
+      "value": "$90+ per month",
+      "scope": "High end of rough USPS PO Box monthly fee range depending on box size and fee group per Notice 123 (register high endpoint; live-pull at draft time)"
+    },
+    {
+      "value": "$41",
+      "scope": "Low endpoint: fee-group 7, size-2 PO Box, $41 per six months, per USPS July 2026 Market Dominant PO Box price table (faq.usps.com)"
+    },
+    {
+      "value": "$118",
+      "scope": "High endpoint: fee-group 1, size-2 PO Box, $118 per six months, per USPS July 2026 Market Dominant PO Box price table (faq.usps.com)"
+    },
+    {
+      "value": "6 months",
+      "scope": "Payment period for the July 2026 size-2 PO Box fee range ($41–$118) — semannual increments"
+    },
+    {
+      "value": "July 12, 2026",
+      "scope": "Effective date of the USPS Market Dominant PO Box price table cited (7/12/26)"
+    },
+    {
+      "value": "$50",
+      "scope": "Low endpoint of registered-agent typical cost range ($50–$150/year) per ledger (ohiosecretaryofstate.gov + northwestregisteredagent.com OH pricing)"
+    },
+    {
+      "value": "$150 per year",
+      "scope": "High endpoint of registered-agent typical cost range ($50–$150/year) per ledger"
+    },
+    {
+      "value": "$15/mo",
+      "scope": "Mailbox Plus Personal Small · Mail Only PMB tier — store source of truth §4"
+    },
+    {
+      "value": "$25/mo",
+      "scope": "Mailbox Plus Personal Small · +10 Packages PMB tier — store source of truth §4"
+    },
+    {
+      "value": "$30/mo",
+      "scope": "Mailbox Plus Personal Large · Mail Only PMB tier — store source of truth §4"
+    },
+    {
+      "value": "$40/mo",
+      "scope": "Mailbox Plus Personal Large · +10 Packages PMB tier — store source of truth §4"
+    },
+    {
+      "value": "$35/mo",
+      "scope": "Mailbox Plus Business Small PMB tier (business starting price) — store source of truth §4"
+    },
+    {
+      "value": "$50/mo",
+      "scope": "Mailbox Plus Business Large PMB tier — store source of truth §4"
+    },
+    {
+      "value": "$10 per package",
+      "scope": "Mailbox Plus non-holder walk-in package receiving fee (owner confirmed 2026-11-21)"
+    },
+    {
+      "value": "$5 per package",
+      "scope": "Mailbox Plus PMB holder package overage beyond plan allowance; also $5 oversized-package flat and $5 refundable key deposit"
+    },
+    {
+      "value": "123",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$150",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1093",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$15",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$35",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "24",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "$2.00 key deposit for new online PO Box setup (USPS PO Boxes Online)",
+      "evidence_url": "https://about.usps.com/postal-bulletin/2008/html/pb22239/html/POBoxkit_004.html"
+    },
+    {
+      "value": "24 hours",
+      "scope": "PO Box lobby access hours at many U.S. Post Offices (not Mailbox Plus, which has no 24/7 access)",
+      "evidence_url": "https://faq.usps.com/articles/FAQ/PO-Box-The-Basics"
+    },
+    {
+      "value": "three months",
+      "scope": "smallest PO Box at local post offices runs about $21 for three months (USPS Notice 123 fee, varies by fee group)",
+      "evidence_url": "https://pe.usps.com/text/dmm300/Notice123.htm"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:we|mailbox\\s+plus)\\s+(?:rents?|offers?|sells?)\\s+(?:a\\s+)?PO\\s+Box",
+      "reason": "Mailbox Plus rents private mailboxes (PMBs) at a street address, NOT USPS PO Boxes — the article must not conflate the two offerings."
+    },
+    {
+      "forbid": "7554\\s+fredle\\s+(?:dr\\.?|drive)\\s*,?\\s*suite\\b",
+      "reason": "PMB address formatting rule: use # or PMB, never 'Suite' (docs/SOURCE_OF_TRUTH.md §4)."
+    },
+    {
+      "forbid": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|drop[- ]?off|pickup)\\b",
+      "reason": "Mailbox Plus does NOT offer 24/7 access or services — applies to store claims only; USPS lobby-hours facts may appear with explicit 'Post Office lobby' context (docs/SOURCE_OF_TRUTH.md §1, §4). Scope to non-USPS-subject sentences."
+    },
+    {
+      "forbid": "\\b(?:no\\s+annual\\s+contract|30[- ]day\\s+risk[- ]free)\\b",
+      "reason": "Banned offer language — use 'Month-to-month, no term commitment, cancel anytime' (docs/SOURCE_OF_TRUTH.md §4)."
+    },
+    {
+      "forbid": "\\b(?:from|starting\\s+at)\\s+\\$35\\s*(?:\\/|\\s*per\\s*)mo(?:nth)?\\b",
+      "reason": "$35/mo is the Business Small PMB starting price only; personal PMBs start at $15/mo mail-only or $25/mo with packages — must not anchor personal pricing at $35 (docs/SOURCE_OF_TRUTH.md §4)."
+    },
+    {
+      "forbid": "\\$30\\s*(?:\\/|\\s*per\\s*)month\\s+unlimited\\b",
+      "reason": "Invented receiving fee — non-holder walk-in receiving is $10/package; PMB overage is $5/package (docs/SOURCE_OF_TRUTH.md §4)."
+    },
+    {
+      "forbid": "\\b(?:cheapest|lowest\\s+price|best\\s+price\\s+on\\s+PO\\s+Boxes)\\b",
+      "reason": "Superlatives banned (docs/SOURCE_OF_TRUTH.md §7); only the honest concession that a PO Box is generally cheaper than a private mailbox is allowed."
+    },
+    {
+      "forbid": "\\b(?:route|rt\\.?|sr|oh)[- ]?306\\b|\\bcapital\\s+plaza\\b|\\bpet\\s+supplies\\s+plus\\b",
+      "reason": "Wrong-road/plaza/neighbor claims — store is just off Crile Road, minutes from SR-44 and I-90, in Gristmill Village next to Pub Frato (docs/SOURCE_OF_TRUTH.md §1)."
+    }
+  ],
+  "required_when": []
+}
