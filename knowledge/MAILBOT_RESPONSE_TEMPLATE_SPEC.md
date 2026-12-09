@@ -266,11 +266,11 @@ All responses should be tested against:
 4. **Length constraints** (is it ≤6 lines?)
 5. **Forbidden phrases** (are there any banned terms?)
 
-Validation rules define the target V1 response contract specification (`validateV1Response()`). Automated retrieval accuracy and refusal contract verification are executed by [`retrieval-test-runner.ts`](./retrieval-test-runner.ts).
+Validation rules define the target V1 response contract specification (`validateV1Response()`). Automated retrieval accuracy and refusal contract verification are executed by [`retrieval-evaluator.ts`](./retrieval-evaluator.ts).
 
 ## References
 
 - Core Retrieval Engine: [`knowledge/retrieval-core.ts`](./retrieval-core.ts)
 - FAQ Database: [`knowledge/kb.entries.json`](./kb.entries.json)
-- Retrieval Test Runner: [`knowledge/retrieval-test-runner.ts`](./retrieval-test-runner.ts)
+- Retrieval Evaluator: [`knowledge/retrieval-evaluator.ts`](./retrieval-evaluator.ts)
 - Knowledge Specification: [`knowledge/KNOWLEDGE_SPEC.md`](./KNOWLEDGE_SPEC.md)
