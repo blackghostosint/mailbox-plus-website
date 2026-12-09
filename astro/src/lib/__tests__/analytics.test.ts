@@ -1,6 +1,18 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { initAnalytics, trackEvent, trackPixelEvent, trackPurchase } from '../analytics';
+import {
+  captureCheckoutSessionId,
+  consumeCheckoutSessionId,
+  initAnalytics,
+  isTrackersDisabled,
+  sanitizePageLocation,
+  sha256Hex,
+  trackEvent,
+  trackPageView,
+  trackPixelEvent,
+  trackPurchase,
+} from '../analytics';
+import { VerifySessionQuerySchema } from '../contracts';
 
 // eslint-disable-next-line no-unused-vars
 type ObserverCb = (...args: unknown[]) => void;
@@ -36,6 +48,8 @@ describe('analytics module', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     document.head.innerHTML = '';
+    document.documentElement.removeAttribute('data-disable-trackers');
+    window.history.replaceState(null, '', '/');
 
     // Clear global window analytics properties
     delete (window as unknown as { dataLayer?: unknown }).dataLayer;
@@ -97,7 +111,7 @@ describe('analytics module', () => {
     vi.restoreAllMocks();
   });
 
-  it('initializes dataLayer, gtag, and fbq stubs and tracks page view', () => {
+  it('initializes dataLayer, gtag, and fbq stubs with send_page_view false, sanitized page_view, and autoConfig false before init', () => {
     vi.spyOn(Intl, 'DateTimeFormat').mockImplementation(
       () =>
         ({
@@ -105,13 +119,14 @@ describe('analytics module', () => {
         }) as unknown as Intl.DateTimeFormat
     );
 
+    window.history.replaceState(null, '', '/services/?session_id=cs_test_leak&utm_source=google');
     initAnalytics();
 
     expect(window.dataLayer).toBeDefined();
     expect(typeof window.gtag).toBe('function');
     expect(typeof window.fbq).toBe('function');
 
-    // Verify config call with send_page_view: true for America/New_York
+    // Verify config call always sets send_page_view: false and sanitized page_location
     const gtagCalls = window.dataLayer as unknown[][];
     expect(gtagCalls.some((call) => call[0] === 'js')).toBe(true);
     expect(
@@ -119,20 +134,40 @@ describe('analytics module', () => {
         (call) =>
           call[0] === 'config' &&
           call[1] === 'G-W2J1KV96YJ' &&
-          (call[2] as { send_page_view?: boolean })?.send_page_view === true
+          (call[2] as { send_page_view?: boolean; page_location?: string })?.send_page_view ===
+            false &&
+          (call[2] as { page_location?: string })?.page_location?.includes('utm_source=google') &&
+          !(call[2] as { page_location?: string })?.page_location?.includes('session_id')
       )
     ).toBe(true);
 
-    // Verify fbq init & track PageView
+    // Verify explicit GA4 page_view event for America/New_York with sanitized page_location
+    const pageViewCall = gtagCalls.find((call) => call[0] === 'event' && call[1] === 'page_view');
+    expect(pageViewCall).toBeDefined();
+    const pageViewPayload = pageViewCall?.[2] as { page_location?: string; page_path?: string };
+    expect(pageViewPayload.page_location).toContain('/services/?utm_source=google');
+    expect(pageViewPayload.page_location).not.toContain('session_id');
+    expect(pageViewPayload.page_path).toBe('/services/');
+
+    // Verify fbq disables autoConfig strictly BEFORE init, then tracks PageView
     const fbqQueue = (window.fbq as unknown as { queue?: unknown[][] }).queue;
     expect(fbqQueue).toBeDefined();
-    expect(fbqQueue?.some((call) => call[0] === 'init' && call[1] === '1684128789653811')).toBe(
-      true
+    const autoConfigIndex = fbqQueue!.findIndex(
+      (call) =>
+        call[0] === 'set' &&
+        call[1] === 'autoConfig' &&
+        call[2] === false &&
+        call[3] === '1684128789653811'
     );
+    const initIndex = fbqQueue!.findIndex(
+      (call) => call[0] === 'init' && call[1] === '1684128789653811'
+    );
+    expect(autoConfigIndex).toBeGreaterThanOrEqual(0);
+    expect(initIndex).toBeGreaterThan(autoConfigIndex);
     expect(fbqQueue?.some((call) => call[0] === 'track' && call[1] === 'PageView')).toBe(true);
   });
 
-  it('sets send_page_view to false for non-North America timezones', () => {
+  it('sets send_page_view to false and suppresses GA4 page_view for non-North America timezones', () => {
     vi.spyOn(Intl, 'DateTimeFormat').mockImplementation(
       () =>
         ({
@@ -151,6 +186,7 @@ describe('analytics module', () => {
           (call[2] as { send_page_view?: boolean })?.send_page_view === false
       )
     ).toBe(true);
+    expect(gtagCalls.some((call) => call[0] === 'event' && call[1] === 'page_view')).toBe(false);
   });
 
   it('lazy loads GA4 and Meta Pixel SDK scripts on user interaction or timer', () => {
@@ -442,6 +478,123 @@ describe('analytics module', () => {
       expect(() => trackPurchase({ value: 10 })).not.toThrow();
 
       globalThis.window = originalWindow;
+    });
+
+    it('sanitizePageLocation keeps only origin, pathname, and allowlisted campaign params', () => {
+      const cleaned = sanitizePageLocation(
+        'https://mailboxplusohio.com/thank-you/?session_id=cs_live_secret123&utm_source=stripe&utm_campaign=pmb&email=test@example.com#section'
+      );
+      expect(cleaned).toBe(
+        'https://mailboxplusohio.com/thank-you/?utm_source=stripe&utm_campaign=pmb'
+      );
+      expect(cleaned).not.toContain('session_id');
+      expect(cleaned).not.toContain('cs_live_');
+      expect(cleaned).not.toContain('email');
+      expect(cleaned).not.toContain('#section');
+    });
+
+    it('captureCheckoutSessionId scrubs session_id from window.location via replaceState and consumeCheckoutSessionId returns it once', () => {
+      window.history.replaceState(null, '', '/thank-you/?session_id=cs_test_abc123');
+
+      const captured = captureCheckoutSessionId();
+      expect(captured).toBe('cs_test_abc123');
+      expect(window.location.pathname).toBe('/thank-you/');
+      expect(window.location.search).toBe('');
+
+      expect(consumeCheckoutSessionId()).toBe('cs_test_abc123');
+      expect(consumeCheckoutSessionId()).toBeNull();
+    });
+
+    it('sha256Hex produces a 64-char hex digest rejected by VerifySessionQuerySchema', async () => {
+      const digest = await sha256Hex('cs_test_abc123');
+      expect(digest).toMatch(/^[0-9a-f]{64}$/);
+      expect(VerifySessionQuerySchema.safeParse({ session_id: digest }).success).toBe(false);
+    });
+
+    it('trackPurchase strips raw Stripe session IDs while keeping hashed transaction_id', async () => {
+      const digest = (await sha256Hex('cs_live_secret999'))!;
+
+      trackPurchase({ transactionId: 'cs_live_secret999', value: 45, currency: 'USD' });
+      trackPurchase({ transactionId: digest, value: 45, currency: 'USD' });
+
+      const gtagCalls = window.dataLayer as unknown[][];
+      const purchases = gtagCalls.filter((call) => call[0] === 'event' && call[1] === 'purchase');
+      expect(purchases).toHaveLength(2);
+      expect((purchases[0][2] as { transaction_id?: string }).transaction_id).toBeUndefined();
+      expect((purchases[1][2] as { transaction_id?: string }).transaction_id).toBe(digest);
+    });
+
+    it('ignores submit buttons and form controls inside <form> elements', () => {
+      initAnalytics();
+
+      document.body.innerHTML = `
+        <form name="contact">
+          <input id="form-input" type="text" />
+          <select id="form-select"><option value="accessibility">Accessibility</option></select>
+          <button id="form-submit" type="submit">Send Message</button>
+        </form>
+      `;
+
+      const initialLength = (window.dataLayer as unknown[]).length;
+      document.getElementById('form-input')?.click();
+      document.getElementById('form-select')?.click();
+      document.getElementById('form-submit')?.click();
+
+      expect((window.dataLayer as unknown[]).length).toBe(initialLength);
+    });
+
+    it('suppresses SDK loading, pageviews, clicks, and scroll events when data-disable-trackers="true"', () => {
+      document.documentElement.setAttribute('data-disable-trackers', 'true');
+      expect(isTrackersDisabled()).toBe(true);
+
+      initAnalytics();
+      vi.advanceTimersByTime(5000);
+
+      expect(window.gtag).toBeUndefined();
+      expect(window.fbq).toBeUndefined();
+      expect(document.querySelector('script[data-src*="googletagmanager.com"]')).toBeNull();
+      expect(document.querySelector('script[data-src*="connect.facebook.net"]')).toBeNull();
+    });
+
+    it('suppresses pageviews, clicks, and scroll events after client-side transition to tracker-disabled route', () => {
+      vi.spyOn(Intl, 'DateTimeFormat').mockImplementation(
+        () =>
+          ({
+            resolvedOptions: () => ({ timeZone: 'America/New_York' }),
+          }) as unknown as Intl.DateTimeFormat
+      );
+
+      // Initial load on a tracked route
+      initAnalytics();
+      const beforeTransitionCount = (window.dataLayer as unknown[]).length;
+      const beforeFbqCount = ((window.fbq as unknown as { queue?: unknown[][] }).queue || [])
+        .length;
+
+      // Simulate View Transition to /contact-us/ with data-disable-trackers="true"
+      document.documentElement.setAttribute('data-disable-trackers', 'true');
+      window.history.replaceState(null, '', '/contact-us/');
+      document.body.innerHTML = `
+        <a id="nav-link" href="/pack-ship/">Pack & Ship</a>
+        <form name="contact"><button id="contact-submit" type="submit">Send</button></form>
+      `;
+
+      trackPageView();
+      document.getElementById('nav-link')?.click();
+      document.getElementById('contact-submit')?.click();
+
+      Object.defineProperty(document.documentElement, 'scrollHeight', {
+        value: 1000,
+        configurable: true,
+      });
+      Object.defineProperty(window, 'innerHeight', { value: 500, configurable: true });
+      Object.defineProperty(window, 'scrollY', { value: 300, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+      vi.advanceTimersByTime(300);
+
+      expect((window.dataLayer as unknown[]).length).toBe(beforeTransitionCount);
+      expect(((window.fbq as unknown as { queue?: unknown[][] }).queue || []).length).toBe(
+        beforeFbqCount
+      );
     });
   });
 });

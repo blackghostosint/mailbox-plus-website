@@ -1,6 +1,138 @@
 import { initAnalyticsStubs } from '../utils/hydration-helpers';
 import { onPageLifecycle, type PageCleanup } from './dom-utils';
 
+export const GA_MEASUREMENT_ID = 'G-W2J1KV96YJ';
+export const META_PIXEL_ID = '1684128789653811';
+
+const ALLOWED_CAMPAIGN_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'utm_id',
+  'gclid',
+  'gbraid',
+  'wbraid',
+]);
+
+const SENSITIVE_QUERY_PARAMS = ['session_id', 'checkout_session_id', 'token', 'email', 'phone'];
+const RAW_STRIPE_SESSION_RE = /^cs_(?:live|test)_/i;
+
+let capturedCheckoutSessionId: string | null = null;
+
+function normalizeRoutePathname(pathname: string): string {
+  if (!pathname) return '/';
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+}
+
+/**
+ * Returns true when third-party trackers (GA4, Meta Pixel) must be suppressed
+ * for the current document/route via `<html data-disable-trackers="true">`.
+ */
+export function isTrackersDisabled(): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return true;
+  return document.documentElement?.getAttribute('data-disable-trackers') === 'true';
+}
+
+/**
+ * Returns a sanitized page URL containing only origin, pathname, and allowlisted
+ * campaign query parameters (never session_id, PII, or URL fragments).
+ */
+export function sanitizePageLocation(rawUrl?: string): string {
+  const fallbackOrigin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://mailboxplusohio.com';
+  const input =
+    rawUrl ??
+    (typeof window !== 'undefined' && window.location?.href
+      ? window.location.href
+      : fallbackOrigin);
+
+  try {
+    const parsed = new URL(input, fallbackOrigin);
+    const filtered = new URLSearchParams();
+    parsed.searchParams.forEach((value, key) => {
+      if (ALLOWED_CAMPAIGN_PARAMS.has(key.toLowerCase())) {
+        filtered.append(key, value);
+      }
+    });
+    const query = filtered.toString();
+    return `${parsed.origin}${parsed.pathname}${query ? `?${query}` : ''}`;
+  } catch {
+    return fallbackOrigin;
+  }
+}
+
+/**
+ * Captures `session_id` once on `/thank-you/` and scrubs sensitive query parameters
+ * from the browser URL via `window.history.replaceState` before third-party scripts load.
+ */
+export function captureCheckoutSessionId(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const parsed = new URL(window.location.href);
+    const pathname = normalizeRoutePathname(parsed.pathname);
+    const sessionId = parsed.searchParams.get('session_id')?.trim() || null;
+
+    if (sessionId && pathname === '/thank-you/') {
+      capturedCheckoutSessionId = sessionId;
+    }
+
+    let modified = false;
+    for (const key of Array.from(parsed.searchParams.keys())) {
+      if (SENSITIVE_QUERY_PARAMS.includes(key.toLowerCase())) {
+        parsed.searchParams.delete(key);
+        modified = true;
+      }
+    }
+
+    if (modified && typeof window.history?.replaceState === 'function') {
+      const cleanUrl = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+      window.history.replaceState(window.history.state, '', cleanUrl);
+    }
+
+    return sessionId;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Consumes the captured checkout `session_id` (or captures and scrubs it on demand
+ * during client-side transitions) and clears the in-memory reference.
+ */
+export function consumeCheckoutSessionId(): string | null {
+  captureCheckoutSessionId();
+  const sessionId = capturedCheckoutSessionId;
+  capturedCheckoutSessionId = null;
+  return sessionId;
+}
+
+/**
+ * Computes a lowercase 64-character SHA-256 hex digest using native Web Crypto.
+ * Returns null if `crypto.subtle.digest` is unavailable.
+ */
+export async function sha256Hex(input: string): Promise<string | null> {
+  if (!input || typeof globalThis.crypto?.subtle?.digest !== 'function') {
+    return null;
+  }
+  const encoded = new TextEncoder().encode(input);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', encoded);
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function isNorthAmericaTimezone(): boolean {
+  const tz =
+    typeof Intl !== 'undefined' && Intl.DateTimeFormat
+      ? Intl.DateTimeFormat().resolvedOptions().timeZone
+      : null;
+  return tz ? tz.startsWith('America/') || tz === 'Pacific/Honolulu' : false;
+}
+
 export interface PurchaseParams {
   transactionId?: string;
   transaction_id?: string;
@@ -20,7 +152,7 @@ export interface PurchaseParams {
  * Initializes queue stubs synchronously before pushing to dataLayer.
  */
 export function trackEvent(eventName: string, params?: Record<string, unknown>): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isTrackersDisabled()) return;
   initAnalyticsStubs(window);
   if (params) {
     window.gtag?.('event', eventName, params);
@@ -34,7 +166,7 @@ export function trackEvent(eventName: string, params?: Record<string, unknown>):
  * Initializes queue stubs synchronously before queuing in fbq.queue.
  */
 export function trackPixelEvent(eventName: string, params?: Record<string, unknown>): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isTrackersDisabled()) return;
   initAnalyticsStubs(window);
   if (params) {
     window.fbq?.('track', eventName, params);
@@ -44,12 +176,38 @@ export function trackPixelEvent(eventName: string, params?: Record<string, unkno
 }
 
 /**
+ * Dispatches a timezone-gated GA4 page_view with a sanitized page_location
+ * and a Meta Pixel PageView when trackers are enabled for the current route.
+ */
+export function trackPageView(): void {
+  if (typeof window === 'undefined' || isTrackersDisabled()) return;
+  const sanitizedLocation = sanitizePageLocation();
+
+  if (isNorthAmericaTimezone() && window.gtag) {
+    window.gtag('event', 'page_view', {
+      page_location: sanitizedLocation,
+      page_path: window.location.pathname,
+      page_title: document.title,
+    });
+  }
+
+  if (window.fbq) {
+    window.fbq('track', 'PageView');
+  }
+}
+
+/**
  * Dispatches formatted purchase conversions to both GA4 (gtag) and Meta Pixel (fbq) simultaneously.
  */
 export function trackPurchase(params: PurchaseParams = {}): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isTrackersDisabled()) return;
 
-  const transactionId = params.transactionId || params.transaction_id;
+  const rawTransactionId = params.transactionId || params.transaction_id;
+  // Defense-in-depth: never emit raw Stripe Checkout session tokens to third-party analytics
+  const transactionId =
+    rawTransactionId && !RAW_STRIPE_SESSION_RE.test(rawTransactionId)
+      ? rawTransactionId
+      : undefined;
   const value = typeof params.value === 'number' ? params.value : 0;
   const currency = params.currency || 'USD';
   const contentName = params.contentName || params.content_name || 'Mailbox Rental';
@@ -86,27 +244,42 @@ export function trackPurchase(params: PurchaseParams = {}): void {
 export function initAnalytics(): void {
   if (typeof window === 'undefined') return;
 
+  // Always capture & scrub sensitive URL parameters before any tracker runs
+  captureCheckoutSessionId();
+
+  // Do not initialize stubs, load SDKs, or emit events on tracker-disabled routes
+  if (isTrackersDisabled()) return;
+
   // Initialize GA4 dataLayer, gtag & Meta Pixel stubs
   initAnalyticsStubs(window);
   window.gtag?.('js', new Date());
 
-  // Timezone-gated GA4 page_view filter
-  const tz =
-    typeof Intl !== 'undefined' && Intl.DateTimeFormat
-      ? Intl.DateTimeFormat().resolvedOptions().timeZone
-      : null;
-  const isNA = tz ? tz.startsWith('America/') || tz === 'Pacific/Honolulu' : false;
-  window.gtag?.('config', 'G-W2J1KV96YJ', { send_page_view: isNA });
+  // Always disable GA4's automatic page_view so only sanitized page_location is sent
+  const sanitizedLocation = sanitizePageLocation();
+  window.gtag?.('config', GA_MEASUREMENT_ID, {
+    send_page_view: false,
+    page_location: sanitizedLocation,
+  });
+
+  if (isNorthAmericaTimezone()) {
+    window.gtag?.('event', 'page_view', {
+      page_location: sanitizedLocation,
+      page_path: window.location.pathname,
+      page_title: document.title,
+    });
+  }
 
   if (typeof window.fbq === 'function') {
-    window.fbq('init', '1684128789653811');
+    // Disable automatic configuration before init so Meta Pixel never scrapes form fields/buttons
+    window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
+    window.fbq('init', META_PIXEL_ID);
     trackPixelEvent('PageView');
   }
 
   // Lazy-load function
   let trackingSDKsLoaded = false;
   function loadTrackingSDKs(): void {
-    if (trackingSDKsLoaded) return;
+    if (trackingSDKsLoaded || isTrackersDisabled()) return;
     trackingSDKsLoaded = true;
 
     const events = ['click', 'scroll', 'touchstart', 'mousemove', 'keydown'];
@@ -114,10 +287,13 @@ export function initAnalytics(): void {
       window.removeEventListener(e, loadTrackingSDKs);
     });
 
+    // Ensure sensitive URL parameters are scrubbed immediately before external SDK injection
+    captureCheckoutSessionId();
+
     // Load GA4 SDK
     const gaScript = document.createElement('script');
     gaScript.async = true;
-    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-W2J1KV96YJ';
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     document.head.appendChild(gaScript);
 
     // Load Meta Pixel SDK
@@ -142,9 +318,16 @@ export function initAnalytics(): void {
   document.addEventListener(
     'click',
     (e: MouseEvent) => {
+      if (isTrackersDisabled()) return;
       const target = e.target as HTMLElement | null;
-      const el = target?.closest ? (target.closest('a[href], button') as HTMLElement | null) : null;
+      if (!target) return;
+      // Exclude form controls and buttons inside <form> elements from global click tracking
+      if (target.closest?.('form') || target.closest?.('input, select, textarea, label')) {
+        return;
+      }
+      const el = target.closest ? (target.closest('a[href], button') as HTMLElement | null) : null;
       if (!el || el.id === 'main-content') return;
+      if (el.closest?.('form')) return;
       const href = el.getAttribute('href') || '';
       if (href.indexOf('#') === 0) return;
       const label = (
@@ -195,9 +378,10 @@ export function initAnalytics(): void {
   window.addEventListener(
     'scroll',
     () => {
-      if (scrollTimer) return;
+      if (isTrackersDisabled() || scrollTimer) return;
       scrollTimer = setTimeout(() => {
         scrollTimer = null;
+        if (isTrackersDisabled()) return;
         const doc = document.documentElement;
         const max = Math.max(doc.scrollHeight - window.innerHeight, 1);
         const pct = Math.min(Math.round((window.scrollY / max) * 100), 100);
@@ -218,13 +402,14 @@ export function initAnalytics(): void {
 
   // --- 3. Pricing section visibility ---
   function watchPricing(): PageCleanup | void {
+    if (isTrackersDisabled()) return;
     const el = document.querySelector('#pricing');
     if (!el || !('IntersectionObserver' in window)) return;
     let pricingSeen = false;
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((en) => {
-          if (en.isIntersecting && !pricingSeen) {
+          if (en.isIntersecting && !pricingSeen && !isTrackersDisabled()) {
             pricingSeen = true;
             obs.disconnect();
             trackEvent('pricing_view', { page_path: window.location.pathname });
@@ -244,9 +429,10 @@ export function initAnalytics(): void {
   document.addEventListener(
     'click',
     (e: MouseEvent) => {
+      if (isTrackersDisabled()) return;
       const target = e.target as HTMLElement | null;
       const a = target?.closest ? (target.closest('a[href]') as HTMLAnchorElement | null) : null;
-      if (!a) return;
+      if (!a || a.closest?.('form')) return;
       const href = a.getAttribute('href') || '';
       if (href.indexOf('http') !== 0) return;
       let host = '';
