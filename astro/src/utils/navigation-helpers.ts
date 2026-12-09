@@ -4,7 +4,6 @@ import { services } from '../config/services';
 import { normalizePathname } from './canonical-url';
 import {
   toPathKey,
-  getServiceById,
   getPillarById,
   getPillarByUrl,
   getChildByUrl,
@@ -25,7 +24,6 @@ interface PillarNode {
 }
 
 // Map Indices for local service-area and path-based lookups
-const serviceAreaBySlugMap = new Map(serviceAreas.map((sa) => [sa.slug, sa]));
 const serviceAreaByPathMap = new Map<string, (typeof serviceAreas)[0]>();
 const serviceByPathMap = new Map<string, (typeof services)[0]>();
 
@@ -117,12 +115,6 @@ export function resolveParentPillar(id: string, url: string, title: string): Pil
     }
   );
 }
-
-export const getLocalPriorityServices = (citySlug: string) => {
-  const city = serviceAreaBySlugMap.get(citySlug);
-  if (!city || !city.priorityServices) return [];
-  return city.priorityServices.map((id) => getServiceById(id)).filter(Boolean);
-};
 
 export const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
   const key = toPathKey(pathname);

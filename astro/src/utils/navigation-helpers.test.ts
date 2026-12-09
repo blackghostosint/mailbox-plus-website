@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  resolveParentPillar,
-  getLocalPriorityServices,
-  getBreadcrumbs,
-} from './navigation-helpers';
+import { resolveParentPillar, getBreadcrumbs } from './navigation-helpers';
 import { getServiceBreadcrumbs } from './services-helpers';
 import siteStructure from '../data/siteStructure.json';
 import { services } from '../config/services';
@@ -130,30 +126,6 @@ describe('navigation-helpers', () => {
         'Custom Business Cards'
       );
       expect(unmappedBusinessCardPage.id).toBe('copy-print');
-    });
-  });
-
-  describe('getLocalPriorityServices', () => {
-    it('returns array of priority services for valid city slugs', () => {
-      const concordServices = getLocalPriorityServices('concord-township');
-      expect(Array.isArray(concordServices)).toBe(true);
-      expect(concordServices.length).toBeGreaterThan(0);
-      expect(concordServices[0]).toBeDefined();
-      expect(concordServices[0]?.id).toBeDefined();
-      expect(concordServices[0]?.serviceName).toBeDefined();
-
-      const concordIds = concordServices.map((s) => s?.id);
-      expect(concordIds).toContain('pack-ship');
-      expect(concordIds).toContain('mailbox-rental');
-    });
-
-    it('returns empty array for invalid or unknown city slugs', () => {
-      expect(getLocalPriorityServices('nonexistent-city-slug-xyz')).toEqual([]);
-      expect(getLocalPriorityServices('')).toEqual([]);
-    });
-
-    it('returns empty array for city slugs that have no priority services', () => {
-      expect(getLocalPriorityServices('unknown-slug')).toEqual([]);
     });
   });
 

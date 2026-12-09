@@ -1,7 +1,5 @@
 import { siteConfig } from '../config/siteConfig';
-import { toCanonicalUrlPath, toRouteKey } from './url-normalization';
-
-export { toCanonicalUrlPath, toRouteKey };
+import { toCanonicalUrlPath } from './url-normalization';
 
 /**
  * Normalizes a pathname to always start with a leading slash and,
@@ -226,5 +224,3 @@ export function normalizeContentTables(html: string, defaultLabel = 'Scrollable 
 
   return result;
 }
-
-export const normalizeTableContainers = normalizeContentTables;

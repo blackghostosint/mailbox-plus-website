@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, expect, it } from 'vitest';
+import { competitivePages } from '../config/services/competitive';
 import {
-  competitivePages,
   createCompetitiveService,
   LAKE_COUNTY_MUNICIPALITIES,
   slugifyCity,
   type CompetitiveCarrierType,
-} from '../config/services/competitive';
+} from '../config/services/competitive/factory';
 import mainCompetitivePagesSnapshot from './__snapshots__/competitive-pages-main.snapshot.json';
 
 const ALL_CARRIERS: CompetitiveCarrierType[] = [

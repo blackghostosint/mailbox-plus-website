@@ -45,6 +45,3 @@ apiFetch.post = <T = unknown>(
     maxRetries: 3,
     ...options,
   });
-
-export const apiGet = apiFetch.get;
-export const apiPost = apiFetch.post;

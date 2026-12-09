@@ -4,7 +4,6 @@ import {
   normalizeContentHeadings,
   normalizeContentHrefs,
   normalizeContentTables,
-  normalizeTableContainers,
   normalizePathname,
   toCanonicalUrl,
 } from './canonical-url';
@@ -328,9 +327,5 @@ describe('normalizeContentTables', () => {
     expect(normalizeContentTables('')).toBe('');
     expect(normalizeContentTables(null as unknown as string)).toBe(null);
     expect(normalizeContentTables(undefined as unknown as string)).toBe(undefined);
-  });
-
-  it('provides normalizeTableContainers as an alias', () => {
-    expect(normalizeTableContainers).toBe(normalizeContentTables);
   });
 });
