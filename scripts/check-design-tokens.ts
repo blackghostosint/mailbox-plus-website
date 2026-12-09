@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
-import { walkFiles } from './lib/fs-traversal.ts';
+import { walkFiles, type TraversalOptions } from './lib/fs-traversal.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -134,22 +134,37 @@ export function parseCssTokens(cssContent: string): Map<string, string> {
   return tokens;
 }
 
-export function scanTemplateTokens(
-  srcDir: string,
+interface LoadedTemplateFile {
+  fullPath: string;
+  content: string;
+}
+
+const TEMPLATE_SCAN_OPTIONS: TraversalOptions = {
+  extensions: ['.astro', '.ts', '.tsx', '.js', '.jsx'],
+  ignoreDirs: ['node_modules', '__tests__', '.git', 'dist', '.factchecks'],
+  filter: (_filePath, entryName) => !entryName.includes('.test.') && !entryName.includes('.spec.'),
+};
+
+function toRelativePosixPath(baseDir: string, fullPath: string): string {
+  return path.relative(baseDir, fullPath).replace(/\\/g, '/');
+}
+
+function loadTemplateFiles(srcDir: string): LoadedTemplateFile[] {
+  const files = walkFiles(srcDir, TEMPLATE_SCAN_OPTIONS);
+  return files.map((fullPath) => ({
+    fullPath,
+    content: fs.readFileSync(fullPath, 'utf8'),
+  }));
+}
+
+function analyzeTemplateTokens(
+  files: LoadedTemplateFile[],
   baseDir: string = REPO_ROOT
 ): Map<string, Set<string>> {
   const tokenMap = new Map<string, Set<string>>();
 
-  const files = walkFiles(srcDir, {
-    extensions: ['.astro', '.ts', '.tsx', '.js', '.jsx'],
-    ignoreDirs: ['node_modules', '__tests__', '.git', 'dist', '.factchecks'],
-    filter: (_filePath, entryName) =>
-      !entryName.includes('.test.') && !entryName.includes('.spec.'),
-  });
-
-  for (const fullPath of files) {
-    const content = fs.readFileSync(fullPath, 'utf8');
-    const relPath = path.relative(baseDir, fullPath).replace(/\\/g, '/');
+  for (const { fullPath, content } of files) {
+    const relPath = toRelativePosixPath(baseDir, fullPath);
 
     // Collect local variable declarations in this file
     const localDecls = new Set<string>();
@@ -178,22 +193,14 @@ export function scanTemplateTokens(
   return tokenMap;
 }
 
-export function scanStyleAttributesAndClasses(
-  srcDir: string,
+function analyzeStyleAttributesAndClasses(
+  files: LoadedTemplateFile[],
   baseDir: string = REPO_ROOT
 ): string[] {
   const errors: string[] = [];
 
-  const files = walkFiles(srcDir, {
-    extensions: ['.astro', '.ts', '.tsx', '.js', '.jsx'],
-    ignoreDirs: ['node_modules', '__tests__', '.git', 'dist', '.factchecks'],
-    filter: (_filePath, entryName) =>
-      !entryName.includes('.test.') && !entryName.includes('.spec.'),
-  });
-
-  for (const fullPath of files) {
-    const content = fs.readFileSync(fullPath, 'utf8');
-    const relPath = path.relative(baseDir, fullPath).replace(/\\/g, '/');
+  for (const { fullPath, content } of files) {
+    const relPath = toRelativePosixPath(baseDir, fullPath);
     const lines = content.split('\n');
 
     for (let i = 0; i < lines.length; i++) {
@@ -285,6 +292,20 @@ export function scanStyleAttributesAndClasses(
   return errors;
 }
 
+export function scanTemplateTokens(
+  srcDir: string,
+  baseDir: string = REPO_ROOT
+): Map<string, Set<string>> {
+  return analyzeTemplateTokens(loadTemplateFiles(srcDir), baseDir);
+}
+
+export function scanStyleAttributesAndClasses(
+  srcDir: string,
+  baseDir: string = REPO_ROOT
+): string[] {
+  return analyzeStyleAttributesAndClasses(loadTemplateFiles(srcDir), baseDir);
+}
+
 export function checkDesignTokens(
   docsPath: string = DOCS_PATH,
   cssPath: string = CSS_PATH,
@@ -339,7 +360,8 @@ export function checkDesignTokens(
 
   // 3. Template scanning check
   if (fs.existsSync(srcDir)) {
-    const templateTokens = scanTemplateTokens(srcDir);
+    const templateFiles = loadTemplateFiles(srcDir);
+    const templateTokens = analyzeTemplateTokens(templateFiles, REPO_ROOT);
 
     for (const [token, fileSet] of templateTokens.entries()) {
       const fileList = Array.from(fileSet).join(', ');
@@ -359,8 +381,8 @@ export function checkDesignTokens(
       }
     }
 
-    const styleAndClassErrors = scanStyleAttributesAndClasses(
-      srcDir,
+    const styleAndClassErrors = analyzeStyleAttributesAndClasses(
+      templateFiles,
       path.resolve(docsPath, '..', '..')
     );
     errors.push(...styleAndClassErrors);
