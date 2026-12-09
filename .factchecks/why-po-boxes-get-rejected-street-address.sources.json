@@ -32,26 +32,74 @@
     }
   ],
   "numeric_claims": [
-    { "value": "7554", "scope": "Store street number — 7554 Fredle Drive (siteConfig)" },
-    { "value": "44", "scope": "SR-44 route number (location fact, Concord Township)" },
-    { "value": "90", "scope": "I-90 route number (location fact, Concord Township)" },
-    { "value": "11", "scope": "Narrative scene clock time — 11:17 PM (scene detail)" },
-    { "value": "17", "scope": "Narrative scene clock time — 11:17 PM (scene detail)" },
-    { "value": "1040", "scope": "IRS Form 1040 (form number, irs.gov)" },
-    { "value": "4", "scope": "IRS Form SS-4 (form number, irs.gov)" },
-    { "value": "47", "scope": "Hypothetical 'P.O. Box 47' example — illustrative, not a real box" },
-    { "value": "10", "scope": "'The 10 Questions' — article's own count of its Q&A sections" },
-    { "value": "1", "scope": "Question/section numbering (1–10) or narrative count" },
+    {
+      "value": "7554",
+      "scope": "Store street number — 7554 Fredle Drive (siteConfig)"
+    },
+    {
+      "value": "44",
+      "scope": "SR-44 route number (location fact, Concord Township)"
+    },
+    {
+      "value": "90",
+      "scope": "I-90 route number (location fact, Concord Township)"
+    },
+    {
+      "value": "11",
+      "scope": "Narrative scene clock time — 11:17 PM (scene detail)"
+    },
+    {
+      "value": "17",
+      "scope": "Narrative scene clock time — 11:17 PM (scene detail)"
+    },
+    {
+      "value": "1040",
+      "scope": "IRS Form 1040 (form number, irs.gov)"
+    },
+    {
+      "value": "4",
+      "scope": "IRS Form SS-4 (form number, irs.gov)"
+    },
+    {
+      "value": "47",
+      "scope": "Hypothetical 'P.O. Box 47' example — illustrative, not a real box"
+    },
+    {
+      "value": "10",
+      "scope": "'The 10 Questions' — article's own count of its Q&A sections"
+    },
+    {
+      "value": "1",
+      "scope": "Question/section numbering (1–10) or narrative count"
+    },
     {
       "value": "2",
-      "scope": "Question/section numbering; two forms of ID for Form 1583 (usps.com)"
+      "scope": "Question/section numbering; two forms of ID for Form 1583 (usps.com); Ohio BMV residency requires two documents from different sources (bmv.ohio.gov / BMV 5745 — existing verified extract)"
     },
-    { "value": "3", "scope": "Question/section numbering" },
-    { "value": "5", "scope": "Question/section numbering (question 5: bank account)" },
-    { "value": "6", "scope": "Question/section numbering (question 6: credit card)" },
-    { "value": "7", "scope": "Question/section numbering (question 7: voter registration)" },
-    { "value": "8", "scope": "Question/section numbering (question 8: passport)" },
-    { "value": "9", "scope": "Question/section numbering (question 9: business address)" },
+    {
+      "value": "3",
+      "scope": "Question/section numbering"
+    },
+    {
+      "value": "5",
+      "scope": "Question/section numbering (question 5: bank account)"
+    },
+    {
+      "value": "6",
+      "scope": "Question/section numbering (question 6: credit card)"
+    },
+    {
+      "value": "7",
+      "scope": "Question/section numbering (question 7: voter registration)"
+    },
+    {
+      "value": "8",
+      "scope": "Question/section numbering (question 8: passport)"
+    },
+    {
+      "value": "9",
+      "scope": "Question/section numbering (question 9: business address)"
+    },
     {
       "value": "31",
       "scope": "31 CFR 1020.220 — Code of Federal Regulations title (law.cornell.edu)"
@@ -68,7 +116,10 @@
       "value": "10 minutes",
       "scope": "Form 1583 setup takes about ten minutes (established store copy)"
     },
-    { "value": "123", "scope": "Hypothetical 'PMB 123' example — illustrative box number" },
+    {
+      "value": "123",
+      "scope": "Hypothetical 'PMB 123' example — illustrative box number"
+    },
     {
       "value": "1583",
       "scope": "USPS Form 1583 — CMRA registration form (about.usps.com/forms/ps1583.pdf)"
