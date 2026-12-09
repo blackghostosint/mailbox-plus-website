@@ -1,4 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { getPageMeta } from '../../../astro/src/config/pageMeta.ts';
 import {
   checkSeoMetadata,
   discoverServiceMetadata,
@@ -192,11 +196,116 @@ describe('SEO Metadata Verification Check', () => {
   });
 
   describe('checkSeoMetadata filesystem evaluation', () => {
+    const tempDirs: string[] = [];
+
+    function createTempDistDir(): string {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-seo-metadata-'));
+      tempDirs.push(dir);
+      return dir;
+    }
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      while (tempDirs.length > 0) {
+        const dir = tempDirs.pop();
+        if (dir) {
+          fs.rmSync(dir, { recursive: true, force: true });
+        }
+      }
+    });
+
     it('returns ok: false and clean error message when directory does not exist', () => {
       const res = checkSeoMetadata('/tmp/non-existent-dist-dir-12345');
       expect(res.ok).toBe(false);
       expect(res.errors).toBe(0);
       expect(res.error).toContain('does not exist');
+    });
+
+    it('logs exact missing-HTML errors for static and dynamic service routes', () => {
+      const distDir = createTempDistDir();
+      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      const res = checkSeoMetadata(distDir);
+      const loggedErrors = errorSpy.mock.calls.map((call) => String(call[0]));
+
+      expect(res.ok).toBe(false);
+      expect(res.dynamicServiceCount).toBeGreaterThan(0);
+      expect(res.errors).toBeGreaterThan(0);
+      expect(loggedErrors).toContain(
+        `❌ FAIL: Expected build output HTML "${path.join(distDir, 'index.html')}" for route "/" does not exist`
+      );
+      expect(loggedErrors).toContain(
+        `❌ FAIL: Expected build output HTML "${path.join(distDir, 'copy-print', 'index.html')}" for dynamic service route "/copy-print/" does not exist`
+      );
+    });
+
+    it('logs metadata mismatches and updates error counts for static and dynamic service routes', () => {
+      const emptyDistDir = createTempDistDir();
+      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const emptyRes = checkSeoMetadata(emptyDistDir);
+
+      errorSpy.mockClear();
+
+      const distDir = createTempDistDir();
+      fs.writeFileSync(
+        path.join(distDir, 'index.html'),
+        '<html><head><title>Wrong Static Title</title><meta name="description" content="Wrong static description" /></head></html>',
+        'utf8'
+      );
+      fs.mkdirSync(path.join(distDir, 'copy-print'), { recursive: true });
+      fs.writeFileSync(
+        path.join(distDir, 'copy-print', 'index.html'),
+        '<html><head><title>Wrong Dynamic Title</title><meta name="description" content="Wrong dynamic description" /></head></html>',
+        'utf8'
+      );
+
+      const res = checkSeoMetadata(distDir);
+      const loggedErrors = errorSpy.mock.calls.map((call) => String(call[0]));
+
+      expect(res.ok).toBe(false);
+      // Each route replaced 1 missing-HTML error with 2 mismatch errors (title + description)
+      expect(res.errors).toBe(emptyRes.errors + 2);
+      expect(loggedErrors).not.toContain(
+        `❌ FAIL: Expected build output HTML "${path.join(distDir, 'index.html')}" for route "/" does not exist`
+      );
+      expect(loggedErrors).not.toContain(
+        `❌ FAIL: Expected build output HTML "${path.join(distDir, 'copy-print', 'index.html')}" for dynamic service route "/copy-print/" does not exist`
+      );
+      expect(loggedErrors.some((msg) => msg.startsWith('❌ FAIL: "/" title mismatch.'))).toBe(true);
+      expect(loggedErrors.some((msg) => msg.startsWith('❌ FAIL: "/" description mismatch.'))).toBe(
+        true
+      );
+      expect(
+        loggedErrors.some((msg) => msg.startsWith('❌ FAIL: "/copy-print/" title mismatch.'))
+      ).toBe(true);
+      expect(
+        loggedErrors.some((msg) => msg.startsWith('❌ FAIL: "/copy-print/" description mismatch.'))
+      ).toBe(true);
+    });
+
+    it('reduces error count when static route HTML matches pageMeta.ts', () => {
+      const emptyDistDir = createTempDistDir();
+      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const emptyRes = checkSeoMetadata(emptyDistDir);
+
+      errorSpy.mockClear();
+
+      const distDir = createTempDistDir();
+      const homeMeta = getPageMeta('/');
+      expect(homeMeta).toBeDefined();
+      fs.writeFileSync(
+        path.join(distDir, 'index.html'),
+        `<html><head><title>${homeMeta!.title}</title><meta name="description" content="${homeMeta!.description}" /></head></html>`,
+        'utf8'
+      );
+
+      const res = checkSeoMetadata(distDir);
+      const loggedErrors = errorSpy.mock.calls.map((call) => String(call[0]));
+
+      expect(res.ok).toBe(false);
+      expect(res.errors).toBe(emptyRes.errors - 1);
+      expect(loggedErrors.some((msg) => msg.includes('for route "/"'))).toBe(false);
+      expect(loggedErrors.some((msg) => msg.startsWith('❌ FAIL: "/"'))).toBe(false);
     });
   });
 });
