@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   getServiceById,
-  getServiceBySlug,
   getInternalLinkNode,
   getParentPillarByChildId,
   getPillarById,
@@ -37,18 +36,6 @@ describe('site-registry', () => {
 
     it('returns undefined for unknown ID', () => {
       expect(getServiceById('unknown-service-id')).toBeUndefined();
-    });
-  });
-
-  describe('getServiceBySlug', () => {
-    it('returns service when valid slug is passed', () => {
-      const service = getServiceBySlug('/amazon-returns');
-      expect(service).toBeDefined();
-      expect(service?.id).toBe('amazon-returns');
-    });
-
-    it('returns undefined for unknown slug', () => {
-      expect(getServiceBySlug('/unknown-slug')).toBeUndefined();
     });
   });
 

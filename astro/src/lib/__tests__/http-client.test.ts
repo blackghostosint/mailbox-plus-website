@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { httpClient, httpGet, httpPost, ApiClientError, calculateBackoff } from '../http-client';
+import { httpClient, ApiClientError, calculateBackoff } from '../http-client';
 
 describe('http-client module', () => {
   beforeEach(() => {
@@ -477,8 +477,8 @@ describe('http-client module', () => {
     });
   });
 
-  describe('httpGet and httpPost helpers', () => {
-    it('httpGet uses GET method and httpPost formats JSON payload', async () => {
+  describe('httpClient.get and httpClient.post helpers', () => {
+    it('httpClient.get uses GET method and httpClient.post formats JSON payload', async () => {
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
         status: 200,
@@ -486,7 +486,7 @@ describe('http-client module', () => {
         json: async () => ({ ok: true }),
       });
 
-      const getPromise = httpGet('/api/get-item', { fetch: fetchMock });
+      const getPromise = httpClient.get('/api/get-item', { fetch: fetchMock });
       await vi.runAllTimersAsync();
       await getPromise;
 
@@ -495,7 +495,7 @@ describe('http-client module', () => {
         expect.objectContaining({ method: 'GET' })
       );
 
-      const postPromise = httpPost('/api/post-item', { key: 'value' }, { fetch: fetchMock });
+      const postPromise = httpClient.post('/api/post-item', { key: 'value' }, { fetch: fetchMock });
       await vi.runAllTimersAsync();
       await postPromise;
 

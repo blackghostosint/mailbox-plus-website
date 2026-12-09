@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  analyzeExportReachability,
+  type UnreferencedExportFinding,
+} from '../lib/export-reachability';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -22,6 +26,37 @@ const INTENTIONAL_BUILD_SCRIPTS = new Set([
 ]);
 
 const DEFERRED_ORPHAN_ALLOWLIST = new Set<string>();
+
+/**
+ * Narrow, explicitly documented allowlist for named value exports that have no
+ * non-test production caller. CI fails via `staleAllowlistEntries` if any entry
+ * is removed or gains a production caller.
+ */
+const EXPORT_REACHABILITY_ALLOWLIST = new Set<string>([
+  // Intentional unit-test isolation & state-inspection hooks
+  'astro/src/lib/announcer.ts#getPoliteMessage',
+  'astro/src/lib/announcer.ts#getAssertiveMessage',
+  'astro/src/lib/announcer.ts#resetAnnouncer',
+  'astro/src/lib/browser-storage.ts#resetMemoryStorage',
+  'astro/src/lib/recaptcha-loader.ts#resetRecaptchaLoader',
+  'astro/src/lib/reviews.ts#resetReviewsCache',
+  'astro/src/utils/articleLoader.ts#invalidateArticleCache',
+  'netlify/functions/lib/cors.ts#resetDefaultAllowedOriginsState',
+  'netlify/functions/lib/rate-limiter.ts#resetRateLimitMemory',
+  'netlify/functions/lib/rate-limiter.ts#getMemoryStoreSize',
+
+  // Out-of-scope / deferred pre-existing exports
+  'astro/src/config/locations.ts#primaryLocations',
+  'astro/src/config/locations.ts#secondaryLocations',
+  'astro/src/utils/site-registry.ts#getParentPillarByServiceId',
+  'astro/src/utils/url-normalization.ts#toPathKey',
+  'astro/src/utils/url-normalization.ts#normalizeRoute',
+  'astro/src/utils/url-normalization.ts#normalizePath',
+  'netlify/functions/lib/fallbacks.ts#DEFAULT_REVIEW_AUTHOR',
+  'netlify/functions/lib/fallbacks.ts#DEFAULT_REVIEW_RATING',
+  'netlify/functions/lib/fallbacks.ts#getFallbackReviewAuthor',
+  'netlify/functions/lib/fallbacks.ts#getFallbackReviewRating',
+]);
 
 function toPosixRel(rootDir: string, absPath: string): string {
   return path.relative(rootDir, absPath).split(path.sep).join('/');
@@ -106,6 +141,7 @@ export function analyzeProductionGraph(
   iconImportViolations: Array<{ file: string; specifier: string }>;
   decommissionedTokenViolations: Array<{ file: string; token: string }>;
   orphanedModules: string[];
+  reachableModules: Set<string>;
 } {
   const allowlist = options.deferredAllowlist ?? DEFERRED_ORPHAN_ALLOWLIST;
   const allFiles = [
@@ -202,6 +238,7 @@ export function analyzeProductionGraph(
     iconImportViolations,
     decommissionedTokenViolations,
     orphanedModules,
+    reachableModules: reachable,
   };
 }
 
@@ -217,6 +254,20 @@ describe('production-import-graph', () => {
   it('reports zero unreferenced production modules in astro/src/ and netlify/functions/lib/', () => {
     const { orphanedModules } = analyzeProductionGraph(REPO_ROOT);
     expect(orphanedModules).toEqual([]);
+  });
+
+  it('reports zero unreferenced named value exports or unused re-exports in reachable production modules', () => {
+    const { reachableModules } = analyzeProductionGraph(REPO_ROOT);
+    const { unreferencedExports, staleAllowlistEntries } = analyzeExportReachability(REPO_ROOT, {
+      reachableFiles: reachableModules,
+      allowlist: EXPORT_REACHABILITY_ALLOWLIST,
+    });
+
+    const formatFinding = (f: UnreferencedExportFinding) =>
+      `${f.file}:${f.line} ${f.symbol} (${f.kind})`;
+
+    expect(unreferencedExports.map(formatFinding)).toEqual([]);
+    expect(staleAllowlistEntries).toEqual([]);
   });
 
   it('ensures every individual FAQ module in astro/src/config/faqs/ is consumed outside the faqs barrel', () => {
@@ -292,6 +343,110 @@ describe('production-import-graph', () => {
         'astro/src/components/DeadModal.tsx',
         'netlify/functions/lib/dead-cache.ts',
       ]);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it('detects completely unreferenced exports, test-only barrel re-exports, and stale allowlist entries in synthetic fixtures', () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'export-reachability-guard-'));
+    try {
+      fs.mkdirSync(path.join(tmpRoot, 'astro/src/pages'), { recursive: true });
+      fs.mkdirSync(path.join(tmpRoot, 'astro/src/utils'), { recursive: true });
+      fs.mkdirSync(path.join(tmpRoot, 'astro/src/config/barrel'), { recursive: true });
+
+      // Live Astro page consuming `activeHelper` in frontmatter, `clientHook` in <script>, and `publicItems` from barrel
+      fs.writeFileSync(
+        path.join(tmpRoot, 'astro/src/pages/index.astro'),
+        [
+          '---',
+          "import { activeHelper } from '../utils/helpers';",
+          "import { publicItems } from '../config/barrel';",
+          'const title = activeHelper(publicItems.length);',
+          '---',
+          '<h1>{title}</h1>',
+          '<script>',
+          "  import { clientHook } from '../utils/helpers';",
+          '  clientHook();',
+          '</script>',
+        ].join('\n')
+      );
+
+      // Reachable utility module with:
+      // - activeHelper (used in Astro frontmatter)
+      // - clientHook (used in Astro <script>)
+      // - internalHelper (used internally by activeHelper, exported for unit tests)
+      // - deadExport (completely unreferenced)
+      // - resetCache (intentional allowlisted test hook)
+      fs.writeFileSync(
+        path.join(tmpRoot, 'astro/src/utils/helpers.ts'),
+        [
+          'export const internalHelper = (n: number) => `items:${n}`;',
+          'export const activeHelper = (n: number) => internalHelper(n);',
+          'export const clientHook = () => true;',
+          'export const deadExport = () => "unused";',
+          'export const resetCache = () => undefined;',
+        ].join('\n')
+      );
+
+      // Barrel module with a live export + a test-only re-export from ./factory
+      fs.writeFileSync(
+        path.join(tmpRoot, 'astro/src/config/barrel/factory.ts'),
+        [
+          'export const buildItem = (name: string) => ({ name });',
+          'export const testOnlyFactoryHelper = () => "only-for-tests";',
+        ].join('\n')
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, 'astro/src/config/barrel/index.ts'),
+        [
+          "import { buildItem } from './factory';",
+          "export { testOnlyFactoryHelper } from './factory';",
+          "export const publicItems = [buildItem('a')];",
+        ].join('\n')
+      );
+
+      // Unit test importing the test-only barrel re-export (must NOT count as a production caller)
+      fs.writeFileSync(
+        path.join(tmpRoot, 'astro/src/config/barrel/index.test.ts'),
+        [
+          "import { testOnlyFactoryHelper } from './index';",
+          'console.log(testOnlyFactoryHelper());',
+        ].join('\n')
+      );
+
+      const { reachableModules } = analyzeProductionGraph(tmpRoot, {
+        deferredAllowlist: new Set(),
+      });
+      const report = analyzeExportReachability(tmpRoot, {
+        reachableFiles: reachableModules,
+        allowlist: new Set([
+          'astro/src/utils/helpers.ts#resetCache',
+          'astro/src/utils/helpers.ts#activeHelper', // stale: has a live Astro caller
+        ]),
+      });
+
+      expect(report.unreferencedExports).toEqual([
+        {
+          file: 'astro/src/config/barrel/factory.ts',
+          symbol: 'testOnlyFactoryHelper',
+          line: 2,
+          kind: 'declaration',
+        },
+        {
+          file: 'astro/src/config/barrel/index.ts',
+          symbol: 'testOnlyFactoryHelper',
+          line: 2,
+          kind: 're-export',
+        },
+        {
+          file: 'astro/src/utils/helpers.ts',
+          symbol: 'deadExport',
+          line: 4,
+          kind: 'declaration',
+        },
+      ]);
+      expect(report.staleAllowlistEntries).toEqual(['astro/src/utils/helpers.ts#activeHelper']);
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
