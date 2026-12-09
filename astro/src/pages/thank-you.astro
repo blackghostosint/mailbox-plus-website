@@ -25,7 +25,7 @@ const storeHours = [
 ];
 ---
 
-<BaseLayout canonical={canonical} noindex>
+<BaseLayout canonical={canonical} noindex disablePixelNoscript>
   <div class="mailbox-funnel">
 
   <!-- ============ CONFIRMATION HERO ============ -->
@@ -189,7 +189,7 @@ const storeHours = [
   </div>
 
   <script>
-    import { trackPurchase } from '../lib/analytics';
+    import { consumeCheckoutSessionId, sha256Hex, trackPurchase } from '../lib/analytics';
     import { getStorageItem, setStorageItem } from '../lib/browser-storage';
     import { onPageLifecycle } from '../lib/dom-utils';
     import { verifyCheckoutSession } from '../lib/verify-session';
@@ -197,31 +197,34 @@ const storeHours = [
     onPageLifecycle(() => {
       if (!document.getElementById('what-to-bring')) return;
 
-      const params = new URLSearchParams(window.location.search);
-      const sessionId = params.get('session_id');
+      const sessionId = consumeCheckoutSessionId();
       if (!sessionId) return;
-
-      const flag = `purchase_fired_${sessionId}`;
-      if (getStorageItem(flag)) return;
 
       let cancelled = false;
 
-      verifyCheckoutSession(sessionId)
-        .then((res) => {
-          if (cancelled || !res || !res.ok || !res.data) return;
-          setStorageItem(flag, '1');
+      sha256Hex(sessionId)
+        .then((hashedSessionId) => {
+          if (cancelled || !hashedSessionId) return;
 
-          const data = res.data;
-          const value = typeof data.amount === 'number' ? data.amount : 0;
-          const currency = data.currency || 'USD';
-          const contentName = data.product || 'Mailbox Rental';
+          const flag = `purchase_fired_${hashedSessionId}`;
+          if (getStorageItem(flag)) return;
 
-          trackPurchase({
-            transactionId: sessionId,
-            value,
-            currency,
-            contentName,
-            tier: data.tier ?? undefined,
+          return verifyCheckoutSession(sessionId).then((res) => {
+            if (cancelled || !res || !res.ok || !res.data) return;
+            setStorageItem(flag, '1');
+
+            const data = res.data;
+            const value = typeof data.amount === 'number' ? data.amount : 0;
+            const currency = data.currency || 'USD';
+            const contentName = data.product || 'Mailbox Rental';
+
+            trackPurchase({
+              transactionId: hashedSessionId,
+              value,
+              currency,
+              contentName,
+              tier: data.tier ?? undefined,
+            });
           });
         })
         .catch((err: unknown) => {
