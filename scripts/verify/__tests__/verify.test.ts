@@ -120,17 +120,17 @@ describe('verify.mjs docs', () => {
   }, 15000);
 
   it('fails doc:security-headers check when table header line references are swapped', () => {
+    const fs = require('node:fs');
     const secPath = path.join(ROOT, 'docs', 'SECURITY.md');
-    const originalSec = execSync(`git show HEAD:docs/SECURITY.md`, { cwd: ROOT, encoding: 'utf8' });
+    const originalSec = fs.readFileSync(secPath, 'utf8');
 
     try {
       // Swap X-Frame-Options and Permissions-Policy line references in SECURITY.md
       const swappedSec = originalSec
-        .replace('`netlify.toml:79`', '`TEMP_REF`')
-        .replace('`netlify.toml:82`', '`netlify.toml:79`')
-        .replace('`TEMP_REF`', '`netlify.toml:82`');
+        .replace('`netlify.toml:73`', '`TEMP_REF`')
+        .replace('`netlify.toml:76`', '`netlify.toml:73`')
+        .replace('`TEMP_REF`', '`netlify.toml:76`');
 
-      const fs = require('node:fs');
       fs.writeFileSync(secPath, swappedSec, 'utf8');
 
       let stdout: string;

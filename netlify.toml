@@ -11,12 +11,6 @@
   # Astro 7 requires Node >=22.12; pin Netlify's build image to Node 22 LTS
   NODE_VERSION = "22"
 
-[functions]
-  included_files = [
-    "knowledge/kb.entries.json",
-    "knowledge/*.json"
-  ]
-
 # Staging context - separate environment for testing
 [context.staging]
   environment = { SITE_URL = "https://staging.mailboxplusohio.com" }
