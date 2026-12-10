@@ -78,6 +78,12 @@ export function runSotCheck({ root = DEFAULT_ROOT, files = [], all = false } = {
         ignoreDirs,
       })
     );
+    targets.push(
+      ...walkFiles(path.join(root, 'astro', 'src', 'pages'), {
+        extensions: ['.astro', '.ts', '.tsx', '.js'],
+        ignoreDirs,
+      })
+    );
     const kbPath = path.join(root, 'knowledge', 'kb.entries.json');
     if (existsSync(kbPath)) targets.push(kbPath);
   } else {

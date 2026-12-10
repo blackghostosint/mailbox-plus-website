@@ -2,9 +2,8 @@
 // home-business/mailbox-rental.astro — Business mailbox rental sales page
 // Redesigned to match the consumer page (/private-mailbox-rental/) visual language:
 // navy-gradient hero, gold #f7c82a + terracotta #a45c40, warm paper bg, DM Sans.
-// Content preserved VERBATIM from the ServiceLayout-driven config (mailbox-rental service)
-// EXCEPT: pricing updated to the new 4-tier matrix, "30-day risk-free" → "Completely risk-free",
-// and the 1583 ID list corrected (Lease, Mortgage, or Insurance Policy — not Utility Bill).
+// Content aligned with the business mailbox catalog: 2-tier Business Class matrix,
+// "Completely risk-free" phrasing, and USPS Form 1583 ID list (Lease, Mortgage, or Insurance Policy).
 // Audience: business owners (LLCs, online sellers, home businesses).
 // Cross-links both ways to the consumer page.
 
@@ -51,14 +50,10 @@ const webPageSchema = getWebPageSchema(siteConfig, {
     { name: 'Mailbox Rental', url: '/home-business/mailbox-rental/' },
   ],
 });
-// Note: BaseLayout.astro currently prepends pageMeta['/home-business/mailbox-rental'].schema
-// (#service-mailbox-rental without offers) ahead of propsSchema, and getSchemaGraph() keeps
-// the first-seen @id — so this Service node's offers/serviceOutput are shadowed in rendered
-// JSON-LD on origin/main and preserved as-is here for zero-diff refactor parity.
 const serviceSchema = getServiceSchema(siteConfig, {
   serviceName: service.serviceName,
   url: canonical,
-  // Updated offers — business 2-tier matrix, month-to-month only
+  // Business 2-tier matrix + flat fees (6 Offer items)
   offers: buildBusinessMailboxOffers(),
   areaServed: siteConfig.areaServed,
   category: service.category,
@@ -67,10 +62,10 @@ const serviceSchema = getServiceSchema(siteConfig, {
 const faqSchema = getFAQSchema(siteConfig, faqs);
 
 const wedgeItems = [
-  'No lock-in · Cancel anytime',
-  '10+ packages/mo on +10 plans',
-  'Text + email alerts on all plans',
-  'We sign deliveries on +10 plans',
+  'No term commitment · Cancel anytime',
+  '10–25 packages/mo on Business plans',
+  'Text + email alerts on all Business plans',
+  'We sign deliveries if required',
 ] as const;
 
 const benefitItems: readonly MailboxBenefitItem[] = [
@@ -298,7 +293,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
     id="cta"
     variant="business"
     heading="Take Your Address Off The Pipeline"
-    body="Real street address. All 4 carriers. From $35/month. Completely risk-free."
+    body="Real business street address. All 4 carriers. From $35/month. Completely risk-free."
     ctaHref="#pricing"
     ctaLabel="Get Your Lake County Address →"
     backHref="#pricing"

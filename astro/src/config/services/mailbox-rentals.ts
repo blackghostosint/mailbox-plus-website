@@ -1,6 +1,13 @@
 import type { Service } from '../../types/services';
 import { getServiceImageUrl } from '../../lib/media';
 import { generalHomeBusinessFaqs, mailboxRentalFaqs, digitalMailboxRentalFaqs } from '../faqs';
+import {
+  BUSINESS_STARTING_PRICE,
+  FORM_1583_ACCEPTED_IDS,
+  MAILBOX_FEES,
+  buildBusinessMailboxOffers,
+  buildMailboxPricingTableHtml,
+} from '../mailbox-pricing';
 
 export const mailboxRentalServices: Service[] = [
   // ---------------------------
@@ -34,46 +41,9 @@ export const mailboxRentalServices: Service[] = [
     keywords:
       'mailbox rental, private mailbox, street address, Concord Township, Lake County, business address, privacy',
     heroTitle: 'Your Home Address Is On Every Package You Ship',
-    heroSubtitle: 'A real street address. All 4 carriers. From $15/month. Your home stays private.',
+    heroSubtitle: `A real business street address. All 4 carriers. From $${BUSINESS_STARTING_PRICE}/month. Your home stays private.`,
     heroImage: getServiceImageUrl('/images/mailbox-rental.webp'),
-    offers: [
-      {
-        name: 'Private Mailbox - Small Mail Only',
-        price: '15.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Private Mailbox - Small +10 Packages',
-        price: '25.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Private Mailbox - Large Mail Only',
-        price: '30.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Private Mailbox - Large +10 Packages',
-        price: '40.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Key Deposit (Refundable)',
-        price: '5.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Additional Package (Overage)',
-        price: '5.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-    ],
+    offers: buildBusinessMailboxOffers(),
     content: [
       // ── SB7 POSITION 1-2: VILLAIN + PROBLEM ──
       {
@@ -103,40 +73,14 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 4: PRICING ──
       {
         heading: 'Transparent Pricing — What You See Is What You Pay',
-        body: `<div class="overflow-x-auto my-6">
-                    <table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm">
-                        <thead class="bg-[var(--color-bg-secondary)]/80">
-                            <tr>
-                                <th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Tier</th>
-                                <th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Monthly Price</th>
-                                <th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Package Inclusion</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-[var(--color-border)]">
-                            <tr>
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · Mail Only</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$15.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">Mail only</td>
-                            </tr>
-                            <tr class="bg-[var(--color-bg-warm-tint)]/30">
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · +10 Packages</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$25.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · Mail Only</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$30.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">Mail only</td>
-                            </tr>
-                            <tr class="bg-[var(--color-bg-warm-tint)]/30">
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · +10 Packages</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$40.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="text-sm text-[var(--color-text-muted)] italic mt-2">Month-to-month — no term commitment. Oversized packages (over 18" or 20 lbs): $5 flat. Held longer than 5 days: $1/day. Key deposit: $5.00 refundable. Existing customers keep their current rate.</p>`,
+        body: `${buildMailboxPricingTableHtml({
+          includeBusiness: true,
+          priceFormat: 'decimal',
+          stripeRows: true,
+          monthlyHeading: 'Monthly Price',
+          inclusionHeading: 'Package Inclusion',
+          priceCellClass: 'p-4 font-bold text-[var(--color-primary)]',
+        })}<p class="text-sm text-[var(--color-text-muted)] italic mt-2">Month-to-month — no term commitment. 4-hour text &amp; email alerts and all-carrier package receiving included on $25+ and Business plans. Oversized packages (over 18" or 20 lbs): $${MAILBOX_FEES.oversized.amount} flat. Held longer than 5 days: $${MAILBOX_FEES.storage.amount}/day. Key deposit: $${MAILBOX_FEES.keyDeposit.amount.toFixed(2)} refundable. Existing customers keep their current rate.</p>`,
       },
       // ── SB7 POSITION 4b: PROCESS PLAN ──
       {
@@ -149,7 +93,7 @@ export const mailboxRentalServices: Service[] = [
                     </div>
                     <div class="p-5 rounded-2xl bg-white/50 border border-white/80">
                         <div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring ID</div>
-                        <p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (Passport, DL) and one secondary ID showing your current address (Lease, Utility Bill).</p>
+                        <p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (Passport, Driver's License) and one secondary ID showing your current address (${FORM_1583_ACCEPTED_IDS.shortAddressExamples} — no utility bills).</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-white/50 border border-white/80">
                         <div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using It</div>
@@ -188,7 +132,7 @@ export const mailboxRentalServices: Service[] = [
     faqs: [...generalHomeBusinessFaqs, ...mailboxRentalFaqs],
     cta: {
       title: 'Take Your Address Off The Pipeline',
-      subtitle: 'Real street address. All 4 carriers. From $15/month. Completely risk-free.',
+      subtitle: `Real business street address. All 4 carriers. From $${BUSINESS_STARTING_PRICE}/month. Completely risk-free.`,
       buttonText: 'Get Your Lake County Address \u2192',
       buttonLink: '/contact-us/',
       variant: 'brand',

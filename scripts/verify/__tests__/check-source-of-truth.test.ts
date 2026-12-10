@@ -150,4 +150,25 @@ Visit us off Route 306 with no annual contract and 24/7 access.
       rmSync(tempRoot, { recursive: true, force: true });
     }
   });
+
+  it('runSotCheck scans astro/src/pages/*.astro in --all mode and flags violations', () => {
+    const tempRoot = mkdtempSync(path.join(os.tmpdir(), 'sot-pages-'));
+    try {
+      const pagesDir = path.join(tempRoot, 'astro', 'src', 'pages');
+      mkdirSync(pagesDir, { recursive: true });
+      writeFileSync(
+        path.join(pagesDir, 'sample-page.astro'),
+        '---\n---\n<p>Enjoy 24/7 access with a 30-day risk-free guarantee.</p>\n'
+      );
+
+      const result = runSotCheck({ root: tempRoot, all: true });
+      expect(result.success).toBe(false);
+      expect(result.scannedCount).toBe(1);
+      const ruleIds = new Set(result.violations.map((v) => v.ruleId));
+      expect(ruleIds.has('banned-24-7-access')).toBe(true);
+      expect(ruleIds.has('banned-30-day-risk-free')).toBe(true);
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
+  });
 });
