@@ -1,0 +1,243 @@
+{
+  "source_extracts": [
+    {
+      "label": "FedEx FAQ \u2014 track package without tracking number",
+      "url": "https://www.fedex.com/en-us/customer-support/faqs/receiving/tracking-questions/track-package-without-tracking-number.html",
+      "quote": "If you don\u2019t have a tracking number, you can still track your package by using a reference number associated with your shipment, or a purchase order number."
+    },
+    {
+      "label": "UPS App page FAQ \u2014 tracking without a tracking number",
+      "url": "https://www.ups.com/us/en/support/manage-your-profile/stay-connected",
+      "quote": "Can I track a package by address without a tracking number? No, a 1Z tracking number must be used to track packages."
+    },
+    {
+      "label": "UPS App page \u2014 text tracking",
+      "url": "https://www.ups.com/us/en/support/manage-your-profile/stay-connected",
+      "quote": "Text \u2018TRACK [Your Tracking Number]\u2019 to 69877 (MYUPS)* and we\u2019ll tell you where your package is."
+    },
+    {
+      "label": "FedEx InSight \u2014 tracking without a tracking number",
+      "url": "https://www.fedex.com/en-us/tracking/insight.html",
+      "quote": "With FedEx InSight, you can proactively monitor all of your inbound and outbound shipments, as well as third-party shipments billed to your account, all without a tracking number."
+    },
+    {
+      "label": "FedEx InSight \u2014 find shipments by reference/door tag",
+      "url": "https://www.fedex.com/en-us/tracking/insight.html",
+      "quote": "Find shipments:  Search by tracking number, customer reference or door tag number."
+    },
+    {
+      "label": "FedEx InSight \u2014 display window",
+      "url": "https://www.fedex.com/en-us/tracking/insight.html",
+      "quote": "The online tool displays shipments from the time FedEx picks up the shipment until four days after proof of delivery. If there is no proof of delivery, shipments are displayed for 15 days from the ship date."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "1Z",
+      "scope": "UPS tracking number prefix \u2014 UPS states a 1Z tracking number must be used to track UPS packages (ups.com App FAQ, fetched 2026-11-12)"
+    },
+    {
+      "value": "69877",
+      "scope": "UPS SMS short code for text tracking (MYUPS), ups.com/us/en/support/manage-your-profile/stay-connected, fetched 2026-11-12"
+    },
+    {
+      "value": "4 days",
+      "scope": "FedEx InSight displays shipments until four days after proof of delivery \u2014 fedex.com/en-us/tracking/insight.html, fetched 2026-11-12"
+    },
+    {
+      "value": "15 days",
+      "scope": "FedEx InSight displays shipments for 15 days from ship date when there is no proof of delivery \u2014 fedex.com/en-us/tracking/insight.html, fetched 2026-11-12"
+    },
+    {
+      "value": "13",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "500",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "11",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "234",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2012",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "150",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "108",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "165",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "130",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "96",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2027",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5.9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "18",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "16",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$8.75",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$11.90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "22",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "26",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$96.25",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$117.50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$0.50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$0.75",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$10.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\btrack\\b[^.]{0,40}\\bby (your )?address\\b(?!\\s+without a tracking number)",
+      "reason": "Never claim UPS (or any carrier) can track by address \u2014 UPS explicitly says a 1Z tracking number must be used. Pattern must not match the compliant FAQ phrasing 'track a package by address without a tracking number' when followed by the carrier's own negated answer."
+    },
+    {
+      "forbid": "\\bwe(?:'ll| will)?\\s+(?:help you|file)\\s+(?:pull together )?(?:a )?(?:missing mail search|service request|insurance claim)\\b",
+      "reason": "Mailbox Plus staff does NOT help pull together Missing Mail searches, service requests, or insurance claims (docs/SOURCE_OF_TRUTH.md \u00a72 explicit prohibition, PR #904)."
+    },
+    {
+      "forbid": "\\b(?:we|staff)\\s+(?:keep|stock)\\s+(?:USPS|certified mail|carrier)\\s+forms?\\b[^.]{0,30}\\bfill (?:them )?(?:out|forms?)\\b",
+      "reason": "Do not claim staff fills out USPS/Certified Mail/COA forms for customers (docs/SOURCE_OF_TRUTH.md \u00a72)."
+    },
+    {
+      "forbid": "\\bin ?store\\b[^.]{0,50}\\b(?:international shipment|customs (?:forms|paperwork))\\s+(?:processing|for you)\\b",
+      "reason": "Only pre-labeled international drop-offs are accepted; NO in-store international shipment processing or customs-form completion (owner confirmed 2026-11-21)."
+    }
+  ],
+  "required_when": []
+}
