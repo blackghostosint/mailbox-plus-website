@@ -1,12 +1,5 @@
 import type { Service } from '../../../types/services';
 import { getImageObjectSchema } from '../../../utils/schema';
-import {
-  CONSUMER_STARTING_PRICE,
-  FORM_1583_ACCEPTED_IDS,
-  MAILBOX_FEES,
-  PACKAGE_STARTING_PRICE,
-  buildMailboxPricingTableHtml,
-} from '../../mailbox-pricing';
 
 export const competePages: Service[] = [
   {
@@ -29,27 +22,34 @@ export const competePages: Service[] = [
     }),
     category: 'mailbox-rentals',
     city: 'Mentor',
-    serviceName: `Mailbox Rental in Mentor, OH --- Real Street Address | From $${CONSUMER_STARTING_PRICE}/mo --- Mailbox Plus`,
+    serviceName:
+      'Mailbox Rental in Mentor, OH --- Real Street Address | From $15/mo --- Mailbox Plus',
     slug: '/mailbox-rental-mentor',
     canonicalUrl: '/mailbox-rental-mentor/',
-    pageTitle: `Mailbox Rental in Mentor, OH --- Real Street Address | From $${CONSUMER_STARTING_PRICE}/mo --- Mailbox Plus`,
-    metaDescription: `Rent a private mailbox in Mentor, OH with a real street address. Secure USPS mail from $${CONSUMER_STARTING_PRICE}/month and all-carrier package receiving from $${PACKAGE_STARTING_PRICE}/month during store hours. Locally owned.`,
+    pageTitle:
+      'Mailbox Rental in Mentor, OH --- Real Street Address | From $15/mo --- Mailbox Plus',
+    metaDescription:
+      'Rent a private mailbox in Mentor, OH with a real street address. Secure USPS mail from $15/month and all-carrier package receiving from $25/month during store hours. Locally owned.',
     keywords:
       'mailbox rental Mentor OH, private mailbox Mentor Ohio, real street address Mentor OH, UPS Store alternative Mentor Ohio, PO Box alternative Mentor OH, package receiving service Mentor OH, mailbox rental near Mentor OH 44060, small business mailing address Mentor Ohio',
-    heroTitle: `Get a Real Street Address for Your Home or Business --- From Just $${CONSUMER_STARTING_PRICE}/Month`,
-    heroSubtitle: `Stop using your home address for packages, business mail, and online orders. Mailbox Plus gives you a real Mentor-area street address. Personal mail plans start at $${CONSUMER_STARTING_PRICE}/month, and $${PACKAGE_STARTING_PRICE}+ & Business plans accept packages from all four carriers --- UPS, FedEx, USPS, and DHL --- at one counter. No PO Box. No hidden fees. No term commitment.`,
+    heroTitle: 'Get a Real Street Address for Your Home or Business --- From Just $15/Month',
+    heroSubtitle:
+      'Stop using your home address for packages, business mail, and online orders. Mailbox Plus gives you a real Mentor-area street address. Personal mail plans start at $15/month, and $25+ & Business plans accept packages from all four carriers --- UPS, FedEx, USPS, and DHL --- at one counter. No PO Box. No hidden fees. No term commitment.',
     features: [
       {
         title: 'Real Street Address, Not a PO Box',
-        description: `Your mailbox gives you a real street address. Use personal plans for home mail or Business plans for LLC filings and client invoices. On $${PACKAGE_STARTING_PRICE}+ and Business plans, all 4 carriers deliver and we sign for deliveries if required.`,
+        description:
+          'Your mailbox gives you a real street address. Use personal plans for home mail or Business plans for LLC filings and client invoices. On $25+ and Business plans, all 4 carriers deliver and we sign for deliveries if required.',
       },
       {
         title: 'All 4 Carriers at One Counter',
-        description: `UPS, FedEx, USPS, and DHL deliver on $${PACKAGE_STARTING_PRICE}+ and Business plans. You pick up from one counter during store hours. No more driving to three places to get your packages.`,
+        description:
+          'UPS, FedEx, USPS, and DHL deliver on $25+ and Business plans. You pick up from one counter during store hours. No more driving to three places to get your packages.',
       },
       {
         title: 'Clear Price, No Hidden Fees',
-        description: `From $${CONSUMER_STARTING_PRICE}/month. No application fee. No surprise charges. The UPS Store won't tell you their price online. We do.`,
+        description:
+          "From $15/month. No application fee. No surprise charges. The UPS Store won't tell you their price online. We do.",
       },
       {
         title: 'Month-to-Month, No Lock-In',
@@ -58,11 +58,13 @@ export const competePages: Service[] = [
       },
       {
         title: '4-Hour Mail Notification ($25+ & Business)',
-        description: `On $${PACKAGE_STARTING_PRICE}+ and Business plans, you get text and email alerts within 4 hours of package arrival so you know what's waiting before you drive over.`,
+        description:
+          "On $25+ and Business plans, you get text and email alerts within 4 hours of package arrival so you know what's waiting before you drive over.",
       },
       {
         title: 'No More Porch Theft',
-        description: `On $${PACKAGE_STARTING_PRICE}+ and Business plans, packages are signed for if required and locked behind a secure counter, even when you are at work or out of town.`,
+        description:
+          'On $25+ and Business plans, packages are signed for if required and locked behind a secure counter, even when you are at work or out of town.',
       },
     ],
     content: [
@@ -79,15 +81,12 @@ export const competePages: Service[] = [
       // ── H2: Pricing Table ──
       {
         heading: 'Simple Pricing. No Surprises.',
-        body: `${buildMailboxPricingTableHtml({
-          includeBusiness: true,
-          priceFormat: 'monthly',
-        })}<p class="text-sm text-[var(--color-text-muted)] italic">Month-to-month — no term commitment. 4-hour text &amp; email alerts and all-carrier package acceptance are included on $${PACKAGE_STARTING_PRICE}+ and Business plans (Mail-Only tiers are bare). Key deposit: $${MAILBOX_FEES.keyDeposit.amount.toFixed(2)} (refundable).</p>`,
+        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Tier</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Monthly</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Packages</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · Mail Only</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$15/mo</td><td class="p-4 text-[var(--color-text-secondary)]">Mail only</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · +10 Packages</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$25/mo</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · Mail Only</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$30/mo</td><td class="p-4 text-[var(--color-text-secondary)]">Mail only</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · +10 Packages</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$40/mo</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Small</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$35/mo</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each · up to 3 recipients</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Large</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$50/mo</td><td class="p-4 text-[var(--color-text-secondary)]">25 packages/mo, then $5 each · free notary + 1 forwarding batch/mo</td></tr></tbody></table></div><p class="text-sm text-[var(--color-text-muted)] italic">Month-to-month — no term commitment. 4-hour text &amp; email alerts and all-carrier package acceptance are included on $25+ and Business plans (Mail-Only tiers are bare). Key deposit: $5.00 (refundable).</p>`,
       },
       // ── H2: 3-Step Setup ──
       {
         heading: 'Get Your Mentor Mailbox in 3 Steps',
-        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Fill out USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One page. We have copies at the counter.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring 2 Forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One photo ID plus one proof of current address (${FORM_1583_ACCEPTED_IDS.shortAddressExamples} — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Today</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Your new Mentor-area mailbox is active right away.</p></div></div>`,
+        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Fill out USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One page. We have copies at the counter.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring 2 Forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One photo ID plus one proof of current address (Lease, Mortgage, or Insurance Policy — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Today</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Your new Mentor-area mailbox is active right away.</p></div></div>`,
       },
       // ── H2: Local Area ──
       {
@@ -108,11 +107,13 @@ export const competePages: Service[] = [
       },
       {
         question: 'Do you take packages from Amazon, FedEx, and UPS?',
-        answer: `Yes, on $${PACKAGE_STARTING_PRICE}+ and Business plans we accept packages from UPS, FedEx, USPS, DHL, and Amazon, and we sign for your deliveries if required.`,
+        answer:
+          'Yes, on $25+ and Business plans we accept packages from UPS, FedEx, USPS, DHL, and Amazon, and we sign for your deliveries if required.',
       },
       {
         question: 'What is the difference between this and a PO Box at the Mentor Post Office?',
-        answer: `A PO Box only gets USPS mail. FedEx and UPS will not deliver there. With Mailbox Plus, $${PACKAGE_STARTING_PRICE}+ and Business plans accept all four carriers and include 4-hour text and email alerts.`,
+        answer:
+          'A PO Box only gets USPS mail. FedEx and UPS will not deliver there. With Mailbox Plus, $25+ and Business plans accept all four carriers and include 4-hour text and email alerts.',
       },
       {
         question: 'Can you forward my mail when I travel?',
@@ -126,7 +127,8 @@ export const competePages: Service[] = [
     },
     cta: {
       title: 'Ready to Stop Using Your Home Address?',
-      subtitle: `Get a Mentor-area mailbox from $${CONSUMER_STARTING_PRICE}/month. No term commitment. Completely risk-free.`,
+      subtitle:
+        'Get a Mentor-area mailbox from $15/month. No term commitment. Completely risk-free.',
       buttonText: 'Get Your Mentor Address →',
       buttonLink: '/contact-us/',
     },

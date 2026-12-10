@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ALL_MAILBOX_TIERS, MAILBOX_FEE_LIST } from '../config/mailbox-pricing';
 import { siteConfig, phoneFormatted, phoneTelLink } from '../config/siteConfig';
 ---
 
@@ -68,19 +67,19 @@ import { siteConfig, phoneFormatted, phoneTelLink } from '../config/siteConfig';
       <h2>Fees &amp; Pricing</h2>
       <p>Rentals are month-to-month and cancel anytime. Current rates:</p>
       <ul>
-        {ALL_MAILBOX_TIERS.map((tier) => (
-          <li>
-            <strong>{tier.name}</strong> — ${tier.monthlyPrice}/mo ({tier.agreementSummary})
-          </li>
-        ))}
+        <li><strong>Small · Mail Only</strong> — $15/mo (real street address, secure mailbox)</li>
+        <li><strong>Small · +10 Packages</strong> — $25/mo (all carriers deliver, we sign, 10+ packages/mo included, text &amp; email alerts)</li>
+        <li><strong>Large · Mail Only</strong> — $30/mo (roomier box for magazines, catalogs, file folders)</li>
+        <li><strong>Large · +10 Packages</strong> — $40/mo (everything + room for everything)</li>
+        <li><strong>Business Small</strong> — $35/mo (up to 3 recipients, 10 packages/mo included)</li>
+        <li><strong>Business Large</strong> — $50/mo (25 packages/mo included, free notarizations, 1 forwarding batch/mo)</li>
       </ul>
       <p>Applicable fees:</p>
       <ul>
-        {MAILBOX_FEE_LIST.map((fee) => (
-          <li>
-            <strong>{fee.agreementLabel}</strong> — {fee.agreementDetail}
-          </li>
-        ))}
+        <li><strong>Package overage</strong> — $5/package beyond the included monthly count</li>
+        <li><strong>Oversized package</strong> — $5 flat (length over 18 inches or weight over 20 lbs)</li>
+        <li><strong>Storage</strong> — $1/package/day after 5 days held</li>
+        <li><strong>Key deposit</strong> — $5 refundable, collected at sign-up, refunded on key return within 10 days of termination</li>
       </ul>
       <p>Rates are current as of August 2026 and may change with notice placed in your mailbox as provided in Section 10.</p>
 

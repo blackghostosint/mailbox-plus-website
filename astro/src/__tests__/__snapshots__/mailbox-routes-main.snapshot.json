@@ -393,74 +393,8 @@
             "@id": "https://mailboxplusohio.com#localbusiness"
           },
           "url": "https://mailboxplusohio.com/home-business/mailbox-rental/",
-          "areaServed": [
-            "Concord Township",
-            "Mentor",
-            "Painesville",
-            "Eastlake",
-            "Lake County",
-            "Chardon",
-            "Willoughby",
-            "Madison",
-            "Perry",
-            "Kirtland",
-            "Fairport Harbor",
-            "Geneva",
-            "Wickliffe",
-            "Willoughby Hills"
-          ],
-          "category": "mailbox-rentals",
-          "serviceOutput": "Business mailbox rental with street address, package receiving, and mail services at Mailbox Plus Concord Township",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "Business Mailbox - Small",
-              "price": "35.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Business Mailbox - Large",
-              "price": "50.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Package Overage",
-              "price": "5.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Oversized Package Fee",
-              "price": "5.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Storage Fee (per day after 5 days)",
-              "price": "1.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Key Deposit (Refundable)",
-              "price": "5.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
-            }
-          ]
+          "areaServed": ["Concord Township", "Lake County", "Ohio"],
+          "category": "mailbox-rentals"
         },
         {
           "@type": "FAQPage",
@@ -588,46 +522,6 @@
             },
             {
               "@type": "Offer",
-              "name": "Business Mailbox - Small",
-              "price": "35.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/mailbox-rental-concord-ohio/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Business Mailbox - Large",
-              "price": "50.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/mailbox-rental-concord-ohio/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Package Overage",
-              "price": "5.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/mailbox-rental-concord-ohio/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Oversized Package Fee",
-              "price": "5.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/mailbox-rental-concord-ohio/"
-            },
-            {
-              "@type": "Offer",
-              "name": "Storage Fee (per day after 5 days)",
-              "price": "1.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://mailboxplusohio.com/mailbox-rental-concord-ohio/"
-            },
-            {
-              "@type": "Offer",
               "name": "Key Deposit (Refundable)",
               "price": "5.00",
               "priceCurrency": "USD",
@@ -637,7 +531,7 @@
           ]
         }
       ],
-      "normalizedMainHtml": "<main id=\"main-content\" class=\"flex-1 focus:outline-none\" tabindex=\"-1\" style=\"view-transition-name: main-content;\"><div class=\"mailbox-funnel\"><section class=\"concord-hero\"><div class=\"container\"><div class=\"concord-hero-head\"><h1>Private Mailbox Rental in Concord Township, OH</h1><p>Month-to-month, no term commitment, cancel anytime. Store pickup Mon–Fri 9AM–6PM, Sat 9AM–2PM.</p></div><div class=\"concord-trust-ribbon\" aria-label=\"Mailbox plan policies\"><ul><li><svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 13l4 4L19 7\"></path></svg><span>No term commitment</span></li><li><svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 13l4 4L19 7\"></path></svg><span>4 carriers on $25+ &amp; Business plans</span></li><li><svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 13l4 4L19 7\"></path></svg><span>Text + email alerts on $25+ &amp; Business plans</span></li><li><svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 13l4 4L19 7\"></path></svg><span>We sign deliveries if required</span></li></ul></div></div></section><section class=\"pricing\" id=\"pricing\"><div class=\"container\"><div class=\"section-head\"><div class=\"eyebrow\">Personal Plans</div><h2>Everyday Private Mailboxes — From $15/mo</h2><p>Month-to-month personal mailboxes behind our secure Concord Township counter. Mail-only tiers start at $15/mo; +10 Package tiers start at $25/mo with all 4 carriers and text + email alerts.</p></div><div class=\"pricing-grid\"><div class=\"price-card\"><div class=\"tier\">Small · Mail Only</div><div class=\"price\">$15<span>/mo</span></div><div class=\"per\">No lock-in · Cancel anytime</div><ul><li>Real street address (not a PO Box)</li><li>Your box + unit number</li><li>Secure, behind the counter</li></ul><a class=\"btn btn-outline checkout-btn\" href=\"/contact-us/\" data-tier=\"small_mail_only\">Choose Small Mail Only →</a></div><div class=\"price-card featured\"><div class=\"price-flag\">Most Popular</div><div class=\"tier\">Small · +10 Packages</div><div class=\"price\">$25<span>/mo</span></div><div class=\"per\">No lock-in · Cancel anytime</div><ul><li>Real street address (not a PO Box)</li><li><strong>All 4 carriers deliver</strong></li><li><strong>We sign for packages</strong></li><li><strong>10+ packages included</strong></li><li>Beyond that: $5 per package</li><li><strong>Text + email alerts</strong> for every item</li><li>Best for frequent online shoppers</li></ul><p class=\"value-math\">At 10 packages a month, that's <strong>about $2.50 per package</strong> — less than the gas to drive to the depot once.</p><a class=\"btn btn-warm checkout-btn\" href=\"/contact-us/\" data-tier=\"small_packages10\">Choose Small +10 →</a></div><div class=\"price-card\"><div class=\"tier\">Large · Mail Only</div><div class=\"price\">$30<span>/mo</span></div><div class=\"per\">No lock-in · Cancel anytime</div><ul><li>Real street address (not a PO Box)</li><li>Your box + unit number</li><li>Roomier box for bulk mail</li><li>Secure, behind the counter</li></ul><a class=\"btn btn-outline checkout-btn\" href=\"/contact-us/\" data-tier=\"large_mail_only\">Choose Large Mail Only →</a></div><div class=\"price-card\"><div class=\"tier\">Large · +10 Packages</div><div class=\"price\">$40<span>/mo</span></div><div class=\"per\">No lock-in · Cancel anytime</div><ul><li>Real street address (not a PO Box)</li><li><strong>All 4 carriers deliver</strong></li><li><strong>We sign for packages</strong></li><li><strong>10+ packages included</strong></li><li>Beyond that: $5 per package</li><li><strong>Text + email alerts</strong> for every item</li><li>Room for everything</li></ul><p class=\"value-math\">At 10 packages a month, that's <strong>about $4.00 per package</strong> — for a signature, a secure shelf, and a text the second it lands.</p><a class=\"btn btn-outline checkout-btn\" href=\"/contact-us/\" data-tier=\"large_packages10\">Choose Large +10 →</a></div></div><p class=\"price-note\">+10 Package tiers include 10+ packages/month, then $5 per package. Oversized packages (over 18\" or 20 lbs): $5 flat. Held longer than 5 days: $1/day. Key deposit: $5 refundable. Existing customers keep their current rate — this pricing is for new customers.</p></div></section><section class=\"pricing\" id=\"business-pricing\"><div class=\"container\"><div class=\"section-head\"><div class=\"eyebrow\">Business Class</div><h2>Business Mailboxes for LLCs &amp; Online Sellers — From $35/mo</h2><p>Real Concord Township business filing address with up to 3 authorized recipients, package receiving, and alerts included.</p></div><div class=\"pricing-grid\"><div class=\"price-card featured\"><div class=\"price-flag\">Most Popular</div><div class=\"tier\">Business Small</div><div class=\"price\">$35<span>/mo</span></div><div class=\"per\">No lock-in · Cancel anytime</div><ul><li><strong>Real business filing address</strong> (LLC/DBL, website, cards, vendors)</li><li><strong>All 4 carriers deliver</strong></li><li><strong>We sign for packages</strong></li><li><strong>10 packages included</strong></li><li>Beyond that: $5 per package</li><li><strong>Text + email alerts</strong> for every item</li><li><strong>Up to 3 authorized recipients</strong> included</li><li><strong>Digital Business Card page</strong> + 250 business cards</li></ul><a class=\"btn btn-warm checkout-btn\" href=\"/contact-us/\" data-tier=\"business_small\">Choose Business Small →</a></div><div class=\"price-card\"><div class=\"tier\">Business Large</div><div class=\"price\">$50<span>/mo</span></div><div class=\"per\">No lock-in · Cancel anytime</div><ul><li>Everything in Small</li><li><strong>Roomier box</strong> for bulk mail</li><li><strong>25 packages included</strong></li><li>Beyond that: $5 per package</li><li><strong>Free notarizations included</strong></li><li><strong>1 mail-forwarding batch/mo</strong> (shipping at cost)</li><li><strong>Digital Business Card page</strong> + 250 business cards</li></ul><a class=\"btn btn-outline checkout-btn\" href=\"/contact-us/\" data-tier=\"business_large\">Choose Business Large →</a></div></div><p class=\"price-note\">Business Small includes 10 packages/month, Business Large includes 25 — beyond that: $5 per package. Oversized packages (over 18\" or 20 lbs): $5 flat. Held longer than 5 days: $1/day. Key deposit: $5 refundable. Existing customers keep their current rate — this pricing is for new customers.</p></div></section><div class=\"concord-fee-band\"><div class=\"container\"><p class=\"concord-fee-note\">Overage $5/pkg · Oversized $5 flat · Storage $1/day after 5 days · $5 refundable key deposit · Form 1583 requires Photo ID + Lease, Mortgage, or Insurance Policy.</p></div></div><section class=\"concord-faq\" id=\"faq\"><div class=\"container\"><div class=\"section-head\"><div class=\"eyebrow\">Local details &amp; answers</div><h2>Frequently Asked Questions</h2></div><div class=\"concord-faq-grid\"><div class=\"card\"><h3>Is this a real street address or a PO Box?</h3><p>This is a real street address at 7554 Fredle Drive, Concord Township, OH 44077 formatted with <strong>#</strong> or <strong>PMB</strong> (never Suite). Use it for personal mail or, on Business Class plans, for LLC filings, banking, and vendor correspondence.</p></div><div class=\"card\"><h3>What hours can I pick up my mail and packages?</h3><p>Mail and package pickup is available during regular store hours: Monday–Friday 9:00 AM – 6:00 PM and Saturday 9:00 AM – 2:00 PM (Closed Sunday). Every mailbox is held securely behind our counter.</p></div><div class=\"card\"><h3>Do I need to sign a long-term contract?</h3><p>No. All plans are month-to-month with no term commitment — cancel anytime with no cancellation fee. Your $5 key deposit is refundable when you return your key.</p></div><div class=\"card\"><h3>What IDs do I need for USPS Form 1583?</h3><p>Bring one primary photo ID (Driver's License, State ID, or Passport) and one secondary proof of current address (Lease, Mortgage, or Insurance Policy). USPS does not accept utility bills.</p></div></div><div class=\"concord-bottom-cta\"><a href=\"tel:4407091946\" class=\"btn btn-gold btn-lg\">Questions? Call (440) 709-1946</a><p class=\"concord-crosslinks\">Compare <a href=\"/private-mailbox-rental/\">full personal mailbox details</a> or <a href=\"/home-business/mailbox-rental/\">business mailbox details</a>.</p></div></div></section></div><script type=\"module\" src=\"/_astro/[asset].js\"></script></main>"
+      "normalizedMainHtml": "<main id=\"main-content\" class=\"flex-1 focus:outline-none\" tabindex=\"-1\" style=\"view-transition-name: main-content;\"><div class=\"max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8\"><h1 class=\"text-3xl font-bold text-center mb-8 text-[var(--color-primary)]\">Private Mailbox Rental in Concord Township, OH</h1><div class=\"grid gap-8 md:grid-cols-2\"><div class=\"space-y-6\"><h2 class=\"text-2xl font-semibold text-[var(--color-primary-dark)]\">Why Rent a Mailbox at Mailbox Plus?</h2><ul class=\"list-disc list-inside space-y-3 text-[var(--color-text-secondary)]\"><li>Real street address (not a PO Box) for personal or business mail</li><li>Accepts packages from ALL carriers (UPS, FedEx, USPS, DHL, Amazon) on $25+ &amp; Business plans</li><li>Secure behind-the-counter mail and package storage during store hours</li><li>Text and email alerts on $25+ &amp; Business plans</li><li>Notary public on-site for document signing</li><li>Fax, copying, and printing services available</li><li>Flexible month-to-month agreements — no term commitment, cancel anytime</li></ul></div><div class=\"space-y-6\"><h2 class=\"text-2xl font-semibold text-[var(--color-primary-dark)]\">Mailbox Rental Features &amp; Benefits</h2><div class=\"space-y-4\"><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Business Address Services</h3><p class=\"text-[var(--color-text-secondary)]\">Use our Concord Township address for your LLC, website, business cards, and client correspondence. Looks professional and protects your home privacy.</p></div><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Package Acceptance</h3><p class=\"text-[var(--color-text-secondary)]\">On $25+ and Business plans, we accept and sign for deliveries if required from any carrier, and send text and email alerts when your package arrives.</p></div><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Security &amp; Access</h3><p class=\"text-[var(--color-text-secondary)]\">Every mailbox is held securely behind our counter, with pickup available during regular store hours (Mon–Fri 9AM–6PM, Sat 9AM–2PM; Closed Sunday).</p></div><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Additional Services</h3><p class=\"text-[var(--color-text-secondary)]\">While you're here, take advantage of our notary, fax, copying, printing, and packing &amp; shipping services—all in one location.</p></div></div></div></div><div class=\"mt-12 border-t pt-8\"><h2 class=\"text-2xl font-semibold text-[var(--color-primary-dark)] mb-6\">Frequently Asked Questions</h2><div class=\"space-y-4\"><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Is this a real street address or a PO Box?</h3><p class=\"text-[var(--color-text-secondary)]\">This is a real street address at 7554 Fredle Drive, Concord Township, OH 44077. You can use it for business registration, banking, and as your company's official address.</p></div><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">What hours can I pick up my mail and packages?</h3><p class=\"text-[var(--color-text-secondary)]\">Mail and package pickup is available during regular store hours: Monday–Friday 9:00 AM – 6:00 PM and Saturday 9:00 AM – 2:00 PM (Closed Sunday).</p></div><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Do I need to sign a long-term contract?</h3><p class=\"text-[var(--color-text-secondary)]\">No! We offer flexible month-to-month agreements. Cancel anytime. No term commitment.</p></div><div class=\"border rounded-lg p-4\"><h3 class=\"font-semibold mb-2\">Can I use this address for my LLC or business?</h3><p class=\"text-[var(--color-text-secondary)]\">Absolutely! Many local businesses use our mailbox service as their principal place of business address for Ohio Secretary of State filings, banking, and merchant accounts.</p></div></div></div><div class=\"mt-16 text-center\"><a href=\"tel:4407091946\" class=\"inline-flex items-center gap-2 bg-[var(--color-primary)] text-white font-semibold px-6 py-3 rounded-md hover:bg-[var(--color-primary-dark)] transition-all\"><svg aria-hidden=\"true\" focusable=\"false\" class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z\"></path></svg>Check Availability &amp; Pricing: (440) 709-1946</a></div></div></main>"
     },
     "/thank-you/": {
       "headMeta": {

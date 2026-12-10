@@ -1,18 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/mailbox-funnel.css';
-import MailboxCheckoutScript from '../components/mailbox/MailboxCheckoutScript.astro';
-import MailboxPricingSection from '../components/mailbox/MailboxPricingSection.astro';
-import {
-  BUSINESS_MAILBOX_TIERS,
-  BUSINESS_PRICING_NOTE_HTML,
-  CONCORD_FEE_FOOTER_TEXT,
-  CONSUMER_MAILBOX_TIERS,
-  CONSUMER_PRICING_NOTE_HTML,
-  FORM_1583_ACCEPTED_IDS,
-  MAILBOX_STORE_HOURS,
-  buildAllMailboxOffers,
-} from '../config/mailbox-pricing';
+import { buildConsumerMailboxOffers } from '../config/mailbox-pricing';
 import { siteConfig, phoneFormatted, phoneTelLink, fullAddressSingleLine } from '../config/siteConfig';
 import { getServiceSchema } from '../utils/schema';
 
@@ -20,231 +8,89 @@ const serviceSchema = getServiceSchema(siteConfig, {
   serviceName: 'Private Mailbox Rental',
   url: '/mailbox-rental-concord-ohio/',
   areaServed: ['Concord Township, OH'],
-  offers: buildAllMailboxOffers(),
+  offers: buildConsumerMailboxOffers({ includeUsageFees: false }),
 });
-
-const policyRibbonItems = [
-  'No term commitment',
-  '4 carriers on $25+ & Business plans',
-  'Text + email alerts on $25+ & Business plans',
-  'We sign deliveries if required',
-] as const;
 ---
-
 <BaseLayout
   canonical="/mailbox-rental-concord-ohio/"
   schema={[serviceSchema]}
 >
-  <div class="mailbox-funnel">
-    <section class="concord-hero">
-      <div class="container">
-        <div class="concord-hero-head">
-          <h1>Private Mailbox Rental in Concord Township, OH</h1>
-          <p>
-            Month-to-month, no term commitment, cancel anytime. Store pickup {MAILBOX_STORE_HOURS.compactSummary}.
-          </p>
-        </div>
 
-        <div class="concord-trust-ribbon" aria-label="Mailbox plan policies">
-          <ul>
-            {policyRibbonItems.map((item) => (
-              <li>
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-center mb-8 text-[var(--color-primary)]">
+      Private Mailbox Rental in Concord Township, OH
+    </h1>
+    
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="space-y-6">
+        <h2 class="text-2xl font-semibold text-[var(--color-primary-dark)]">
+          Why Rent a Mailbox at Mailbox Plus?
+        </h2>
+        <ul class="list-disc list-inside space-y-3 text-[var(--color-text-secondary)]">
+          <li>Real street address (not a PO Box) for personal or business mail</li>
+          <li>Accepts packages from ALL carriers (UPS, FedEx, USPS, DHL, Amazon) on $25+ &amp; Business plans</li>
+          <li>Secure behind-the-counter mail and package storage during store hours</li>
+          <li>Text and email alerts on $25+ &amp; Business plans</li>
+          <li>Notary public on-site for document signing</li>
+          <li>Fax, copying, and printing services available</li>
+          <li>Flexible month-to-month agreements — no term commitment, cancel anytime</li>
+        </ul>
       </div>
-    </section>
-
-    <MailboxPricingSection
-      id="pricing"
-      tiers={CONSUMER_MAILBOX_TIERS}
-      noteHtml={CONSUMER_PRICING_NOTE_HTML}
-      eyebrow="Personal Plans"
-      heading="Everyday Private Mailboxes — From $15/mo"
-      description="Month-to-month personal mailboxes behind our secure Concord Township counter. Mail-only tiers start at $15/mo; +10 Package tiers start at $25/mo with all 4 carriers and text + email alerts."
-    />
-
-    <MailboxPricingSection
-      id="business-pricing"
-      tiers={BUSINESS_MAILBOX_TIERS}
-      noteHtml={BUSINESS_PRICING_NOTE_HTML}
-      eyebrow="Business Class"
-      heading="Business Mailboxes for LLCs & Online Sellers — From $35/mo"
-      description="Real Concord Township business filing address with up to 3 authorized recipients, package receiving, and alerts included."
-    />
-
-    <div class="concord-fee-band">
-      <div class="container">
-        <p class="concord-fee-note">{CONCORD_FEE_FOOTER_TEXT}</p>
+      
+      <div class="space-y-6">
+        <h2 class="text-2xl font-semibold text-[var(--color-primary-dark)]">
+          Mailbox Rental Features & Benefits
+        </h2>
+        <div class="space-y-4">
+          <div class="border rounded-lg p-4">
+            <h3 class="font-semibold mb-2">Business Address Services</h3>
+            <p class="text-[var(--color-text-secondary)]">Use our Concord Township address for your LLC, website, business cards, and client correspondence. Looks professional and protects your home privacy.</p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h3 class="font-semibold mb-2">Package Acceptance</h3>
+            <p class="text-[var(--color-text-secondary)]">On $25+ and Business plans, we accept and sign for deliveries if required from any carrier, and send text and email alerts when your package arrives.</p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h3 class="font-semibold mb-2">Security & Access</h3>
+            <p class="text-[var(--color-text-secondary)]">Every mailbox is held securely behind our counter, with pickup available during regular store hours (Mon–Fri 9AM–6PM, Sat 9AM–2PM; Closed Sunday).</p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h3 class="font-semibold mb-2">Additional Services</h3>
+            <p class="text-[var(--color-text-secondary)]">While you're here, take advantage of our notary, fax, copying, printing, and packing & shipping services—all in one location.</p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <section class="concord-faq" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Local details &amp; answers</div>
-          <h2>Frequently Asked Questions</h2>
+    <div class="mt-12 border-t pt-8">
+      <h2 class="text-2xl font-semibold text-[var(--color-primary-dark)] mb-6">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-4">
+        <div class="border rounded-lg p-4">
+          <h3 class="font-semibold mb-2">Is this a real street address or a PO Box?</h3>
+          <p class="text-[var(--color-text-secondary)]">This is a real street address at {fullAddressSingleLine}. You can use it for business registration, banking, and as your company's official address.</p>
         </div>
-
-        <div class="concord-faq-grid">
-          <div class="card">
-            <h3>Is this a real street address or a PO Box?</h3>
-            <p>
-              This is a real street address at {fullAddressSingleLine} formatted with <strong>#</strong> or <strong>PMB</strong> (never Suite). Use it for personal mail or, on Business Class plans, for LLC filings, banking, and vendor correspondence.
-            </p>
-          </div>
-          <div class="card">
-            <h3>What hours can I pick up my mail and packages?</h3>
-            <p>
-              Mail and package pickup is available during regular store hours: {MAILBOX_STORE_HOURS.fullSummary}. Every mailbox is held securely behind our counter.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Do I need to sign a long-term contract?</h3>
-            <p>
-              No. All plans are month-to-month with no term commitment — cancel anytime with no cancellation fee. Your $5 key deposit is refundable when you return your key.
-            </p>
-          </div>
-          <div class="card">
-            <h3>What IDs do I need for USPS Form 1583?</h3>
-            <p>
-              Bring one primary photo ID (Driver&apos;s License, State ID, or Passport) and one secondary proof of current address ({FORM_1583_ACCEPTED_IDS.shortAddressExamples}). USPS does not accept utility bills.
-            </p>
-          </div>
+        <div class="border rounded-lg p-4">
+          <h3 class="font-semibold mb-2">What hours can I pick up my mail and packages?</h3>
+          <p class="text-[var(--color-text-secondary)]">Mail and package pickup is available during regular store hours: Monday–Friday 9:00 AM – 6:00 PM and Saturday 9:00 AM – 2:00 PM (Closed Sunday).</p>
         </div>
-
-        <div class="concord-bottom-cta">
-          <a href={phoneTelLink} class="btn btn-gold btn-lg">
-            Questions? Call {phoneFormatted}
-          </a>
-          <p class="concord-crosslinks">
-            Compare <a href="/private-mailbox-rental/">full personal mailbox details</a> or <a href="/home-business/mailbox-rental/">business mailbox details</a>.
-          </p>
+        <div class="border rounded-lg p-4">
+          <h3 class="font-semibold mb-2">Do I need to sign a long-term contract?</h3>
+          <p class="text-[var(--color-text-secondary)]">No! We offer flexible month-to-month agreements. Cancel anytime. No term commitment.</p>
+        </div>
+        <div class="border rounded-lg p-4">
+          <h3 class="font-semibold mb-2">Can I use this address for my LLC or business?</h3>
+          <p class="text-[var(--color-text-secondary)]">Absolutely! Many local businesses use our mailbox service as their principal place of business address for Ohio Secretary of State filings, banking, and merchant accounts.</p>
         </div>
       </div>
-    </section>
+    </div>
+
+    <div class="mt-16 text-center">
+      <a href={phoneTelLink} class="inline-flex items-center gap-2 bg-[var(--color-primary)] text-white font-semibold px-6 py-3 rounded-md hover:bg-[var(--color-primary-dark)] transition-all">
+        <svg aria-hidden="true" focusable="false" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Check Availability & Pricing: {phoneFormatted}
+      </a>
+    </div>
   </div>
-
-  <MailboxCheckoutScript />
 </BaseLayout>
-
-<style>
-  .concord-hero {
-    background: var(--color-bg-primary);
-    padding: 48px 0 36px;
-  }
-
-  .concord-hero-head {
-    text-align: center;
-    max-width: 760px;
-    margin: 0 auto 28px;
-  }
-
-  .concord-hero-head h1 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 800;
-    color: var(--color-primary);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 10px;
-  }
-
-  .concord-hero-head p {
-    font-size: 16px;
-    color: var(--color-text-secondary);
-    line-height: 1.5;
-  }
-
-  .concord-trust-ribbon {
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 16px 20px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .concord-trust-ribbon ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px 20px;
-  }
-
-  .concord-trust-ribbon li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text-primary);
-  }
-
-  .concord-trust-ribbon svg {
-    width: 18px;
-    height: 18px;
-    color: var(--color-primary);
-    flex-shrink: 0;
-  }
-
-  .concord-fee-band {
-    background: var(--color-bg-primary);
-    padding: 20px 0 8px;
-  }
-
-  .concord-fee-note {
-    text-align: center;
-    font-size: 13.5px;
-    color: var(--color-text-secondary);
-    line-height: 1.5;
-  }
-
-  .concord-faq {
-    padding: 56px 0 72px;
-  }
-
-  .concord-faq-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .concord-bottom-cta {
-    margin-top: 40px;
-    text-align: center;
-  }
-
-  .concord-crosslinks {
-    margin-top: 16px;
-    font-size: 14px;
-    color: var(--color-text-secondary);
-  }
-
-  .concord-crosslinks a {
-    color: var(--color-primary);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  @media (max-width: 900px) {
-    .concord-trust-ribbon ul {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .concord-faq-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 540px) {
-    .concord-trust-ribbon ul {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

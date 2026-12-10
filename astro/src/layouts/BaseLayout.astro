@@ -76,7 +76,7 @@ const propsSchema = schema
     : [schema]
   : [];
 
-const schemaNodes = [...propsSchema, ...routeMetaSchema];
+const schemaNodes = [...routeMetaSchema, ...propsSchema];
 
 const schemaGraph = getSchemaGraph(siteConfig, schemaNodes, {
   title: resolvedTitle,

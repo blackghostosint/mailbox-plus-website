@@ -1,13 +1,4 @@
 import type { Service } from '../../../types/services';
-import {
-  BUSINESS_STARTING_PRICE,
-  CONSUMER_STARTING_PRICE,
-  FORM_1583_ACCEPTED_IDS,
-  MAILBOX_FEES,
-  MAILBOX_TIERS_BY_KEY,
-  PACKAGE_STARTING_PRICE,
-  buildMailboxPricingTableHtml,
-} from '../../mailbox-pricing';
 
 export const competePages: Service[] = [
   {
@@ -28,11 +19,13 @@ export const competePages: Service[] = [
     slug: '/mailbox-rental-willoughby',
     canonicalUrl: '/mailbox-rental-willoughby/',
     pageTitle: 'Mailbox Rental in Willoughby | Mailbox Plus',
-    metaDescription: `Searching for mailbox rental near me in Willoughby? Get a real street address from $${CONSUMER_STARTING_PRICE}/month and all-carrier package receiving from $${PACKAGE_STARTING_PRICE}/month at Mailbox Plus.`,
+    metaDescription:
+      'Searching for mailbox rental near me in Willoughby? Get a real street address from $15/month and all-carrier package receiving from $25/month at Mailbox Plus.',
     keywords:
       'mailbox rental near me Willoughby, private mailbox Willoughby, mailbox rental Willoughby OH, business address Willoughby, mail receiving Willoughby',
     heroTitle: 'Mailbox Rental Near Me Willoughby --- Private Mailbox Serving Willoughby, OH',
-    heroSubtitle: `A real street address serving Willoughby residents. From $${CONSUMER_STARTING_PRICE}/month (all 4 carriers & package alerts on $${PACKAGE_STARTING_PRICE}+ & Business plans). Your home stays private.`,
+    heroSubtitle:
+      'A real street address serving Willoughby residents. From $15/month (all 4 carriers & package alerts on $25+ & Business plans). Your home stays private.',
     features: [
       {
         title: 'Real Street Address',
@@ -41,7 +34,8 @@ export const competePages: Service[] = [
       },
       {
         title: 'All-Carrier Acceptance ($25+ & Business)',
-        description: `UPS, FedEx, USPS, and DHL deliver on $${PACKAGE_STARTING_PRICE}+ and Business plans. We sign for your deliveries if required so you never miss a package.`,
+        description:
+          'UPS, FedEx, USPS, and DHL deliver on $25+ and Business plans. We sign for your deliveries if required so you never miss a package.',
       },
       {
         title: 'Secure & Private',
@@ -74,20 +68,17 @@ export const competePages: Service[] = [
       // ── Features Table ──
       {
         heading: 'What You Get With a Mailbox Rental Serving Willoughby',
-        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Feature</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">What It Means</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Real Street Address</th><td class="p-4 text-[var(--color-text-secondary)]">7554 Fredle Drive, Concord Township --- not a P.O. Box number</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">All 4 Carriers</th><td class="p-4 text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Package Signing</th><td class="p-4 text-[var(--color-text-secondary)]">We sign for your deliveries if required on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">4-Hour Notification</th><td class="p-4 text-[var(--color-text-secondary)]">Text &amp; email alerts on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Secure Storage</th><td class="p-4 text-[var(--color-text-secondary)]">Your mail is held behind a locked counter</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Month-to-Month</th><td class="p-4 text-[var(--color-text-secondary)]">No term commitment. Cancel anytime.</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Completely Risk-Free</th><td class="p-4 text-[var(--color-text-secondary)]">Month-to-month, cancel anytime. Not sure? Try it. Walk away if it's not for you.</td></tr></tbody></table></div>`,
+        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Feature</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">What It Means</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Real Street Address</th><td class="p-4 text-[var(--color-text-secondary)]">7554 Fredle Drive, Concord Township --- not a P.O. Box number</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">All 4 Carriers</th><td class="p-4 text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL on $25+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Package Signing</th><td class="p-4 text-[var(--color-text-secondary)]">We sign for your deliveries if required on $25+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">4-Hour Notification</th><td class="p-4 text-[var(--color-text-secondary)]">Text &amp; email alerts on $25+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Secure Storage</th><td class="p-4 text-[var(--color-text-secondary)]">Your mail is held behind a locked counter</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Month-to-Month</th><td class="p-4 text-[var(--color-text-secondary)]">No term commitment. Cancel anytime.</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Completely Risk-Free</th><td class="p-4 text-[var(--color-text-secondary)]">Month-to-month, cancel anytime. Not sure? Try it. Walk away if it's not for you.</td></tr></tbody></table></div>`,
       },
       // ── Pricing Table ──
       {
         heading: 'Pricing --- Transparent, No Surprises',
-        body: `${buildMailboxPricingTableHtml({
-          includeBusiness: true,
-          priceFormat: 'decimal',
-        })}<p class="text-sm text-[var(--color-text-muted)] italic">Month-to-month — no term commitment. 4-hour text &amp; email alerts and all-carrier package acceptance are included on $${PACKAGE_STARTING_PRICE}+ and Business plans (Mail-Only tiers are bare). Key deposit: $${MAILBOX_FEES.keyDeposit.amount.toFixed(2)} (refundable).</p>`,
+        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Tier</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Monthly</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Packages</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · Mail Only</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$15.00</td><td class="p-4 text-[var(--color-text-secondary)]">Mail only</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · +10 Packages</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$25.00</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · Mail Only</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$30.00</td><td class="p-4 text-[var(--color-text-secondary)]">Mail only</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · +10 Packages</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$40.00</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Small</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$35.00</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each · up to 3 recipients</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Large</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$50.00</td><td class="p-4 text-[var(--color-text-secondary)]">25 packages/mo, then $5 each · free notary + 1 forwarding batch/mo</td></tr></tbody></table></div><p class="text-sm text-[var(--color-text-muted)] italic">Month-to-month — no term commitment. 4-hour text &amp; email alerts and all-carrier package acceptance are included on $25+ and Business plans (Mail-Only tiers are bare). Key deposit: $5.00 (refundable).</p>`,
       },
       // ── Setup Steps ──
       {
         heading: 'How to Set Up Your Mailbox Rental',
-        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Complete USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">We help you fill it out. Each authorized recipient needs their own ID check.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring Two Forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (driver's license or passport) and one secondary ID showing your current address (${FORM_1583_ACCEPTED_IDS.shortAddressExamples} — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using Your Address</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Your new address is active immediately. Update your Amazon, your bank, your business filings --- and your home address comes off the pipeline.</p></div></div>`,
+        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Complete USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">We help you fill it out. Each authorized recipient needs their own ID check.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring Two Forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (driver's license or passport) and one secondary ID showing your current address (Lease, Mortgage, or Insurance Policy — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using Your Address</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Your new address is active immediately. Update your Amazon, your bank, your business filings --- and your home address comes off the pipeline.</p></div></div>`,
       },
       // ── Why Drive Six Minutes ──
       {
@@ -108,19 +99,23 @@ export const competePages: Service[] = [
       },
       {
         question: 'Can I receive UPS and FedEx packages at a mailbox rental?',
-        answer: `Yes. On $${PACKAGE_STARTING_PRICE}+ and Business plans, your Mailbox Plus street address accepts packages from UPS, FedEx, USPS, and DHL, and we sign for your deliveries if required.`,
+        answer:
+          'Yes. On $25+ and Business plans, your Mailbox Plus street address accepts packages from UPS, FedEx, USPS, and DHL, and we sign for your deliveries if required.',
       },
       {
         question: "What's the difference between a mailbox rental and a P.O. Box?",
-        answer: `A P.O. Box is a numbered box at the post office that only accepts USPS mail. A mailbox rental at Mailbox Plus is a real street address that accepts all four carriers --- UPS, FedEx, USPS, and DHL --- on $${PACKAGE_STARTING_PRICE}+ and Business plans.`,
+        answer:
+          'A P.O. Box is a numbered box at the post office that only accepts USPS mail. A mailbox rental at Mailbox Plus is a real street address that accepts all four carriers --- UPS, FedEx, USPS, and DHL --- on $25+ and Business plans.',
       },
       {
         question: 'How much does a mailbox rental cost?',
-        answer: `Personal plans start at $${CONSUMER_STARTING_PRICE}/month for Small Mail Only ($${PACKAGE_STARTING_PRICE}/month with +10 packages) up to $${MAILBOX_TIERS_BY_KEY.large_packages10.monthlyPrice}/month; Business plans start at $${BUSINESS_STARTING_PRICE}/month up to $${MAILBOX_TIERS_BY_KEY.business_large.monthlyPrice}/month. Month-to-month, no term commitment, cancel anytime.`,
+        answer:
+          'Personal plans start at $15/month for Small Mail Only ($25/month with +10 packages) up to $40/month; Business plans start at $35/month up to $50/month. Month-to-month, no term commitment, cancel anytime.',
       },
       {
         question: 'What do I need to bring to sign up?',
-        answer: `Two forms of valid ID --- one primary photo ID (driver's license or passport) and one secondary ID showing your current address (${FORM_1583_ACCEPTED_IDS.shortAddressExamples}). USPS does not accept utility bills.`,
+        answer:
+          "Two forms of valid ID --- one primary photo ID (driver's license or passport) and one secondary ID showing your current address (Lease, Mortgage, or Insurance Policy). USPS does not accept utility bills.",
       },
       {
         question: 'Can I have packages forwarded to my home?',
@@ -134,7 +129,8 @@ export const competePages: Service[] = [
     },
     cta: {
       title: 'Your Home Address Is On Every Package You Ship',
-      subtitle: `A real street address serving Willoughby. From $${CONSUMER_STARTING_PRICE}/month (packages & alerts from $${PACKAGE_STARTING_PRICE}/month). Completely risk-free.`,
+      subtitle:
+        'A real street address serving Willoughby. From $15/month (packages & alerts from $25/month). Completely risk-free.',
       buttonText: 'Get Your Willoughby-Area Address →',
       buttonLink: '/contact-us/',
     },

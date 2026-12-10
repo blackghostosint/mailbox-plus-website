@@ -1,13 +1,4 @@
 import type { Service } from '../../../types/services';
-import {
-  BUSINESS_STARTING_PRICE,
-  CONSUMER_STARTING_PRICE,
-  FORM_1583_ACCEPTED_IDS,
-  MAILBOX_FEES,
-  MAILBOX_TIERS_BY_KEY,
-  PACKAGE_STARTING_PRICE,
-  buildMailboxPricingTableHtml,
-} from '../../mailbox-pricing';
 
 export const competePages: Service[] = [
   {
@@ -28,11 +19,13 @@ export const competePages: Service[] = [
     slug: '/private-mailbox-rental-lake-county',
     canonicalUrl: '/private-mailbox-rental-lake-county/',
     pageTitle: 'Private Mailbox Rental in Lake County | Mailbox Plus',
-    metaDescription: `Private mailbox rental serving all of Lake County, OH. Real street address, secure mail from $${CONSUMER_STARTING_PRICE}/month, and package receiving from $${PACKAGE_STARTING_PRICE}/month at Mailbox Plus in Concord.`,
+    metaDescription:
+      'Private mailbox rental serving all of Lake County, OH. Real street address, secure mail from $15/month, and package receiving from $25/month at Mailbox Plus in Concord.',
     keywords:
       'private mailbox rental Lake County OH, mailbox rental Lake County Ohio, business mailbox Lake County, street address Lake County, mailbox rental Mentor, mailbox rental Painesville, mailbox rental Willoughby',
     heroTitle: 'Private Mailbox Rental Serving All of Lake County, Ohio',
-    heroSubtitle: `A real street address that works for every Lake County town. From $${CONSUMER_STARTING_PRICE}/month (all 4 carriers & package alerts on $${PACKAGE_STARTING_PRICE}+ & Business plans). Your home stays private.`,
+    heroSubtitle:
+      'A real street address that works for every Lake County town. From $15/month (all 4 carriers & package alerts on $25+ & Business plans). Your home stays private.',
     features: [
       {
         title: 'Real Street Address',
@@ -41,7 +34,8 @@ export const competePages: Service[] = [
       },
       {
         title: 'All-Carrier Acceptance ($25+ & Business)',
-        description: `UPS, FedEx, USPS, and DHL all deliver on $${PACKAGE_STARTING_PRICE}+ and Business plans. We sign for your deliveries if required so you never miss a package.`,
+        description:
+          'UPS, FedEx, USPS, and DHL all deliver on $25+ and Business plans. We sign for your deliveries if required so you never miss a package.',
       },
       {
         title: 'Secure & Private',
@@ -78,21 +72,17 @@ export const competePages: Service[] = [
       // ── H2: What You Get ──
       {
         heading: 'What You Get',
-        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Feature</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Detail</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Real street address</th><td class="p-4 text-[var(--color-text-secondary)]">7554 Fredle Drive — not a PO Box</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">All 4 carriers</th><td class="p-4 text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Package signing</th><td class="p-4 text-[var(--color-text-secondary)]">We sign for deliveries if required on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">4-hour notification</th><td class="p-4 text-[var(--color-text-secondary)]">Text &amp; email alerts on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Secure storage</th><td class="p-4 text-[var(--color-text-secondary)]">Locked behind our counter</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Digital mailbox</th><td class="p-4 text-[var(--color-text-secondary)]">View mail online</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Month-to-month</th><td class="p-4 text-[var(--color-text-secondary)]">No term commitment. Cancel anytime.</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Completely risk-free</th><td class="p-4 text-[var(--color-text-secondary)]">Month-to-month, cancel anytime. Walk away if it is not for you.</td></tr></tbody></table></div>`,
+        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Feature</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Detail</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Real street address</th><td class="p-4 text-[var(--color-text-secondary)]">7554 Fredle Drive — not a PO Box</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">All 4 carriers</th><td class="p-4 text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL on $25+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Package signing</th><td class="p-4 text-[var(--color-text-secondary)]">We sign for deliveries if required on $25+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">4-hour notification</th><td class="p-4 text-[var(--color-text-secondary)]">Text &amp; email alerts on $25+ &amp; Business plans</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Secure storage</th><td class="p-4 text-[var(--color-text-secondary)]">Locked behind our counter</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Digital mailbox</th><td class="p-4 text-[var(--color-text-secondary)]">View mail online</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Month-to-month</th><td class="p-4 text-[var(--color-text-secondary)]">No term commitment. Cancel anytime.</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Completely risk-free</th><td class="p-4 text-[var(--color-text-secondary)]">Month-to-month, cancel anytime. Walk away if it is not for you.</td></tr></tbody></table></div>`,
       },
       // ── H2: Pricing ──
       {
         heading: 'Pricing — Clear and Simple',
-        body: `${buildMailboxPricingTableHtml({
-          includeBusiness: true,
-          priceFormat: 'decimal',
-          inclusionCellClass: 'p-4 text-[var(--color-text-primary)]',
-        })}<ul class="space-y-2 text-lg text-[var(--color-text-secondary)]"><li>Month-to-month — no term commitment</li><li>Key deposit: $${MAILBOX_FEES.keyDeposit.amount.toFixed(2)} (refundable)</li><li>4-hour text &amp; email alerts on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans (Mail-Only tiers are bare)</li><li>All 4 carriers accepted on $${PACKAGE_STARTING_PRICE}+ &amp; Business plans: UPS, FedEx, USPS, DHL</li></ul><p class="text-lg text-[var(--color-text-primary)] leading-relaxed mt-6 font-semibold">Every other mailbox service in Lake County hides its prices. We do not. Start with our <a href="/private-mailbox-rental/" class="text-[var(--color-primary)] hover:underline">private mailbox rental</a> page, explore <a href="/home-business/mailbox-rental/" class="text-[var(--color-primary)] hover:underline">business mailbox plans</a>, or learn about our <a href="/pack-ship/package-receiving/" class="text-[var(--color-primary)] hover:underline">package receiving</a> service.</p>`,
+        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Tier</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Monthly</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Packages</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · Mail Only</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$15.00</td><td class="p-4 text-[var(--color-text-primary)]">Mail only</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · +10 Packages</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$25.00</td><td class="p-4 text-[var(--color-text-primary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · Mail Only</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$30.00</td><td class="p-4 text-[var(--color-text-primary)]">Mail only</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · +10 Packages</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$40.00</td><td class="p-4 text-[var(--color-text-primary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Small</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$35.00</td><td class="p-4 text-[var(--color-text-primary)]">10 packages/mo, then $5 each · up to 3 recipients</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Large</th><td class="p-4 text-[var(--color-text-primary)] font-bold">$50.00</td><td class="p-4 text-[var(--color-text-primary)]">25 packages/mo, then $5 each · free notary + 1 forwarding batch/mo</td></tr></tbody></table></div><ul class="space-y-2 text-lg text-[var(--color-text-secondary)]"><li>Month-to-month — no term commitment</li><li>Key deposit: $5.00 (refundable)</li><li>4-hour text &amp; email alerts on $25+ &amp; Business plans (Mail-Only tiers are bare)</li><li>All 4 carriers accepted on $25+ &amp; Business plans: UPS, FedEx, USPS, DHL</li></ul><p class="text-lg text-[var(--color-text-primary)] leading-relaxed mt-6 font-semibold">Every other mailbox service in Lake County hides its prices. We do not. Start with our <a href="/private-mailbox-rental/" class="text-[var(--color-primary)] hover:underline">private mailbox rental</a> page, explore <a href="/home-business/mailbox-rental/" class="text-[var(--color-primary)] hover:underline">business mailbox plans</a>, or learn about our <a href="/pack-ship/package-receiving/" class="text-[var(--color-primary)] hover:underline">package receiving</a> service.</p>`,
       },
       // ── H2: Three Steps ──
       {
         heading: 'Three Steps to Your Lake County Address',
-        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Fill out USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">We help you at the counter. Each authorized recipient needs their own ID check.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring two forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One photo ID (driver's license or passport) and one proof of current address (${FORM_1583_ACCEPTED_IDS.shortAddressExamples} — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start using your address</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Immediately. Update Amazon, your bank, your business filings. Your home address comes off the pipeline.</p></div></div>`,
+        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Fill out USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">We help you at the counter. Each authorized recipient needs their own ID check.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring two forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One photo ID (driver's license or passport) and one proof of current address (Lease, Mortgage, or Insurance Policy — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start using your address</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Immediately. Update Amazon, your bank, your business filings. Your home address comes off the pipeline.</p></div></div>`,
       },
     ],
     faqs: [
@@ -103,7 +93,8 @@ export const competePages: Service[] = [
       },
       {
         question: 'Can I receive FedEx and UPS packages at a mailbox rental?',
-        answer: `Yes. On $${PACKAGE_STARTING_PRICE}+ and Business plans, your street address accepts UPS, FedEx, USPS, and DHL, and we sign for your deliveries if required.`,
+        answer:
+          'Yes. On $25+ and Business plans, your street address accepts UPS, FedEx, USPS, and DHL, and we sign for your deliveries if required.',
       },
       {
         question: 'What if I move within Lake County?',
@@ -117,11 +108,13 @@ export const competePages: Service[] = [
       },
       {
         question: 'How much does it cost?',
-        answer: `Personal plans start at $${CONSUMER_STARTING_PRICE}/month for Small Mail Only ($${PACKAGE_STARTING_PRICE}/month with +10 packages) up to $${MAILBOX_TIERS_BY_KEY.large_packages10.monthlyPrice}/month; Business plans start at $${BUSINESS_STARTING_PRICE}/month up to $${MAILBOX_TIERS_BY_KEY.business_large.monthlyPrice}/month. Month-to-month, no term commitment, cancel anytime.`,
+        answer:
+          'Personal plans start at $15/month for Small Mail Only ($25/month with +10 packages) up to $40/month; Business plans start at $35/month up to $50/month. Month-to-month, no term commitment, cancel anytime.',
       },
       {
         question: 'What do I need to bring to sign up?',
-        answer: `Two forms of ID — one primary photo ID (driver's license or passport) and one secondary proof of current address (${FORM_1583_ACCEPTED_IDS.shortAddressExamples}). USPS does not accept utility bills.`,
+        answer:
+          "Two forms of ID — one primary photo ID (driver's license or passport) and one secondary proof of current address (Lease, Mortgage, or Insurance Policy). USPS does not accept utility bills.",
       },
       {
         question: 'How far is Mailbox Plus from Painesville?',
@@ -139,7 +132,8 @@ export const competePages: Service[] = [
     },
     cta: {
       title: 'Your Address at 7554 Fredle Drive',
-      subtitle: `A real street address serving all of Lake County. From $${CONSUMER_STARTING_PRICE}/month (packages & alerts from $${PACKAGE_STARTING_PRICE}/month). Completely risk-free.`,
+      subtitle:
+        'A real street address serving all of Lake County. From $15/month (packages & alerts from $25/month). Completely risk-free.',
       buttonText: 'Get Your Lake County Address →',
       buttonLink: '/contact-us/',
     },

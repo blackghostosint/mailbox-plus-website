@@ -1,11 +1,17 @@
 /* global process */
 import { z } from 'zod';
-import { MAILBOX_TIER_KEYS } from '../../../../shared/mailboxTiers.js';
 
 /**
  * 1. create-checkout Endpoint Contract
  */
-const ValidCheckoutTiers = z.enum(MAILBOX_TIER_KEYS);
+const ValidCheckoutTiers = z.enum([
+  'small_mail_only',
+  'small_packages10',
+  'large_mail_only',
+  'large_packages10',
+  'business_small',
+  'business_large',
+]);
 
 export const CreateCheckoutRequestSchema = z.object({
   tier: z

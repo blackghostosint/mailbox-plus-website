@@ -15,7 +15,6 @@ export {
   getFallbackReviewAuthor,
   getFallbackReviewRating,
 } from '../../../shared/placesReviews.js';
-import { MAILBOX_TIERS } from '../../../shared/mailboxTiers.js';
 
 export interface TierConfig {
   lookupKey: string;
@@ -27,20 +26,62 @@ export interface TierConfig {
   hasSms: boolean;
 }
 
-export const TIER_CONFIG: Record<string, TierConfig> = Object.fromEntries(
-  MAILBOX_TIERS.map((tier) => [
-    tier.tierKey,
-    {
-      lookupKey: tier.lookupKey,
-      name: tier.name,
-      label: tier.label,
-      monthlyPrice: tier.monthlyPrice,
-      source: tier.source,
-      cancelUrl: tier.cancelUrl,
-      hasSms: tier.hasSms,
-    },
-  ])
-);
+export const TIER_CONFIG: Record<string, TierConfig> = {
+  small_mail_only: {
+    lookupKey: 'pmb_small_mail_only_monthly',
+    name: 'Small · Mail Only',
+    label: 'Small Mail Only',
+    monthlyPrice: 15,
+    source: 'private-mailbox-rental',
+    cancelUrl: '/private-mailbox-rental/',
+    hasSms: false,
+  },
+  small_packages10: {
+    lookupKey: 'pmb_small_packages10_monthly',
+    name: 'Small · +10 Packages',
+    label: 'Small +10 Packages',
+    monthlyPrice: 25,
+    source: 'private-mailbox-rental',
+    cancelUrl: '/private-mailbox-rental/',
+    hasSms: true,
+  },
+  large_mail_only: {
+    lookupKey: 'pmb_large_mail_only_monthly',
+    name: 'Large · Mail Only',
+    label: 'Large Mail Only',
+    monthlyPrice: 30,
+    source: 'private-mailbox-rental',
+    cancelUrl: '/private-mailbox-rental/',
+    hasSms: false,
+  },
+  large_packages10: {
+    lookupKey: 'pmb_large_packages10_monthly',
+    name: 'Large · +10 Packages',
+    label: 'Large +10 Packages',
+    monthlyPrice: 40,
+    source: 'private-mailbox-rental',
+    cancelUrl: '/private-mailbox-rental/',
+    hasSms: true,
+  },
+  business_small: {
+    lookupKey: 'pmb_biz_small_monthly',
+    name: 'Business Small',
+    label: 'Business Small',
+    monthlyPrice: 35,
+    source: 'home-business-mailbox-rental',
+    cancelUrl: '/home-business/mailbox-rental/',
+    hasSms: true,
+  },
+  business_large: {
+    lookupKey: 'pmb_biz_large_monthly',
+    name: 'Business Large',
+    label: 'Business Large',
+    monthlyPrice: 50,
+    source: 'home-business-mailbox-rental',
+    cancelUrl: '/home-business/mailbox-rental/',
+    hasSms: true,
+  },
+};
 
 /**
  * Returns the site base URL from environment or default fallback.

@@ -7,7 +7,6 @@ import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
 import facts from '../../../content/facts.json';
 import { TIER_CONFIG } from '../../../netlify/functions/lib/fallbacks';
-import { MAILBOX_TIERS, MAILBOX_TIER_KEYS } from '../../../shared/mailboxTiers';
 import {
   BUSINESS_MAILBOX_TIERS,
   BUSINESS_PRICING_NOTE_HTML,
@@ -15,11 +14,9 @@ import {
   CONSUMER_PRICING_NOTE_HTML,
   MAILBOX_KEY_DEPOSIT_OFFER,
   MAILBOX_USAGE_FEE_OFFERS,
-  buildAllMailboxOffers,
   buildBusinessMailboxOffers,
   buildConsumerMailboxOffers,
 } from '../config/mailbox-pricing';
-import { CreateCheckoutRequestSchema } from '../lib/contracts/index';
 import mainMailboxRoutesSnapshot from './__snapshots__/mailbox-routes-main.snapshot.json';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -168,31 +165,11 @@ describe('mailbox-pricing canonical module', () => {
 
     for (const tier of allFrontendTiers) {
       const backendTier = TIER_CONFIG[tier.tierKey];
-      const sharedTier = MAILBOX_TIERS.find((t) => t.tierKey === tier.tierKey);
       expect(backendTier).toBeDefined();
-      expect(sharedTier).toBeDefined();
       expect(tier.lookupKey).toBe(backendTier.lookupKey);
       expect(tier.name).toBe(backendTier.name);
       expect(tier.monthlyPrice).toBe(backendTier.monthlyPrice);
-      expect(tier.hasSms).toBe(sharedTier!.hasSms);
-      expect(
-        CreateCheckoutRequestSchema.safeParse({
-          tier: tier.tierKey,
-          recaptchaToken: 'test-token',
-        }).success
-      ).toBe(true);
     }
-
-    expect(allFrontendTiers.map((tier) => tier.tierKey)).toEqual([...MAILBOX_TIER_KEYS]);
-    expect(CONSUMER_MAILBOX_TIERS.map((t) => t.hasSms)).toEqual([false, true, false, true]);
-    expect(BUSINESS_MAILBOX_TIERS.map((t) => t.hasSms)).toEqual([true, true]);
-  });
-
-  it('builds 10 combined offers in buildAllMailboxOffers() without mutating shared constants', () => {
-    const allOffers = buildAllMailboxOffers();
-    expect(allOffers).toHaveLength(10);
-    allOffers[0]!.price = '999.00';
-    expect(buildAllMailboxOffers()[0]!.price).toBe('15.00');
   });
 
   it('aligns monthly rates and flat usage fees with pmb_pricing in content/facts.json', () => {
@@ -343,38 +320,10 @@ describe('mailbox funnel routes zero-diff HTML and JSON-LD parity vs origin/main
     expect(thankYouHtml).not.toContain('checkout-btn');
     expect(thankYouHtml).toContain('id="what-to-bring"');
 
-    for (const salesRoute of [
-      '/private-mailbox-rental/',
-      '/home-business/mailbox-rental/',
-      '/mailbox-rental-concord-ohio/',
-    ]) {
+    for (const salesRoute of ['/private-mailbox-rental/', '/home-business/mailbox-rental/']) {
       const salesHtml = readBuiltRouteHtml(salesRoute);
       expect(salesHtml).toContain('checkout-btn');
       expect(salesHtml).toContain('id="pricing"');
     }
-  });
-
-  it('emits 6 business Offer items and business-accurate wedge copy on /home-business/mailbox-rental/', () => {
-    const rawHtml = readBuiltRouteHtml('/home-business/mailbox-rental/');
-    const jsonLd = extractRouteJsonLd(rawHtml) as Array<Record<string, unknown>>;
-    const serviceNode = jsonLd.find((node) => node['@type'] === 'Service');
-    expect(serviceNode?.offers).toHaveLength(6);
-    expect(normalizeMailboxMainHtml(rawHtml)).not.toContain('+10 plans');
-  });
-
-  it('emits 10 Offer items, all 6 checkout buttons, and compliant copy on /mailbox-rental-concord-ohio/', () => {
-    const rawHtml = readBuiltRouteHtml('/mailbox-rental-concord-ohio/');
-    const jsonLd = extractRouteJsonLd(rawHtml) as Array<Record<string, unknown>>;
-    const serviceNode = jsonLd.find((node) => node['@type'] === 'Service');
-    expect(serviceNode?.offers).toHaveLength(10);
-
-    for (const tierKey of MAILBOX_TIER_KEYS) {
-      expect(rawHtml).toContain(`data-tier="${tierKey}"`);
-    }
-
-    const mainHtml = normalizeMailboxMainHtml(rawHtml);
-    expect(mainHtml).not.toMatch(/24\/7/i);
-    expect(mainHtml).not.toMatch(/7\s*AM\s*[-–—]\s*7\s*PM/i);
-    expect(mainHtml).not.toMatch(/long-term discount/i);
   });
 });
