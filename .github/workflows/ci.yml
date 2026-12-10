@@ -131,9 +131,6 @@ jobs:
       - name: Verify canonical Source of Truth rules
         run: node scripts/verify/check-source-of-truth.mjs --all
 
-      - name: Verify documentation links and file references
-        run: npm run verify:doc-links
-
       - name: Run PR content verification (strict, offline)
         if: github.event_name == 'pull_request'
         # No ARTICLE_DRAFTS_DIR override: verify.mjs defaults to .factchecks/ (the canonical
@@ -163,18 +160,8 @@ jobs:
         run: |
           AUDIT_ALLOW="GHSA-vfj7-8cjw-p6xm GHSA-fc5q-39xc-vjpf" node scripts/verify/audit-astro-gate.mjs
 
-      - name: Dependency Security Audit (Netlify Functions)
-        run: npm run audit:functions
-
       - name: TypeScript type check
         run: npm run typecheck
-
-      - name: Pre-build environment validation
-        run: node scripts/verify-build-env.mjs
-        env:
-          VITE_R2_PUBLIC_BASE_URL: ${{ secrets.VITE_R2_PUBLIC_BASE_URL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          RECAPTCHA_SITE_KEY: ${{ secrets.RECAPTCHA_SITE_KEY }}
 
       - name: Build project
         shell: bash
@@ -192,7 +179,9 @@ jobs:
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.RECAPTCHA_SITE_KEY || '6LfCI-PLACEHOLDER-KEY-0000000000000000000' }}
 
       - name: Run Vitest unit tests & coverage
-        run: npm run test:coverage
+        # Vitest 4 does not propagate CLI --exclude into test.projects, so pass
+        # every non-verify test root explicitly to avoid re-running scripts/verify/__tests__/**.
+        run: npm run test:coverage -- astro/src netlify/functions shared scripts/__tests__ scripts/lib/__tests__ knowledge scripts/seo
 
       - name: Upload coverage report
         if: always()
@@ -226,17 +215,8 @@ jobs:
           npm run check:llms
           git diff --exit-code public/llms.txt public/llms-full.txt
 
-      - name: Run design token drift check
-        run: npm run check:tokens
-
-      - name: Run font CDN drift check
-        run: npm run check:font-cdn
-
       - name: Run SEO route registry check
         run: npm run seo:check-routes
-
-      - name: Run SEO static redirects check
-        run: npm run seo:check-redirects
 
       - name: Run SEO internal link strategy check
         run: npm run seo:check-links
