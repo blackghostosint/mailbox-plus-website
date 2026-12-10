@@ -14,6 +14,6 @@ export const afterSignupFaqs: FAQ[] = [
   {
     question: 'Do you accept package deliveries from all carriers?',
     answer:
-      'Yes! Unlike standard post office boxes, we accept and sign for deliveries from FedEx, UPS, USPS, DHL, and local couriers.',
+      'Yes — on $25+ and Business plans we accept and sign for deliveries from FedEx, UPS, USPS, and DHL if required.',
   },
 ];

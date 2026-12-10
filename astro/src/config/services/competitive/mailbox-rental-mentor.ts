@@ -59,7 +59,7 @@ export const competePages: Service[] = [
       {
         title: '4-Hour Mail Notification ($25+ & Business)',
         description:
-          "On $25+ and Business plans, you get text and email alerts within 4 hours of package arrival so you know what's waiting before you drive over.",
+          "On $25+ and Business plans, you get text and email alerts within 4 hours of mail arrival so you know what's waiting before you drive over.",
       },
       {
         title: 'No More Porch Theft',

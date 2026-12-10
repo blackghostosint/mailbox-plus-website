@@ -58,7 +58,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 3: GUIDE (Empathy + Authority) ──
       {
         heading: 'We Plug the Leak. Your Home Stays Private.',
-        body: 'We know the feeling — that knot in your stomach when a delivery says "left at front door" and you\'re 20 minutes away. That hesitation when a client asks for your business address. That\'s why Mailbox Plus exists. A real street address in Concord Township, Ohio that your mail goes to — not your home. We sign for your packages from UPS, FedEx, USPS, and DHL. We notify you within 4 hours. And your address stays professional, private, and off the pipeline.',
+        body: 'We know the feeling — that knot in your stomach when a delivery says "left at front door" and you\'re 20 minutes away. That hesitation when a client asks for your business address. That\'s why Mailbox Plus exists. A real street address in Concord Township, Ohio that your mail goes to — not your home. We sign for your packages from UPS, FedEx, USPS, and DHL if required. We notify you within 4 hours. And your address stays professional, private, and off the pipeline.',
       },
       // ── SB7 POSITION 4: AGREEMENT PLAN ──
       {
@@ -92,7 +92,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 6: STAKES (Loss Aversion) ──
       {
         heading: 'What You Lose by Keeping Your Home Address Public',
-        body: '<div class="grid md:grid-cols-2 gap-6 my-6"><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🏠</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Porch Theft</h4><p class="text-sm text-[var(--color-text-secondary)]">Packages left on your doorstep are visible to everyone who drives by. One delivery notification is all a thief needs. A mailbox at Mailbox Plus means every package is signed for and stored behind a locked counter.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🔓</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Privacy Breach</h4><p class="text-sm text-[var(--color-text-secondary)]">Every shipping label in your trash has your home address. Every business filing is public record. Data brokers scrape and resell this information. A real business address keeps your home off the grid.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">📭</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Missed Deliveries</h4><p class="text-sm text-[var(--color-text-secondary)]">Not home when a package arrives? FedEx, UPS, and DHL can\'t deliver to P.O. Boxes. With a Mailbox Plus street address, UPS, FedEx, USPS, and DHL deliver here on $25+ and Business plans, and we sign for deliveries if required.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">💼</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Unprofessional Image</h4><p class="text-sm text-[var(--color-text-secondary)]">A home address on your business card, website, or LLC filing says "side hustle." A real Concord Township street address says "legitimate business." Perception matters — and it costs the same as a PO Box.</p></div></div>',
+        body: '<div class="grid md:grid-cols-2 gap-6 my-6"><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🏠</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Porch Theft</h4><p class="text-sm text-[var(--color-text-secondary)]">Packages left on your doorstep are visible to everyone who drives by. One delivery notification is all a thief needs. A mailbox at Mailbox Plus means on Business plans, every package is signed for if required and stored behind a locked counter.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🔓</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Privacy Breach</h4><p class="text-sm text-[var(--color-text-secondary)]">Every shipping label in your trash has your home address. Every business filing is public record. Data brokers scrape and resell this information. A real business address keeps your home off the grid.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">📭</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Missed Deliveries</h4><p class="text-sm text-[var(--color-text-secondary)]">Not home when a package arrives? FedEx, UPS, and DHL can\'t deliver to P.O. Boxes. With a Mailbox Plus street address, UPS, FedEx, USPS, and DHL deliver here on $25+ and Business plans, and we sign for deliveries if required.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">💼</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Unprofessional Image</h4><p class="text-sm text-[var(--color-text-secondary)]">A home address on your business card, website, or LLC filing says "side hustle." A real Concord Township street address says "legitimate business." Perception matters — and it costs the same as a PO Box.</p></div></div>',
       },
       // ── SB7 POSITION 7: SUCCESS (Aspirational Identity) ──
       {
@@ -367,9 +367,10 @@ export const mailboxRentalServices: Service[] = [
     ],
     cta: {
       title: 'Stop Sharing Your Home Address',
-      subtitle: 'Real street address in Concord Township. All 4 carriers. From $15/month.',
+      subtitle:
+        'Real street address in Concord Township. All 4 carriers on $25+ & Business plans. From $15/month.',
       buttonText: 'Get Your Private Mailbox \u2192',
-      buttonLink: '/home-business/mailbox-rental',
+      buttonLink: '/home-business/mailbox-rental/',
       variant: 'brand',
       align: 'center',
     },
@@ -579,7 +580,7 @@ export const mailboxRentalServices: Service[] = [
       title: 'Your Mail. Your Way. From Anywhere.',
       subtitle: 'We scan. You decide. From $15/month. Completely risk-free.',
       buttonText: 'Set Up Your Virtual Mailbox \u2192',
-      buttonLink: '/home-business/digital-mailbox-rental',
+      buttonLink: '/home-business/digital-mailbox-rental/',
       variant: 'brand',
       align: 'center',
     },
@@ -697,7 +698,7 @@ export const mailboxRentalServices: Service[] = [
       title: "Go Ahead — Go Wherever. We'll Forward Your Mail.",
       subtitle: 'Bundle and ship anywhere. UPS, FedEx, DHL, USPS. You pick the timing.',
       buttonText: 'Set Up Mail Forwarding \u2192',
-      buttonLink: '/home-business/mailbox-rental',
+      buttonLink: '/home-business/mailbox-rental/',
       variant: 'brand',
       align: 'center',
     },
