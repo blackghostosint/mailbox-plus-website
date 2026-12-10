@@ -47,7 +47,7 @@ export const competePages: Service[] = [
       // ── H2: One Address. Every Carrier. Every Town. ──
       {
         heading: 'One Address. Every Carrier. Every Town.',
-        body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">Mentor. Willoughby. Painesville. Eastlake. Madison. You live in one town, work in another, and your packages arrive from every direction.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">The post office gives you a PO Box that only accepts USPS. The UPS Store gives you a mailbox that only accepts UPS. Your front porch accepts everything — and so do the thieves who watch it.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed">Mailbox Plus is the only mailbox rental in Lake County that accepts <strong>UPS, FedEx, USPS, and DHL</strong> under one roof. One address. Four carriers. No runaround.</p>`,
+        body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">Mentor. Willoughby. Painesville. Eastlake. Madison. You live in one town, work in another, and your packages arrive from every direction.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">The post office gives you a PO Box that only accepts USPS. The UPS Store gives you a mailbox that only accepts UPS. Your front porch accepts everything — and so do the thieves who watch it.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed">Mailbox Plus accepts <strong>UPS, FedEx, USPS, and DHL</strong> under one roof on $25+ and Business plans. One address. Four carriers. No runaround.</p>`,
       },
       // ── H2: The Lake County Difference ──
       {

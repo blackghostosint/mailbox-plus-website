@@ -9,7 +9,7 @@ export const afterSignupFaqs: FAQ[] = [
   {
     question: 'What forms of ID do I need to bring?',
     answer:
-      "By federal regulations, you must present two forms of identification. One must contain a photograph (e.g., driver's license, passport) and the other must verify your address (e.g., lease or rental agreement, voter or vehicle registration, or home or vehicle insurance policy — utility bills are not accepted). Social security cards and credit cards are not acceptable.",
+      "By federal regulations, you must present two forms of identification. One must contain a photograph (e.g., driver's license, passport) and the other must verify your address (e.g., lease, mortgage, or deed of trust, voter or vehicle registration, or home or vehicle insurance policy — utility bills are not accepted). Social security cards and credit cards are not acceptable.",
   },
   {
     question: 'Do you accept package deliveries from all carriers?',

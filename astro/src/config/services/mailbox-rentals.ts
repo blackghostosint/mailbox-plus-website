@@ -213,7 +213,7 @@ export const mailboxRentalServices: Service[] = [
       // ── PACKAGES SECTION ──
       {
         heading: 'What Happens to Packages?',
-        body: 'Because your mailbox is a real street address — not a P.O. Box — every carrier delivers: UPS, FedEx, DHL, and USPS. We hold your packages securely, notify you when they arrive, and can <strong><a href="/pack-ship/package-receiving/">consolidate and forward</a></strong> them wherever you are. One box, one address, everything in it.',
+        body: 'Because your mailbox is a real street address — not a P.O. Box — on $25+ and Business plans, every carrier delivers: UPS, FedEx, DHL, and USPS. We hold your packages securely, notify you when they arrive, and can <strong><a href="/pack-ship/package-receiving/">consolidate and forward</a></strong> them wherever you are. One box, one address, everything in it.',
       },
       // ── SB7 POSITION 4: NOT A P.O. BOX ──
       {
@@ -297,7 +297,7 @@ export const mailboxRentalServices: Service[] = [
       'pmb, pmb rental, private mailbox rental, private mailbox, Concord Township, Mailbox Plus',
     heroTitle: 'Your PMB — Keeps Your Home Off the Label',
     heroSubtitle:
-      'A real street address in Concord Township. UPS, FedEx, USPS, DHL. Porch theft protection. From $25/month.',
+      'A real street address in Concord Township. From $15/month — all 4 carriers and porch-theft protection on $25+ & Business plans.',
     heroImage: getServiceImageUrl('/images/mailbox-rental.webp'),
     content: [
       {
@@ -500,7 +500,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 5b: AGAINST THE ALTERNATIVE (P.O. Box comparison) ──
       {
         heading: 'Virtual Mailbox vs. P.O. Box',
-        body: `A P.O. Box only accepts USPS mail. Carriers like UPS, FedEx, and DHL will not deliver to one — and neither will most stores that ship via those carriers. A virtual mailbox at Mailbox Plus is a <strong>real street address</strong> in Concord Township: every carrier delivers to it, and you see a scan of every envelope online the same day. (If you've been searching for a "virtual PO box," this is it — the same remote-managed street address, without the post office's mail-only limitation.) Read more in our guide to <a href="/articles/why-po-boxes-get-rejected-street-address/">why P.O. Boxes get rejected</a> or compare a <a href="/articles/virtual-mailbox-vs-real-local-mailbox/">virtual mailbox vs. a real local mailbox</a>.`,
+        body: `A P.O. Box only accepts USPS mail. Carriers like UPS, FedEx, and DHL will not deliver to one — and neither will most stores that ship via those carriers. A virtual mailbox at Mailbox Plus is a <strong>real street address</strong> in Concord Township: on $25+ and Business plans every carrier delivers to it, and you see a scan of every envelope online the same day. (If you've been searching for a "virtual PO box," this is it — the same remote-managed street address, without the post office's mail-only limitation.) Read more in our guide to <a href="/articles/why-po-boxes-get-rejected-street-address/">why P.O. Boxes get rejected</a> or compare a <a href="/articles/virtual-mailbox-vs-real-local-mailbox/">virtual mailbox vs. a real local mailbox</a>.`,
       },
       // ── SB7 POSITION 6: STAKES ──
       {
@@ -553,7 +553,7 @@ export const mailboxRentalServices: Service[] = [
       {
         question: 'Do you accept packages from all carriers?',
         answer:
-          'Yes. UPS, FedEx, DHL, and USPS all deliver to your street address. P.O. Boxes reject most of these — a virtual mailbox does not.',
+          'Yes. On $25+ and Business plans, UPS, FedEx, DHL, and USPS all deliver to your street address. P.O. Boxes reject most of these — a virtual mailbox does not.',
       },
       {
         question: 'How fast do I see my mail online?',
