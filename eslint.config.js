@@ -16,20 +16,13 @@ export default [
       '**/dist/**',
       'node_modules',
       '**/node_modules/**',
-      // Legacy configuration files
-      '.eslintrc.cjs',
-      '.eslintrc.json',
-      // Knowledge base runners, archived code, and coverage reports
+      // Knowledge base runners and coverage reports
       'knowledge/**',
       '**/knowledge/**',
-      'archive/**',
-      '**/archive/**',
       'coverage/**',
       '**/coverage/**',
-      // Astro build artifacts and standalone Python utilities
+      // Astro build artifacts
       'astro/.astro/',
-      'replace-framer.py',
-      'replace-framer-v2.py',
     ],
   },
   {
@@ -85,10 +78,6 @@ export default [
               message:
                 "Do not import individual shard files directly. Import from '@/config/micro-problems' or '@/config/services/micro-problems' instead.",
             },
-            {
-              group: ['**/pages/ServicePage', '**/pages/ServicePage.tsx'],
-              message: 'ServicePage is deprecated. Use ServicePageV2 instead.',
-            },
           ],
         },
       ],
@@ -119,7 +108,7 @@ export default [
   },
   {
     // Environment override and React/JSX rules strictly scoped to frontend components
-    files: ['astro/**/*.{ts,tsx,js,jsx}', 'src/**/*.{ts,tsx,js,jsx}'],
+    files: ['astro/**/*.{ts,tsx,js,jsx}'],
     languageOptions: {
       globals: globals.browser,
     },
