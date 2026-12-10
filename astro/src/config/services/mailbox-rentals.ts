@@ -81,7 +81,7 @@ export const mailboxRentalServices: Service[] = [
                     </div>
                     <div class="p-5 rounded-2xl bg-white/50 border border-white/80">
                         <div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring ID</div>
-                        <p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (Passport, Driver's License) and one secondary ID showing your current address (Lease, Mortgage, or Insurance Policy — no utility bills).</p>
+                        <p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (Passport, Driver's License) and one secondary ID showing your current address (lease, mortgage, or home or vehicle insurance policy — no utility bills).</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-white/50 border border-white/80">
                         <div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using It</div>
@@ -109,7 +109,7 @@ export const mailboxRentalServices: Service[] = [
       {
         title: 'All-Carrier Acceptance',
         description:
-          'UPS, FedEx, USPS, and DHL — we sign for everything so you never miss a delivery.',
+          'On $25+ and Business plans, UPS, FedEx, USPS, and DHL deliver here, and we sign for deliveries if required.',
       },
       {
         title: 'Secure & Private',

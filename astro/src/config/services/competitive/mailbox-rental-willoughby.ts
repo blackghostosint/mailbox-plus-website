@@ -78,7 +78,7 @@ export const competePages: Service[] = [
       // ── Setup Steps ──
       {
         heading: 'How to Set Up Your Mailbox Rental',
-        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Complete USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">We help you fill it out. Each authorized recipient needs their own ID check.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring Two Forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (driver's license or passport) and one secondary ID showing your current address (Lease, Mortgage, or Insurance Policy — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using Your Address</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Your new address is active immediately. Update your Amazon, your bank, your business filings --- and your home address comes off the pipeline.</p></div></div>`,
+        body: `<div class="grid gap-6 md:grid-cols-3 my-6"><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">1. Complete USPS Form 1583</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">We help you fill it out. Each authorized recipient needs their own ID check.</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring Two Forms of ID</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (driver's license or passport) and one secondary ID showing your current address (lease, mortgage, or home or vehicle insurance policy — no utility bills).</p></div><div class="p-6 rounded-2xl bg-[var(--color-bg-secondary)]/80 border border-[var(--color-border)]"><div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using Your Address</div><p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">Your new address is active immediately. Update your Amazon, your bank, your business filings --- and your home address comes off the pipeline.</p></div></div>`,
       },
       // ── Why Drive Six Minutes ──
       {
@@ -115,7 +115,7 @@ export const competePages: Service[] = [
       {
         question: 'What do I need to bring to sign up?',
         answer:
-          "Two forms of valid ID --- one primary photo ID (driver's license or passport) and one secondary ID showing your current address (Lease, Mortgage, or Insurance Policy). USPS does not accept utility bills.",
+          "Two forms of valid ID --- one primary photo ID (driver's license or passport) and one secondary ID showing your current address (lease, mortgage, or home or vehicle insurance policy). USPS does not accept utility bills.",
       },
       {
         question: 'Can I have packages forwarded to my home?',
