@@ -302,7 +302,7 @@ export const mailboxRentalServices: Service[] = [
     content: [
       {
         heading: 'The Security of a Physical Presence',
-        body: 'A <a href="/home-business/mailbox-rental">PMB (private mailbox)</a> at Mailbox Plus is more than just a place to store mail—it\'s a <strong>complete mail management solution</strong>. Whether you\'re a home-based business looking for a professional image or a resident concerned about porch theft, our secure facility and professional staff ensure your <a href="/pack-ship/package-receiving">package receiving</a> needs are handled with care and discretion.',
+        body: 'A <a href="/home-business/mailbox-rental/">PMB (private mailbox)</a> at Mailbox Plus is more than just a place to store mail—it\'s a <strong>complete mail management solution</strong>. Whether you\'re a home-based business looking for a professional image or a resident concerned about porch theft, our secure facility and professional staff ensure your <a href="/pack-ship/package-receiving/">package receiving</a> needs are handled with care and discretion.',
       },
       {
         heading: 'Why Upgrade to Private Mailbox Rental?',
@@ -606,7 +606,7 @@ export const mailboxRentalServices: Service[] = [
     content: [
       {
         heading: 'Reliable Mail Forwarding Across the Globe',
-        body: 'Moving temporarily? Traveling for the season? Or just need your business mail at your current location? Mailbox Plus provides <strong>seamless <a href="/home-business/mailbox-rental">mail forwarding</a></strong> from Concord Township to anywhere in the world. We bundle your mail into consolidated shipments to save you money, and our <a href="/pack-ship/package-receiving">package receiving</a> service ensures you never miss a critical document.',
+        body: 'Moving temporarily? Traveling for the season? Or just need your business mail at your current location? Mailbox Plus provides <strong>seamless <a href="/home-business/mailbox-rental/">mail forwarding</a></strong> from Concord Township to anywhere in the world. We bundle your mail into consolidated shipments to save you money, and our <a href="/pack-ship/package-receiving/">package receiving</a> service ensures you never miss a critical document.',
       },
       {
         heading: 'Flexible Forwarding & Management',
