@@ -526,7 +526,7 @@ function buildUpsStoreAlternativeTemplate(
         body: `<div class="grid md:grid-cols-3 gap-6 my-8">
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Shipping &amp; Packing</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Authorized for UPS, FedEx, USPS, and DHL with professional packing services. We help you choose the best carrier for every package.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Authorized for UPS, FedEx, USPS, and DHL with professional packing services. We help you choose a carrier for every package.</p>
               </div>
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Business Services</h4>
