@@ -525,7 +525,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         {
           question: 'How does Mailbox Plus compare to the UPS Store in Willoughby?',
           answer:
-            'The UPS Store ships only UPS. We ship USPS, UPS, FedEx, and DHL from one counter, so you can compare rates and choose the best carrier. Plus our notary is walk-in (theirs is by appointment), and we offer personalized local service instead of corporate franchise service.',
+            'The UPS Store ships only UPS. We ship USPS, UPS, FedEx, and DHL from one counter, so you can compare rates and choose a carrier. Plus our notary is walk-in (theirs is by appointment), and we offer personalized local service instead of corporate franchise service.',
         },
       ],
     },

@@ -557,8 +557,7 @@ export const mailboxRentalServices: Service[] = [
       },
       {
         question: 'How fast do I see my mail online?',
-        answer:
-          'Envelope scans are uploaded to your secure portal within 4 hours of arrival, the same business day.',
+        answer: 'Envelope scans are uploaded to your secure portal within 4 hours of arrival.',
       },
       {
         question: 'Can I sign up without visiting the store?',
