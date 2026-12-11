@@ -1,21 +1,25 @@
 ---
-title: 'USPS Just Quietly Stretched Delivery Times to Alaska, Hawaii, and Puerto Rico'
-description: 'As of Oct. 1, USPS Ground Advantage to noncontiguous states and territories shows a 10-days-plus expectation, and Priority Mail stretched to 2-4 or 2-6 days. Here is what changed and how to quote it honestly.'
+title: 'How Long Does USPS Take to Ship to Alaska, Hawaii, and Puerto Rico?'
+description: 'Ground Advantage to Alaska, Hawaii, and Puerto Rico: 10-plus days. Priority Mail: 2-4 days (2-6 Pacific). Current USPS numbers, effective Oct. 1, 2026.'
 slug: 'usps-noncontiguous-delivery-times'
 category: 'pack-ship'
 intentKey: 'usps-noncontiguous-delivery-times'
 pubDate: '2026-10-06T08:00:00-05:00'
+lastModified: '2026-12-11T09:40:00-05:00'
 status: 'published'
+articleType: 'guide'
+quickAnswer: >-
+  As of Oct. 1, 2026, USPS Ground Advantage to Alaska, Hawaii, Puerto Rico, and the island territories carries a 10-days-plus service expectation, and some lanes run significantly longer. Priority Mail is 2-4 days to Alaska, Hawaii, Puerto Rico, and the U.S. Virgin Islands, and 2-6 days to Guam and the Pacific territories. Priority Mail Express is unchanged.
 image: 'articles/pack-ship/usps-noncontiguous-delivery-times-featured.webp'
 imageAlt: 'A packed cardboard care box on a shipping store counter next to a rate quote screen, warm natural light in a package shipping store — Mailbox Plus in Concord Township, OH.'
 location: 'concord-township'
 keywords:
   [
-    'USPS delivery times Alaska Hawaii',
-    'USPS Ground Advantage Puerto Rico',
-    'USPS service expectation change October 2026',
-    'how long does USPS Priority Mail take to Alaska',
-    'ship care package to Puerto Rico',
+    'how long does USPS take to Alaska',
+    'how long does USPS take to ship to Hawaii',
+    'USPS Ground Advantage Puerto Rico delivery time',
+    'does USPS ship to Alaska and Hawaii',
+    'USPS Priority Mail delivery times Alaska Hawaii',
   ]
 relatedServices:
   [
@@ -28,6 +32,8 @@ source: 'https://postalpro.usps.com/node/15616'
 sourceLabel: 'USPS PostalPro service notice (Sept. 25, 2026)'
 eventDate: '2026-10-01'
 faqs:
+  - question: 'Does USPS still ship to Alaska and Hawaii?'
+    answer: 'Yes. The October 1, 2026 adjustment changed how long delivery takes, not whether USPS delivers there. Ground Advantage packages between the contiguous states and Alaska, Hawaii, Puerto Rico, and the territories now carry a 10-days-plus service expectation, and Priority Mail runs 2-4 days (2-6 to the Pacific territories).'
   - question: 'How long does USPS Ground Advantage take to Alaska, Hawaii, or Puerto Rico now?'
     answer: 'As of Oct. 1, 2026, USPS lists a 10-days-plus service expectation for Ground Advantage packages to and from Alaska, Hawaii, American Samoa, Puerto Rico, the U.S. Virgin Islands, Guam, the Northern Mariana Islands, Micronesia, the Marshall Islands, and Palau — and some lanes may run significantly longer than 10 days.'
   - question: 'Did Priority Mail delivery times change too?'
@@ -76,7 +82,7 @@ When you walk in, ask for the service standard for your lane before you pay — 
 
 1. **Walk in with what you have.** Bring it however it is — packed, half-packed, or just a pile of stuff. We'll tape and cushion it at the counter, or you can [drop off a labeled box](/pack-ship/package-drop-offs/) if that's easier.
 2. **Tell us the destination and the deadline.** "Anchorage by the 14th" is a complete sentence. The published standard for each carrier is right there to compare.
-3. **Pay for the timeline that fits.** Not the cheapest option that will quietly miss the date, and not the fastest option when the cheap one genuinely gets there in time. Then you walk out with a tracking number that means what it says.
+3. **Pay for the timeline that fits.** Not the lowest-price option that will quietly miss the date, and not the fastest option when the cheap one genuinely gets there in time. Then you walk out with a tracking number that means what it says.
 
 ## The Cost of Leaving It Alone
 

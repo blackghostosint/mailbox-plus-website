@@ -411,8 +411,8 @@ Mailbox Plus is a locally-owned, community-focused business in Concord Township,
   Published 2026-09-29.
 - [USPS Informed Delivery: See Your Mail Before It Arrives (And What It Won't Do)](https://mailboxplusohio.com/articles/usps-informed-delivery/): Informed Delivery emails you grayscale images of your incoming USPS letters and tracks your USPS packages for free. Here's how to set it up, who's eligible, and the delivery problems it can't fix on its own.
   Published 2026-11-10.
-- [USPS Just Quietly Stretched Delivery Times to Alaska, Hawaii, and Puerto Rico](https://mailboxplusohio.com/articles/usps-noncontiguous-delivery-times/): As of Oct. 1, USPS Ground Advantage to noncontiguous states and territories shows a 10-days-plus expectation, and Priority Mail stretched to 2-4 or 2-6 days. Here is what changed and how to quote it honestly.
-  Published 2026-10-06.
+- [How Long Does USPS Take to Ship to Alaska, Hawaii, and Puerto Rico?](https://mailboxplusohio.com/articles/usps-noncontiguous-delivery-times/): Ground Advantage to Alaska, Hawaii, and Puerto Rico: 10-plus days. Priority Mail: 2-4 days (2-6 Pacific). Current USPS numbers, effective Oct. 1, 2026.
+  Published 2026-10-06, updated 2026-12-11.
 - [USPS Package Not Delivered: What to Do When the Tracking Stops](https://mailboxplusohio.com/articles/usps-package-not-delivered/): Tracking says Delivered but nothing is there, or the scans just stop. Here is the exact USPS sequence — parcel locker check, service request after a single postal business day, Missing Mail search at 7 days, insurance claim windows — and how our counter helps you run it.
   Published 2026-10-30.
 - [USPS Just Raised Shipping Rates Again — With No Warning](https://mailboxplusohio.com/articles/usps-rate-increase-online-sellers/): USPS raised Ground Advantage rates on July 25, 2026 with less than a day of notice. What online sellers in Lake County should know about rising shipping costs.
