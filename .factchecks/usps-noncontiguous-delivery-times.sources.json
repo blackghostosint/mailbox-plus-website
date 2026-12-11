@@ -1,0 +1,134 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS PostalPro notice (official PDF, posted Sept 25 2026)",
+      "url": "https://postalpro.usps.com/mnt/glusterfs/2026-09/INFORMATIONAL%20-%20Adjustments%20to%20Priority%20Mail%20and%20USPS%20Ground%20Advantage%20for%20Noncontiguous%20States%20and%20Territories.pdf",
+      "quote": "Effective October 1, 2026, the Postal Service is adjusting service expectations for Priority Mail and USPS Ground Advantage packages for noncontiguous states and territories of the United States."
+    },
+    {
+      "label": "USPS PostalPro notice — Ground Advantage expectation",
+      "url": "https://postalpro.usps.com/mnt/glusterfs/2026-09/INFORMATIONAL%20-%20Adjustments%20to%20Priority%20Mail%20and%20USPS%20Ground%20Advantage%20for%20Noncontiguous%20States%20and%20Territories.pdf",
+      "quote": "USPS Ground Advantage packages between the contiguous United States and the following locations will have a 10-day or more service expectation: Alaska, Hawaii, American Samoa, Puerto Rico, United States Virgin Islands, Guam, Northern Mariana Islands and the Freely Associated States. Days will vary due to the range of distances between some locations. Most transit days have been adjusted, and some service expectations may be significantly longer than 10 days."
+    },
+    {
+      "label": "USPS PostalPro notice — Priority Mail expectations",
+      "url": "https://postalpro.usps.com/mnt/glusterfs/2026-09/INFORMATIONAL%20-%20Adjustments%20to%20Priority%20Mail%20and%20USPS%20Ground%20Advantage%20for%20Noncontiguous%20States%20and%20Territories.pdf",
+      "quote": "Priority Mail packages to or from the following locations will receive a 2 to 4-day service expectation: Alaska, Hawaii, American Samoa, Puerto Rico and United States Virgin Islands. ... Priority Mail packages to or from the following locations will receive a 2 to 6-day service expectation: Guam, Northern Mariana Islands and the Freely Associated States."
+    },
+    {
+      "label": "USPS PostalPro notice — Express unchanged + surface transport",
+      "url": "https://postalpro.usps.com/mnt/glusterfs/2026-09/INFORMATIONAL%20-%20Adjustments%20to%20Priority%20Mail%20and%20USPS%20Ground%20Advantage%20for%20Noncontiguous%20States%20and%20Territories.pdf",
+      "quote": "Currently available expedited services for these areas will continue in the form of Priority Mail Express, which will not change as a part of these adjustments. ... Regardless of weight, noncontiguous USPS Ground Advantage packages will now primarily utilize surface transportation."
+    },
+    {
+      "label": "USPS Ground Advantage product page (marketed typical 2-5 days)",
+      "url": "https://www.usps.com/ship/ground-advantage.htm",
+      "quote": "USPS Ground Advantage ... typically delivers in 2-5 business days"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "10",
+      "scope": "USPS Ground Advantage 10-day-or-more / 10-days-plus service expectation to noncontiguous destinations, effective Oct 1 2026"
+    },
+    {
+      "value": "1",
+      "scope": "day-of-month in the effective date Oct. 1, 2026 (USPS PostalPro notice)"
+    },
+    { "value": "25", "scope": "USPS PostalPro notice posting date September 25, 2026" },
+    { "value": "2", "scope": "markdown ordered-list ordinal (procedure step number, no claim)" },
+    { "value": "3", "scope": "markdown ordered-list ordinal (procedure step number, no claim)" },
+    {
+      "value": "44",
+      "scope": "SR-44 highway number in approved location phrasing (content/facts.json)"
+    },
+    {
+      "value": "90",
+      "scope": "I-90 interstate number in approved location phrasing (content/facts.json)"
+    },
+    {
+      "value": "one",
+      "scope": "narrative scene detail ('Memphis one day' — illustrative tracking description, no service claim)"
+    },
+    {
+      "value": "one day",
+      "scope": "narrative scene detail ('Memphis one day, then a distribution center' — illustrative tracking description, no service claim)"
+    },
+    {
+      "value": "five",
+      "scope": "old marketed Ground Advantage typical 2-5 day expectation, upper bound (usps.com product page)"
+    },
+    {
+      "value": "10 days",
+      "scope": "USPS Ground Advantage service expectation between contiguous US and Alaska, Hawaii, American Samoa, Puerto Rico, USVI, Guam, Northern Mariana Islands, Freely Associated States, effective Oct 1 2026"
+    },
+    {
+      "value": "10 days plus",
+      "scope": "same 10-days-plus Ground Advantage expectation; some lanes significantly longer"
+    },
+    {
+      "value": "2 to 4 days",
+      "scope": "Priority Mail expectation to/from Alaska, Hawaii, American Samoa, Puerto Rico, USVI"
+    },
+    {
+      "value": "2-4 days",
+      "scope": "Priority Mail expectation to/from Alaska, Hawaii, American Samoa, Puerto Rico, USVI"
+    },
+    {
+      "value": "2 to 6 days",
+      "scope": "Priority Mail expectation to/from Guam, Northern Mariana Islands, Freely Associated States"
+    },
+    {
+      "value": "2-6 days",
+      "scope": "Priority Mail expectation to/from Guam, Northern Mariana Islands, Freely Associated States"
+    },
+    { "value": "2-3 days", "scope": "previous Priority Mail cap of 3 days before Oct 1 2026" },
+    {
+      "value": "3 days",
+      "scope": "previous Priority Mail service expectation cap before Oct 1 2026"
+    },
+    {
+      "value": "2-5 days",
+      "scope": "USPS Ground Advantage marketed typical delivery in contiguous lanes (product page)"
+    },
+    {
+      "value": "one pound",
+      "scope": "sub-pound Ground Advantage packages to noncontiguous destinations now primarily surface transportation"
+    },
+    {
+      "value": "October 1, 2026",
+      "scope": "effective date of the service-expectation adjustments"
+    },
+    { "value": "September 25, 2026", "scope": "USPS PostalPro notice posting date" },
+    {
+      "value": "5 days",
+      "scope": "clerk's screen old promise framing in opening scene (2-5 day marketed expectation)"
+    },
+    { "value": "7554", "scope": "store street number, 7554 Fredle Drive (content/facts.json)" },
+    { "value": "44077", "scope": "store ZIP (content/facts.json)" },
+    {
+      "value": "22nd",
+      "scope": "illustrative late-arrival calendar date in scenario (no carrier claim)"
+    },
+    {
+      "value": "2026",
+      "scope": "hub-consolidation year reference (supplychaindive, receipt row 12)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "guaranteed delivery",
+      "reason": "SOT forbids promising guaranteed delivery except citing a specific carrier-guaranteed service"
+    },
+    {
+      "forbid": "we offer (the )?(fastest|cheapest)",
+      "reason": "no superlative price/speed claims; we compete on trust and convenience, not price"
+    }
+  ],
+  "required_when": [
+    {
+      "trigger": "sign for (your|the) deliver",
+      "must_include": "if (the carrier )?requires"
+    }
+  ]
+}
