@@ -56,9 +56,9 @@ const faqSchema = getFAQSchema(siteConfig, faqs);
 
 const wedgeItems = [
   'No 12-month lock-in',
-  '10+ packages/mo on +10 plans',
-  'Text + email alerts on $25+ plans',
-  'We sign deliveries on +10 plans',
+  '10–25 packages/mo on $25+ & Business plans',
+  'Text + email alerts on $25+ & Business plans',
+  'We sign deliveries if required on $25+ & Business plans',
 ] as const;
 
 const benefitItems: readonly MailboxBenefitItem[] = [
@@ -66,7 +66,7 @@ const benefitItems: readonly MailboxBenefitItem[] = [
     icon: 'map-pin',
     titleHtml: 'A real street address',
     bodyHtml:
-      'Not a P.O. Box number. Your Mailbox Plus address is a legitimate Concord Township street address — and on +10 Package plans, all 4 carriers deliver to it, every time.',
+      'Not a P.O. Box number. Your Mailbox Plus address is a legitimate Concord Township street address — and on $25+ and Business plans, all 4 carriers deliver to it.',
   },
   {
     icon: 'lock',
@@ -124,7 +124,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
 
   <MailboxHero
     headingHtml="Stop Checking Your Phone for Another &ldquo;Missed Delivery&rdquo;"
-    subheadHtml="Your packages should be waiting for you — not for thieves. A real Concord Township street address, all 4 carriers, from <strong>$15/month</strong>. We sign for your deliveries, so the next alert you get is the one that says &ldquo;ready for pickup.&rdquo;"
+    subheadHtml="A real street address from $15/month; all 4 carriers, package signing if required and text + email alerts on $25+ &amp; Business plans."
     proofHtml="<strong>Completely risk-free.</strong> Month-to-month. Cancel anytime. · Setup in ~10 minutes — <strong>your address is active the same day.</strong>"
     labelTag="Where your packages will wait for you"
     recipientName="Your Name"
@@ -199,7 +199,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
                 <th scope="row"><strong>Package receiving</strong></th>
                 <td>Slip + counter pickup on PO hours</td>
                 <td class="x">Package caps + overage fees (vary by location)</td>
-                <td class="win-col check">+10 tiers: all 4 carriers, 10+ pkgs/mo, we sign for deliveries</td>
+                <td class="win-col check">$25+ &amp; Business plans: all 4 carriers, 10–25 pkgs/mo, we sign for deliveries if required</td>
               </tr>
               <tr>
                 <th scope="row"><strong>Extra fees</strong></th>
@@ -338,7 +338,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
         <div class="loss-card">
           <div class="emoji">📭</div>
           <h3>Missed deliveries</h3>
-          <p>Not home when a package arrives? You get a redelivery slip and a trip to the depot. With a Mailbox Plus street address, all 4 carriers deliver every time — and we sign for you.</p>
+          <p>Not home when a package arrives? You get a redelivery slip and a trip to the depot. With a Mailbox Plus street address, on $25+ and Business plans, all 4 carriers deliver and we sign for packages if required.</p>
         </div>
         <div class="loss-card">
           <div class="emoji">🚗</div>
@@ -391,7 +391,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
   <MailboxFinalCta
     variant="consumer"
     heading="Never Miss Another Delivery. Never Check the Tracking App Again."
-    body="Real street address. All 4 carriers. From $15/month. Completely risk-free."
+    body="A real street address from $15/month; all 4 carriers, package signing if required and text + email alerts on $25+ &amp; Business plans. Completely risk-free."
     ctaHref="#pricing"
     ctaLabel="Get Your Lake County Address →"
     backHref="#pricing"
@@ -399,7 +399,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
   />
 
   <div class="carrier-row">
-    <span class="cap">All 4 carriers deliver to you:</span>
+    <span class="cap">All 4 carriers deliver to you on $25+ &amp; Business plans:</span>
     <span class="carrier-name">FedEx</span>
     <span class="carrier-name">UPS</span>
     <span class="carrier-name">USPS</span>

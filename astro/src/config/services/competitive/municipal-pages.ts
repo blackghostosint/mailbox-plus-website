@@ -391,7 +391,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         '<strong>Faster Service:</strong> Quick, efficient transactions --- no post office lines, no waiting.',
         '<strong>Multi-Carrier Choice:</strong> UPS, FedEx, DHL alongside USPS --- compare rates at one counter.',
         '<strong>Convenient Location:</strong> Just 10 minutes from Eastlake at 7554 Fredle Drive in Concord Township.',
-        '<strong>Extended Hours:</strong> Open when the Eastlake Post Office may be closed --- perfect for shift workers.',
+        '<strong>Store Hours:</strong> Mon–Fri 9AM–6PM, Sat 9AM–2PM (Closed Sunday).',
       ],
     },
   },
@@ -410,7 +410,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         '<strong>Faster Service:</strong> Quick, efficient transactions \u2014 no post office lines, no waiting.',
         '<strong>Multi-Carrier Choice:</strong> UPS, FedEx, DHL alongside USPS \u2014 compare rates at one counter.',
         '<strong>Convenient Location:</strong> Just 12 minutes from Fairport Harbor at 7554 Fredle Drive.',
-        '<strong>Extended Hours:</strong> Open after the Fairport Harbor Post Office closes at 4:30 PM.',
+        '<strong>Store Hours:</strong> Mon–Fri 9AM–6PM, Sat 9AM–2PM (Closed Sunday).',
       ],
       certifiedMailDetail: 'for important legal and business documents.',
       privateMailboxDetail:
@@ -457,7 +457,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         '<strong>Faster Service:</strong> Quick, efficient transactions --- no post office lines, no waiting.',
         '<strong>Multi-Carrier Choice:</strong> UPS, FedEx, DHL alongside USPS --- compare rates at one counter.',
         '<strong>Convenient Location:</strong> Just 15 minutes from Madison at 7554 Fredle Drive.',
-        '<strong>Extended Hours:</strong> Open when the Madison Post Office may be closed --- more time to get things done.',
+        '<strong>Store Hours:</strong> Mon–Fri 9AM–6PM, Sat 9AM–2PM (Closed Sunday).',
       ],
       certifiedMailDetail: 'for important documents and legal correspondence.',
       fourthServiceBullet:

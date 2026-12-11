@@ -42,13 +42,13 @@ const NO_LOCK_IN_PER = 'No lock-in · Cancel anytime';
 
 const SHARED_CARRIER_PACKAGE_BULLETS = [
   '<strong>All 4 carriers deliver</strong>',
-  '<strong>We sign for packages</strong>',
+  '<strong>We sign for packages if required</strong>',
 ] as const;
 
 const SHARED_CONSUMER_PACKAGE_BULLETS = [
   'Real street address (not a PO Box)',
   ...SHARED_CARRIER_PACKAGE_BULLETS,
-  '<strong>10+ packages included</strong>',
+  '<strong>10 packages included</strong>',
   'Beyond that: $5 per package',
   '<strong>Text + email alerts</strong> for every item',
 ] as const;
@@ -82,7 +82,7 @@ export const CONSUMER_MAILBOX_TIERS: readonly ConsumerMailboxPricingTier[] = [
     monthlyPrice: 25,
     per: NO_LOCK_IN_PER,
     featured: true,
-    stripSummary: 'All 4 carriers · we sign for you',
+    stripSummary: 'All 4 carriers on $25+ & Business plans',
     stripCtaLabel: 'Choose $25 →',
     bullets: [...SHARED_CONSUMER_PACKAGE_BULLETS, 'Best for frequent online shoppers'],
     // $25/mo ÷ 10 included packages = $2.50 per package.
@@ -190,7 +190,7 @@ export const MAILBOX_KEY_DEPOSIT_OFFER: MailboxSchemaOffer = createSchemaOffer(
 const PRICING_NOTE_TAIL =
   'Held longer than 5 days: $1/day. Key deposit: $5 refundable. Existing customers keep their current rate — this pricing is for new customers.';
 
-export const CONSUMER_PRICING_NOTE_HTML = `+10 Package tiers include 10+ packages/month, then $5 per package. Oversized packages (over 18" or 20 lbs): $5 flat. ${PRICING_NOTE_TAIL}`;
+export const CONSUMER_PRICING_NOTE_HTML = `$25+ and Business tiers include 10–25 packages/month, then $5 per package. Oversized packages (over 18" or 20 lbs): $5 flat. ${PRICING_NOTE_TAIL}`;
 
 export const BUSINESS_PRICING_NOTE_HTML = `Business Small includes 10 packages/month, Business Large includes 25 — beyond that: $5 per package. Oversized packages (over 18&quot; or 20 lbs): $5 flat. ${PRICING_NOTE_TAIL}`;
 
