@@ -9,11 +9,11 @@ export const afterSignupFaqs: FAQ[] = [
   {
     question: 'What forms of ID do I need to bring?',
     answer:
-      "By federal regulations, you must present two forms of identification. One must contain a photograph (e.g., driver's license, passport) and the other must verify your address (e.g., utility bill, voter registration, vehicle registration). Social security cards and credit cards are not acceptable.",
+      "By federal regulations, you must present two forms of identification. One must contain a photograph (e.g., driver's license, passport) and the other must verify your address (e.g., lease, mortgage, or deed of trust, voter or vehicle registration, or home or vehicle insurance policy — utility bills are not accepted). Social security cards and credit cards are not acceptable.",
   },
   {
     question: 'Do you accept package deliveries from all carriers?',
     answer:
-      'Yes! Unlike standard post office boxes, we accept and sign for deliveries from FedEx, UPS, USPS, DHL, and local couriers.',
+      'Yes — on $25+ and Business plans we accept and sign for deliveries from FedEx, UPS, USPS, and DHL if required.',
   },
 ];
