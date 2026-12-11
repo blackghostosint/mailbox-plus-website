@@ -190,7 +190,7 @@ export const MAILBOX_KEY_DEPOSIT_OFFER: MailboxSchemaOffer = createSchemaOffer(
 const PRICING_NOTE_TAIL =
   'Held longer than 5 days: $1/day. Key deposit: $5 refundable. Existing customers keep their current rate — this pricing is for new customers.';
 
-export const CONSUMER_PRICING_NOTE_HTML = `$25+ and Business tiers include 10–25 packages/month, then $5 per package. Oversized packages (over 18" or 20 lbs): $5 flat. ${PRICING_NOTE_TAIL}`;
+export const CONSUMER_PRICING_NOTE_HTML = `Consumer $25 and $40 tiers include 10 packages/month; Business Large includes 25, then $5 per package. Oversized packages (over 18" or 20 lbs): $5 flat. ${PRICING_NOTE_TAIL}`;
 
 export const BUSINESS_PRICING_NOTE_HTML = `Business Small includes 10 packages/month, Business Large includes 25 — beyond that: $5 per package. Oversized packages (over 18&quot; or 20 lbs): $5 flat. ${PRICING_NOTE_TAIL}`;
 
