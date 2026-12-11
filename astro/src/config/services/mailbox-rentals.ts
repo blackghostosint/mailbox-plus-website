@@ -1,6 +1,7 @@
 import type { Service } from '../../types/services';
 import { getServiceImageUrl } from '../../lib/media';
 import { generalHomeBusinessFaqs, mailboxRentalFaqs, digitalMailboxRentalFaqs } from '../faqs';
+import { buildBusinessMailboxOffers } from '../mailbox-pricing';
 
 export const mailboxRentalServices: Service[] = [
   // ---------------------------
@@ -34,46 +35,10 @@ export const mailboxRentalServices: Service[] = [
     keywords:
       'mailbox rental, private mailbox, street address, Concord Township, Lake County, business address, privacy',
     heroTitle: 'Your Home Address Is On Every Package You Ship',
-    heroSubtitle: 'A real street address. All 4 carriers. From $15/month. Your home stays private.',
+    heroSubtitle:
+      'A real business street address. All 4 carriers. From $35/month. Your home stays private.',
     heroImage: getServiceImageUrl('/images/mailbox-rental.webp'),
-    offers: [
-      {
-        name: 'Private Mailbox - Small Mail Only',
-        price: '15.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Private Mailbox - Small +10 Packages',
-        price: '25.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Private Mailbox - Large Mail Only',
-        price: '30.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Private Mailbox - Large +10 Packages',
-        price: '40.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Key Deposit (Refundable)',
-        price: '5.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        name: 'Additional Package (Overage)',
-        price: '5.00',
-        currency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
-    ],
+    offers: buildBusinessMailboxOffers(),
     content: [
       // ── SB7 POSITION 1-2: VILLAIN + PROBLEM ──
       {
@@ -93,7 +58,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 3: GUIDE (Empathy + Authority) ──
       {
         heading: 'We Plug the Leak. Your Home Stays Private.',
-        body: 'We know the feeling — that knot in your stomach when a delivery says "left at front door" and you\'re 20 minutes away. That hesitation when a client asks for your business address. That\'s why Mailbox Plus exists. A real street address in Concord Township, Ohio that your mail goes to — not your home. We sign for your packages from UPS, FedEx, USPS, and DHL. We notify you within 4 hours. And your address stays professional, private, and off the pipeline.',
+        body: 'We know the feeling — that knot in your stomach when a delivery says "left at front door" and you\'re 20 minutes away. That hesitation when a client asks for your business address. That\'s why Mailbox Plus exists. A real street address in Concord Township, Ohio that your mail goes to — not your home. We sign for your packages from UPS, FedEx, USPS, and DHL if required. We notify you within 4 hours. And your address stays professional, private, and off the pipeline.',
       },
       // ── SB7 POSITION 4: AGREEMENT PLAN ──
       {
@@ -103,40 +68,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 4: PRICING ──
       {
         heading: 'Transparent Pricing — What You See Is What You Pay',
-        body: `<div class="overflow-x-auto my-6">
-                    <table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm">
-                        <thead class="bg-[var(--color-bg-secondary)]/80">
-                            <tr>
-                                <th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Tier</th>
-                                <th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Monthly Price</th>
-                                <th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Package Inclusion</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-[var(--color-border)]">
-                            <tr>
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · Mail Only</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$15.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">Mail only</td>
-                            </tr>
-                            <tr class="bg-[var(--color-bg-warm-tint)]/30">
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · +10 Packages</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$25.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · Mail Only</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$30.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">Mail only</td>
-                            </tr>
-                            <tr class="bg-[var(--color-bg-warm-tint)]/30">
-                                <th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · +10 Packages</th>
-                                <td class="p-4 font-bold text-[var(--color-primary)]">$40.00</td>
-                                <td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="text-sm text-[var(--color-text-muted)] italic mt-2">Month-to-month — no term commitment. Oversized packages (over 18" or 20 lbs): $5 flat. Held longer than 5 days: $1/day. Key deposit: $5.00 refundable. Existing customers keep their current rate.</p>`,
+        body: `<div class="overflow-x-auto my-6"><table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm"><thead class="bg-[var(--color-bg-secondary)]/80"><tr><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Tier</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Monthly Price</th><th scope="col" class="p-4 font-semibold text-[var(--color-text-primary)]">Package Inclusion</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]"><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · Mail Only</th><td class="p-4 font-bold text-[var(--color-primary)]">$15.00</td><td class="p-4 text-[var(--color-text-secondary)]">Mail only</td></tr><tr class="bg-[var(--color-bg-warm-tint)]/30"><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Small · +10 Packages</th><td class="p-4 font-bold text-[var(--color-primary)]">$25.00</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · Mail Only</th><td class="p-4 font-bold text-[var(--color-primary)]">$30.00</td><td class="p-4 text-[var(--color-text-secondary)]">Mail only</td></tr><tr class="bg-[var(--color-bg-warm-tint)]/30"><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Large · +10 Packages</th><td class="p-4 font-bold text-[var(--color-primary)]">$40.00</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each</td></tr><tr><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Small</th><td class="p-4 font-bold text-[var(--color-primary)]">$35.00</td><td class="p-4 text-[var(--color-text-secondary)]">10 packages/mo, then $5 each · up to 3 recipients</td></tr><tr class="bg-[var(--color-bg-warm-tint)]/30"><th scope="row" class="p-4 text-[var(--color-text-primary)] font-medium text-left">Business Large</th><td class="p-4 font-bold text-[var(--color-primary)]">$50.00</td><td class="p-4 text-[var(--color-text-secondary)]">25 packages/mo, then $5 each · free notary + 1 forwarding batch/mo</td></tr></tbody></table></div><p class="text-sm text-[var(--color-text-muted)] italic mt-2">Month-to-month — no term commitment. 4-hour text &amp; email alerts and all-carrier package receiving included on $25+ and Business plans. Oversized packages (over 18" or 20 lbs): $5 flat. Held longer than 5 days: $1/day. Key deposit: $5.00 refundable. Existing customers keep their current rate.</p>`,
       },
       // ── SB7 POSITION 4b: PROCESS PLAN ──
       {
@@ -149,7 +81,7 @@ export const mailboxRentalServices: Service[] = [
                     </div>
                     <div class="p-5 rounded-2xl bg-white/50 border border-white/80">
                         <div class="font-bold text-[var(--color-primary)] mb-2 text-lg">2. Bring ID</div>
-                        <p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (Passport, DL) and one secondary ID showing your current address (Lease, Utility Bill).</p>
+                        <p class="text-sm leading-relaxed text-[var(--color-text-secondary)] font-medium">One primary photo ID (Passport, Driver's License) and one secondary ID showing your current address (lease, mortgage, or home or vehicle insurance policy — no utility bills).</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-white/50 border border-white/80">
                         <div class="font-bold text-[var(--color-primary)] mb-2 text-lg">3. Start Using It</div>
@@ -160,7 +92,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 6: STAKES (Loss Aversion) ──
       {
         heading: 'What You Lose by Keeping Your Home Address Public',
-        body: '<div class="grid md:grid-cols-2 gap-6 my-6"><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🏠</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Porch Theft</h4><p class="text-sm text-[var(--color-text-secondary)]">Packages left on your doorstep are visible to everyone who drives by. One delivery notification is all a thief needs. A mailbox at Mailbox Plus means every package is signed for and stored behind a locked counter.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🔓</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Privacy Breach</h4><p class="text-sm text-[var(--color-text-secondary)]">Every shipping label in your trash has your home address. Every business filing is public record. Data brokers scrape and resell this information. A real business address keeps your home off the grid.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">📭</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Missed Deliveries</h4><p class="text-sm text-[var(--color-text-secondary)]">Not home when a package arrives? FedEx, UPS, and DHL can\'t deliver to P.O. Boxes. With a Mailbox Plus street address, all 4 carriers deliver every time — and we sign for you.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">💼</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Unprofessional Image</h4><p class="text-sm text-[var(--color-text-secondary)]">A home address on your business card, website, or LLC filing says "side hustle." A real Concord Township street address says "legitimate business." Perception matters — and it costs the same as a PO Box.</p></div></div>',
+        body: '<div class="grid md:grid-cols-2 gap-6 my-6"><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🏠</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Porch Theft</h4><p class="text-sm text-[var(--color-text-secondary)]">Packages left on your doorstep are visible to everyone who drives by. One delivery notification is all a thief needs. A mailbox at Mailbox Plus means on Business plans, every package is signed for if required and stored behind a locked counter.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">🔓</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Privacy Breach</h4><p class="text-sm text-[var(--color-text-secondary)]">Every shipping label in your trash has your home address. Every business filing is public record. Data brokers scrape and resell this information. A real business address keeps your home off the grid.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">📭</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Missed Deliveries</h4><p class="text-sm text-[var(--color-text-secondary)]">Not home when a package arrives? FedEx, UPS, and DHL can\'t deliver to P.O. Boxes. With a Mailbox Plus street address, UPS, FedEx, USPS, and DHL deliver here on $25+ and Business plans, and we sign for deliveries if required.</p></div><div class="bg-white p-6 rounded-2xl border border-[var(--color-border)] shadow-sm"><div class="text-2xl mb-2">💼</div><h4 class="font-bold text-[var(--color-text-primary)] mb-2">Unprofessional Image</h4><p class="text-sm text-[var(--color-text-secondary)]">A home address on your business card, website, or LLC filing says "side hustle." A real Concord Township street address says "legitimate business." Perception matters — and it costs the same as a PO Box.</p></div></div>',
       },
       // ── SB7 POSITION 7: SUCCESS (Aspirational Identity) ──
       {
@@ -177,7 +109,7 @@ export const mailboxRentalServices: Service[] = [
       {
         title: 'All-Carrier Acceptance',
         description:
-          'UPS, FedEx, USPS, and DHL — we sign for everything so you never miss a delivery.',
+          'On $25+ and Business plans, UPS, FedEx, USPS, and DHL deliver here, and we sign for deliveries if required.',
       },
       {
         title: 'Secure & Private',
@@ -188,7 +120,8 @@ export const mailboxRentalServices: Service[] = [
     faqs: [...generalHomeBusinessFaqs, ...mailboxRentalFaqs],
     cta: {
       title: 'Take Your Address Off The Pipeline',
-      subtitle: 'Real street address. All 4 carriers. From $15/month. Completely risk-free.',
+      subtitle:
+        'Real business street address. All 4 carriers. From $35/month. Completely risk-free.',
       buttonText: 'Get Your Lake County Address \u2192',
       buttonLink: '/contact-us/',
       variant: 'brand',
@@ -280,7 +213,7 @@ export const mailboxRentalServices: Service[] = [
       // ── PACKAGES SECTION ──
       {
         heading: 'What Happens to Packages?',
-        body: 'Because your mailbox is a real street address — not a P.O. Box — every carrier delivers: UPS, FedEx, DHL, and USPS. We hold your packages securely, notify you when they arrive, and can <strong><a href="/pack-ship/package-receiving/">consolidate and forward</a></strong> them wherever you are. One box, one address, everything in it.',
+        body: 'Because your mailbox is a real street address — not a P.O. Box — on $25+ and Business plans, every carrier delivers: UPS, FedEx, DHL, and USPS. We hold your packages securely, notify you when they arrive, and can <strong><a href="/pack-ship/package-receiving/">consolidate and forward</a></strong> them wherever you are. One box, one address, everything in it.',
       },
       // ── SB7 POSITION 4: NOT A P.O. BOX ──
       {
@@ -364,12 +297,12 @@ export const mailboxRentalServices: Service[] = [
       'pmb, pmb rental, private mailbox rental, private mailbox, Concord Township, Mailbox Plus',
     heroTitle: 'Your PMB — Keeps Your Home Off the Label',
     heroSubtitle:
-      'A real street address in Concord Township. UPS, FedEx, USPS, DHL. Porch theft protection. From $25/month.',
+      'A real street address in Concord Township. From $15/month — all 4 carriers and porch-theft protection on $25+ & Business plans.',
     heroImage: getServiceImageUrl('/images/mailbox-rental.webp'),
     content: [
       {
         heading: 'The Security of a Physical Presence',
-        body: 'A <a href="/home-business/mailbox-rental">PMB (private mailbox)</a> at Mailbox Plus is more than just a place to store mail—it\'s a <strong>complete mail management solution</strong>. Whether you\'re a home-based business looking for a professional image or a resident concerned about porch theft, our secure facility and professional staff ensure your <a href="/pack-ship/package-receiving">package receiving</a> needs are handled with care and discretion.',
+        body: 'A <a href="/home-business/mailbox-rental/">PMB (private mailbox)</a> at Mailbox Plus is more than just a place to store mail—it\'s a <strong>complete mail management solution</strong>. Whether you\'re a home-based business looking for a professional image or a resident concerned about porch theft, our secure facility and professional staff ensure your <a href="/pack-ship/package-receiving/">package receiving</a> needs are handled with care and discretion.',
       },
       {
         heading: 'Why Upgrade to Private Mailbox Rental?',
@@ -434,9 +367,10 @@ export const mailboxRentalServices: Service[] = [
     ],
     cta: {
       title: 'Stop Sharing Your Home Address',
-      subtitle: 'Real street address in Concord Township. All 4 carriers. From $15/month.',
+      subtitle:
+        'Real street address in Concord Township. All 4 carriers on $25+ & Business plans. From $15/month.',
       buttonText: 'Get Your Private Mailbox \u2192',
-      buttonLink: '/home-business/mailbox-rental',
+      buttonLink: '/home-business/mailbox-rental/',
       variant: 'brand',
       align: 'center',
     },
@@ -566,7 +500,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 5b: AGAINST THE ALTERNATIVE (P.O. Box comparison) ──
       {
         heading: 'Virtual Mailbox vs. P.O. Box',
-        body: `A P.O. Box only accepts USPS mail. Carriers like UPS, FedEx, and DHL will not deliver to one — and neither will most stores that ship via those carriers. A virtual mailbox at Mailbox Plus is a <strong>real street address</strong> in Concord Township: every carrier delivers to it, and you see a scan of every envelope online the same day. (If you've been searching for a "virtual PO box," this is it — the same remote-managed street address, without the post office's mail-only limitation.) Read more in our guide to <a href="/articles/why-po-boxes-get-rejected-street-address/">why P.O. Boxes get rejected</a> or compare a <a href="/articles/virtual-mailbox-vs-real-local-mailbox/">virtual mailbox vs. a real local mailbox</a>.`,
+        body: `A P.O. Box only accepts USPS mail. Carriers like UPS, FedEx, and DHL will not deliver to one — and neither will most stores that ship via those carriers. A virtual mailbox at Mailbox Plus is a <strong>real street address</strong> in Concord Township: on $25+ and Business plans every carrier delivers to it, and you see a scan of every envelope online the same day. (If you've been searching for a "virtual PO box," this is it — the same remote-managed street address, without the post office's mail-only limitation.) Read more in our guide to <a href="/articles/why-po-boxes-get-rejected-street-address/">why P.O. Boxes get rejected</a> or compare a <a href="/articles/virtual-mailbox-vs-real-local-mailbox/">virtual mailbox vs. a real local mailbox</a>.`,
       },
       // ── SB7 POSITION 6: STAKES ──
       {
@@ -619,7 +553,7 @@ export const mailboxRentalServices: Service[] = [
       {
         question: 'Do you accept packages from all carriers?',
         answer:
-          'Yes. UPS, FedEx, DHL, and USPS all deliver to your street address. P.O. Boxes reject most of these — a virtual mailbox does not.',
+          'Yes. On $25+ and Business plans, UPS, FedEx, DHL, and USPS all deliver to your street address. P.O. Boxes reject most of these — a virtual mailbox does not.',
       },
       {
         question: 'How fast do I see my mail online?',
@@ -646,7 +580,7 @@ export const mailboxRentalServices: Service[] = [
       title: 'Your Mail. Your Way. From Anywhere.',
       subtitle: 'We scan. You decide. From $15/month. Completely risk-free.',
       buttonText: 'Set Up Your Virtual Mailbox \u2192',
-      buttonLink: '/home-business/digital-mailbox-rental',
+      buttonLink: '/home-business/digital-mailbox-rental/',
       variant: 'brand',
       align: 'center',
     },
@@ -673,7 +607,7 @@ export const mailboxRentalServices: Service[] = [
     content: [
       {
         heading: 'Reliable Mail Forwarding Across the Globe',
-        body: 'Moving temporarily? Traveling for the season? Or just need your business mail at your current location? Mailbox Plus provides <strong>seamless <a href="/home-business/mailbox-rental">mail forwarding</a></strong> from Concord Township to anywhere in the world. We bundle your mail into consolidated shipments to save you money, and our <a href="/pack-ship/package-receiving">package receiving</a> service ensures you never miss a critical document.',
+        body: 'Moving temporarily? Traveling for the season? Or just need your business mail at your current location? Mailbox Plus provides <strong>seamless <a href="/home-business/mailbox-rental/">mail forwarding</a></strong> from Concord Township to anywhere in the world. We bundle your mail into consolidated shipments to save you money, and our <a href="/pack-ship/package-receiving/">package receiving</a> service ensures you never miss a critical document.',
       },
       {
         heading: 'Flexible Forwarding & Management',
@@ -764,7 +698,7 @@ export const mailboxRentalServices: Service[] = [
       title: "Go Ahead — Go Wherever. We'll Forward Your Mail.",
       subtitle: 'Bundle and ship anywhere. UPS, FedEx, DHL, USPS. You pick the timing.',
       buttonText: 'Set Up Mail Forwarding \u2192',
-      buttonLink: '/home-business/mailbox-rental',
+      buttonLink: '/home-business/mailbox-rental/',
       variant: 'brand',
       align: 'center',
     },

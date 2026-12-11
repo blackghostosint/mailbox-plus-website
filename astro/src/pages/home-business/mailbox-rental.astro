@@ -2,9 +2,8 @@
 // home-business/mailbox-rental.astro — Business mailbox rental sales page
 // Redesigned to match the consumer page (/private-mailbox-rental/) visual language:
 // navy-gradient hero, gold #f7c82a + terracotta #a45c40, warm paper bg, DM Sans.
-// Content preserved VERBATIM from the ServiceLayout-driven config (mailbox-rental service)
-// EXCEPT: pricing updated to the new 4-tier matrix, "30-day risk-free" → "Completely risk-free",
-// and the 1583 ID list corrected (Lease, Mortgage, or Insurance Policy — not Utility Bill).
+// Content aligned with the business mailbox catalog: 2-tier Business Class matrix,
+// "Completely risk-free" phrasing, and USPS Form 1583 ID list (lease, mortgage, or home or vehicle insurance policy).
 // Audience: business owners (LLCs, online sellers, home businesses).
 // Cross-links both ways to the consumer page.
 
@@ -58,7 +57,7 @@ const webPageSchema = getWebPageSchema(siteConfig, {
 const serviceSchema = getServiceSchema(siteConfig, {
   serviceName: service.serviceName,
   url: canonical,
-  // Updated offers — business 2-tier matrix, month-to-month only
+  // Business 2-tier matrix + flat fees (6 Offer items)
   offers: buildBusinessMailboxOffers(),
   areaServed: siteConfig.areaServed,
   category: service.category,
@@ -67,10 +66,10 @@ const serviceSchema = getServiceSchema(siteConfig, {
 const faqSchema = getFAQSchema(siteConfig, faqs);
 
 const wedgeItems = [
-  'No lock-in · Cancel anytime',
-  '10+ packages/mo on +10 plans',
-  'Text + email alerts on all plans',
-  'We sign deliveries on +10 plans',
+  'No term commitment · Cancel anytime',
+  '10–25 packages/mo on Business plans',
+  'Text + email alerts on all Business plans',
+  'We sign deliveries if required',
 ] as const;
 
 const benefitItems: readonly MailboxBenefitItem[] = [
@@ -83,7 +82,8 @@ const benefitItems: readonly MailboxBenefitItem[] = [
   {
     icon: 'cube',
     titleHtml: 'All-Carrier Acceptance',
-    bodyHtml: 'UPS, FedEx, USPS, and DHL — we sign for everything so you never miss a delivery.',
+    bodyHtml:
+      'On $25+ and Business plans, UPS, FedEx, USPS, and DHL deliver here, and we sign for deliveries if required.',
   },
   {
     icon: 'lock',
@@ -127,7 +127,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
     kicker: 'We plug the leak',
     headingHtml: 'We Plug the Leak. Your Home Stays Private.',
     paragraphsHtml: [
-      'We know the feeling — that knot in your stomach when a delivery says &ldquo;left at front door&rdquo; and you\'re 20 minutes away. That hesitation when a client asks for your business address. That\'s why Mailbox Plus exists. A real street address in Concord Township, Ohio that your mail goes to — not your home. We sign for your packages from UPS, FedEx, USPS, and DHL. We notify you within 4 hours. And your address stays professional, private, and off the pipeline.',
+      'We know the feeling — that knot in your stomach when a delivery says &ldquo;left at front door&rdquo; and you\'re 20 minutes away. That hesitation when a client asks for your business address. That\'s why Mailbox Plus exists. A real street address in Concord Township, Ohio that your mail goes to — not your home. We sign for your packages from UPS, FedEx, USPS, and DHL if required. We notify you within 4 hours. And your address stays professional, private, and off the pipeline.',
     ],
     emoji: '🛡️',
     visualStrongHtml: 'We plug the leak',
@@ -204,7 +204,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
         <div class="card step-card">
           <div class="step-num">2</div>
           <h3>Bring ID</h3>
-          <p>One primary photo ID (Passport, DL) and one secondary ID showing your current address (Lease, Mortgage, or Insurance Policy).</p>
+          <p>One primary photo ID (Passport, DL) and one secondary ID showing your current address (lease, mortgage, or home or vehicle insurance policy — no utility bills).</p>
         </div>
         <div class="card step-card">
           <div class="step-num">3</div>
@@ -226,7 +226,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
         <div class="card stake-card">
           <div class="stake-emoji">🏠</div>
           <h3>Porch Theft</h3>
-          <p>Packages left on your doorstep are visible to everyone who drives by. One delivery notification is all a thief needs. A mailbox at Mailbox Plus means every package is signed for and stored behind a locked counter.</p>
+          <p>Packages left on your doorstep are visible to everyone who drives by. One delivery notification is all a thief needs. A mailbox at Mailbox Plus means on Business plans, every package is signed for if required and stored behind a locked counter.</p>
         </div>
         <div class="card stake-card">
           <div class="stake-emoji">🔓</div>
@@ -236,7 +236,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
         <div class="card stake-card">
           <div class="stake-emoji">📭</div>
           <h3>Missed Deliveries</h3>
-          <p>Not home when a package arrives? FedEx, UPS, and DHL can't deliver to P.O. Boxes. With a Mailbox Plus street address, all 4 carriers deliver every time — and we sign for you.</p>
+          <p>Not home when a package arrives? FedEx, UPS, and DHL can't deliver to P.O. Boxes. With a Mailbox Plus street address, UPS, FedEx, USPS, and DHL deliver here on $25+ and Business plans, and we sign for deliveries if required.</p>
         </div>
         <div class="card stake-card">
           <div class="stake-emoji">💼</div>
@@ -298,7 +298,7 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
     id="cta"
     variant="business"
     heading="Take Your Address Off The Pipeline"
-    body="Real street address. All 4 carriers. From $35/month. Completely risk-free."
+    body="Real business street address. All 4 carriers. From $35/month. Completely risk-free."
     ctaHref="#pricing"
     ctaLabel="Get Your Lake County Address →"
     backHref="#pricing"
