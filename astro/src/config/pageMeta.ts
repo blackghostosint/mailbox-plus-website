@@ -131,7 +131,7 @@ export const pageMeta: Record<
   // Mailbox Rental Concord Ohio Landing
   '/mailbox-rental-concord-ohio': {
     title: 'Mailbox Rental in Concord Township | Mailbox Plus',
-    description: `Rent a private mailbox in Concord Township (44077) for business or personal use. Real street address, package acceptance from all carriers, convenient store-hours access, and notary services on-site. Rated 5.0★ on Google. Call ${phoneFormatted}.`,
+    description: `Rent a private mailbox in Concord Township (44077) for business or personal use. Real street address, package acceptance from all 4 carriers on $25+ & Business plans, convenient store-hours access, and notary services on-site. Rated 5.0★ on Google. Call ${phoneFormatted}.`,
     ...geoMeta,
   },
   // Carrier Pickup Hours
@@ -152,7 +152,7 @@ export const pageMeta: Record<
   '/private-mailbox-rental': {
     title: 'Private Mailbox Rental in Concord Township | Mailbox Plus',
     description:
-      'Stop checking your phone for missed deliveries. Get a real Concord Township street address. All 4 carriers, from $15/month. Month-to-month, cancel anytime. Completely risk-free.',
+      'Stop checking your phone for missed deliveries. Get a real street address from $15/month; all 4 carriers, package signing if required and text + email alerts on $25+ & Business plans. Month-to-month, cancel anytime. Completely risk-free.',
     ...geoMeta,
   },
   // Rental Agreement

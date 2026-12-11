@@ -213,7 +213,7 @@ export const mailboxRentalServices: Service[] = [
       // ── PACKAGES SECTION ──
       {
         heading: 'What Happens to Packages?',
-        body: 'Because your mailbox is a real street address — not a P.O. Box — on $25+ and Business plans, every carrier delivers: UPS, FedEx, DHL, and USPS. We hold your packages securely, notify you when they arrive, and can <strong><a href="/pack-ship/package-receiving/">consolidate and forward</a></strong> them wherever you are. One box, one address, everything in it.',
+        body: 'Because your mailbox is a real street address — not a P.O. Box — on $25+ and Business plans, all 4 carriers deliver: UPS, FedEx, DHL, and USPS. We hold your packages securely, notify you when they arrive, and can <strong><a href="/pack-ship/package-receiving/">consolidate and forward</a></strong> them wherever you are. One box, one address, everything in it.',
       },
       // ── SB7 POSITION 4: NOT A P.O. BOX ──
       {
@@ -292,7 +292,7 @@ export const mailboxRentalServices: Service[] = [
     slug: '/private-mailbox-rental-concord-township',
     pageTitle: 'PMB Rental in Concord Township, OH 44077 | Private Mailbox | Mailbox Plus',
     metaDescription:
-      'Rent a PMB (private mailbox) in Concord Township, OH 44077 for security and privacy. Real street address for your business or personal mail. Package acceptance included.',
+      'Rent a PMB (private mailbox) in Concord Township, OH 44077 for security and privacy. A real street address from $15/month; all 4 carriers, package signing if required and text + email alerts on $25+ & Business plans.',
     keywords:
       'pmb, pmb rental, private mailbox rental, private mailbox, Concord Township, Mailbox Plus',
     heroTitle: 'Your PMB — Keeps Your Home Off the Label',
@@ -500,7 +500,7 @@ export const mailboxRentalServices: Service[] = [
       // ── SB7 POSITION 5b: AGAINST THE ALTERNATIVE (P.O. Box comparison) ──
       {
         heading: 'Virtual Mailbox vs. P.O. Box',
-        body: `A P.O. Box only accepts USPS mail. Carriers like UPS, FedEx, and DHL will not deliver to one — and neither will most stores that ship via those carriers. A virtual mailbox at Mailbox Plus is a <strong>real street address</strong> in Concord Township: on $25+ and Business plans every carrier delivers to it, and you see a scan of every envelope online the same day. (If you've been searching for a "virtual PO box," this is it — the same remote-managed street address, without the post office's mail-only limitation.) Read more in our guide to <a href="/articles/why-po-boxes-get-rejected-street-address/">why P.O. Boxes get rejected</a> or compare a <a href="/articles/virtual-mailbox-vs-real-local-mailbox/">virtual mailbox vs. a real local mailbox</a>.`,
+        body: `A P.O. Box only accepts USPS mail. Carriers like UPS, FedEx, and DHL will not deliver to one — and neither will most stores that ship via those carriers. A virtual mailbox at Mailbox Plus is a <strong>real street address</strong> in Concord Township: on $25+ and Business plans all 4 carriers deliver to it, and you get a scan of your mail with an alert within 4 hours of arrival. (If you've been searching for a "virtual PO box," this is it — the same remote-managed street address, without the post office's mail-only limitation.) Read more in our guide to <a href="/articles/why-po-boxes-get-rejected-street-address/">why P.O. Boxes get rejected</a> or compare a <a href="/articles/virtual-mailbox-vs-real-local-mailbox/">virtual mailbox vs. a real local mailbox</a>.`,
       },
       // ── SB7 POSITION 6: STAKES ──
       {
@@ -573,7 +573,7 @@ export const mailboxRentalServices: Service[] = [
       {
         question: 'How much does it cost?',
         answer:
-          'Virtual mailbox plans start at $15/month. Pricing varies slightly by platform — contact us and we will match you to the right plan.',
+          'The virtual mailbox providers set their own plan pricing, which varies by location — check their current pricing directly at anytimemailbox.com, iPostal1, or PostScan Mail.',
       },
     ],
     cta: {

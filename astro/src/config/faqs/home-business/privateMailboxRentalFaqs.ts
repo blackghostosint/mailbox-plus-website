@@ -15,7 +15,7 @@ export const privateMailboxRentalFaqs: FAQ[] = [
   {
     question: 'Can I receive packages from all carriers?',
     answer:
-      "Yes. FedEx, UPS, USPS, and DHL all deliver to your Mailbox Plus street address — no exceptions, no Street Addressing workarounds. We handle signature deliveries so you don't have to be home.",
+      "Yes. FedEx, UPS, USPS, and DHL all deliver to your Mailbox Plus street address on $25+ and Business plans. We sign for deliveries if required so you don't have to be home.",
   },
   {
     question: "What's the difference between this and a PO Box?",
@@ -25,11 +25,6 @@ export const privateMailboxRentalFaqs: FAQ[] = [
   {
     question: "What's your address look like on a label?",
     answer: `Your address is our street address plus your box number — e.g., ${siteConfig.contact.address.street} #234, ${siteConfig.contact.address.city}, ${siteConfig.contact.address.state} ${siteConfig.contact.address.zip}. It's a legitimate street address, not a PO Box number.`,
-  },
-  {
-    question: 'Can businesses use this service?',
-    answer:
-      'Absolutely. We support both individuals and businesses — LLCs, online sellers, remote workers, and home-based businesses use Mailbox Plus every day.',
   },
   {
     question: 'Can I cancel anytime?',

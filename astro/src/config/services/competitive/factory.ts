@@ -526,7 +526,7 @@ function buildUpsStoreAlternativeTemplate(
         body: `<div class="grid md:grid-cols-3 gap-6 my-8">
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Shipping &amp; Packing</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Authorized for UPS, FedEx, USPS, and DHL with professional packing services. We help you choose the best carrier for every package.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Authorized for UPS, FedEx, USPS, and DHL with professional packing services. We help you choose a carrier for every package.</p>
               </div>
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Business Services</h4>
@@ -581,7 +581,6 @@ function buildPostOfficeAlternativeTemplate(
     `<strong>Faster Service:</strong> Quick, efficient transactions ${d} no post office lines, no waiting.`,
     `<strong>Multi-Carrier Choice:</strong> UPS, FedEx, DHL alongside USPS ${d} compare rates at one counter.`,
     `<strong>Convenient Location:</strong> Just ${driveMinutes} minutes from ${city} at 7554 Fredle Drive in Concord Township.`,
-    `<strong>Extended Hours:</strong> Open when the ${city} Post Office may be closed ${d} more time to get things done.`,
   ];
 
   const serviceBullets: ReadonlyArray<string> = [

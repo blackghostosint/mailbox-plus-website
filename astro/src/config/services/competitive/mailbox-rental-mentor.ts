@@ -106,7 +106,7 @@ export const competePages: Service[] = [
           'Yes — on our Business Small and Business Large plans. This is a real street address, not a PO Box; use it for Ohio LLC filings, IRS forms, and client invoices.',
       },
       {
-        question: 'Do you take packages from Amazon, FedEx, and UPS?',
+        question: 'Do you take packages from UPS, FedEx, USPS, and DHL?',
         answer:
           'Yes, on $25+ and Business plans we accept packages from UPS, FedEx, USPS, and DHL, and we sign for your deliveries if required.',
       },

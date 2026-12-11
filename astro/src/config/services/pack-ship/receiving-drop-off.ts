@@ -204,7 +204,7 @@ export const receivingDropOffServices: Service[] = [
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white font-bold text-lg mb-4">2</div>
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2 text-lg">Use Our Address</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Have packages sent to our address with your name. We sign for everything from all carriers.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Have packages sent to our address with your name. On $25+ and Business plans, we sign for deliveries if required.</p>
               </div>
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white font-bold text-lg mb-4">3</div>
@@ -222,7 +222,7 @@ export const receivingDropOffServices: Service[] = [
               </div>
               <div class="p-6 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border)]">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">All Carriers Accepted</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL \u2014 every carrier delivers to us. One address for all your shipments.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL \u2014 all 4 carriers deliver to us on $25+ and Business plans. One address for all your shipments.</p>
               </div>
               <div class="p-6 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border)]">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Weather Protection</h4>

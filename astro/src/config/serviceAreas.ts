@@ -138,7 +138,7 @@ export const serviceAreas: Service[] = [
         id: 'faq-mentor-2',
         question: 'What are your hours for customers coming from Mentor?',
         answer:
-          "We are open Monday through Saturday. Our extended hours are designed to accommodate the busy schedules of our Mentor customers, whether you're coming from work or home.",
+          'We are open Monday–Friday 9:00 AM – 6:00 PM and Saturday 9:00 AM – 2:00 PM (Closed Sunday).',
       },
     ],
   },
@@ -1044,7 +1044,7 @@ export const serviceAreas: Service[] = [
       },
       {
         heading: 'Where Privacy Meets Professionalism',
-        body: "For the growing number of Munson Township entrepreneurs operating LLCs and consulting firms from home, a private mailbox at Mailbox Plus is a game-changer. You gain a real street address in Concord Township for business registration, banking, and marketing — plus secure package acceptance from all major carriers, mail forwarding when you're traveling, and 24/7 digital notifications. No more porch piracy worries or exposing your residential address online.",
+        body: "For the growing number of Munson Township entrepreneurs operating LLCs and consulting firms from home, a private mailbox at Mailbox Plus is a game-changer. You gain a real street address in Concord Township for business registration, banking, and marketing — plus secure package acceptance from all 4 carriers on $25+ & Business plans, and mail forwarding when you're traveling. No more porch piracy worries or exposing your residential address online.",
       },
       {
         heading: 'Your Local Shipping & Printing Partner',

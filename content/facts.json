@@ -48,7 +48,7 @@
     {
       "id": "banned-24-7-access",
       "pattern": "24/7 access",
-      "regex": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup)\\b",
+      "regex": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup|digital\\s+notifications?)\\b",
       "context": "negation",
       "reason": "Mailbox Plus does NOT offer 24/7 or 24-hour access/service — use store hours (docs/SOURCE_OF_TRUTH.md §1, §4)."
     },
