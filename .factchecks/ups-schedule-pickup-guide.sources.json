@@ -1,0 +1,191 @@
+{
+  "source_extracts": [
+    {
+      "label": "UPS Daily Pickup (official)",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/daily-pickup",
+      "quote": "For Daily Pickups, UPS will collect your package(s) once each weekday as scheduled, typically after 2 p.m."
+    },
+    {
+      "label": "UPS Daily Pickup \u2014 settings change window",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/daily-pickup",
+      "quote": "*Changes to your pickup settings may take up to 3 business days to be applied."
+    },
+    {
+      "label": "UPS Daily Pickup \u2014 pricing location",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/daily-pickup",
+      "quote": "Learn the latest pricing for UPS Daily Pickups by searching for \u201cValue-Added Services \u2013 Pickup Options\u201d in the UPS Rates & Service Guide."
+    },
+    {
+      "label": "UPS Day-Specific Pickup (official)",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/day-specific-pickup",
+      "quote": "For Day-Specific Pickup schedules, UPS will only collect your package(s) on your scheduled weekdays, typically after 2 p.m."
+    },
+    {
+      "label": "UPS Smart Pickup \u2014 confirmation model",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/ups-smart-pickup",
+      "quote": "You must confirm your pickup to schedule UPS Smart Pickup service for that day or the next business day. Once your pickup is scheduled, you\u2019ll receive a Pickup Reference Number (PRN) to reference that pickup."
+    },
+    {
+      "label": "UPS Smart Pickup \u2014 service exclusions",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/ups-smart-pickup",
+      "quote": "UPS Smart Pickup is compatible with all UPS shipping services; however, a Smart Pickup cannot be confirmed by processing a UPS Ground Saver or UPS Worldwide Express Freight shipment."
+    },
+    {
+      "label": "UPS Smart Pickup \u2014 QR activation",
+      "url": "https://www.ups.com/us/en/business-solutions/pickup-dropoff-options/ups-smart-pickup",
+      "quote": "UPS Smart Pickup service can also be activated by scanning the account's custom QR code from any smartphone."
+    },
+    {
+      "label": "UPS One-Time / On-Call Pickup (official support fragment)",
+      "url": "https://www.ups.com/us/en/fragments/support-portal-fragments/schedule-new-pickup-ss",
+      "quote": "The quickest way to schedule a pickup is online (Note: same-day pickup availability depends on the time of your request and your pickup address)"
+    },
+    {
+      "label": "UPS pre-paid On-Call Pickup \u2014 free condition",
+      "url": "https://www.ups.com/us/en/fragments/support-portal-fragments/schedule-new-pickup-ss",
+      "quote": "If you see this message, your pickup will be free: \u201cNote: You entered a tracking number that can be used for a pre-paid On-Call Pickup\u00ae. No further payment is required.\u201d"
+    },
+    {
+      "label": "UPS fee-avoidance guidance",
+      "url": "https://www.ups.com/us/en/fragments/support-portal-fragments/schedule-new-pickup-ss",
+      "quote": "To avoid a pickup fee, hand the package to a UPS driver or search for a drop-off location."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "2 p.m.",
+      "scope": "UPS scheduled Daily Pickup and Day-Specific Pickup collections occur once per scheduled weekday, typically after 2 p.m. (per ups.com official pages; hedged with 'typically' \u2014 not a guaranteed time)"
+    },
+    {
+      "value": "3 business days",
+      "scope": "Changes to UPS Daily Pickup / Day-Specific Pickup settings may take up to 3 business days to be applied (per ups.com official pages)"
+    },
+    {
+      "value": "$5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$26.40",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "150",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "108",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "165",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "130",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "96",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:ups\\s+)?(?:pickup|on[- ]call)\\s+fee\\s+(?:is|costs?|of)\\s*\\$\\s?\\d|\\$\\s?\\d+(?:\\.\\d{2})?\\s+(?:ups\\s+)?(?:pickup|on[- ]call\\s+pickup)\\s+fee",
+      "reason": "No UPS pickup fee dollar amount exists in any fetched official source \u2014 the article must not invent one (LIVE CARRIER RULE). Pattern only matches affirmative invented-fee statements, not negated guidance like 'we don't quote UPS pickup fees.'"
+    },
+    {
+      "forbid": "\\b(?:we|mailbox plus|our (?:store|staff|counter))\\s+(?:can|will|schedule|arrange|request|book)\\s+(?:a\\s+)?(?:ups|carrier|driver)\\s+pickup",
+      "reason": "Mailbox Plus is an authorized drop-off outlet; scheduling/arranging UPS pickups on a customer's behalf is not an approved store capability (not in source_of_truth or approved_store_claims)."
+    },
+    {
+      "forbid": "\\b(?:guaranteed|guarantees)\\s+(?:same[- ]day\\s+)?(?:ups\\s+)?(?:pickup|delivery\\s+time)\\b",
+      "reason": "UPS same-day pickup availability 'depends on the time of your request and your pickup address' and scheduled pickups are only 'typically after 2 p.m.' \u2014 no guaranteed pickup/delivery promises (also forbidden by SOURCE_OF_TRUTH \u00a72)."
+    },
+    {
+      "forbid": "\\bups\\s+(?:pickups?\\s+)?(?:is|are)\\s+always\\s+free\\b|\\ball\\s+ups\\s+pickups?\\s+are\\s+free\\b",
+      "reason": "Only the narrow pre-paid On-Call Pickup case is free per ups.com; a categorical 'UPS pickups are free' claim overstates the verified source. Pattern avoids matching compliant negations like 'UPS pickups are not always free.'"
+    }
+  ],
+  "required_when": []
+}
