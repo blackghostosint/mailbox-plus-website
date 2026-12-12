@@ -7,6 +7,7 @@ import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
 import facts from '../../../content/facts.json';
 import { TIER_CONFIG } from '../../../netlify/functions/lib/fallbacks';
+import { MAILBOX_TIERS, MAILBOX_TIER_KEYS } from '../../../shared/mailboxTiers';
 import {
   BUSINESS_MAILBOX_TIERS,
   BUSINESS_PRICING_NOTE_HTML,
@@ -17,6 +18,7 @@ import {
   buildBusinessMailboxOffers,
   buildConsumerMailboxOffers,
 } from '../config/mailbox-pricing';
+import { CreateCheckoutRequestSchema } from '../lib/contracts/index';
 import mainMailboxRoutesSnapshot from './__snapshots__/mailbox-routes-main.snapshot.json';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -165,11 +167,27 @@ describe('mailbox-pricing canonical module', () => {
 
     for (const tier of allFrontendTiers) {
       const backendTier = TIER_CONFIG[tier.tierKey];
+      const sharedTier = MAILBOX_TIERS.find((t) => t.tierKey === tier.tierKey);
       expect(backendTier).toBeDefined();
+      expect(sharedTier).toBeDefined();
       expect(tier.lookupKey).toBe(backendTier.lookupKey);
       expect(tier.name).toBe(backendTier.name);
       expect(tier.monthlyPrice).toBe(backendTier.monthlyPrice);
+      expect(tier.hasSms).toBe(sharedTier!.hasSms);
+      expect(sharedTier!.source).toBe(backendTier.source);
+      expect(sharedTier!.cancelUrl).toBe(backendTier.cancelUrl);
+      expect(sharedTier!.label).toBe(backendTier.label);
+      expect(
+        CreateCheckoutRequestSchema.safeParse({
+          tier: tier.tierKey,
+          recaptchaToken: 'test-token',
+        }).success
+      ).toBe(true);
     }
+
+    expect(allFrontendTiers.map((tier) => tier.tierKey)).toEqual([...MAILBOX_TIER_KEYS]);
+    expect(CONSUMER_MAILBOX_TIERS.map((t) => t.hasSms)).toEqual([false, true, false, true]);
+    expect(BUSINESS_MAILBOX_TIERS.map((t) => t.hasSms)).toEqual([true, true]);
   });
 
   it('aligns monthly rates and flat usage fees with pmb_pricing in content/facts.json', () => {
