@@ -1,0 +1,109 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS DMM 508 Recipient Services (CMRA/PMB rules)",
+      "url": "https://pe.usps.gov/text/dmm300/508.htm",
+      "quote": "Mailpieces must bear a delivery address that contains at least the following elements, preferably in the following format: Line 2 'PMB' and number... Line 3: Street number and name"
+    },
+    {
+      "label": "PS Form 1583 (Application for Delivery of Mail Through Agent)",
+      "url": "https://about.usps.com/forms/ps1583.pdf",
+      "quote": "Application for Delivery of Mail Through Agent — two forms of identification required (items 8–11); acceptable address-ID list in item 9g"
+    },
+    {
+      "label": "Private mailbox rental pricing + setup copy",
+      "url": "https://mailboxplusohio.com/private-mailbox-rental/",
+      "quote": "$15/month. Month-to-month, cancel anytime. Completely risk-free. Setup in ~10 minutes — your address is active the same day."
+    },
+    {
+      "label": "Site contact address",
+      "url": "https://mailboxplusohio.com/private-mailbox-rental/",
+      "quote": "7554 Fredle Drive, Concord Township, OH 44077"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$15",
+      "scope": "Mail Only tier monthly price — private-mailbox-rental.astro / receipt row 901"
+    },
+    {
+      "value": "$25",
+      "scope": "+10 Packages tier monthly price — receipt row 902"
+    },
+    {
+      "value": "$30",
+      "scope": "Large Mail Only tier monthly price — receipt row 903"
+    },
+    {
+      "value": "$40",
+      "scope": "Large +10 Packages tier monthly price — receipt row 903"
+    },
+    {
+      "value": "1",
+      "scope": "Step 1 of the PMB setup steps / one-visit errand"
+    },
+    {
+      "value": "2",
+      "scope": "Step 2 of the PMB setup steps"
+    },
+    {
+      "value": "3",
+      "scope": "Step 3 of the PMB setup steps"
+    },
+    {
+      "value": "4",
+      "scope": "all four carriers (USPS, FedEx, UPS, DHL) — receipt row 23"
+    },
+    {
+      "value": "12",
+      "scope": "no 12-month lock-in — receipt row 904"
+    },
+    {
+      "value": "44",
+      "scope": "SR-44 (Ohio State Route 44) in location copy — receipt row 28"
+    },
+    {
+      "value": "90",
+      "scope": "I-90 in location copy — receipt row 28"
+    },
+    {
+      "value": "123",
+      "scope": "illustrative PMB number in address-format example — receipt row 26"
+    },
+    {
+      "value": "234",
+      "scope": "illustrative PMB/# number from DMM 508 1.8.3 item 6 example — receipt rows 16/17"
+    },
+    {
+      "value": "1093",
+      "scope": "PS Form 1093 (PO Box service application) in comparison table — receipt Removed legacy claims"
+    },
+    {
+      "value": "1583",
+      "scope": "PS Form 1583 (Application for Delivery of Mail Through Agent) — receipt row 18"
+    },
+    {
+      "value": "7554",
+      "scope": "7554 Fredle Drive street number — siteConfig.ts contact.address, receipt row 26"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "setup ~10 minutes / same-day activation — receipt row 27"
+    },
+    {
+      "value": "1 week",
+      "scope": "narrative 'first week' timeframe (one week), no SLA claim"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "slides her license and utility bill across the counter",
+      "reason": "D1 (2026-12-12): utility bills are NOT an acceptable PS Form 1583 secondary (address) ID; legacy false narrative removed"
+    },
+    {
+      "forbid": "a utility bill works as the second ID",
+      "reason": "D1 (2026-12-12): false Form 1583 claim; use item 9g's acceptable address-ID list"
+    }
+  ],
+  "required_when": []
+}
