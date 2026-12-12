@@ -25,7 +25,7 @@ relatedServices:
   ]
 faqs:
   - question: 'What forms of ID do I need to rent a private mailbox for my college student?'
-    answer: "Two forms, same as any Form 1583 rental: one government-issued photo ID (a driver's license works) plus a second ID that shows a physical address — a current lease, a utility bill, a vehicle registration, or a voter card. A credit card is not on the acceptable list. The whole thing takes about ten minutes, once."
+    answer: "Two forms, same as any Form 1583 rental: one government-issued photo ID (a driver's license works) plus a second ID that shows a physical address — a current lease, mortgage or deed, a vehicle registration, or a voter card. A credit card is not on the acceptable list. The whole thing takes about ten minutes, once."
   - question: 'Can my student receive FedEx, UPS, and DHL packages at a private mailbox?'
     answer: 'Yes. A private mailbox is a real street address, so all four carriers — USPS, UPS, FedEx, and DHL — deliver to it, and staff sign for packages and hold them in a locked building. A PO box cannot receive FedEx, UPS, or DHL packages at all; the drivers cannot deliver to a post office locker.'
   - question: "Is a private mailbox my student's residence address for voter registration or the DMV?"
@@ -118,7 +118,7 @@ A student at either campus can stop by between classes, on the way home, or on a
 
 ## How It Works
 
-1. **The parent (or the student) walks in** with two forms of ID — a driver's license and a current lease or utility bill, for example (the second ID needs to show a physical address).
+1. **The parent (or the student) walks in** with two forms of ID — a driver's license and a current lease, mortgage, or home or vehicle insurance policy (the second ID needs to show a physical address; utility bills do not qualify under USPS rules).
 2. **Fill out the standard Form 1583** — the same USPS form every licensed mailbox service uses. Ten minutes, once.
 3. **Start using the address the same day.** Mail arrives, staff notifies, packages get signed for and held in a locked building.
 
