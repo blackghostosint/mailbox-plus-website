@@ -577,7 +577,7 @@ export const regulatedMicroProblems: Service[] = [
 <ul>
 <li>Professional packing for fragile, odd-shaped, and valuable items</li>
 <li>Packaging supplies (boxes, tape, bubble wrap, foam)</li>
-<li>Package receiving — we sign for all 4 carriers</li>
+<li>Package receiving — on $25+ and Business plans, we sign for packages if required</li>
 <li>Advice on how to handle regulated items the right way</li>
 </ul>
 <p>Stop by <strong>${siteConfig.contact.address.street}, ${siteConfig.contact.address.city}</strong> — no appointment needed.</p>`,
@@ -1225,12 +1225,12 @@ export const regulatedMicroProblems: Service[] = [
       {
         question: 'Can you ship jewelry through UPS instead?',
         answer:
-          'Yes. We ship through FedEx, UPS, USPS, and DHL. UPS has a lower standard declared value limit for jewelry ($500 per package) compared to FedEx ($1,000). Depending on the value and destination, we can compare rates and help you choose the best option.',
+          'Yes. We ship through FedEx, UPS, USPS, and DHL. UPS has a lower standard declared value limit for jewelry ($500 per package) compared to FedEx ($1,000). Depending on the value and destination, we can compare rates and help you choose an option.',
       },
     ],
     cta: {
       title:
-        'Shipping jewelry or valuables? Stop by and we will help you pack it right and choose the best carrier.',
+        'Shipping jewelry or valuables? Stop by and we will help you pack it right and choose a carrier.',
       buttonText: 'Get Directions',
       buttonLink: '/contact-us',
     },

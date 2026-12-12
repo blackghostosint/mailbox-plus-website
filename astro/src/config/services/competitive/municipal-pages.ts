@@ -386,7 +386,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
       introLeadParagraph:
         "Tired of waiting in line at the Eastlake Post Office? Eastlake is a manufacturing hub --- home to Parker Hannifin, PCC Airfoils, Conn-Selmer, and Voestalpine --- yet there's no UPS Store, no FedEx Office, and only a single UPS drop box in town.",
       introSecondParagraph:
-        'Mailbox Plus is the premier <a href="/pack-ship/usps-services" class="text-[var(--color-primary)] hover:underline"><strong>Post Office alternative for Eastlake, Ohio</strong></a>. We offer <strong>USPS, UPS, FedEx, and DHL</strong> shipping from one counter --- so whether you\'re shipping industrial prototypes, musical instruments, or certified documents, you get the best carrier and the best rate. Just 10 minutes from Eastlake.',
+        'Mailbox Plus is a <a href="/pack-ship/usps-services" class="text-[var(--color-primary)] hover:underline"><strong>Post Office alternative for Eastlake, Ohio</strong></a>. We offer <strong>USPS, UPS, FedEx, and DHL</strong> shipping from one counter --- so whether you\'re shipping industrial prototypes, musical instruments, or certified documents, you can compare rates and choose a carrier. Just 10 minutes from Eastlake.',
       whyBullets: [
         '<strong>Faster Service:</strong> Quick, efficient transactions --- no post office lines, no waiting.',
         '<strong>Multi-Carrier Choice:</strong> UPS, FedEx, DHL alongside USPS --- compare rates at one counter.',
@@ -421,7 +421,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         {
           question: 'Are your USPS prices the same as the Post Office?',
           answer:
-            'We offer competitive pricing on all USPS services, often matching retail rates for convenience. We also compare rates across UPS, FedEx, and DHL so you always get the best option.',
+            'We offer competitive pricing on all USPS services, often matching retail rates for convenience. We also compare rates across UPS, FedEx, and DHL so you can compare your options.',
         },
         {
           question: 'Can I rent a mailbox here?',
@@ -466,7 +466,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         {
           question: 'Are your USPS prices the same as the Post Office?',
           answer:
-            'We offer competitive pricing on all USPS services, often matching retail rates for convenience. Plus we compare rates across UPS, FedEx, and DHL so you always get the best option.',
+            'We offer competitive pricing on all USPS services, often matching retail rates for convenience. Plus we compare rates across UPS, FedEx, and DHL so you can compare your options.',
         },
         {
           question: 'Can I rent a mailbox here?',
@@ -510,7 +510,7 @@ const POST_OFFICE_ALT_ENTRIES: ReadonlyArray<{
         {
           question: 'Are your USPS prices the same as the Post Office?',
           answer:
-            'We offer competitive pricing on all USPS services, often matching retail rates for convenience. And unlike the UPS Store, we can compare rates across all four carriers so you always get the best option.',
+            'We offer competitive pricing on all USPS services, often matching retail rates for convenience. And unlike the UPS Store, we can compare rates across all four carriers so you can compare your options.',
         },
         {
           question: 'Can I rent a mailbox here?',

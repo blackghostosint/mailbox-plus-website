@@ -38,7 +38,7 @@ export const coreServices: Service[] = [
               You need to ship a package. You want to compare rates between carriers because that's what any smart business owner would do. But UPS only sells UPS. FedEx only sells FedEx. The post office has a 20-minute wait, and none of them are in the same strip mall.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              <strong>This is the Three-Store Errand.</strong> To compare rates, you drive to The UPS Store, then to FedEx Office, then to the post office \u2014 burning your lunch break and still guessing whether you got the best deal.
+              <strong>This is the Three-Store Errand.</strong> To compare rates, you drive to The UPS Store, then to FedEx Office, then to the post office \u2014 burning your lunch break and still guessing whether you got a good deal.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed">
               Meanwhile, your package isn't packed right for the trip. And if something breaks, you're the one eating the cost.
@@ -48,7 +48,7 @@ export const coreServices: Service[] = [
       {
         heading: 'All 4 Carriers at One Counter \u2014 Compare Before You Ship',
         body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              At Mailbox Plus, <strong>we put UPS, FedEx, USPS, and DHL at the same counter</strong>. Bring your package in. We weigh it, show you rates for every carrier side-by-side, and let <em>you</em> pick the cheapest or fastest.
+              At Mailbox Plus, <strong>we put UPS, FedEx, USPS, and DHL at the same counter</strong>. Bring your package in. We weigh it, show you rates for every carrier side-by-side, and let <em>you</em> compare rates and delivery times.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
               We're your neighborhood <strong>authorized FedEx ShipCenter, UPS Authorized Shipper, USPS provider, and DHL Service Point</strong> \u2014 all at the same address. No franchise pushing one carrier. No upselling. Just honest rate comparisons and professional packing from trained staff.
@@ -64,7 +64,7 @@ export const coreServices: Service[] = [
               <a href="/pack-ship/ups-authorized-shipper-outlet" class="block p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow">
                 <div class="text-3xl mb-4">🚚</div>
                 <h3 class="text-lg font-bold text-[var(--color-text-primary)] mb-1">Compare Carrier Rates</h3>
-                <p class="text-sm text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL at one counter. Pick the cheapest or fastest \u2014 you decide.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">UPS, FedEx, USPS, DHL at one counter. Compare rates and delivery times \u2014 you decide.</p>
               </a>
               <a href="/pack-ship/artwork-shipping" class="block p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow">
                 <div class="text-3xl mb-4">🎨</div>
@@ -106,7 +106,7 @@ export const coreServices: Service[] = [
                 <div class="text-center p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                   <div class="text-4xl mb-4">🏪</div>
                   <h3 class="text-lg font-bold text-[var(--color-text-primary)] mb-2">Franchises Sell One</h3>
-                  <p class="text-[var(--color-text-secondary)] text-sm leading-relaxed">UPS Store sells UPS. FedEx Office sells FedEx. You drive to multiple stores to compare. We put all 4 at one counter so you pick the best \u2014 not the only.</p>
+                  <p class="text-[var(--color-text-secondary)] text-sm leading-relaxed">UPS Store sells UPS. FedEx Office sells FedEx. You drive to multiple stores to compare. We put all 4 at one counter so you choose from all four \u2014 not just one.</p>
                 </div>
                 <div class="text-center p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                   <div class="text-4xl mb-4">⏰</div>
@@ -145,12 +145,12 @@ export const coreServices: Service[] = [
       },
       // ── Position 7: The Success ──
       {
-        heading: 'One Stop. Compare. Pick the Best. Ship.',
+        heading: 'One Stop. Compare. Choose. Ship.',
         body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
               That's the Mailbox Plus difference. Walk in with your package. We weigh it, show you rates from all 4 carriers, pack it if needed, and send it on its way \u2014 all from one counter.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              No more driving store-to-store. No more guessing whether you got the best rate. No more worrying about whether your package will survive the trip.
+              No more driving store-to-store. No more guessing about rates. No more worrying about whether your package will survive the trip.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed">
               <strong>Stop by Mailbox Plus for your next shipment.</strong> Bring your package. We'll compare carriers, pack it right, and get it out the door \u2014 so you can get back to your day.
@@ -161,7 +161,7 @@ export const coreServices: Service[] = [
       {
         title: '4 Carriers, 1 Counter',
         description:
-          'Compare UPS, FedEx, USPS, and DHL side-by-side \u2014 pick the cheapest or the fastest.',
+          'Compare UPS, FedEx, USPS, and DHL side-by-side \u2014 compare rates and delivery times.',
       },
       {
         title: 'Professional Packing',
