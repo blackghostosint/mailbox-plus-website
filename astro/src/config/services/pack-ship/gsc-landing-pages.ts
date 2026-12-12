@@ -119,10 +119,10 @@ export const gscLandingPages: Service[] = [
       {
         heading: 'Why Businesses Choose Mailbox Plus',
         body: `<div class="grid md:grid-cols-2 gap-6">
-          <div class="p-4 border rounded-lg"><h4 class="font-bold mb-2">Multi-Carrier Rates</h4><p class="text-sm">We compare UPS Ground, FedEx Ground, USPS Priority Mail, and DHL Express to find the best price and speed.</p></div>
+          <div class="p-4 border rounded-lg"><h4 class="font-bold mb-2">Multi-Carrier Rates</h4><p class="text-sm">We compare UPS Ground, FedEx Ground, USPS Priority Mail, and DHL Express to compare prices and delivery speed.</p></div>
           <div class="p-4 border rounded-lg"><h4 class="font-bold mb-2">Volume Discounts</h4><p class="text-sm">Regular shippers get preferred rates. Ask about our commercial pricing program for businesses.</p></div>
           <div class="p-4 border rounded-lg"><h4 class="font-bold mb-2">Professional Packing</h4><p class="text-sm">Items packed to carrier standards. Insurance-ready. No rejected claims due to improper packing.</p></div>
-          <div class="p-4 border rounded-lg"><h4 class="font-bold mb-2">Local Expertise</h4><p class="text-sm">We know the best shipping routes and carrier quirks for Concord Township and Lake County.</p></div>
+          <div class="p-4 border rounded-lg"><h4 class="font-bold mb-2">Local Expertise</h4><p class="text-sm">We know local shipping routes and carrier quirks for Concord Township and Lake County.</p></div>
         </div>`,
       },
     ],
@@ -144,7 +144,7 @@ export const gscLandingPages: Service[] = [
       {
         question: 'What carriers do you ship with?',
         answer:
-          'We are an authorized shipper for UPS, FedEx, USPS, and DHL. We compare rates and recommend the best option.',
+          'We are an authorized shipper for UPS, FedEx, USPS, and DHL. We compare rates and recommend an option.',
       },
       {
         question: 'Do you offer business accounts?',
@@ -159,7 +159,7 @@ export const gscLandingPages: Service[] = [
       {
         question: 'Can you ship to PO boxes?',
         answer:
-          'Only USPS can deliver to PO boxes. We will recommend the best carrier for your destination.',
+          'Only USPS can deliver to PO boxes. We will recommend a carrier for your destination.',
       },
     ],
     aggregateRating: {

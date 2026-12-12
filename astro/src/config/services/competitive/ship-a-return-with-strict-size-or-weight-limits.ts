@@ -24,7 +24,7 @@ export const competePages: Service[] = [
     canonicalUrl: '/ship-a-return-with-strict-size-or-weight-limits/',
     pageTitle: 'Ship a Return With Strict Size or Weight Limits | Mailbox Plus',
     metaDescription:
-      'Shipping a return with strict size or weight limits? We pack it right and ship via the best carrier so your return is accepted the first time, every time.',
+      'Shipping a return with strict size or weight limits? We pack it right and ship via a carrier that fits the size and weight limits.',
     keywords:
       'ship return with strict size limits, oversize return shipping, heavy return package, return packaging help, Concord Township shipping, Mailbox Plus',
     heroTitle: 'Shipping a Return With Strict Size or Weight Limits in Concord Township',
@@ -105,7 +105,7 @@ export const competePages: Service[] = [
       {
         question: 'Can you ship a return that weighs over 100 pounds?',
         answer:
-          "Yes, for the carriers that allow it. UPS and FedEx ground accept packages up to 150 lbs, so most heavy returns are shippable. USPS caps at 70 lbs. For anything over 150 lbs, the best option depends on the item and destination — we'll check carrier limits and be honest about what will work.",
+          "Yes, for the carriers that allow it. UPS and FedEx ground accept packages up to 150 lbs, so most heavy returns are shippable. USPS caps at 70 lbs. For anything over 150 lbs, the right option depends on the item and destination — we'll check carrier limits and be honest about what will work.",
       },
       {
         question: 'Will you make sure the retailer accepts my return?',

@@ -491,7 +491,7 @@ function buildUpsStoreAlternativeTemplate(
       {
         heading: "The Multi-Carrier Advantage: What the Franchise Can't Offer",
         body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              The UPS Store can only sell you UPS. If FedEx or USPS would be cheaper or faster for your shipment, they can't tell you that. At Mailbox Plus, <strong>we compare rates across all 4 major carriers</strong> and recommend the best option for your budget and timeline.
+              The UPS Store can only sell you UPS. If FedEx or USPS would be cheaper or faster for your shipment, they can't tell you that. At Mailbox Plus, <strong>we compare rates across all 4 major carriers</strong> and recommend an option for your budget and timeline.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
               Need to drop off a pre-labeled FedEx package alongside a UPS return? No problem. We accept drop-offs for all carriers at the same counter.
@@ -607,7 +607,7 @@ function buildPostOfficeAlternativeTemplate(
     pageTitle,
     metaDescription: `Skip the ${city} Post Office line! Mailbox Plus is your Post Office Alternative with USPS, UPS, FedEx, and DHL — plus notary, printing, and mailbox rentals.`,
     keywords: `post office alternative ${city} OH, USPS alternative, Mailbox Plus, shipping`,
-    heroTitle: `The Best Post Office Alternative in ${city}: Mailbox Plus`,
+    heroTitle: `The Post Office Alternative in ${city}: Mailbox Plus`,
     heroSubtitle:
       variant?.heroSubtitle ??
       `Full-service USPS, UPS, FedEx, and DHL shipping near ${city} ${d} walk-in notary, private mailboxes, and no post office lines.`,
@@ -621,7 +621,7 @@ function buildPostOfficeAlternativeTemplate(
       },
       {
         title: 'Carrier Flexibility',
-        description: `USPS, UPS, FedEx, DHL ${d} all at one counter. Compare rates and pick the best.`,
+        description: `USPS, UPS, FedEx, DHL ${d} all at one counter. Compare rates and pick a carrier.`,
       },
       {
         title: 'Customer Service',
@@ -630,7 +630,7 @@ function buildPostOfficeAlternativeTemplate(
     ],
     content: [
       {
-        heading: `The Best Post Office Alternative in ${city}: Mailbox Plus`,
+        heading: `The Post Office Alternative in ${city}: Mailbox Plus`,
         body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">${introLead}</p>\n<p class="text-lg text-[var(--color-text-primary)] leading-relaxed">${introSecond}</p>`,
       },
       {
@@ -648,7 +648,7 @@ function buildPostOfficeAlternativeTemplate(
           {
             question: 'Are your USPS prices the same as the Post Office?',
             answer:
-              'We offer competitive pricing on all USPS services, often matching retail rates for convenience. Plus we can compare rates across UPS, FedEx, and DHL so you always get the best option.',
+              'We offer competitive pricing on all USPS services, often matching retail rates for convenience. Plus we can compare rates across UPS, FedEx, and DHL so you can compare your options.',
           },
           {
             question: 'Can I rent a mailbox here?',
@@ -852,7 +852,7 @@ function buildCarrierTemplate(
         content: [
           {
             heading: `A Better Option Than the Big Box Store Near ${city}`,
-            body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">If you're searching for a FedEx Office, UPS Store, or similar chain near ${city}, you already know what to expect — single-carrier service, franchise pricing, and unpredictable wait times.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed">Mailbox Plus is different. We're an <a href="/pack-ship/fedex-shipping" class="text-[var(--color-primary)] hover:underline">authorized FedEx ShipCenter</a> with <a href="/copy-print" class="text-[var(--color-primary)] hover:underline">professional printing</a>, packing, notary, and mailbox rentals — but unlike the chains, we also ship <strong>UPS, USPS, and DHL</strong>. Compare rates. Pick the best carrier. All at one counter.</p>`,
+            body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">If you're searching for a FedEx Office, UPS Store, or similar chain near ${city}, you already know what to expect — single-carrier service, franchise pricing, and unpredictable wait times.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed">Mailbox Plus is different. We're an <a href="/pack-ship/fedex-shipping" class="text-[var(--color-primary)] hover:underline">authorized FedEx ShipCenter</a> with <a href="/copy-print" class="text-[var(--color-primary)] hover:underline">professional printing</a>, packing, notary, and mailbox rentals — but unlike the chains, we also ship <strong>UPS, USPS, and DHL</strong>. Compare rates. Pick a carrier. All at one counter.</p>`,
           },
           {
             heading: `Why ${city} Customers Choose Mailbox Plus`,
@@ -872,7 +872,7 @@ function buildCarrierTemplate(
           {
             question: 'Are your prices competitive with the chain stores?',
             answer:
-              "Yes. We match retail carrier rates and often beat franchise pricing because we're locally owned with lower overhead. Plus, we can compare rates across all four carriers so you always get the best option.",
+              "Yes. We match retail carrier rates and often beat franchise pricing because we're locally owned with lower overhead. Plus, we can compare rates across all four carriers so you can compare your options.",
           },
           SHARED_FAQ_ITEMS.whatToBring(),
           SHARED_FAQ_ITEMS.bestTime(),
