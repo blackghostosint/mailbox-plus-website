@@ -1015,7 +1015,7 @@ If you're weighing the mailbox against other local options, it's worth knowing w
 
 Setting up a Private Mailbox takes one visit, about ten minutes.
 
-You come in with **one valid government photo ID and one proof of your current address** — a utility bill or lease works for the second. We fill out **USPS Form 1583** together, which is the form that legally authorizes us to receive your mail. If you're adding authorized recipients — a spouse, a business partner — each person needs their own ID check. You pick your tier, you get your key, and your mail starts landing behind our counter with a real Concord Township street address on it.
+You come in with **one valid government photo ID and one proof of your current address** — a current lease, mortgage, or home or vehicle insurance policy works for the second (utility bills do not qualify under USPS rules). We fill out **USPS Form 1583** together, which is the form that legally authorizes us to receive your mail. If you're adding authorized recipients — a spouse, a business partner — each person needs their own ID check. You pick your tier, you get your key, and your mail starts landing behind our counter with a real Concord Township street address on it.
 
 That's it. No orientation call, no onboarding sequence, no waiting period while a network processes you. If you want to add virtual mail through Anytime Mail, iPostal1, or PostScan afterward, you set that up with them and point it at us.
 
@@ -3218,7 +3218,7 @@ A student at either campus can stop by between classes, on the way home, or on a
 
 ## How It Works
 
-1. **The parent (or the student) walks in** with two forms of ID — a driver's license and a current lease or utility bill, for example (the second ID needs to show a physical address).
+1. **The parent (or the student) walks in** with two forms of ID — a driver's license and a current lease, mortgage, or home or vehicle insurance policy (the second ID needs to show a physical address; utility bills do not qualify under USPS rules).
 2. **Fill out the standard Form 1583** — the same USPS form every licensed mailbox service uses. Ten minutes, once.
 3. **Start using the address the same day.** Mail arrives, staff notifies, packages get signed for and held in a locked building.
 
