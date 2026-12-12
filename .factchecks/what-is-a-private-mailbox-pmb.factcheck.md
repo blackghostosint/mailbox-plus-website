@@ -50,3 +50,25 @@ ServiceLayout); same four Q&As rendered visibly as H3 text in the "PMB Quick Ans
 | 902 | "$25 plan includes 10 packages a month with carrier delivery and signing" | ✅      | https://mailboxplusohio.com/private-mailbox-rental/ — tier "Small · +10 Packages" $25/mo; vault Pricing.md: $15 is mail-only WITHOUT sign-for — copy rule respected    |
 | 903 | "larger boxes run $30 and $40"                                            | ✅      | https://mailboxplusohio.com/private-mailbox-rental/ — "Large · Mail Only" $30/mo, "Large · +10 Packages" $40/mo                                                        |
 | 904 | "Month-to-month, cancel anytime — no 12-month lock-in"                    | ✅      | https://mailboxplusohio.com/private-mailbox-rental/ ("$15/month. Month-to-month, cancel anytime. Completely risk-free.")                                               |
+
+## Addendum (2026-12-12, D1 Form 1583 secondary-ID fix)
+
+Scope of edit under review: surgical D1 repair of the "What Your First Week Looks Like"
+narrative. The legacy line "she slides her license and utility bill across the counter"
+falsely implied a utility bill satisfies PS Form 1583's secondary (address) ID
+requirement (Runa deferred follow-up on PR #1112). Replaced with the owner-approved
+item 9g list plus the explicit USPS-rules qualifier; no other article copy changed.
+Also registered this legacy article's existing numbers in
+`.factchecks/what-is-a-private-mailbox-pmb.sources.json` (constraint-first gate),
+which the article predated; no new numbers or business facts were introduced.
+
+Verified against PS Form 1583 itself (https://about.usps.com/forms/ps1583.pdf,
+item 9g acceptable address-ID list) and USPS DMM 508.1.8.3
+(https://pe.usps.gov/text/dmm300/508.htm). Acceptable secondary (address) ID
+documents: current lease, mortgage/deed of trust, home or vehicle insurance
+policy, vehicle registration card, voter card. **Utility bills do NOT qualify
+under USPS rules** (owner ruling D1, 2026-12-12); the legacy "a utility bill
+works as the second ID for Form 1583" implication is removed. Rows 18/19 of the
+high-risk claim table above already verify PS Form 1583 and the two-forms-of-ID
+requirement; this addendum records only the corrected ID-list wording, with no
+new business claims and no new numeric claims.
