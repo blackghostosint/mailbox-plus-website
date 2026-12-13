@@ -200,7 +200,7 @@ export const gscLandingPages: Service[] = [
     content: [
       {
         heading: 'Your Complete Mailing Service',
-        body: '<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">Mailbox Plus provides full mailing services in Concord Township. No more driving to separate locations for stamps, shipping, and mailbox needs. We handle everything at one counter.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed">Our private mailbox rentals give you a real street address at 7554 Fredle Drive — accepted by USPS, UPS, FedEx, and DHL for package delivery. Traveling or working remotely? We offer mail scanning and forwarding.</p>',
+        body: '<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">Mailbox Plus provides full mailing services in Concord Township. No more driving to separate locations for stamps, shipping, and mailbox needs. We handle everything at one counter.</p><p class="text-lg text-[var(--color-text-primary)] leading-relaxed">Our <a href="/home-business/mailbox-rental/" class="text-[var(--color-primary)] hover:underline">private mailbox rentals</a> give you a real street address at 7554 Fredle Drive — accepted by USPS, UPS, FedEx, and DHL for package delivery. Traveling or working remotely? We offer mail scanning and forwarding.</p>',
       },
       {
         heading: 'Our Mailing Services',
