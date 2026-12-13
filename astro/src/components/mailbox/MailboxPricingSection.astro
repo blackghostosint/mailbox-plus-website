@@ -2,6 +2,7 @@
 import type { MailboxPricingTier } from '../../config/mailbox-pricing';
 
 export interface Props {
+  id?: string;
   tiers: readonly MailboxPricingTier[];
   noteHtml: string;
   eyebrow?: string;
@@ -10,6 +11,7 @@ export interface Props {
 }
 
 const {
+  id = 'pricing',
   tiers,
   noteHtml,
   eyebrow = 'Transparent pricing — what you see is what you pay',
@@ -18,7 +20,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="pricing" id="pricing">
+<section class="pricing" id={id}>
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">{eyebrow}</div>
