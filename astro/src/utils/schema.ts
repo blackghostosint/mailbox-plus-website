@@ -140,7 +140,9 @@ export const getLocalBusinessSchema = (config: SiteConfig): WithContext<LocalBus
         },
         geoRadius: '32187', // 20 miles in meters
       },
-      servesArea: config.areaServed.map((area) => `${area}, OH`),
+      // D6: 'Ohio' is a state, not a locality; emitting 'Ohio, OH' would be malformed.
+      // Keep all three D6 entries in areaServed, but exclude state-level entries here.
+      servesArea: config.areaServed.filter((area) => area !== 'Ohio').map((area) => `${area}, OH`),
     }),
     ...(config.knowsAbout && { knowsAbout: config.knowsAbout }),
     serviceType: serviceTypes,

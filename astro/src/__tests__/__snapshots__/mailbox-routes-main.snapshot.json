@@ -177,22 +177,7 @@
             "@id": "https://mailboxplusohio.com#localbusiness"
           },
           "url": "https://mailboxplusohio.com/private-mailbox-rental/",
-          "areaServed": [
-            "Concord Township",
-            "Mentor",
-            "Painesville",
-            "Eastlake",
-            "Lake County",
-            "Chardon",
-            "Willoughby",
-            "Madison",
-            "Perry",
-            "Kirtland",
-            "Fairport Harbor",
-            "Geneva",
-            "Wickliffe",
-            "Willoughby Hills"
-          ],
+          "areaServed": ["Concord Township", "Lake County", "Ohio"],
           "category": "mailbox-rentals",
           "serviceOutput": "Private mailbox rental with real street address, package receiving, and mail services at Mailbox Plus Concord Township",
           "offers": [
@@ -385,6 +370,57 @@
           },
           "url": "https://mailboxplusohio.com/home-business/mailbox-rental/",
           "areaServed": ["Concord Township", "Lake County", "Ohio"],
+          "serviceOutput": "Business mailbox rental with street address, package receiving, and mail services at Mailbox Plus Concord Township",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Business Mailbox - Small",
+              "price": "35.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Business Mailbox - Large",
+              "price": "50.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Package Overage",
+              "price": "5.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Oversized Package Fee",
+              "price": "5.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Storage Fee (per day after 5 days)",
+              "price": "1.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Key Deposit (Refundable)",
+              "price": "5.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://mailboxplusohio.com/home-business/mailbox-rental/"
+            }
+          ],
           "category": "mailbox-rentals"
         },
         {
