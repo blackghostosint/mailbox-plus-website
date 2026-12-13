@@ -1,4 +1,5 @@
 import type { Service } from '../../../types/services';
+import { getServiceImageUrl } from '../../../lib/media';
 import { phoneFormatted } from '../../siteConfig';
 
 export const gscLandingPages: Service[] = [
@@ -24,6 +25,7 @@ export const gscLandingPages: Service[] = [
     heroTitle: 'Pack & Ship Services in Concord Township: We Pack It Right So It Arrives Safe',
     heroSubtitle:
       'Fragile, valuable, or oddly shaped items? We pack, label, and ship with all 4 major carriers. One stop, done right.',
+    heroImage: getServiceImageUrl('/images/custom-box-making.webp'),
     hideCarrierLogos: true,
     content: [
       {
@@ -110,6 +112,7 @@ export const gscLandingPages: Service[] = [
     heroTitle: 'Domestic Package Shipping for Your Business',
     heroSubtitle:
       '<a href="/pack-ship" class="text-[var(--color-primary)] hover:underline">compare rates across all carriers</a>. Volume discounts available. One counter for all carriers.',
+    heroImage: getServiceImageUrl('/images/usps-services.webp'),
     hideCarrierLogos: true,
     content: [
       {
@@ -187,11 +190,12 @@ export const gscLandingPages: Service[] = [
     serviceName: 'Mailing Services',
     slug: '/mailing-services-concord-ohio',
     pageTitle: 'Mailing Services in Concord Township | Mailbox Plus',
-    metaDescription: `Full mailing services in Concord Township (44077): USPS stamps, package shipping, <a href="/home-business/mailbox-rental" class="text-[var(--color-primary)] hover:underline">mailbox rentals</a>, digital mail scanning, and document mailing. Open Mon-Fri 9-6, Sat 9-2. Call ${phoneFormatted}.`,
+    metaDescription: `Full mailing services in Concord Township (44077): USPS stamps, package shipping, mailbox rentals, digital mail scanning, and document mailing. Open Mon-Fri 9-6, Sat 9-2. Call ${phoneFormatted}.`,
     keywords: 'mailing services, Concord Township, stamps, mail forwarding, digital mail',
     heroTitle: 'Complete Mailing Services in Concord Township',
     heroSubtitle:
       'USPS stamps, package shipping, mailbox rentals, digital mail scanning, and document mailing — all at one counter.',
+    heroImage: getServiceImageUrl('/images/postage-stamps.webp'),
     hideCarrierLogos: true,
     content: [
       {
