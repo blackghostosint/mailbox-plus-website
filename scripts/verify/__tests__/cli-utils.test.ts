@@ -36,6 +36,23 @@ describe('cli-utils', () => {
       const filePath = path.resolve('/app/scripts/micro.cjs');
       expect(isMainModule(filePath, filePath)).toBe(true);
     });
+
+    it('returns true when invoked via tsx wrapper with absolute or relative target in process.argv[2]', () => {
+      const currentFile = fileURLToPath(import.meta.url);
+      const relativePath = path.relative(process.cwd(), currentFile);
+      const tsxRunner = path.resolve('/app/node_modules/.bin/tsx');
+      const originalArgv2 = process.argv[2];
+
+      try {
+        process.argv[2] = currentFile;
+        expect(isMainModule(import.meta.url, tsxRunner)).toBe(true);
+
+        process.argv[2] = relativePath;
+        expect(isMainModule(import.meta.url, tsxRunner)).toBe(true);
+      } finally {
+        process.argv[2] = originalArgv2;
+      }
+    });
   });
 
   describe('parseScriptArgs', () => {

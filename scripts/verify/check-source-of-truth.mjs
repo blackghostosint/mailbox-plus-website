@@ -15,6 +15,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_IGNORE_DIRS, walkFiles } from '../lib/fs-traversal.ts';
+import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import { loadFactsRules, scanTextForFactsViolations } from './lib/facts-rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -107,10 +108,16 @@ export function runSotCheck({ root = DEFAULT_ROOT, files = [], all = false } = {
 }
 
 function main() {
-  const args = process.argv.slice(2);
-  const all = args.includes('--all');
-  const filesIdx = args.indexOf('--files');
-  const files = filesIdx !== -1 ? args.slice(filesIdx + 1).filter((a) => !a.startsWith('--')) : [];
+  const { values, positionals } = parseScriptArgs({
+    options: {
+      all: { type: 'boolean', default: false },
+      files: { type: 'boolean', default: false },
+    },
+    allowPositionals: true,
+    strict: false,
+  });
+  const all = Boolean(values.all);
+  const files = values.files ? positionals : [];
 
   if (!all && files.length === 0) {
     console.error(
@@ -134,8 +141,6 @@ function main() {
   process.exit(1);
 }
 
-const isDirect =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
-if (isDirect) {
+if (isMainModule(import.meta.url)) {
   main();
 }

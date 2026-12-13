@@ -18,7 +18,7 @@ import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { isMainModule } from './lib/cli-utils.ts';
+import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
 import { IN_HOUSE_STAMP } from './verify/check-article-ownership.mjs';
 import { detectLocalChangedFiles, validatePRBody } from './verify/preflight-pr-body.mjs';
 
@@ -39,32 +39,51 @@ export function ensureAuthorshipStamp(body, changedFiles) {
  * Parses CLI flags for open-article-pr.
  * @param {string[]} argv
  */
-export function parseArgs(argv) {
-  const opts = {
-    title: '',
-    body: '',
-    bodyFile: '',
-    base: 'main',
-    head: '',
-    draft: true,
-    dryRun: false,
-    skipPreflight: false,
-    author: process.env.PR_AUTHOR || 'blackghostosint',
-  };
-  for (let i = 0; i < argv.length; i += 1) {
-    const a = argv[i];
-    if (a === '--title' && i + 1 < argv.length) opts.title = argv[++i];
-    else if (a === '--body' && i + 1 < argv.length) opts.body = argv[++i];
-    else if (a === '--body-file' && i + 1 < argv.length) opts.bodyFile = argv[++i];
-    else if (a === '--base' && i + 1 < argv.length) opts.base = argv[++i];
-    else if (a === '--head' && i + 1 < argv.length) opts.head = argv[++i];
-    else if (a === '--ready') opts.draft = false;
-    else if (a === '--draft') opts.draft = true;
-    else if (a === '--dry-run') opts.dryRun = true;
-    else if (a === '--skip-preflight') opts.skipPreflight = true;
-    else if (a === '--author' && i + 1 < argv.length) opts.author = argv[++i];
+export function parseArgs(argv = process.argv) {
+  const { values } = parseScriptArgs(
+    {
+      options: {
+        title: { type: 'string' },
+        body: { type: 'string' },
+        'body-file': { type: 'string' },
+        base: { type: 'string' },
+        head: { type: 'string' },
+        ready: { type: 'boolean' },
+        draft: { type: 'boolean' },
+        'dry-run': { type: 'boolean', default: false },
+        'skip-preflight': { type: 'boolean', default: false },
+        author: { type: 'string' },
+      },
+      allowPositionals: true,
+      strict: false,
+      autoExit: false,
+    },
+    argv
+  );
+
+  let draft = true;
+  if (values.ready && values.draft) {
+    draft = argv.lastIndexOf('--draft') > argv.lastIndexOf('--ready');
+  } else if (values.ready) {
+    draft = false;
+  } else if (values.draft) {
+    draft = true;
   }
-  return opts;
+
+  return {
+    title: typeof values.title === 'string' ? values.title : '',
+    body: typeof values.body === 'string' ? values.body : '',
+    bodyFile: typeof values['body-file'] === 'string' ? values['body-file'] : '',
+    base: typeof values.base === 'string' ? values.base : 'main',
+    head: typeof values.head === 'string' ? values.head : '',
+    draft,
+    dryRun: Boolean(values['dry-run']),
+    skipPreflight: Boolean(values['skip-preflight']),
+    author:
+      typeof values.author === 'string'
+        ? values.author
+        : process.env.PR_AUTHOR || 'blackghostosint',
+  };
 }
 
 /**
@@ -86,7 +105,7 @@ export function prepareAndValidatePRBody({ body, changedFiles, author = 'blackgh
 }
 
 function main() {
-  const opts = parseArgs(process.argv.slice(2));
+  const opts = parseArgs();
   if (!opts.title) {
     console.error('❌ open-article-pr: --title is required');
     process.exit(1);

@@ -7,8 +7,7 @@
  * Usage: node preflight-verify-verdicts.mjs <receipt.md>
  */
 import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
 import {
   extractTableBlocks,
   isSeparatorRow,
@@ -75,13 +74,9 @@ export function runCli(filePath) {
   }
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
-if (
-  process.argv[1] &&
-  (path.resolve(process.argv[1]) === currentFilePath ||
-    import.meta.url === `file://${process.argv[1]}`)
-) {
-  const file = process.argv[2];
+if (isMainModule(import.meta.url)) {
+  const { positionals } = parseScriptArgs({ allowPositionals: true, strict: false });
+  const file = positionals[0];
   if (!file) {
     console.error('usage: node preflight-verify-verdicts.mjs <receipt.md>');
     process.exit(2);
