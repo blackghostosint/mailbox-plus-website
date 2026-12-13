@@ -106,22 +106,7 @@ export const siteConfig: SiteConfig = {
 
   // ✅ new fields
   mapUrl: 'https://maps.app.goo.gl/Rs1NQkR6gRrtxAq37',
-  areaServed: [
-    'Concord Township',
-    'Mentor',
-    'Painesville',
-    'Eastlake',
-    'Lake County',
-    'Chardon',
-    'Willoughby',
-    'Madison',
-    'Perry',
-    'Kirtland',
-    'Fairport Harbor',
-    'Geneva',
-    'Wickliffe',
-    'Willoughby Hills',
-  ],
+  areaServed: ['Concord Township', 'Lake County', 'Ohio'],
   knowsAbout: [
     'USPS services',
     'USPS shipping',
