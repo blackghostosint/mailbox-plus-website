@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -24,19 +25,24 @@ const DRIFT_LIMIT = 5;
 const MEAN_DEV_LIMIT = 4;
 
 async function main() {
-  const args = process.argv.slice(2);
-  const runsIdx = args.indexOf('--runs');
-  const runs = Math.max(1, parseInt(runsIdx !== -1 ? args[runsIdx + 1] : '3', 10) || 3);
-  const modelIdx = args.indexOf('--model');
-  const asJson = args.includes('--json');
+  const { values } = parseScriptArgs({
+    options: {
+      runs: { type: 'string' },
+      model: { type: 'string' },
+      json: { type: 'boolean', default: false },
+    },
+    strict: false,
+  });
+  const runs = Math.max(1, parseInt(typeof values.runs === 'string' ? values.runs : '3', 10) || 3);
+  const asJson = Boolean(values.json);
   if (!fs.existsSync(CONFIG)) {
     console.error(`scorer-ruler: missing config ${CONFIG}`);
     process.exit(2);
   }
   const cfg = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
   const targetModel =
-    modelIdx !== -1 && args[modelIdx + 1]
-      ? args[modelIdx + 1]
+    typeof values.model === 'string' && values.model
+      ? values.model
       : cfg.default_model || 'deepseek/deepseek-v4.1-flash';
   const anchors = Array.isArray(cfg.anchors) ? cfg.anchors : [];
   if (anchors.length < 3) {
@@ -128,7 +134,9 @@ async function main() {
   process.exit(alarmed ? 1 : 0);
 }
 
-main().catch((e) => {
-  console.error(`scorer-ruler failed: ${e.message}`);
-  process.exit(2);
-});
+if (isMainModule(import.meta.url)) {
+  main().catch((e) => {
+    console.error(`scorer-ruler failed: ${e.message}`);
+    process.exit(2);
+  });
+}

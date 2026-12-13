@@ -101,10 +101,9 @@ export function validatePRBody({
   };
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  let bodyFile = args[0] || detectLocalBodyFile();
-  let filesSource = args[1] || (process.env.PR_FILES_FILE ?? detectLocalChangedFiles());
+async function main(positionals = []) {
+  let bodyFile = positionals[0] || detectLocalBodyFile();
+  let filesSource = positionals[1] || (process.env.PR_FILES_FILE ?? detectLocalChangedFiles());
 
   let body = '';
   if (bodyFile && existsSync(bodyFile)) {
@@ -160,8 +159,8 @@ async function main() {
 }
 
 if (isMainModule(import.meta.url)) {
-  parseScriptArgs({ allowPositionals: true, strict: false });
-  main().catch((err) => {
+  const { positionals } = parseScriptArgs({ allowPositionals: true, strict: false });
+  main(positionals).catch((err) => {
     console.error('Fatal error during PR body preflight:', err);
     process.exit(1);
   });

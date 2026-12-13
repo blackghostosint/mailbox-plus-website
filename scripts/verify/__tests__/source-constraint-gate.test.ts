@@ -1,4 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { makeSourceConstraintGate } from '../source-constraint-gate.mjs';
 
@@ -295,6 +298,89 @@ describe('source-constraint-gate', () => {
       );
       const failing = must('source:required-qualifier').filter((r) => !r.pass);
       expect(failing.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('CLI execution via cli-utils', () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..', '..', '..');
+    const relScript = 'scripts/verify/source-constraint-gate.mjs';
+
+    it('runs directly via relative path in Node 22 and via tsx, exiting 0 on pass and 1 on fail', () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'scg-cli-'));
+      try {
+        const draftsDir = path.join(tmpDir, '.factchecks');
+        fs.mkdirSync(draftsDir, { recursive: true });
+        fs.writeFileSync(
+          path.join(draftsDir, 'demo.sources.json'),
+          JSON.stringify({
+            numeric_claims: [{ value: '$15', scope: 'Small Mail Only tier' }],
+          }),
+          'utf8'
+        );
+        const passArticle = path.join(tmpDir, 'pass.md');
+        const failArticle = path.join(tmpDir, 'fail.md');
+        fs.writeFileSync(passArticle, 'Mail-only plans start at $15.\n', 'utf8');
+        fs.writeFileSync(failArticle, 'Mail-only plans start at $99.\n', 'utf8');
+
+        const okNode = spawnSync(
+          process.execPath,
+          [
+            relScript,
+            '--slug',
+            'demo',
+            '--article',
+            passArticle,
+            '--root',
+            tmpDir,
+            '--drafts',
+            draftsDir,
+          ],
+          { cwd: repoRoot, encoding: 'utf8' }
+        );
+        expect(okNode.status).toBe(0);
+        const okJson = JSON.parse(okNode.stdout) as Array<{ name: string; pass: boolean }>;
+        expect(okJson.every((r) => r.pass)).toBe(true);
+
+        const okTsx = spawnSync(
+          process.execPath,
+          [
+            '--import',
+            'tsx',
+            relScript,
+            '--slug',
+            'demo',
+            '--article',
+            passArticle,
+            '--root',
+            tmpDir,
+            '--drafts',
+            draftsDir,
+          ],
+          { cwd: repoRoot, encoding: 'utf8' }
+        );
+        expect(okTsx.status).toBe(0);
+
+        const badNode = spawnSync(
+          process.execPath,
+          [
+            relScript,
+            '--slug',
+            'demo',
+            '--article',
+            failArticle,
+            '--root',
+            tmpDir,
+            '--drafts',
+            draftsDir,
+          ],
+          { cwd: repoRoot, encoding: 'utf8' }
+        );
+        expect(badNode.status).toBe(1);
+        const badJson = JSON.parse(badNode.stdout) as Array<{ name: string; pass: boolean }>;
+        expect(badJson.some((r) => r.name === 'source:number-coverage' && !r.pass)).toBe(true);
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
     });
   });
 });

@@ -20,6 +20,7 @@
 // }
 // Exported as a factory; verify.mjs calls runSourceConstraintGate(slug, content, check, ROOT, DRAFTS_DIR).
 
+import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import { resolveSourcesPath } from './lib/artifact-paths.mjs';
 
 const WORD_NUMBERS = {
@@ -261,8 +262,7 @@ export function makeSourceConstraintGate(fs, path) {
   return { runSourceConstraintGate, parseValueToken, extractNumericTokens, compileGateRegex };
 }
 
-if (isMainModuleFor(import.meta.url)) {
-  const { parseScriptArgs } = await import('../lib/cli-utils.ts');
+if (isMainModule(import.meta.url)) {
   const { values } = parseScriptArgs({
     options: {
       slug: { type: 'string' },
@@ -290,12 +290,4 @@ if (isMainModuleFor(import.meta.url)) {
   );
   console.log(JSON.stringify(results, null, 0));
   process.exit(results.some((r) => !r.pass) ? 1 : 0);
-}
-
-function isMainModuleFor(_url) {
-  const argv1 = process.argv[1];
-  if (!argv1) return false;
-  return (
-    import.meta.url === (typeof process !== 'undefined' ? new URL(`file://${argv1}`).href : '')
-  );
 }

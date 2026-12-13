@@ -248,4 +248,52 @@ describe('artifact-paths shared resolver, frontmatter slug preflight, and in-pro
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('executes artifact-paths.mjs CLI directly via relative path and tsx with --article, --root, --drafts, and --field', () => {
+    const relScript = 'scripts/verify/lib/artifact-paths.mjs';
+    const article = 'content/articles/pack-ship/fedex-ground-vs-usps-ground-advantage.md';
+
+    const slugOut = execFileSync(
+      process.execPath,
+      [
+        relScript,
+        '--article',
+        article,
+        '--root',
+        REPO_ROOT,
+        '--drafts',
+        '.factchecks',
+        '--field',
+        'slug',
+      ],
+      { cwd: REPO_ROOT, encoding: 'utf8' }
+    ).trim();
+    expect(slugOut).toBe('fedex-ground-vs-usps-ground-advantage');
+
+    const jsonOut = execFileSync(
+      process.execPath,
+      [
+        '--import',
+        'tsx',
+        relScript,
+        '--slug',
+        'fedex-ground-vs-usps-ground-advantage',
+        '--root',
+        REPO_ROOT,
+        '--drafts',
+        '.factchecks',
+        '--field',
+        'json',
+      ],
+      { cwd: REPO_ROOT, encoding: 'utf8' }
+    );
+    const parsed = JSON.parse(jsonOut) as {
+      slug: string;
+      factcheckPath: string | null;
+      sourcesPath: string | null;
+    };
+    expect(parsed.slug).toBe('fedex-ground-vs-usps-ground-advantage');
+    expect(parsed.factcheckPath).toContain('fedex-ground-vs-usps-ground-advantage.factcheck.md');
+    expect(parsed.sourcesPath).toContain('fedex-ground-vs-usps-ground-advantage.sources.json');
+  });
 });

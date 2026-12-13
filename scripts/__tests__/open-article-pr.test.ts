@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
 import { ensureAuthorshipStamp, parseArgs, prepareAndValidatePRBody } from '../open-article-pr.mjs';
 import { IN_HOUSE_STAMP } from '../verify/check-article-ownership.mjs';
 
@@ -49,5 +51,63 @@ describe('open-article-pr', () => {
 
     const ready = parseArgs(['--title', 'Test', '--body', 'hi', '--ready']);
     expect(ready.draft).toBe(false);
+  });
+
+  it('preserves defaults, full option set, unknown-flag tolerance, and last-flag-wins for --draft/--ready', () => {
+    const defaults = parseArgs([]);
+    expect(defaults).toEqual({
+      title: '',
+      body: '',
+      bodyFile: '',
+      base: 'main',
+      head: '',
+      draft: true,
+      dryRun: false,
+      skipPreflight: false,
+      author: process.env.PR_AUTHOR || 'blackghostosint',
+    });
+
+    const full = parseArgs([
+      '--title',
+      'Article PR',
+      '--body',
+      'Body text',
+      '--body-file',
+      '.pr-body.md',
+      '--base',
+      'release',
+      '--head',
+      'feat/article',
+      '--author',
+      'alice',
+      '--skip-preflight',
+      '--dry-run',
+      '--unknown-flag',
+    ]);
+    expect(full).toEqual({
+      title: 'Article PR',
+      body: 'Body text',
+      bodyFile: '.pr-body.md',
+      base: 'release',
+      head: 'feat/article',
+      draft: true,
+      dryRun: true,
+      skipPreflight: true,
+      author: 'alice',
+    });
+
+    expect(parseArgs(['--ready', '--draft']).draft).toBe(true);
+    expect(parseArgs(['--draft', '--ready']).draft).toBe(false);
+    expect(parseArgs(['--draft', '--ready', '--draft']).draft).toBe(true);
+  });
+
+  it('exits 1 when invoked directly under relative path without --title', () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..', '..');
+    const res = spawnSync(process.execPath, ['scripts/open-article-pr.mjs'], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+    });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('--title is required');
   });
 });

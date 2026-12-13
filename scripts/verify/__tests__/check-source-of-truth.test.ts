@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -149,5 +150,50 @@ Visit us off Route 306 with no annual contract and 24/7 access.
     } finally {
       rmSync(tempRoot, { recursive: true, force: true });
     }
+  });
+
+  describe('CLI execution via cli-utils', () => {
+    const relScript = 'scripts/verify/check-source-of-truth.mjs';
+
+    it('exits 2 with usage message when neither --all nor --files is provided', () => {
+      const res = spawnSync(process.execPath, [relScript], { cwd: ROOT, encoding: 'utf8' });
+      expect(res.status).toBe(2);
+      expect(res.stderr).toContain('Usage:');
+    });
+
+    it('exits 0 on clean file and 1 on violating file with --files under relative path', () => {
+      const tempDir = mkdtempSync(path.join(os.tmpdir(), 'sot-cli-'));
+      try {
+        const cleanFile = path.join(tempDir, 'clean.md');
+        const badFile = path.join(tempDir, 'bad.md');
+        writeFileSync(cleanFile, 'Find us in Gristmill Village next to Pub Frato.\n', 'utf8');
+        writeFileSync(badFile, 'Enjoy 24/7 access off Route 306.\n', 'utf8');
+
+        const ok = spawnSync(process.execPath, [relScript, '--files', cleanFile], {
+          cwd: ROOT,
+          encoding: 'utf8',
+        });
+        expect(ok.status).toBe(0);
+        expect(ok.stdout).toContain('source-of-truth: 1 file(s) clean');
+
+        const fail = spawnSync(process.execPath, [relScript, '--files', badFile], {
+          cwd: ROOT,
+          encoding: 'utf8',
+        });
+        expect(fail.status).toBe(1);
+        expect(fail.stderr).toContain('banned-24-7-access');
+      } finally {
+        rmSync(tempDir, { recursive: true, force: true });
+      }
+    });
+
+    it('executes --all under tsx wrapper and exits 0', () => {
+      const res = spawnSync(process.execPath, ['--import', 'tsx', relScript, '--all'], {
+        cwd: ROOT,
+        encoding: 'utf8',
+      });
+      expect(res.status).toBe(0);
+      expect(res.stdout).toContain('source-of-truth:');
+    });
   });
 });

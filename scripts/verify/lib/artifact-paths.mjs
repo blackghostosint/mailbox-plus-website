@@ -7,8 +7,7 @@
  */
 import nodeFs from 'node:fs';
 import nodePath from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isMainModule, parseScriptArgs } from '../../lib/cli-utils.ts';
 
 /**
  * Extracts `slug` from YAML frontmatter without external dependencies.
@@ -168,12 +167,8 @@ export function resolveSourcesPath(options, { fs = nodeFs, path = nodePath } = {
   return candidates.find((f) => fs.existsSync(f)) || null;
 }
 
-const isDirect =
-  process.argv[1] &&
-  nodePath.resolve(process.argv[1]) === nodePath.resolve(fileURLToPath(import.meta.url));
-
-if (isDirect) {
-  const { values } = parseArgs({
+if (isMainModule(import.meta.url)) {
+  const { values } = parseScriptArgs({
     options: {
       article: { type: 'string' },
       slug: { type: 'string' },

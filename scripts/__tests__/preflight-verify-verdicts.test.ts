@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import {
@@ -177,6 +179,57 @@ Some prose paragraph here.
       expect(result.total).toBe(0);
       expect(result.bad.length).toBe(0);
       expect(result.valid).toBe(false);
+    });
+  });
+
+  describe('CLI execution via cli-utils', () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..', '..');
+    const relScript = 'scripts/preflight-verify-verdicts.mjs';
+
+    it('exits 2 with usage message when receipt positional argument is missing', () => {
+      const res = spawnSync(process.execPath, [relScript], { cwd: repoRoot, encoding: 'utf8' });
+      expect(res.status).toBe(2);
+      expect(res.stderr).toContain('usage: node preflight-verify-verdicts.mjs <receipt.md>');
+    });
+
+    it('exits 0 on valid receipt and 1 on invalid receipt under relative path and tsx', () => {
+      const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdicts-cli-'));
+      try {
+        const validFile = path.join(tempDir, 'valid.factcheck.md');
+        const invalidFile = path.join(tempDir, 'invalid.factcheck.md');
+        fs.writeFileSync(
+          validFile,
+          '| Claim | Verdict |\n| --- | --- |\n| Verified fact | ✅ |\n',
+          'utf8'
+        );
+        fs.writeFileSync(
+          invalidFile,
+          '| Claim | Verdict |\n| --- | --- |\n| Bad fact | pending |\n',
+          'utf8'
+        );
+
+        const ok = spawnSync(process.execPath, [relScript, validFile], {
+          cwd: repoRoot,
+          encoding: 'utf8',
+        });
+        expect(ok.status).toBe(0);
+        expect(ok.stdout).toContain('1 receipt rows carry valid verdicts');
+
+        const okTsx = spawnSync(process.execPath, ['--import', 'tsx', relScript, validFile], {
+          cwd: repoRoot,
+          encoding: 'utf8',
+        });
+        expect(okTsx.status).toBe(0);
+
+        const bad = spawnSync(process.execPath, [relScript, invalidFile], {
+          cwd: repoRoot,
+          encoding: 'utf8',
+        });
+        expect(bad.status).toBe(1);
+        expect(bad.stdout).toContain('1/1 row(s) without valid verdict');
+      } finally {
+        fs.rmSync(tempDir, { recursive: true, force: true });
+      }
     });
   });
 });
