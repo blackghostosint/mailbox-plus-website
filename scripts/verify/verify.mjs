@@ -9,10 +9,13 @@
  *
  * Commands:
  *   doctor                       environment sanity (repo root, deps, main branch hygiene)
+ *   changed [--strict]           differential verification for newly added or modified articles (default)
  *   article <path.md>            full article pre-flight (frontmatter, links, images, gates)
  *   article <path.md> --strict   gates hard on all standard rules (incl. image:exists, gates:factcheck)
  *   --offline                    skip network checks (image:exists)
  *   articles [--strict]          run verification across all articles in content/articles/
+ *   docs                         validate markdown links/paths across repository docs and docs/SECURITY.md
+ *   doc <path...>                validate one or more specific markdown documentation files
  *   build                        runs npm run build, reports page-count delta
  *   sitemap <path-or-slug>       confirms URL is in dist/sitemap-0.xml
  *   review <path.md>             grades draft against 5-point DR adversarial rubric (hard floor 70/100; 82+ passes clean, band rules in article-writer SOUL.md)
@@ -2019,7 +2022,7 @@ export function runCli() {
     cmdSeoGates();
   } else {
     console.log(
-      'usage: node scripts/verify/verify.mjs <doctor|changed [--strict]|article <path...> [--strict]|articles [--strict]|docs|doc <path...>|review <path>|headings|build|sitemap [path]|seo-gates> [--json] [--offline]'
+      'usage: npx tsx scripts/verify/verify.mjs <doctor|changed [--strict]|article <path...> [--strict]|articles [--strict]|docs|doc <path...>|review <path>|headings|build|sitemap [path]|seo-gates> [--json] [--offline]'
     );
     process.exit(2);
   }
