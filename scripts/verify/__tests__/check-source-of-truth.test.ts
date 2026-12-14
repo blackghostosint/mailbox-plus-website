@@ -217,4 +217,35 @@ Visit us off Route 306 with no annual contract and 24/7 access.
       rmSync(tempRoot, { recursive: true, force: true });
     }
   });
+
+  it('runSotCheck scans docs/*.md and docs/*.mdx in --all mode while skipping docs/SOURCE_OF_TRUTH.md', () => {
+    const tempRoot = mkdtempSync(path.join(os.tmpdir(), 'sot-docs-'));
+    try {
+      const docsDir = path.join(tempRoot, 'docs');
+      const nestedDir = path.join(docsDir, 'guides');
+      mkdirSync(nestedDir, { recursive: true });
+
+      writeFileSync(
+        path.join(docsDir, 'SOURCE_OF_TRUTH.md'),
+        '# Source of Truth\nNEVER use "30-day risk-free" or "24/7 access".\n'
+      );
+      writeFileSync(
+        path.join(docsDir, 'clean-guide.md'),
+        '# Guide\nPersonal mailboxes are month-to-month with no term commitment.\n'
+      );
+      writeFileSync(
+        path.join(nestedDir, 'drifted-spec.mdx'),
+        '# Spec\nPrimary CTA: Get Started — 30-Day Risk-Free!\n'
+      );
+
+      const result = runSotCheck({ root: tempRoot, all: true });
+      expect(result.success).toBe(false);
+      expect(result.scannedCount).toBe(2);
+      expect(result.violations).toHaveLength(1);
+      expect(result.violations[0].file).toBe('docs/guides/drifted-spec.mdx');
+      expect(result.violations[0].ruleId).toBe('banned-30-day-risk-free');
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
+  });
 });

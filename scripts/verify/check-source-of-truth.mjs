@@ -85,6 +85,16 @@ export function runSotCheck({ root = DEFAULT_ROOT, files = [], all = false } = {
         ignoreDirs,
       })
     );
+    const docsDir = path.join(root, 'docs');
+    if (existsSync(docsDir)) {
+      targets.push(
+        ...walkFiles(docsDir, {
+          extensions: ['.md', '.mdx'],
+          ignoreDirs,
+          ignoreFiles: ['SOURCE_OF_TRUTH.md'],
+        })
+      );
+    }
     const kbPath = path.join(root, 'knowledge', 'kb.entries.json');
     if (existsSync(kbPath)) targets.push(kbPath);
   } else {
