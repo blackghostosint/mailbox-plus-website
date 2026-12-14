@@ -11,7 +11,7 @@ status: 'published'
 image: 'articles/pack-ship/spectrum-equipment-return-guide-featured.webp'
 imageAlt: 'A Spectrum internet modem and its power supply on a clean counter, ready to be returned, warm natural light in a local shipping store — Mailbox Plus packing and shipping in Concord Township, OH.'
 quickAnswer: >-
-  Spectrum charges a $90 unreturned-equipment fee for a modem (wired or wireless) or wireless router and $60 for a Spectrum WiFi extender. Return the rented equipment and every power supply with it. Most Ohio Spectrum Stores — including Mentor and Mayfield Heights — no longer take in-person returns, so The UPS Store is the reliable drop-off: hand over the gear, keep the receipt. Fiber customers leave the SONU modem and its Universal Power Supply cord plugged in at home.
+  Spectrum charges a $90 unreturned-equipment fee for a modem (wired or wireless) or wireless router and $60 for a Spectrum WiFi extender. Return the rented equipment and every power supply with it. Select Ohio Spectrum Stores — including Mentor and Mayfield Heights — no longer take in-person returns, so The UPS Store is the reliable drop-off: hand over the gear, keep the receipt. Fiber customers leave the SONU modem and its Universal Power Supply cord plugged in at home.
 location: 'concord-township'
 keywords:
   [
@@ -26,7 +26,7 @@ faqs:
   - question: 'How much does Spectrum charge for unreturned equipment?'
     answer: "$90 for a modem (wired or wireless) or a wireless router, and $60 for a Spectrum WiFi extender, per Spectrum's broadband pricing disclosure. The charge only lands on your final bill if the equipment never comes back."
   - question: 'Where do I drop off Spectrum equipment?'
-    answer: 'Most Ohio Spectrum Stores — including Mentor and Mayfield Heights — no longer take in-person equipment returns, so The UPS Store is the reliable drop-off. Tell the associate you are returning Spectrum equipment and keep the receipt. Fiber customers leave the SONU modem and its Universal Power Supply cord plugged in at home.'
+    answer: 'Select Ohio Spectrum Stores — including Mentor and Mayfield Heights — no longer take in-person equipment returns, so The UPS Store is the reliable drop-off. Tell the associate you are returning Spectrum equipment and keep the receipt. Fiber customers leave the SONU modem and its Universal Power Supply cord plugged in at home.'
   - question: 'Do you have to return the power supply with a Spectrum modem?'
     answer: 'Yes — Spectrum requires the power supplies that came with your equipment to go back along with the modem or router. The supply is the small box with a cord that plugs into the wall outlet.'
   - question: 'What Spectrum equipment should fiber customers leave alone?'
@@ -106,7 +106,7 @@ That is the entire procedure. One trip. One receipt. No $90 charge.
 
 The moment your return is not Spectrum equipment — and most returns are not — that is our counter.
 
-We handle the returns that do not fit one box or one carrier. An online order that needs to go back to a brand with a Happy Returns or Nuuly label: we scan the QR code on your phone, bag it, hand you a receipt — no printer, no box, no label required. We are an authorized drop-off for all four major carriers, so your UPS return, FedEx return, USPS return, and DHL return all leave from the same counter. One stop instead of three.
+We handle the returns that do not fit one box or one carrier. An online order that needs to go back to a brand with a Happy Returns label: we scan the QR code on your phone, bag it, hand you a receipt — no printer, no box, no label required. A Nuuly return: we take it as a drop-off, same counter, same receipt. We are an authorized drop-off for all four major carriers, so your UPS return, FedEx return, USPS return, and DHL return all leave from the same counter. One stop instead of three.
 
 The pile costs you something else too: the afternoon you keep not spending on it. We pack and ship for you — box, tape, fragile packing, the whole job — so you hand us the item and walk out with a receipt. We print labels.
 
