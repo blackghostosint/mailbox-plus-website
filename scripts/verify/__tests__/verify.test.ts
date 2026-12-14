@@ -338,3 +338,24 @@ author: Reviewed by Frank Schwarz, COO
     }
   });
 });
+
+describe('verify.mjs usage', () => {
+  it('exits with code 2 and prints npx tsx usage string for an unknown subcommand', () => {
+    let exitCode: number | undefined;
+    let stdout = '';
+
+    try {
+      stdout = execSync('npx tsx scripts/verify/verify.mjs unknown-subcommand', {
+        cwd: ROOT,
+        encoding: 'utf8',
+      });
+      exitCode = 0;
+    } catch (err: any) {
+      exitCode = err.status;
+      stdout = err.stdout || '';
+    }
+
+    expect(exitCode).toBe(2);
+    expect(stdout).toContain('usage: npx tsx scripts/verify/verify.mjs');
+  }, 15000);
+});
