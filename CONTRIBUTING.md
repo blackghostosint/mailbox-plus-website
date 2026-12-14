@@ -182,7 +182,7 @@ All real-store photos referenced in article bodies (`/articles/store-library/`) 
 
 ## Serverless API Authorization Disclosures (AGENTS.md Rule 7)
 
-As defined in [AGENTS.md Rule 7](AGENTS.md#7-state-the-auth-model-for-every-api-change), every pull request that adds or modifies a serverless function or API endpoint under `netlify/functions/` must explicitly document the endpoint's authorization model in the PR description.
+As defined in [AGENTS.md Rule 7](AGENTS.md#7-state-the-auth-model-for-every-api-change), every pull request that adds or modifies a serverless function or API endpoint under `netlify/functions/` must explicitly document the endpoint's authorization model in the PR description. For existing endpoint paths, Zod schemas, middleware rules, and routing behavior, see [docs/API.md](./docs/API.md).
 
 ### PR Description Formatting & Rules
 

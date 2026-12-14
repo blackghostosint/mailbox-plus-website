@@ -68,6 +68,10 @@ CSS custom properties defined in `astro/src/styles/` power the entire visual sys
 
 See [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) for all required and optional environment variables.
 
+### Serverless API
+
+See [docs/API.md](docs/API.md) for the Netlify Functions endpoint reference, shared Zod contracts, middleware rules, and routing split.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
