@@ -1,6 +1,6 @@
 # Mailbox Plus Website Redesign — Phase 1 Spec (Homepage Slice + Global Foundation)
 
-> **For Hermes:** No code in this document is implemented. This spec is the plan. Execute via subagent-driven-development only after Frank approves, one task at a time, PSI-gated.
+> **For Hermes:** Tasks 0–6 are implemented and merged on `main` (PRs #975, #977, #978, #979, #984, #985, #986); Task 7 (final audit + docs) remains. Execute remaining work via subagent-driven-development one task at a time, PSI-gated.
 
 **Goal:** Step the site from "fine, not memorable" to a modern, interactive, professional experience — homepage as the proof slice — without breaking the SEO machine (PSI mobile ≥90, LCP, CLS, crawlability).
 
@@ -66,7 +66,7 @@ Current problems: flat centered navy void, generic H1, buried hook, CTA clipped 
 ### 3.4 Palette fixes
 
 - Fix rust-on-navy contrast failure (WCAG AA minimum on all text).
-- Kill the yellow "Amazon Returns" nav link; give it a pill badge treatment if it needs emphasis.
+- Remove the yellow "Amazon Returns" nav link from header navigation (unlinked in PR #987; `/amazon-counter/` page retained).
 - Gold `#F4C542` reserved for CTA hover/focus and primary button only.
 
 ## 4. Implementation Tasks (sequential, PSI-gated)
@@ -90,35 +90,35 @@ These rules exist to keep worker sessions short and cheap. They apply to every t
 - Verified: CI full matrix green on head commit (build-and-test ×2, Playwright E2E ×3, Lighthouse ×2, CodeQL ×2, Gitleaks); token-sync and verify-docs gates pass locally.
 - Note: the token CI gate parses this spec's Appendix A — keep Appendix A token tables in sync with `astro/src/styles/global.css`.
 
-### Task 1 — Design tokens + fonts
+### Task 1 — Design tokens + fonts ✅ **COMPLETED 2026-11-11 (PR #977, squash-merged at `970a4543`)**
 
 - Files: `astro/src/styles/global.css` (existing token file), font loading in the global head.
 - Add: ease curve tokens, fluid type scale, contrast-corrected palette values, motion duration tokens.
 - Verify: `npm run build` passes; fonts subset; no FOUC (`font-display: swap` + size-adjust fallbacks); tokens-only diff, no visual change yet.
 
-### Task 2 — Header/nav/footer foundation
+### Task 2 — Header/nav/footer foundation ✅ **COMPLETED 2026-11-11 (PR #978, squash-merged at `fd29a68c`)**
 
 - Files: `astro/src/components/` header/footer components (locate exact names during build), utility bar.
-- Changes: nav regroup (Track Package → header quick-action; Pickup Hours → utility bar; Amazon Returns pill), Get Directions button, gold reserved for interactive states.
+- Changes: nav regroup (Track Package → header quick-action; Pickup Hours → utility bar; Amazon Returns unlinked from header nav in PR #987 while retaining `/amazon-counter/`), Get Directions button, gold reserved for interactive states.
 - Verify: all 72 pages render with new chrome; Playwright nav tests pass; mobile menu works; PSI unchanged.
 
-### Task 3 — Shared component micro-interactions
+### Task 3 — Shared component micro-interactions ✅ **COMPLETED 2026-11-11 (PR #979, squash-merged at `cbeeaac4`)**
 
 - Buttons, cards, links: CSS-only states per §3.2. One small shared JS module for scroll reveals (planned: astro/src/scripts/motion.ts), lazy-loaded, ~3KB.
 - Verify: `prefers-reduced-motion` disables all; zero-CLS (Playwright CLS assertion); motion budget check.
 
-### Task 4 — View Transitions
+### Task 4 — View Transitions ✅ **COMPLETED 2026-11-11 (PR #984, squash-merged at `c3f357d3`)**
 
 - Add Astro `<ClientRouter />`; define transition presets; verify form pages and the track-package flow don't break.
 - Verify: Playwright E2E suite green; nav still fires GA4 pageviews (critical — confirm events on SPA-style navigation or re-enable reporting on `astro:page-load`).
 
-### Task 5 — Homepage hero rebuild
+### Task 5 — Homepage hero rebuild ✅ **COMPLETED 2026-11-11 (PR #985, squash-merged at `4a0e1b0c`)**
 
 - Files: homepage `.astro` + new hero component + static SVG scene.
 - LCP element: static, no JS gate, no entrance animation on the LCP node itself.
 - Verify: PSI mobile ≥90 on homepage; hero visible without JS; contrast audit passes; CTA at fold on both breakpoints.
 
-### Task 6 — Homepage scroll narrative
+### Task 6 — Homepage scroll narrative ✅ **COMPLETED 2026-11-12 (PR #986, squash-merged at `4b6805f8`)**
 
 - 3–4 sections per §3.2; one pinned section max; all reveals `once: true`.
 - Verify: PSI mobile ≥90; CLS ≤ 0.05; reduced-motion = fully static readable page; HTML text-content diff shows zero content change.
@@ -445,7 +445,7 @@ Per §3.2. Animate only `transform`/`opacity`; every consumer must sit behind th
 ### Primary CTA copy conventions
 
 - Always action-oriented: `→ Get Started`, `→ See Your Options`, `→ Get Your Address`
-- Include risk reversal where applicable: `— 30-Day Risk-Free`
+- Include commitment clarity where applicable: `— No Term Commitment` (month-to-month, cancel anytime)
 - Arrow prefix (`→`) signals forward motion
 
 ---
@@ -496,16 +496,16 @@ The two-tone accent system maps naturally to the SB7 story arc:
 
 The CTA language shifts per face while using the same visual button styles:
 
-| Face                            | Direct CTA Example                                | Transitional CTA Example             |
-| ------------------------------- | ------------------------------------------------- | ------------------------------------ |
-| **A** (Online Seller)           | → Get Your Lake County Address — 30-Day Risk-Free | Stop by and see your mailbox options |
-| **B** (Small Business)          | → Get Your Business Address                       | See how it works for your business   |
-| **C** (RVer)                    | → Keep Your Ohio Address While You Travel         | Learn about our traveler plans       |
-| **D** (Mover)                   | → One Address That Moves With You                 | Stop by and see your options         |
-| **E** (Privacy Seller)          | → Protect Your Home Address Today                 | See how the address pipeline works   |
-| **S1** (Valuable Shipper)       | → Get a Quote for Your Package                    | See our packing options              |
-| **S2** (Rate Shopper)           | → Compare Carrier Rates                           | Drop off at our counter              |
-| **R1** (Multi-Carrier Returner) | → Drop Off Your Return                            | See our return desk hours            |
+| Face                            | Direct CTA Example                                  | Transitional CTA Example             |
+| ------------------------------- | --------------------------------------------------- | ------------------------------------ |
+| **A** (Online Seller)           | → Get Your Lake County Address — No Term Commitment | Stop by and see your mailbox options |
+| **B** (Small Business)          | → Get Your Business Address                         | See how it works for your business   |
+| **C** (RVer)                    | → Keep Your Ohio Address While You Travel           | Learn about our traveler plans       |
+| **D** (Mover)                   | → One Address That Moves With You                   | Stop by and see your options         |
+| **E** (Privacy Seller)          | → Protect Your Home Address Today                   | See how the address pipeline works   |
+| **S1** (Valuable Shipper)       | → Get a Quote for Your Package                      | See our packing options              |
+| **S2** (Rate Shopper)           | → Compare Carrier Rates                             | Drop off at our counter              |
+| **R1** (Multi-Carrier Returner) | → Drop Off Your Return                              | See our return desk hours            |
 
 ### Depth Layer Alignment
 
@@ -528,7 +528,7 @@ The warm/gold design system intentionally supports SB7 depth layers through visu
     Your home address is on every package you ship.
   </h1>
   <button className="bg-[var(--color-accent-gold)] text-[var(--color-primary-deep)] font-semibold px-8 py-4 rounded-lg">
-    → Get Your Address — 30-Day Risk-Free
+    → Get Your Address — No Term Commitment
   </button>
   <a className="text-[var(--color-accent-gold)] underline underline-offset-4">See your options →</a>
 </section>
