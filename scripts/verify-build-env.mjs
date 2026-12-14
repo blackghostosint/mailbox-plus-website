@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
+import { getClientSafeViteVars } from './lib/env-manifest.ts';
 
 export const CANONICAL_R2_BASE_URL = 'https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev';
 
@@ -61,21 +62,12 @@ export function validateBuildEnv(options = {}) {
   // Allowlist guard: with envPrefix widened to include VITE_ (PR #825), Vite
   // inlines EVERY VITE_-prefixed var into the public client bundle. Any var
   // outside this allowlist is treated as a potential secret and fails the
-  // build — add new client-safe vars here deliberately.
-  const CLIENT_SAFE_VITE_VARS = new Set([
-    'VITE_RECAPTCHA_SITE_KEY',
-    'VITE_SITE_URL',
-    'VITE_NETLIFY_CONTEXT',
-    'VITE_R2_PUBLIC_BASE_URL',
-    'VITE_SENTRY_DSN',
-    'VITE_SENTRY_ENVIRONMENT',
-    'VITE_SUPABASE_URL',
-    'VITE_SUPABASE_ANON_KEY',
-  ]);
+  // build — add new client-safe vars to scripts/lib/env-manifest.ts deliberately.
+  const CLIENT_SAFE_VITE_VARS = getClientSafeViteVars();
   for (const key of Object.keys(env)) {
     if (key.startsWith('VITE_') && !CLIENT_SAFE_VITE_VARS.has(key)) {
       errors.push(
-        `Secret hygiene violation: ${key} is VITE_-prefixed but not on the client-safe allowlist. Client bundles inline all VITE_ vars — move this value to an unprefixed name or add it to CLIENT_SAFE_VITE_VARS in scripts/verify-build-env.mjs if it is genuinely public.`
+        `Secret hygiene violation: ${key} is VITE_-prefixed but not on the client-safe allowlist. Client bundles inline all VITE_ vars — move this value to an unprefixed name or mark it clientSafe in scripts/lib/env-manifest.ts if it is genuinely public.`
       );
     }
   }

@@ -20,7 +20,25 @@ describe('verify.mjs doctor', () => {
     const envCheck = parsed.results.find((r: { name: string }) => r.name === 'env:completeness');
     expect(envCheck).toBeDefined();
     expect(envCheck.pass).toBe(true);
-    expect(envCheck.detail).toContain('28 keys mapped');
+    expect(envCheck.detail).toContain('30 keys mapped');
+
+    const placementCheck = parsed.results.find(
+      (r: { name: string }) => r.name === 'env:section-placement'
+    );
+    expect(placementCheck).toBeDefined();
+    expect(placementCheck.pass).toBe(true);
+
+    const docsParityCheck = parsed.results.find(
+      (r: { name: string }) => r.name === 'env:docs-parity'
+    );
+    expect(docsParityCheck).toBeDefined();
+    expect(docsParityCheck.pass).toBe(true);
+
+    const sourceScanCheck = parsed.results.find(
+      (r: { name: string }) => r.name === 'env:source-scan'
+    );
+    expect(sourceScanCheck).toBeDefined();
+    expect(sourceScanCheck.pass).toBe(true);
 
     const gitleaksCheck = parsed.results.find((r: { name: string }) => r.name === 'gitleaks');
     expect(gitleaksCheck).toBeDefined();
@@ -90,6 +108,72 @@ describe('verify.mjs doctor', () => {
     );
     expect(gitHooksCheck.fix).toContain('npm run prepare');
   }, 15000);
+
+  it('fails doctor command when a manifest variable is removed from .env.example', () => {
+    const fs = require('node:fs');
+    const envExamplePath = path.join(ROOT, '.env.example');
+    const original = fs.readFileSync(envExamplePath, 'utf8');
+
+    try {
+      const mutated = original.replace(/^CONTACT_EMAIL=.*$/m, '');
+      fs.writeFileSync(envExamplePath, mutated, 'utf8');
+
+      let stdout = '';
+      try {
+        stdout = execSync('node scripts/verify/verify.mjs doctor --json', {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: { ...process.env, SKIP_GITLEAKS: '1' },
+        });
+      } catch (err: any) {
+        stdout = err.stdout;
+      }
+
+      const parsed = JSON.parse(stdout);
+      expect(parsed.ok).toBe(false);
+
+      const envCheck = parsed.results.find((r: { name: string }) => r.name === 'env:completeness');
+      expect(envCheck).toBeDefined();
+      expect(envCheck.pass).toBe(false);
+      expect(envCheck.detail).toContain('CONTACT_EMAIL');
+    } finally {
+      fs.writeFileSync(envExamplePath, original, 'utf8');
+    }
+  }, 15000);
+
+  it('fails doctor command when a manifest variable is removed from docs/ENVIRONMENT.md', () => {
+    const fs = require('node:fs');
+    const envDocPath = path.join(ROOT, 'docs', 'ENVIRONMENT.md');
+    const original = fs.readFileSync(envDocPath, 'utf8');
+
+    try {
+      const mutated = original.replace(/^\| `RECAPTCHA_SA_JSON_B64`.*$/m, '');
+      fs.writeFileSync(envDocPath, mutated, 'utf8');
+
+      let stdout = '';
+      try {
+        stdout = execSync('node scripts/verify/verify.mjs doctor --json', {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: { ...process.env, SKIP_GITLEAKS: '1' },
+        });
+      } catch (err: any) {
+        stdout = err.stdout;
+      }
+
+      const parsed = JSON.parse(stdout);
+      expect(parsed.ok).toBe(false);
+
+      const docsParityCheck = parsed.results.find(
+        (r: { name: string }) => r.name === 'env:docs-parity'
+      );
+      expect(docsParityCheck).toBeDefined();
+      expect(docsParityCheck.pass).toBe(false);
+      expect(docsParityCheck.detail).toContain('RECAPTCHA_SA_JSON_B64');
+    } finally {
+      fs.writeFileSync(envDocPath, original, 'utf8');
+    }
+  }, 15000);
 });
 
 describe('verify.mjs docs', () => {
@@ -108,7 +192,7 @@ describe('verify.mjs docs', () => {
     expect(envVarsCheck).toBeDefined();
     expect(envVarsCheck.pass).toBe(true);
     expect(envVarsCheck.detail).toContain(
-      'all 29 environment variable(s) from .env.example are documented'
+      'all 30 environment variable(s) from .env.example are documented'
     );
 
     const headersCheck = parsed.results.find(

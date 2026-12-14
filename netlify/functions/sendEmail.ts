@@ -19,7 +19,7 @@ import { withCors, jsonResponse, jsonError, DEFAULT_ALLOWED_ORIGINS } from './li
 import { escapeHtml } from '../../shared/escapeHtml.js';
 import { logger } from './lib/logger';
 import { SendEmailRequestSchema, SendEmailSuccessSchema } from './lib/contracts';
-import { getFallbackCustomerName } from './lib/fallbacks';
+import { getContactEmail, getFallbackCustomerName } from './lib/fallbacks';
 
 export default withCors(
   withRecaptcha(async (request: Request) => {
@@ -106,7 +106,7 @@ export default withCors(
 
       await resend.emails.send({
         from: 'Mailbox Plus <no-reply@mailboxplusohio.com>',
-        to: 'help@mailboxplusohio.com', // your Workspace inbox
+        to: getContactEmail(),
         replyTo: data.email, // so replies go back to the sender
         subject: `New Contact Form Submission from ${safeSubjectName}`,
         html: htmlBody,

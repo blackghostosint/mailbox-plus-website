@@ -189,6 +189,7 @@ describe('sendEmail function handler', () => {
     expect(mockSend).toHaveBeenCalledTimes(1);
     const sendArgs = mockSend.mock.calls[0][0];
 
+    expect(sendArgs.to).toBe('help@mailboxplusohio.com');
     expect(sendArgs.replyTo).toBe('jane@example.com');
     expect(sendArgs.subject).toBe('New Contact Form Submission from Jane <Script> & "Quote"');
 
@@ -203,6 +204,30 @@ describe('sendEmail function handler', () => {
 
     // Verify text content preserves unescaped string
     expect(sendArgs.text).toContain('Hello <script>alert("XSS")</script> & world!');
+  });
+
+  it('routes mail to CONTACT_EMAIL when configured in environment', async () => {
+    process.env.CONTACT_EMAIL = 'custom-inbox@mailboxplusohio.com';
+    vi.spyOn(recaptchaVerifier, 'verify').mockResolvedValue(true);
+    mockSend.mockResolvedValue({ id: 'msg_456' });
+    const ctx = createMockNetlifyContext();
+
+    const req = createMockNetlifyRequest({
+      url: 'https://example.com/.netlify/functions/sendEmail',
+      method: 'POST',
+      clientIp: `10.0.0.${ipCounter++}`,
+      body: {
+        recaptchaToken: 'valid_token',
+        name: 'Alex Customer',
+        email: 'alex@example.com',
+        message: 'Testing custom recipient routing',
+      },
+    });
+
+    const response = await handler(req, ctx);
+    expect(response.status).toBe(200);
+    expect(mockSend).toHaveBeenCalledTimes(1);
+    expect(mockSend.mock.calls[0][0].to).toBe('custom-inbox@mailboxplusohio.com');
   });
 
   it('enforces rate limit of 5 requests per 10 minutes and returns 429 on 6th attempt', async () => {
