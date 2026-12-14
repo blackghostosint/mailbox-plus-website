@@ -11,18 +11,9 @@
  */
 
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
-import { getPRContext, parsePRCliArgs } from './pr-utils.mjs';
+import { getPRContext, parsePRCliArgs, sanitizePRBody } from './pr-utils.mjs';
 
 export const DEFAULT_MIN_SCORE = 50;
-
-/**
- * Strip HTML comments and angle brackets in a single pass (CodeQL-safe).
- * @param {string} raw
- * @returns {string}
- */
-function sanitizeBody(raw) {
-  return String(raw || '').replace(/<!--[\s\S]*?(?:-->|$)|[<>]/g, '');
-}
 
 /**
  * @param {Object} [options]
@@ -59,7 +50,7 @@ export function checkArticlePaperwork({
     }
   }
 
-  const clean = sanitizeBody(body);
+  const clean = sanitizePRBody(body);
   const hasReceipt = /\.factchecks?\/|fact-?check\s+receipt/i.test(clean);
   if (!hasReceipt) {
     return {

@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import {
   readFilesList,
   readPRBody,
+  sanitizePRBody,
+  extractPRSection,
   resolveAuthor,
   parsePRCliArgs,
   detectLocalBodyFile,
@@ -182,6 +184,75 @@ describe('pr-utils.mjs', () => {
       });
 
       expect(ctx.body).toBe('Auto-detected PR body content');
+    });
+  });
+
+  describe('sanitizePRBody', () => {
+    it('returns empty string for empty or nullish input', () => {
+      expect(sanitizePRBody()).toBe('');
+      expect(sanitizePRBody('')).toBe('');
+      expect(sanitizePRBody(null as any)).toBe('');
+    });
+
+    it('strips paired single-line and multiline HTML comments', () => {
+      const raw =
+        'Before <!-- hidden single --> middle\n<!-- hidden\nmultiline\ncomment -->\nAfter';
+      expect(sanitizePRBody(raw)).toBe('Before  middle\n\nAfter');
+    });
+
+    it('strips unclosed HTML comment openers through end-of-string', () => {
+      const raw = 'Visible text <!-- unclosed comment with ## Heading and secret';
+      expect(sanitizePRBody(raw)).toBe('Visible text ');
+    });
+
+    it('strips bare angle brackets and HTML tags in the same pass', () => {
+      const raw = 'Check <script>alert(1)</script> and a < b > c <!-- comment -->';
+      const cleaned = sanitizePRBody(raw);
+      expect(cleaned).not.toContain('<');
+      expect(cleaned).not.toContain('>');
+      expect(cleaned).toBe('Check scriptalert(1)/script and a  b  c ');
+    });
+  });
+
+  describe('extractPRSection', () => {
+    const HEADING = /#{2,4}\s*endpoint\s+authentication\s+models[^\n]*/i;
+
+    it('returns null when heading is missing or body is empty', () => {
+      expect(extractPRSection('', HEADING)).toBeNull();
+      expect(extractPRSection('## Summary\nJust a summary.', HEADING)).toBeNull();
+    });
+
+    it('returns null when heading exists only inside an HTML comment', () => {
+      const body = `## Summary\nDetails\n\n<!-- ## Endpoint Authentication Models\nReal-looking text\n-->\nTrailing text`;
+      expect(extractPRSection(body, HEADING)).toBeNull();
+    });
+
+    it('returns empty string when live heading contains only commented text', () => {
+      const body = `## Endpoint Authentication Models\n\n<!-- placeholder guidance -->\n\n## Next Section\nOther text`;
+      expect(extractPRSection(body, HEADING)).toBe('');
+    });
+
+    it('slices content up to the next level 1-3 heading boundary', () => {
+      const body = [
+        '## Summary',
+        'Intro.',
+        '',
+        '## Endpoint Authentication Models',
+        'Line one.',
+        '#### Sub-detail',
+        'Line two with <b>bold</b> <!-- ignored -->.',
+        '### Next Heading',
+        'Should not be included.',
+      ].join('\n');
+
+      expect(extractPRSection(body, HEADING)).toBe(
+        'Line one.\n#### Sub-detail\nLine two with bbold/b .'
+      );
+    });
+
+    it('extracts through end-of-body when no subsequent heading exists', () => {
+      const body = '## Endpoint Authentication Models\n\n  Token auth verified server-side.  \n';
+      expect(extractPRSection(body, HEADING)).toBe('Token auth verified server-side.');
     });
   });
 });
