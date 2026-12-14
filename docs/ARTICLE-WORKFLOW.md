@@ -117,13 +117,13 @@ Pillar articles (query-targeted, e.g. `private-mailbox-vs-po-box`): same standar
 
 3. **Copy review — Anchor-calibrated 5-dimension SB7 copy judge via Nous Research.**
    ```bash
-   node scripts/verify/verify.mjs review content/articles/{category}/{slug}.md
+   npx tsx scripts/verify/verify.mjs review content/articles/{category}/{slug}.md
    ```
-   The active copy judge model is configured in the article pipeline registry and calibrated against frozen gold, borderline, and hard-fail anchor snapshots (`hard_floor` derived per model — e.g. ≥ 56 on stricter rubric models, ≥ 70 on flash-scale judges via `node scripts/verify/verify.mjs review`). Static PR-body preflight (`scripts/verify/check-article-paperwork.mjs`) enforces a model-agnostic sanity floor of ≥ 50 while the pipeline gauntlet and PR watcher enforce the active judge's exact calibrated `hard_floor` plus zero internal contradictions (`contradictions_found == []`). Bound revisions to at most 2 passes; API outages fail closed.
+   The active copy judge model is configured in the article pipeline registry and calibrated against frozen gold, borderline, and hard-fail anchor snapshots (`hard_floor` derived per model — e.g. ≥ 56 on stricter rubric models, ≥ 70 on flash-scale judges via `npx tsx scripts/verify/verify.mjs review`). Static PR-body preflight (`scripts/verify/check-article-paperwork.mjs`) enforces a model-agnostic sanity floor of ≥ 50 while the pipeline gauntlet and PR watcher enforce the active judge's exact calibrated `hard_floor` plus zero internal contradictions (`contradictions_found == []`). Bound revisions to at most 2 passes; API outages fail closed.
    Five rubric dimensions (sensory grounding, one-person ear, identity stakes & anxiety dissolution, villain legitimacy, fluff density). The success scene and CTA must dissolve the reader's dread (burden transfer), not pitch like a flyer.
 4. **Deterministic verification (strict mode).**
    ```bash
-   node scripts/verify/verify.mjs article content/articles/{category}/{slug}.md --strict
+   npx tsx scripts/verify/verify.mjs article content/articles/{category}/{slug}.md --strict
    ```
    Covers route targets, trailing slashes, layout hygiene, intentKey uniqueness, word count, banned vendor terms, Ogilvy abstraction jargon (`content:no-jargon`), image existence (including store photo manifest entries in `content/store-photos.json` via `npm run store-photos -- publish`), heading diversity.
 5. **Build.** `npm run build` — zero errors.

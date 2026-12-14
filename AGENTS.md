@@ -11,9 +11,12 @@ Every internal link, canonical URL, and route reference uses a trailing slash:
 
 Netlify redirect/canonical rules depend on this, and dropping slashes creates duplicate URLs that hurt SEO. CI enforces it via `npm run seo:check-href-slash` — do not weaken that script to make a PR pass.
 
-## 2. No dependency changes without owner sign-off
+## 2. Strict owner-only supply-chain and protected files
 
-Do not add, remove, or upgrade packages in `package.json` (including `package-lock.json` churn) unless the task explicitly authorizes it. If a dependency change seems unavoidable, disclose it in the PR body and request sign-off — do not hide it.
+CI hard-blocks non-owner pull requests that modify protected supply-chain files via `scripts/verify/check-supply-chain-actor.mjs`:
+
+- **Strict owner-only (`STRICT_OWNER_ONLY`)**: `package.json`, `package-lock.json`, `astro/package.json`, `astro/package-lock.json`, and `netlify.toml`. **Every** non-owner author — including authorized bots — is blocked with no disclosure or sign-off exception. If a task requires changing dependencies or `netlify.toml`, stop and escalate to the repo owner instead of opening a failing PR.
+- **Protected paths (`PROTECTED`)**: `.github/workflows/`, `scripts/verify/`, `.gitleaks.toml` (and any other `.gitleaks`-prefixed config files), plus the strict owner-only files above. External agents are blocked from modifying these paths; only the repo owner (or an authorized bot where permitted — note `.gitleaks.toml` may not broaden allowlists or wildcards, and other `.gitleaks`-prefixed files are strictly owner-only) may edit them.
 
 ## 3. Never invent business facts
 
@@ -27,7 +30,7 @@ Local secret scanning with `gitleaks` is enforced via a fail-closed pre-commit h
 
 ## 5. CI green before requesting review
 
-All required checks (`build-and-test`, `lighthouse`, plus any workflow added to the repo) must pass on your PR before you request review. If a check fails, fix the root cause — do not skip, weaken, or delete the check.
+All active CI workflow checks — `build-and-test`, `e2e` (`chromium` and `firefox`), `secret-scanning`, `codeql-analysis`, `lighthouse`, and `accessibility-audit` (plus any workflow added to the repo) — must pass before you request review (note `accessibility-audit` runs on `main` pushes and weekly schedules alongside the sampled `npm run audit:a11y` gate inside `build-and-test`). If a check fails, fix the root cause — do not skip, weaken, or delete the check.
 
 ## 6. Scope discipline
 
@@ -57,7 +60,7 @@ Before opening any PR, agents must:
 
 1. Fetch and rebase onto the current `main` — never open a PR from a stale branch. If your task touches files another merged PR deleted (e.g. a function removed while you worked), re-run against current main and adjust before opening.
 2. Confirm the branch is not editing files that no longer exist on `main`.
-3. Dependencies and scope: state any dependency changes in the PR body (rule 2) and keep the diff scoped to the task (rule 6) — no broad refactors bundled in.
+3. Supply-chain and scope: do not modify strict owner-only dependency/config files (rule 2) and keep the diff scoped to the task (rule 6) — no broad refactors bundled in.
 4. One concern per PR: split validation / codegen / type-sharing / docs work into separate PRs.
 
 PRs opened from stale branches or bundling unrequested refactors will be rejected on sight.
