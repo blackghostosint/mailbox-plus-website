@@ -2,8 +2,8 @@
  * Shared Core Retrieval Module
  *
  * Centralized model configurations, cache key builders, cosine similarity,
- * and candidate threshold evaluation logic shared across test runner,
- * build scripts, and serverless handlers.
+ * and candidate threshold evaluation logic shared across the retrieval
+ * evaluator, test suite, embedding pipeline, and KB validation/build scripts.
  */
 
 // ========================================
