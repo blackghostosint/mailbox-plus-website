@@ -240,6 +240,35 @@ export function readPRBody(source, env = process.env) {
 }
 
 /**
+ * Strips HTML comments (paired or unclosed) and bare angle brackets in a single pass.
+ * Single-pass alternation satisfies CodeQL incomplete-sanitization / js/html-injection.
+ * @param {string} [raw]
+ * @returns {string}
+ */
+export function sanitizePRBody(raw) {
+  return String(raw || '').replace(/<!--[\s\S]*?(?:-->|$)|[<>]/g, '');
+}
+
+/**
+ * Sanitizes a PR body and extracts the trimmed Markdown section following `headingPattern`,
+ * stopping at the next heading of level 1–3 (`/\n#{1,3}\s/`).
+ * Returns `null` when `headingPattern` does not match after sanitization.
+ * @param {string} body
+ * @param {RegExp} headingPattern
+ * @returns {string|null}
+ */
+export function extractPRSection(body, headingPattern) {
+  const uncommented = sanitizePRBody(body);
+  const match = uncommented.match(headingPattern);
+  if (!match) return null;
+
+  const section = uncommented.slice(match.index + match[0].length);
+  const next = section.match(/\n#{1,3}\s/);
+  const rawContent = next ? section.slice(0, next.index) : section;
+  return rawContent.trim();
+}
+
+/**
  * Resolves PR author login username.
  * @param {string} [cliAuthor]
  * @param {object} [env=process.env]

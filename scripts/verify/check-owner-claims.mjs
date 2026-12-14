@@ -26,7 +26,7 @@ import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import path from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { getPRContext } from './pr-utils.mjs';
+import { extractPRSection, getPRContext } from './pr-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..');
@@ -163,15 +163,8 @@ export function checkOwnerClaims({
   // including the heading itself: a heading that exists ONLY inside a comment is
   // NOT a section (Runa OBJECT on #716 — the pre-sanitization match fallback let
   // commented-heading + uncommented ledger text pass).
-  // SINGLE-PASS sanitizer (CodeQL incomplete-sanitization, js/html-injection):
-  // one replace whose alternation consumes paired comments, an unclosed comment
-  // opener through end-of-string, AND every bare angle bracket — so no '<!--' or
-  // HTML fragment of any kind can survive in the result. Chained replaces do NOT
-  // satisfy the query: its model flags the first replace whose output can still
-  // carry an unclosed opener.
-  const uncommented = body.replace(/<!--[\s\S]*?(?:-->|$)|[<>]/g, '');
-  const m = uncommented.match(HEADING);
-  if (!m) {
+  const content = extractPRSection(body, HEADING);
+  if (content === null) {
     return {
       success: false,
       applicable: true,
@@ -180,13 +173,6 @@ export function checkOwnerClaims({
       message: `PR touches article copy containing ${detected.length} Rule-3 business claim(s) but the body has no live "Business Claims" section (a heading inside an HTML comment does not count).`,
     };
   }
-
-  const section = uncommented.slice(m.index + m[0].length);
-  const next = section.match(/\n#{1,3}\s/);
-  const rawContent = next ? section.slice(0, next.index) : section;
-  // COMPLETE sanitization: strip every angle bracket in one pass so no HTML fragment
-  // of body-derived text can survive into echoed output (CodeQL incomplete-sanitization).
-  const content = rawContent.replace(/[<>]/g, '').trim();
 
   if (content.length < MIN_SECTION_CHARS) {
     return {
