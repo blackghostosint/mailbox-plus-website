@@ -210,7 +210,7 @@ Common violations to watch for:
 
 ## 6. Serverless API Authorization Policies
 
-All serverless API handlers in `netlify/functions/` must comply with strict authorization policy and pull request disclosure rules governed by [AGENTS.md Rule 7](../AGENTS.md#7-state-the-auth-model-for-every-api-change).
+All serverless API handlers in `netlify/functions/` must comply with strict authorization policy and pull request disclosure rules governed by [AGENTS.md Rule 7](../AGENTS.md#7-state-the-auth-model-for-every-api-change). See [docs/API.md](./API.md) for the full endpoint reference, `withCors`/`withRecaptcha` middleware contracts, rate limits, and routing split.
 
 ### 6.1 Policy Requirements
 

@@ -20,7 +20,7 @@ All environment variables are loaded from `.env` at build time via Vite's `impor
 
 ## Netlify Function Variables
 
-These are set in the Netlify dashboard (Site settings > Environment variables) for production functions, or in local `.env` when executing functions locally:
+These are set in the Netlify dashboard (Site settings > Environment variables) for production functions, or in local `.env` when executing functions locally. See [docs/API.md](./API.md) for per-endpoint contracts, middleware behavior, and which endpoints consume each variable:
 
 | Variable                | Description                                                                                                                     | Default / Fallback            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
