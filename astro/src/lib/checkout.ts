@@ -9,6 +9,27 @@ import {
 import { loadRecaptchaScript, executeRecaptcha } from './recaptcha-loader';
 import { executeAction } from './action-controller';
 
+const CHECKOUT_OVERLAY_ID = 'checkout-redirect-overlay';
+
+function getCheckoutOverlay(): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  return document.getElementById(CHECKOUT_OVERLAY_ID);
+}
+
+export function showCheckoutOverlay(): void {
+  const overlay = getCheckoutOverlay();
+  if (!overlay) return;
+  overlay.hidden = false;
+  overlay.setAttribute('aria-busy', 'true');
+}
+
+export function hideCheckoutOverlay(): void {
+  const overlay = getCheckoutOverlay();
+  if (!overlay) return;
+  overlay.hidden = true;
+  overlay.setAttribute('aria-busy', 'false');
+}
+
 function getRecaptchaSiteKey(): string {
   if (typeof import.meta !== 'undefined' && import.meta.env) {
     if (import.meta.env.VITE_RECAPTCHA_SITE_KEY) return import.meta.env.VITE_RECAPTCHA_SITE_KEY;
@@ -57,6 +78,20 @@ export function initCheckoutButtons(): (() => void) | void {
   }
 
   const cleanups: Array<() => void> = [];
+  let redirectInFlight = false;
+
+  const handlePageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      redirectInFlight = false;
+      hideCheckoutOverlay();
+    }
+  };
+  window.addEventListener('pageshow', handlePageShow);
+  cleanups.push(() => {
+    window.removeEventListener('pageshow', handlePageShow);
+    redirectInFlight = false;
+    hideCheckoutOverlay();
+  });
 
   buttons.forEach((btn) => {
     if (btn.hasAttribute('data-checkout-initialized')) return;
@@ -64,8 +99,12 @@ export function initCheckoutButtons(): (() => void) | void {
 
     const handleClick = async (e: MouseEvent) => {
       e.preventDefault();
+      if (redirectInFlight) return;
       const tier = btn.getAttribute('data-tier');
       if (!tier) return;
+
+      redirectInFlight = true;
+      showCheckoutOverlay();
 
       try {
         await executeAction(
@@ -93,6 +132,8 @@ export function initCheckoutButtons(): (() => void) | void {
           }
         );
       } catch (err) {
+        redirectInFlight = false;
+        hideCheckoutOverlay();
         console.error('Checkout error:', err);
       }
     };

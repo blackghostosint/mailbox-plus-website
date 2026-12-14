@@ -330,6 +330,7 @@ export function initAnalytics(): void {
       if (el.closest?.('form')) return;
       const href = el.getAttribute('href') || '';
       if (href.indexOf('#') === 0) return;
+      const destination = href || el.getAttribute('data-cta-destination') || '';
       const label = (
         el.getAttribute('data-cta') ||
         el.getAttribute('aria-label') ||
@@ -349,7 +350,7 @@ export function initAnalytics(): void {
       trackEvent('element_click', {
         element_type: el.tagName.toLowerCase(),
         element_label: label,
-        element_destination: href.slice(0, 120),
+        element_destination: destination.slice(0, 120),
         is_external: isExternal,
         page_path: page,
       });
@@ -358,7 +359,7 @@ export function initAnalytics(): void {
         trackEvent('cta_click', {
           cta_label: label,
           cta_tier: el.getAttribute('data-tier') || null,
-          cta_destination: href.indexOf('#') === 0 ? 'pricing_section' : href,
+          cta_destination: href.indexOf('#') === 0 ? 'pricing_section' : destination,
           page_path: page,
         });
       }

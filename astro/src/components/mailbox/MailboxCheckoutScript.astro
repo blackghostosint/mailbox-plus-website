@@ -1,3 +1,32 @@
+---
+import { phoneFormatted, phoneTelLink, siteConfig } from '../../config/siteConfig';
+---
+
+<noscript>
+  <div class="checkout-noscript" role="note">
+    <p>
+      JavaScript is required for online Stripe checkout. To reserve your mailbox by phone, call {siteConfig.name} at <a href={phoneTelLink}>{phoneFormatted}</a>.
+    </p>
+  </div>
+</noscript>
+
+<div
+  id="checkout-redirect-overlay"
+  class="checkout-overlay"
+  role="status"
+  aria-live="polite"
+  aria-busy="false"
+  hidden
+>
+  <div class="checkout-overlay-card">
+    <div class="checkout-overlay-spinner" aria-hidden="true"></div>
+    <p class="checkout-overlay-title">Taking you to secure checkout…</p>
+    <p class="checkout-overlay-sub">
+      Redirecting you to Stripe to complete your {siteConfig.name} reservation.
+    </p>
+  </div>
+</div>
+
 <script>
   import { initCheckoutButtons } from '../../lib/checkout';
   import { onPageLifecycle } from '../../lib/dom-utils';

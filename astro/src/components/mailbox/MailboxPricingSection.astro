@@ -36,11 +36,12 @@ const {
           <div class="per">{tier.per}</div>
           <ul set:html={tier.bullets.map((bullet) => `<li>${bullet}</li>`).join('')} />
           {tier.valueMathHtml && <p class="value-math" set:html={tier.valueMathHtml} />}
-          <a
+          <button
+            type="button"
             class:list={['btn', tier.featured ? 'btn-warm' : 'btn-outline', 'checkout-btn']}
-            href="/contact-us/"
             data-tier={tier.tierKey}
-          >{tier.ctaLabel}</a>
+            data-cta-destination="stripe-checkout"
+          >{tier.ctaLabel}</button>
         </div>
       ))}
     </div>
