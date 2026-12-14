@@ -9,6 +9,7 @@ import {
   DEFAULT_REVIEW_RATING,
   TIER_CONFIG,
   getSiteUrl,
+  getContactEmail,
   getStripeSecretKey,
   getRecaptchaMinScore,
   getEnvironmentContext,
@@ -43,6 +44,21 @@ describe('Centralized Fallbacks & Utility Functions', () => {
     it('falls back to DEFAULT_SITE_URL when SITE_URL is unset or empty', () => {
       delete process.env.SITE_URL;
       expect(getSiteUrl()).toBe(DEFAULT_SITE_URL);
+    });
+  });
+
+  describe('getContactEmail', () => {
+    it('returns trimmed CONTACT_EMAIL when environment variable is set', () => {
+      process.env.CONTACT_EMAIL = '  ops@mailboxplusohio.com  ';
+      expect(getContactEmail()).toBe('ops@mailboxplusohio.com');
+    });
+
+    it('falls back to help@mailboxplusohio.com when CONTACT_EMAIL is unset or blank', () => {
+      delete process.env.CONTACT_EMAIL;
+      expect(getContactEmail()).toBe('help@mailboxplusohio.com');
+
+      process.env.CONTACT_EMAIL = '   ';
+      expect(getContactEmail()).toBe('help@mailboxplusohio.com');
     });
   });
 

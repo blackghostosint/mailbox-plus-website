@@ -4,6 +4,7 @@
  */
 
 export const DEFAULT_SITE_URL = 'https://mailboxplusohio.com';
+const DEFAULT_CONTACT_EMAIL = 'help@mailboxplusohio.com';
 export const DEFAULT_PRODUCT_NAME = 'Mailbox Rental';
 export const DEFAULT_CURRENCY = 'USD';
 export const DEFAULT_RECAPTCHA_MIN_SCORE = 0.5;
@@ -49,6 +50,17 @@ export const TIER_CONFIG: Record<string, TierConfig> = Object.freeze(
  */
 export function getSiteUrl(): string {
   return process.env.SITE_URL || DEFAULT_SITE_URL;
+}
+
+/**
+ * Returns the contact form destination email address from environment or default fallback.
+ */
+export function getContactEmail(): string {
+  const email = process.env.CONTACT_EMAIL;
+  if (email && email.trim() !== '') {
+    return email.trim();
+  }
+  return DEFAULT_CONTACT_EMAIL;
 }
 
 /**

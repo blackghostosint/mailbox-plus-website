@@ -72,6 +72,32 @@ describe('verify-build-env.mjs', () => {
       );
     });
 
+    it('rejects VITE_GOOGLE_MAPS_KEY as a secret hygiene violation and allows VITE_SITE_URL', () => {
+      const disallowedRes = validateBuildEnv({
+        env: {
+          VITE_R2_PUBLIC_BASE_URL: 'https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev',
+          VITE_RECAPTCHA_SITE_KEY: 'test-key',
+          VITE_GOOGLE_MAPS_KEY: 'AIza-test-key',
+        },
+        isProduction: false,
+      });
+      expect(disallowedRes.success).toBe(false);
+      expect(disallowedRes.errors[0]).toContain(
+        'Secret hygiene violation: VITE_GOOGLE_MAPS_KEY is VITE_-prefixed'
+      );
+
+      const allowedRes = validateBuildEnv({
+        env: {
+          VITE_R2_PUBLIC_BASE_URL: 'https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev',
+          VITE_RECAPTCHA_SITE_KEY: 'test-key',
+          VITE_SITE_URL: 'https://mailboxplusohio.com',
+        },
+        isProduction: true,
+      });
+      expect(allowedRes.success).toBe(true);
+      expect(allowedRes.errors).toHaveLength(0);
+    });
+
     it('emits warnings and passes in development mode when required env vars are missing', () => {
       const mockEnv = {};
       const res = validateBuildEnv({ env: mockEnv, isProduction: false });
