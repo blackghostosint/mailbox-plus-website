@@ -1648,7 +1648,7 @@ function cmdSeoGates() {
 // ---------- Documentation Verification ----------
 // Path and link validation is delegated to check-doc-links.mjs so `check:docs`
 // and `verify:doc-links` share one canonical engine instead of competing regexes.
-function verifyDocFile(arg) {
+function verifyDocFile(arg, headingCache = new Map()) {
   const abs = path.isAbsolute(arg) ? arg : path.join(ROOT, arg);
   const relPath = path.relative(ROOT, abs);
   const prevFile = currentFile;
@@ -1662,14 +1662,15 @@ function verifyDocFile(arg) {
 
   const docDir = path.dirname(abs);
   const content = fs.readFileSync(abs, 'utf8');
-  const errors = validateMarkdownContent(content, docDir, ROOT);
+  const errors = validateMarkdownContent(content, docDir, ROOT, headingCache);
 
   for (const err of errors) {
     const checkName = err.type === 'LINK' ? 'doc:link' : 'doc:path-ref';
+    const detailText = err.detail ?? err.message ?? 'Invalid documentation reference';
     check(
       checkName,
       false,
-      `Line ${err.lineNum}: ${err.message}`,
+      `Line ${err.lineNum}: ${detailText}`,
       `Correct path/link reference in ${relPath}:${err.lineNum}`,
       relPath
     );
@@ -1935,8 +1936,9 @@ function verifySecurityDocs() {
 
 function cmdDocs() {
   const docTargets = getDocFiles();
+  const headingCache = new Map();
   for (const target of docTargets) {
-    verifyDocFile(target);
+    verifyDocFile(target, headingCache);
   }
 }
 
@@ -2000,8 +2002,9 @@ export function runCli() {
         'provide path to markdown guide or documentation file'
       );
     } else {
+      const headingCache = new Map();
       for (const f of fileArgs) {
-        verifyDocFile(f);
+        verifyDocFile(f, headingCache);
       }
     }
   } else if (cmd === 'build') {
