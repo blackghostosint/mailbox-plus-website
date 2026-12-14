@@ -9,6 +9,7 @@ import {
   isDynamicOrPlaceholderPath,
   isWebDomain,
   stripLineSuffix,
+  slugifyHeading,
   extractMarkdownHeadings,
   ROOT,
 } from '../check-doc-links.mjs';
@@ -211,6 +212,12 @@ describe('check-doc-links', () => {
     expect(headingCache.has(path.resolve(ROOT, 'AGENTS.md'))).toBe(true);
     expect(headingCache.has(path.resolve(ROOT, 'docs/SECURITY.md'))).toBe(true);
     expect(headingCache.has(path.resolve(ROOT, 'README.md'))).toBe(true);
+  });
+
+  it('iteratively strips inline and nested HTML tags when slugifying headings', () => {
+    expect(slugifyHeading('Heading <span>Details</span>')).toBe('heading-details');
+    expect(slugifyHeading('<scr<script>ipt>Heading</scr</script>ipt>')).toBe('heading');
+    expect(slugifyHeading('Prefix <unclosed> Suffix')).toBe('prefix--suffix');
   });
 
   it('prints non-undefined error details from verifyDocFile when running verify.mjs doc', () => {

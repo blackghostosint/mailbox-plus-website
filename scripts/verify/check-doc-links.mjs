@@ -387,14 +387,22 @@ export function isPathCandidate(term) {
  */
 export function slugifyHeading(rawText) {
   if (!rawText) return '';
-  const plain = rawText
+  let plain = rawText
     .trim()
     // Inline images/links: keep visible text
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     // Inline code spans: keep content
-    .replace(/`([^`]*)`/g, '$1')
-    // Inline HTML tags
-    .replace(/<[^>]+>/g, '')
+    .replace(/`([^`]*)`/g, '$1');
+
+  // Inline HTML tags: strip iteratively to prevent nested/reintroduced tags
+  let previous;
+  do {
+    previous = plain;
+    plain = plain.replace(/<[^<>]*>/g, '');
+  } while (plain !== previous);
+  plain = plain.replace(/[<>]/g, '');
+
+  plain = plain
     // Bold / strikethrough markers
     .replace(/(\*\*|__|~~)(.*?)\1/g, '$2')
     // Italic *text*
