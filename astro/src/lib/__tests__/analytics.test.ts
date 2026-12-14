@@ -213,7 +213,13 @@ describe('analytics module', () => {
       <main id="main-content">
         <a id="btn-regular" href="/services/" data-cta="View Services">Our Services</a>
         <a id="btn-cta" class="btn" href="/contact-us/" data-cta="Contact Us Now">Get Started</a>
-        <button id="btn-checkout" class="checkout-btn" data-tier="premium">Buy Premium</button>
+        <button
+          id="btn-checkout"
+          type="button"
+          class="checkout-btn"
+          data-tier="premium"
+          data-cta-destination="stripe-checkout"
+        >Buy Premium</button>
       </main>
     `;
 
@@ -249,6 +255,18 @@ describe('analytics module', () => {
 
     // Click checkout button
     checkoutBtn.click();
+
+    gtagCalls = window.dataLayer as unknown[][];
+    expect(
+      gtagCalls.some(
+        (call) =>
+          call[0] === 'event' &&
+          call[1] === 'cta_click' &&
+          (call[2] as { cta_tier?: string; cta_destination?: string })?.cta_tier === 'premium' &&
+          (call[2] as { cta_tier?: string; cta_destination?: string })?.cta_destination ===
+            'stripe-checkout'
+      )
+    ).toBe(true);
 
     const fbqQueue = (window.fbq as unknown as { queue?: unknown[][] }).queue;
     expect(

@@ -180,6 +180,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-family: inherit;
+  line-height: inherit;
   font-weight: 700;
   border-radius: var(--radius-sm);
   padding: 12px 24px;
@@ -666,5 +668,89 @@
   :where(.mailbox-funnel) .pricing-grid:has([data-tier^='business_']),
   :where(.mailbox-funnel) .steps {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Checkout redirect overlay & noscript fallback (rendered once per checkout page) */
+.checkout-noscript {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  text-align: center;
+}
+
+.checkout-noscript a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+.checkout-overlay[hidden] {
+  display: none;
+}
+
+.checkout-overlay-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 32px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.checkout-overlay-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 18px;
+  border-radius: 999px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent-warm);
+  animation: checkout-overlay-spin 0.8s linear infinite;
+}
+
+.checkout-overlay-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.checkout-overlay-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+@keyframes checkout-overlay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-overlay-spinner {
+    animation: none;
+    border-color: var(--color-accent-warm);
   }
 }

@@ -178,4 +178,48 @@ test.describe('Concord Ohio Mailbox Reservation Flow', () => {
     expect(siteKey, 'reCAPTCHA site key inlined into the Concord checkout bundle').toBeTruthy();
     expect(checkoutBundle!.code).not.toContain('{}.VITE_RECAPTCHA_SITE_KEY');
   });
+
+  test('blocked checkout script never navigates to /contact-us/ (AC4.3)', async ({ page }) => {
+    await page.route('**/_astro/*MailboxCheckoutScript*.js', (route) => route.abort());
+    await page.route('**/_astro/*checkout*.js', (route) => route.abort());
+
+    await page.goto('/private-mailbox-rental/');
+    const btn = page.locator('#pricing .checkout-btn[data-tier="small_packages10"]');
+    await expect(btn).toBeVisible();
+    expect(await btn.getAttribute('href')).toBeNull();
+    expect(await btn.getAttribute('type')).toBe('button');
+
+    await btn.click();
+    await page.waitForTimeout(300);
+
+    expect(page.url()).toContain('/private-mailbox-rental/');
+    expect(page.url()).not.toContain('/contact-us/');
+    await expect(page.locator('form[name="contact"]')).toHaveCount(0);
+  });
+
+  test('overlay appears immediately on click and hides on create-checkout failure (AC1.1, AC1.2)', async ({
+    page,
+  }) => {
+    await page.route('**/.netlify/functions/create-checkout', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      await route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: false, error: 'Simulated checkout failure' }),
+      });
+    });
+
+    await page.goto('/private-mailbox-rental/');
+    const btn = page.locator('#pricing .checkout-btn[data-tier="small_packages10"]');
+    const overlay = page.locator('#checkout-redirect-overlay');
+    await expect(btn).toHaveAttribute('data-checkout-initialized', 'true');
+    await expect(overlay).toBeHidden();
+
+    await btn.click();
+    await expect(overlay).toBeVisible();
+    await expect(overlay).toHaveAttribute('aria-busy', 'true');
+
+    await expect(overlay).toBeHidden({ timeout: 5000 });
+    await expect(overlay).toHaveAttribute('aria-busy', 'false');
+  });
 });

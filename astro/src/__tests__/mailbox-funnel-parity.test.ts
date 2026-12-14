@@ -338,10 +338,41 @@ describe('mailbox funnel routes zero-diff HTML and JSON-LD parity vs origin/main
     expect(thankYouHtml).not.toContain('checkout-btn');
     expect(thankYouHtml).toContain('id="what-to-bring"');
 
-    for (const salesRoute of ['/private-mailbox-rental/', '/home-business/mailbox-rental/']) {
+    const canonicalTierKeys = new Set([
+      'small_mail_only',
+      'small_packages10',
+      'large_mail_only',
+      'large_packages10',
+      'business_small',
+      'business_large',
+    ]);
+
+    for (const salesRoute of [
+      '/private-mailbox-rental/',
+      '/home-business/mailbox-rental/',
+      '/mailbox-rental-concord-ohio/',
+    ]) {
       const salesHtml = readBuiltRouteHtml(salesRoute);
       expect(salesHtml).toContain('checkout-btn');
       expect(salesHtml).toContain('id="pricing"');
+
+      const doc = new Window({ url: `https://mailboxplusohio.com${salesRoute}` }).document;
+      doc.documentElement.innerHTML = salesHtml;
+
+      const checkoutButtons = Array.from(doc.querySelectorAll('.checkout-btn'));
+      expect(checkoutButtons.length).toBeGreaterThan(0);
+
+      for (const btn of checkoutButtons) {
+        expect(btn.tagName).toBe('BUTTON');
+        expect(btn.getAttribute('type')).toBe('button');
+        expect(btn.hasAttribute('href')).toBe(false);
+        expect(btn.getAttribute('data-cta-destination')).toBe('stripe-checkout');
+        expect(canonicalTierKeys.has(btn.getAttribute('data-tier') || '')).toBe(true);
+      }
+
+      expect(doc.querySelectorAll('#checkout-redirect-overlay').length).toBe(1);
+      const noscriptBlocks = Array.from(doc.querySelectorAll('noscript'));
+      expect(noscriptBlocks.some((el) => el.innerHTML.includes('tel:4407091946'))).toBe(true);
     }
   });
 });

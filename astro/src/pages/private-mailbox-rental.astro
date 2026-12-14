@@ -2,8 +2,9 @@
 // private-mailbox-rental.astro — Consumer / everyday-renter mailbox sales page
 // Ported from the approved mockup: ~/work/mailbox-rental-redesign/index.html (Stages 1–8)
 // Audience: everyday renters (NOT the business page — that stays at /home-business/mailbox-rental/)
-// Direct-to-Stripe: the "Choose [tier]" buttons will deep-link into Stripe Checkout
-//   once the create-checkout Netlify function is built. Until then they point at /contact-us/.
+// Direct-to-Stripe: the "Choose [tier]" buttons are type="button" controls that mint a
+//   reCAPTCHA token, POST /.netlify/functions/create-checkout, and redirect to the Stripe-hosted
+//   Checkout URL; /contact-us/ is not in the checkout path.
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/mailbox-funnel.css';
@@ -140,11 +141,12 @@ const storyBlocks: readonly MailboxStoryBlock[] = [
             <div class="tier">{tier.name}</div>
             <div class="price">{`$${tier.monthlyPrice}`}<span>/mo</span></div>
             <div class="mini">{tier.stripSummary}</div>
-            <a
+            <button
+              type="button"
               class:list={['btn', tier.featured ? 'btn-warm' : 'btn-outline', 'checkout-btn']}
-              href="/contact-us/"
               data-tier={tier.tierKey}
-            >{tier.stripCtaLabel}</a>
+              data-cta-destination="stripe-checkout"
+            >{tier.stripCtaLabel}</button>
           </div>
         ))}
       </div>

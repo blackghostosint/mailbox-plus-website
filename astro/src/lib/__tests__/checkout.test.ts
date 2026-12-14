@@ -444,4 +444,106 @@ describe('checkout module', () => {
     btn.click();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it('shows the redirect overlay synchronously on click and keeps it visible on redirect while blocking duplicate submits (AC1.1, AC1.6)', async () => {
+    document.body.innerHTML = `
+      <div>
+        <button type="button" class="checkout-btn" data-tier="small_packages10">Choose $25</button>
+      </div>
+      <div id="checkout-redirect-overlay" role="status" aria-live="polite" aria-busy="false" hidden></div>
+    `;
+
+    const mockLocation = { href: 'https://mailboxplusohio.com/private-mailbox-rental/' };
+    Object.defineProperty(window, 'location', {
+      get: () => mockLocation,
+      set: (val: string) => {
+        mockLocation.href = val;
+      },
+      configurable: true,
+    });
+
+    let resolveFetch!: (value: unknown) => void;
+    const fetchMock = vi.fn().mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveFetch = resolve;
+        })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const cleanup = initCheckoutButtons();
+    const btn = document.querySelector<HTMLButtonElement>('.checkout-btn')!;
+    const overlay = document.getElementById('checkout-redirect-overlay')!;
+
+    expect(overlay.hidden).toBe(true);
+
+    // AC1.1: synchronous visibility in the same task before any promise settles
+    btn.click();
+    expect(overlay.hidden).toBe(false);
+    expect(overlay.getAttribute('aria-busy')).toBe('true');
+
+    // Resolve checkout session with valid Stripe URL
+    resolveFetch({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        data: { url: 'https://checkout.stripe.com/c/pay/cs_test_123' },
+      }),
+    });
+
+    await vi.waitFor(() => {
+      expect(mockLocation.href).toBe('https://checkout.stripe.com/c/pay/cs_test_123');
+    });
+
+    // Overlay stays visible during redirect handoff (not hidden by ActionController.finally)
+    expect(overlay.hidden).toBe(false);
+    expect(overlay.getAttribute('aria-busy')).toBe('true');
+
+    // AC1.6: second click during redirect handoff cannot fire another create-checkout POST
+    btn.click();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Back-button bfcache restore resets overlay and in-flight guard
+    const persistedEvent = new Event('pageshow') as PageTransitionEvent;
+    Object.defineProperty(persistedEvent, 'persisted', { value: true });
+    window.dispatchEvent(persistedEvent);
+    expect(overlay.hidden).toBe(true);
+    expect(overlay.getAttribute('aria-busy')).toBe('false');
+
+    cleanup?.();
+  });
+
+  it('hides the redirect overlay after a failed create-checkout request and on lifecycle cleanup (AC1.2, AC1.3)', async () => {
+    document.body.innerHTML = `
+      <div>
+        <button type="button" class="checkout-btn" data-tier="small_packages10">Choose $25</button>
+      </div>
+      <div id="checkout-redirect-overlay" role="status" aria-live="polite" aria-busy="false" hidden></div>
+    `;
+
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fetchMock = vi.fn().mockRejectedValue(new Error('Network failure'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const cleanup = initCheckoutButtons();
+    const btn = document.querySelector<HTMLButtonElement>('.checkout-btn')!;
+    const overlay = document.getElementById('checkout-redirect-overlay')!;
+
+    btn.click();
+    expect(overlay.hidden).toBe(false);
+
+    await vi.waitFor(() => {
+      expect(overlay.hidden).toBe(true);
+    });
+    expect(overlay.getAttribute('aria-busy')).toBe('false');
+
+    // AC1.3: cleanup (astro:before-swap) hides an active overlay
+    overlay.hidden = false;
+    overlay.setAttribute('aria-busy', 'true');
+    cleanup?.();
+    expect(overlay.hidden).toBe(true);
+    expect(overlay.getAttribute('aria-busy')).toBe('false');
+
+    consoleErrorSpy.mockRestore();
+  });
 });
