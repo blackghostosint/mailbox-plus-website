@@ -29,7 +29,7 @@ fi
 # Pre-push hooks must be fast and deterministic. Run copy evaluation during drafting via:
 #   npm run audit:copy -- <file>
 # or
-#   node scripts/verify/verify.mjs review <file>
+#   npx tsx scripts/verify/verify.mjs review <file>
 
 # 3. Target resolution & merge-base calculation per changed article (receipts in .factchecks/)
 # Accepts optional $1 target branch (default: main).

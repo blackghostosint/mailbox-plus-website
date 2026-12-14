@@ -5,7 +5,7 @@
  * Ensures any PR adding or modifying `content/articles/` carries BOTH:
  *   1. A `.factchecks/` receipt reference (or explicit `fact-check receipt`)
  *   2. A recorded passing copy review score (`Copy review score: NN/100 PASS` or `NN/100`)
- *      meeting or exceeding `minScore` (default 65, aligning with calibrated judge floors).
+ *      meeting or exceeding `minScore` (default 50, matching `DEFAULT_MIN_SCORE = 50` sanity floor).
  *
  * Pure deletion PRs (`fileStatuses` marking all touched articles `'removed'`) are exempt.
  */

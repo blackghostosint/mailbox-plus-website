@@ -13,7 +13,8 @@ without this section are rejected on sight (AGENTS.md rule 7).
 ## Scope checklist
 
 - [ ] Touches `netlify/functions/`? If yes → Auth Model section below is required
-- [ ] Dependency changes (`package.json` / `package-lock.json`)? If yes → state them + owner sign-off (rule 2)
+- [ ] Supply-chain & protected files (rule 2): does NOT touch strict owner-only files (`package.json`, `package-lock.json`, `astro/package.json`, `astro/package-lock.json`, `netlify.toml`) unless authored by the repo owner; protected paths (`.github/workflows/`, `scripts/verify/`, `.gitleaks.toml`) require the repo owner or an authorized bot (CI-enforced: `scripts/verify/check-supply-chain-actor.mjs`)
+- [ ] Touches `content/articles/`? If yes → Article Ownership section below with the exact `authorship: article-writer-bot (in-house)` stamp is required (CI-enforced: `scripts/verify/check-article-ownership.mjs`)
 - [ ] Business facts (prices, claims, guarantees)? If yes → source them (rule 3)
 - [ ] Rule-3 business claims (superlatives, experience figures, third-party categoricals, packing guidance)? If yes → "Business Claims" ledger below is required (CI-enforced: `scripts/verify/check-owner-claims.mjs`)
 - [ ] One concern only (rule 6); rebased on current `main` (rule 9)
@@ -44,3 +45,13 @@ without this section are rejected on sight (AGENTS.md rule 7).
 
 Statuses: ⏳ awaiting Frank | ✅ approved <date> | ⚠️ softened/cut. If the article
 uses NO Rule-3 claims, write: "No Rule-3 business claims in this article." -->
+
+## Article Ownership (required if `content/articles/` touched)
+
+<!-- Required for non-deletion PRs modifying content/articles/ (CI-enforced:
+     scripts/verify/check-article-ownership.mjs). Articles are internal-only;
+     include the exact literal line below when authoring or editing articles,
+     or delete this section if no articles are touched.
+
+authorship: article-writer-bot (in-house)
+-->

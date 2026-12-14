@@ -2,10 +2,15 @@
 /**
  * preflight-pr-body — Local preflight validation for PR description requirements.
  *
- * Runs the deterministic PR body gates BEFORE pushing to GitHub:
+ * Runs the 4 deterministic PR body gates BEFORE pushing to GitHub:
  *   1. check-auth-model (Rule 7: netlify/functions/ changes require Auth Model section)
  *   2. check-owner-claims (Rule 3: content/articles/ changes require Business Claims section/status)
  *   3. check-article-ownership (Rule: content/articles/ requires in-house authorship stamp)
+ *   4. check-article-paperwork (Rule 6: content/articles/ requires fact-check receipt + copy review score; runs locally — not wired into .github/workflows/ci.yml)
+ *
+ * CI parity note: .github/workflows/ci.yml enforces check-auth-model, check-owner-claims,
+ * check-article-ownership, and check-supply-chain-actor.mjs on pull requests, while
+ * check-article-paperwork.mjs runs locally via this preflight script.
  *
  * Usage:
  *   node scripts/verify/preflight-pr-body.mjs [body-file] [changed-files.txt]
@@ -35,7 +40,9 @@ import {
 export { detectLocalChangedFiles, detectLocalBodyFile };
 
 /**
- * Validates PR body against the 3 deterministic PR gates.
+ * Validates PR body against the 4 deterministic PR body gates
+ * (check-auth-model, check-owner-claims, check-article-ownership, and local-only
+ * check-article-paperwork).
  * @param {Object} [options]
  * @param {string} [options.body]
  * @param {string[]} [options.changedFiles]
