@@ -47,6 +47,17 @@ export const REPO_ROOT_FILES = new Set([
 export const FILE_EXTENSIONS_REGEX =
   /\.(md|ts|tsx|js|mjs|cjs|json|yml|yaml|sh|py|css|toml|txt|csv|html|astro|png|jpg|webp|svg|woff2)$/i;
 
+// Trailing line number or line range suffixes (e.g. :1672, :78-89, :L15, :L15-L20)
+const LINE_SUFFIX_REGEX = /:L?\d+(?:-L?\d+)?$/;
+
+/**
+ * Strips trailing :line or :start-end suffixes (including optional L prefixes) from a path.
+ */
+export function stripLineSuffix(targetPath) {
+  if (!targetPath) return '';
+  return targetPath.replace(LINE_SUFFIX_REGEX, '');
+}
+
 // Cache for store-photos.json keys
 let storePhotosKeys = null;
 export function getStorePhotosKeys(rootDir = ROOT) {
@@ -69,33 +80,51 @@ export function getStorePhotosKeys(rootDir = ROOT) {
 }
 
 /**
+ * Resolves a path relative to document dir, repo root, astro/, or public/
+ * Returns the first existing absolute path on disk, or null if not found.
+ */
+export function resolveTargetPath(targetPath, dirOfDoc, rootDir = ROOT) {
+  const stripped = stripLineSuffix(targetPath);
+  if (!stripped) return null;
+
+  // Clean path
+  let clean = stripped.replace(/\\/g, '/');
+  if (clean.startsWith('./')) clean = clean.slice(2);
+
+  // 1. Relative to document directory
+  const relDocPath = path.resolve(dirOfDoc, clean);
+  if (fs.existsSync(relDocPath)) return relDocPath;
+
+  // 2. Relative to repository root
+  const rootRel = clean.startsWith('/') ? clean.slice(1) : clean;
+  const absRootPath = path.resolve(rootDir, rootRel);
+  if (fs.existsSync(absRootPath)) return absRootPath;
+
+  // 3. Relative to astro/ directory
+  const astroPath = path.resolve(rootDir, 'astro', rootRel);
+  if (fs.existsSync(astroPath)) return astroPath;
+
+  // 4. Relative to public/ directory
+  const publicPath = path.resolve(rootDir, 'public', rootRel);
+  if (fs.existsSync(publicPath)) return publicPath;
+
+  return null;
+}
+
+/**
  * Checks if a path exists relative to document dir, repo root, astro/, or public/
  */
 export function checkPathExists(targetPath, dirOfDoc, rootDir = ROOT) {
   if (!targetPath) return true;
 
-  // Clean path
-  let clean = targetPath.replace(/\\/g, '/');
-  if (clean.startsWith('./')) clean = clean.slice(2);
-
-  // 1. Relative to document directory
-  const relDocPath = path.resolve(dirOfDoc, clean);
-  if (fs.existsSync(relDocPath)) return true;
-
-  // 2. Relative to repository root
-  const rootRel = clean.startsWith('/') ? clean.slice(1) : clean;
-  const absRootPath = path.resolve(rootDir, rootRel);
-  if (fs.existsSync(absRootPath)) return true;
-
-  // 3. Relative to astro/ directory
-  const astroPath = path.resolve(rootDir, 'astro', rootRel);
-  if (fs.existsSync(astroPath)) return true;
-
-  // 4. Relative to public/ directory
-  const publicPath = path.resolve(rootDir, 'public', rootRel);
-  if (fs.existsSync(publicPath)) return true;
+  if (resolveTargetPath(targetPath, dirOfDoc, rootDir)) {
+    return true;
+  }
 
   // 5. Check store-photos.json manifest keys
+  let clean = stripLineSuffix(targetPath).replace(/\\/g, '/');
+  if (clean.startsWith('./')) clean = clean.slice(2);
+  const rootRel = clean.startsWith('/') ? clean.slice(1) : clean;
   const photoKeys = getStorePhotosKeys(rootDir);
   if (photoKeys.has(rootRel) || photoKeys.has(clean)) return true;
 
@@ -312,7 +341,7 @@ export function isDynamicOrPlaceholderPath(term) {
  * Checks if the static base directory of a dynamic path exists
  */
 export function checkDynamicPathBaseExists(term, dirOfDoc, rootDir = ROOT) {
-  const staticPrefix = term.split(/[<{*\b(YYYY|MM|DD|QX)\b]/)[0];
+  const staticPrefix = term.split(/(?:[<{*]|\b(?:YYYY|MM|DD|QX)\b)/)[0];
   if (!staticPrefix) return true;
 
   let baseDir = staticPrefix;
@@ -328,28 +357,130 @@ export function checkDynamicPathBaseExists(term, dirOfDoc, rootDir = ROOT) {
  * Determines if a term is a candidate file or directory path
  */
 export function isPathCandidate(term) {
-  if (!term) return false;
+  const candidate = stripLineSuffix(term);
+  if (!candidate) return false;
 
   // Has recognized file extension (e.g. non/existent/script/file.js, README.md)
-  if (FILE_EXTENSIONS_REGEX.test(term)) return true;
+  if (FILE_EXTENSIONS_REGEX.test(candidate)) return true;
 
   // Matches known repo root file (e.g. package.json, netlify.toml)
-  if (REPO_ROOT_FILES.has(term)) return true;
+  if (REPO_ROOT_FILES.has(candidate)) return true;
 
   // Slash-containing tokens are only treated as paths when anchored to a
   // relative prefix (./, ../), leading slash, or a known top-level repo folder
   // (avoids false positives on slash prose like "24/7", "USPS/Certified", "signature/notarization").
-  if (term.includes('/')) {
-    if (term.startsWith('./') || term.startsWith('../') || term.startsWith('/')) {
+  if (candidate.includes('/')) {
+    if (candidate.startsWith('./') || candidate.startsWith('../') || candidate.startsWith('/')) {
       return true;
     }
-    const firstSeg = term.split('/')[0].toLowerCase();
+    const firstSeg = candidate.split('/')[0].toLowerCase();
     if (REPO_TOP_FOLDERS.has(firstSeg)) {
       return true;
     }
   }
 
   return false;
+}
+
+/**
+ * Converts a markdown heading string into a GitHub-flavored markdown anchor slug.
+ */
+export function slugifyHeading(rawText) {
+  if (!rawText) return '';
+  const plain = rawText
+    .trim()
+    // Inline images/links: keep visible text
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    // Inline code spans: keep content
+    .replace(/`([^`]*)`/g, '$1')
+    // Inline HTML tags
+    .replace(/<[^>]+>/g, '')
+    // Bold / strikethrough markers
+    .replace(/(\*\*|__|~~)(.*?)\1/g, '$2')
+    // Italic *text*
+    .replace(/\*([^*]+)\*/g, '$1')
+    // Italic _text_ at word/whitespace boundaries (preserve snake_case identifiers)
+    .replace(/(^|\s)_([^_]+)_(?=\s|$)/g, '$1$2')
+    // Backslash-escaped punctuation
+    .replace(/\\([\\`*_{}[\]()#+\-.!])/g, '$1');
+
+  return plain
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M} _-]/gu, '')
+    .replace(/ /g, '-');
+}
+
+/**
+ * Extracts deduplicated GitHub-flavored markdown heading slugs from markdown content,
+ * skipping fenced code blocks.
+ */
+export function extractMarkdownHeadings(content) {
+  const slugs = new Set();
+  const counts = new Map();
+  const lines = content.split(/\r?\n/);
+
+  let inFence = false;
+  let fenceChar = '';
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    const fenceMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+    if (fenceMatch) {
+      const marker = fenceMatch[1];
+      if (!inFence) {
+        inFence = true;
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+        continue;
+      }
+      if (
+        marker[0] === fenceChar &&
+        marker.length >= fenceLen &&
+        /^\s*$/.test(line.slice(fenceMatch[0].length))
+      ) {
+        inFence = false;
+        fenceChar = '';
+        fenceLen = 0;
+        continue;
+      }
+    }
+
+    if (inFence) continue;
+
+    const headingMatch = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
+    if (!headingMatch) continue;
+
+    const baseSlug = slugifyHeading(headingMatch[1]);
+    if (!baseSlug) continue;
+
+    let slug = baseSlug;
+    if (counts.has(baseSlug) || slugs.has(slug)) {
+      let idx = counts.get(baseSlug) ?? 0;
+      do {
+        idx += 1;
+        slug = `${baseSlug}-${idx}`;
+      } while (slugs.has(slug));
+      counts.set(baseSlug, idx);
+    } else {
+      counts.set(baseSlug, 0);
+    }
+    slugs.add(slug);
+  }
+
+  return slugs;
+}
+
+/**
+ * Reads and caches the heading slug set for a resolved markdown file path.
+ */
+function getFileHeadings(resolvedPath, headingCache) {
+  if (headingCache.has(resolvedPath)) {
+    return headingCache.get(resolvedPath);
+  }
+  const fileContent = fs.readFileSync(resolvedPath, 'utf8');
+  const slugs = extractMarkdownHeadings(fileContent);
+  headingCache.set(resolvedPath, slugs);
+  return slugs;
 }
 
 /**
@@ -369,9 +500,15 @@ export function getMdFiles(dir = ROOT) {
 /**
  * Validates markdown string content
  */
-export function validateMarkdownContent(content, fileDir = ROOT, rootDir = ROOT) {
+export function validateMarkdownContent(
+  content,
+  fileDir = ROOT,
+  rootDir = ROOT,
+  headingCache = new Map()
+) {
   const lines = content.split('\n');
   const errors = [];
+  let selfHeadings = null;
 
   lines.forEach((line, lineIdx) => {
     const lineNum = lineIdx + 1;
@@ -387,8 +524,34 @@ export function validateMarkdownContent(content, fileDir = ROOT, rootDir = ROOT)
         target = target.slice(1, -1).trim();
       }
 
-      const [cleanTarget] = target.split('#')[0].split('?');
-      if (!cleanTarget) continue;
+      const hashIdx = target.indexOf('#');
+      const beforeHash = hashIdx === -1 ? target : target.slice(0, hashIdx);
+      const rawAnchor = hashIdx === -1 ? '' : target.slice(hashIdx + 1);
+      const cleanTarget = beforeHash.split('?')[0];
+
+      // Same-file anchor link: [text](#heading)
+      if (!cleanTarget) {
+        if (!rawAnchor) continue;
+        let decodedAnchor;
+        try {
+          decodedAnchor = decodeURIComponent(rawAnchor);
+        } catch {
+          decodedAnchor = rawAnchor;
+        }
+        const normalizedAnchor = decodedAnchor.toLowerCase();
+        if (!selfHeadings) {
+          selfHeadings = extractMarkdownHeadings(content);
+        }
+        if (!selfHeadings.has(normalizedAnchor)) {
+          errors.push({
+            lineNum,
+            type: 'LINK',
+            target,
+            detail: `Referenced heading anchor does not exist in this document: "#${decodedAnchor}"`,
+          });
+        }
+        continue;
+      }
 
       if (
         cleanTarget.startsWith('http://') ||
@@ -410,13 +573,40 @@ export function validateMarkdownContent(content, fileDir = ROOT, rootDir = ROOT)
         decodedTarget = cleanTarget;
       }
 
-      if (!checkPathExists(decodedTarget, fileDir, rootDir)) {
+      const resolvedTarget = resolveTargetPath(decodedTarget, fileDir, rootDir);
+      if (!resolvedTarget && !checkPathExists(decodedTarget, fileDir, rootDir)) {
         errors.push({
           lineNum,
           type: 'LINK',
           target: cleanTarget,
           detail: `Referenced file or directory does not exist: "${cleanTarget}"`,
         });
+        continue;
+      }
+
+      // Cross-file markdown anchor link: [text](file.md#heading)
+      if (
+        rawAnchor &&
+        resolvedTarget &&
+        path.extname(resolvedTarget).toLowerCase() === '.md' &&
+        fs.statSync(resolvedTarget).isFile()
+      ) {
+        let decodedAnchor;
+        try {
+          decodedAnchor = decodeURIComponent(rawAnchor);
+        } catch {
+          decodedAnchor = rawAnchor;
+        }
+        const normalizedAnchor = decodedAnchor.toLowerCase();
+        const targetHeadings = getFileHeadings(resolvedTarget, headingCache);
+        if (!targetHeadings.has(normalizedAnchor)) {
+          errors.push({
+            lineNum,
+            type: 'LINK',
+            target,
+            detail: `Referenced heading anchor "#${decodedAnchor}" does not exist in "${cleanTarget}"`,
+          });
+        }
       }
     }
 
@@ -462,10 +652,10 @@ export function validateMarkdownContent(content, fileDir = ROOT, rootDir = ROOT)
 /**
  * Validates a single markdown file for broken file paths
  */
-export function validateFile(file, rootDir = ROOT) {
+export function validateFile(file, rootDir = ROOT, headingCache = new Map()) {
   const content = fs.readFileSync(file, 'utf8');
   const dirOfDoc = path.dirname(file);
-  return validateMarkdownContent(content, dirOfDoc, rootDir);
+  return validateMarkdownContent(content, dirOfDoc, rootDir, headingCache);
 }
 
 // ---------- CLI Execution ----------
@@ -482,6 +672,7 @@ if (isMainModule(import.meta.url)) {
 
   let totalErrors = 0;
   const resultsByFile = [];
+  const headingCache = new Map();
 
   for (const file of targetFiles) {
     if (!fs.existsSync(file)) {
@@ -490,7 +681,7 @@ if (isMainModule(import.meta.url)) {
       continue;
     }
 
-    const errors = validateFile(file);
+    const errors = validateFile(file, ROOT, headingCache);
     const relFile = path.relative(ROOT, file);
 
     if (errors.length > 0) {
