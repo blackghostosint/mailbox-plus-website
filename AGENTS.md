@@ -80,3 +80,11 @@ Any pull request that modifies UI components (`astro/src/components/`), layouts 
 1. Build the static site to populate `dist/`: `npm run build`
 2. Execute the local axe-core accessibility audit: `npm run audit:a11y` (or `npm run audit:a11y -- --mode=full` for site-wide layout changes)
 3. Resolve all WCAG 2.1 AA violations before opening or updating a pull request.
+
+## 12. Export reachability and allowlist hygiene
+
+CI runs a TypeScript AST export reachability gate (`scripts/lib/export-reachability.ts`, enforced by `scripts/__tests__/production-import-graph.test.ts`) across reachable production modules in `astro/src/` and `netlify/functions/lib/`:
+
+- Keep helper functions and constants unexported unless they are imported by non-test production code. Test-only imports do not count as production callers.
+- If a test-only isolation or reset hook must be exported, register it in `EXPORT_REACHABILITY_ALLOWLIST` in `scripts/__tests__/production-import-graph.test.ts` (`<posixRelPath>#<symbolName>`).
+- Never leave stale entries in `EXPORT_REACHABILITY_ALLOWLIST` — CI fails via `staleAllowlistEntries` if an allowlisted symbol is removed or gains a production caller.
