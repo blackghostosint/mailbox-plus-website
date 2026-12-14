@@ -1,12 +1,14 @@
 # Mail-bot Plus Response Template V1 Specification
 
 **Version:** 1.0.0  
-**Status:** Active  
-**Last Updated:** 2026-01-04
+**Status:** Draft (Inactive — not deployed in production)  
+**Last Updated:** 2026-12-14
+
+> **Inactive Draft Notice:** This specification is a non-active design draft. [`netlify.toml`](../netlify.toml) does not bundle `knowledge/*.json` into any Netlify function, and no serverless chatbot handler exists in production. Current repository code under `knowledge/` performs offline retrieval evaluation and knowledge base validation only.
 
 ## Purpose
 
-This specification defines the enforced response structure for Mail-bot Plus, the chatbot assistant for Mailbox Plus in Concord Township, Ohio. The goal is to ensure consistent, human-friendly responses that feel like talking to a helpful local employee rather than a corporate AI system.
+This draft specification defines a proposed response structure for Mail-bot Plus, the chatbot assistant for Mailbox Plus in Concord Township, Ohio. The goal is to ensure consistent, human-friendly responses that feel like talking to a helpful local employee rather than a corporate AI system if a conversational UI is later approved and implemented.
 
 ## Response Structure (Hard-Enforced)
 
@@ -172,43 +174,19 @@ This template uses semantic versioning: `mailbot.response.template.vX.Y`
 **IMPORTANT:** Never silently change behavior. Version bumps must be:
 
 1. Documented in this spec
-2. Logged in PROJECT_UPDATES.md
+2. Recorded in the pull request description and reviewed via the workflow in [`CONTRIBUTING.md`](../CONTRIBUTING.md)
 3. Announced to stakeholders
 
 ## Implementation Notes
 
-### Specification & Runtime Architecture
+### Current Implementation Status
 
-_Note:_ Helper functions such as `validateV1Response()` and `parseRawAnswer()` define contract specifications for Mail-bot V1 response formatting and validation rather than live Netlify serverless files. Active runtime retrieval and fallback handling are currently driven by [`retrieval-core.ts`](./retrieval-core.ts) operating on [`kb.entries.json`](./kb.entries.json).
+This template specification is **inactive** and is not wired into any production runtime:
 
-### Runtime Formatting
-
-The current implementation uses **runtime formatting**, meaning:
-
-- FAQ entries in [`kb.entries.json`](./kb.entries.json) don't need to be pre-formatted
-- The template formatter parses raw answers at request time
-- Validation warnings are logged but don't block responses
-- This allows gradual migration to pre-formatted answers
-
-### Parser Heuristics
-
-The `parseRawAnswer()` function specification uses these heuristics:
-
-1. If answer has 3-4 lines → Assume V1 formatted, parse directly
-2. Otherwise → Wrap in basic V1 structure:
-   - Acknowledgment: "Good question."
-   - Answer: [raw answer]
-   - Context: [none]
-   - Hand-off: "Want to know more about our services?"
-
-### Migration Path
-
-To update an FAQ entry to be V1-formatted:
-
-1. Edit the `answer` field in [`kb.entries.json`](./kb.entries.json)
-2. Structure it as 3-4 lines (acknowledgment, answer, context, hand-off)
-3. Ensure it passes validation when run through `validateV1Response()` contract rules
-4. The runtime formatter will recognize it and use it as-is
+- [`netlify.toml`](../netlify.toml) has no chatbot function bundling and no serverless chatbot handler exists.
+- No runtime response template formatter or V1 response validator is implemented in the codebase.
+- Active retrieval evaluation and fallback handling live in [`retrieval-core.ts`](./retrieval-core.ts) and [`retrieval-evaluator.ts`](./retrieval-evaluator.ts) operating on [`kb.entries.json`](./kb.entries.json), which return verbatim FAQ answers or the static `FALLBACK_RESPONSE`.
+- If a future chatbot endpoint is approved, any runtime formatter implementation must preserve the strict retrieval refusal contract and include an endpoint auth model per [`AGENTS.md`](../AGENTS.md) Rule 7.
 
 ## Examples
 
@@ -224,7 +202,7 @@ Unfortunately, I cannot provide real-time store hours as they may vary. Accordin
 
 ```
 Good question.
-We're open Monday through Friday, 9 AM to 6 PM, and Saturday 10 AM to 3 PM.
+We're open Monday through Friday, 9:00 AM - 6:00 PM, and Saturday 9:00 AM - 2:00 PM.
 A lot of customers stop by during lunch for quick pickups.
 Need directions or want to schedule something?
 ```
@@ -251,14 +229,14 @@ Want to see pricing or available sizes?
 When the chatbot needs to refuse (no matching FAQ), the response is:
 
 ```
-I don't have that information, but our team can help. You can stop by the store or contact us directly.
+I don't have that information. Please contact the store directly or visit us in person.
 ```
 
-This is NOT run through the V1 template — it's a static refusal message.
+This is NOT run through the V1 template — it's the static `FALLBACK_RESPONSE` from [`retrieval-core.ts`](./retrieval-core.ts).
 
 ## Testing & Validation
 
-All responses should be tested against:
+If this draft template is implemented in the future, responses should be tested against:
 
 1. **Retrieval accuracy** (does it match the right FAQ?)
 2. **V1 compliance** (does it follow the 4-part structure?)
@@ -266,7 +244,7 @@ All responses should be tested against:
 4. **Length constraints** (is it ≤6 lines?)
 5. **Forbidden phrases** (are there any banned terms?)
 
-Validation rules define the target V1 response contract specification (`validateV1Response()`). Automated retrieval accuracy and refusal contract verification are executed by [`retrieval-evaluator.ts`](./retrieval-evaluator.ts).
+Template compliance checks are not yet implemented in code. Automated retrieval accuracy and refusal contract verification are executed by [`retrieval-evaluator.ts`](./retrieval-evaluator.ts) via `npm run test:retrieval`.
 
 ## References
 

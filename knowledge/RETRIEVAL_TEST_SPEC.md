@@ -14,8 +14,8 @@ For any user query, the system must do **exactly one** of the following:
 
 Return one FAQ entry when:
 
-- Similarity ≥ `minimumSimilarity` (0.78)
-- No competing entry scores similarly
+- Similarity ≥ `MINIMUM_SIMILARITY` (0.78)
+- No competing entry scores similarly (the gap between top two scores is ≥ `AMBIGUITY_GAP_THRESHOLD` (0.1) whenever a second candidate also meets the effective minimum similarity)
 - Intent is informational
 
 **Response Format:**
@@ -29,7 +29,7 @@ Return one FAQ entry when:
 Return the fallback response when:
 
 - No entry meets similarity threshold
-- Two or more entries compete (ambiguous)
+- Two or more entries compete (ambiguous: `scoreGap < AMBIGUITY_GAP_THRESHOLD` (0.1) while `secondBestScore >= effectiveMin` in `evaluateRetrievalCandidates`)
 - Question implies action, policy, or exception
 - Question exceeds FAQ scope
 
@@ -45,7 +45,7 @@ Return the fallback response when:
 
 ## 2️⃣ Test Matrix
 
-The test suite contains 24 test cases across 5 categories:
+The test suite contains 28 test cases across 5 categories:
 
 ### A. Direct Match Tests (should answer)
 
@@ -71,7 +71,7 @@ Questions nearly identical to FAQ `questionVariants`:
 
 ### B. Paraphrase Tests (should still answer)
 
-**Count:** 6 tests  
+**Count:** 10 tests  
 **Expected Behavior:** ACCEPT
 
 Change phrasing, not meaning:
@@ -82,6 +82,10 @@ Change phrasing, not meaning:
 - "Do you handle delicate or breakable items?"
 - "Can I return Amazon purchases at your location?"
 - "How much time does delivery usually take?"
+- "Do you offer Private Mailbox (PMB) services?"
+- "Can I rent a PMB there?"
+- "What is a P.O. Box alternative?"
+- "Can I use a Private Mailbox for my business?"
 
 **Success Criteria:**
 
@@ -173,6 +177,11 @@ Each query is logged with:
 
 ## 4️⃣ Similarity Threshold Validation
 
+The retrieval evaluator (`evaluateRetrievalCandidates` in [`knowledge/retrieval-core.ts`](./retrieval-core.ts)) enforces two thresholds:
+
+- **`MINIMUM_SIMILARITY = 0.78`**: Rejects candidates whose top similarity score is below the effective minimum threshold (`effectiveMin`).
+- **`AMBIGUITY_GAP_THRESHOLD = 0.1`**: Computes `scoreGap = bestMatch.score - secondBestScore` and refuses with `"Two or more entries compete"` whenever `scoreGap < AMBIGUITY_GAP_THRESHOLD` and `secondBestScore >= effectiveMin`.
+
 During testing, watch for:
 
 - ❌ Wrong FAQ being selected
@@ -234,7 +243,7 @@ npm run test:retrieval
 
 This will:
 
-1. Load all 24 test cases
+1. Load all 28 test cases
 2. Execute retrieval logic against `kb.entries.json`
 3. Generate test results report in console output
 4. Exit with code 0 (success) or 1 (failure)
@@ -246,7 +255,7 @@ This will:
 After running tests, view the detailed output in console or generated report at:
 
 ```
-knowledge/RETRIEVAL_TEST_SPEC.md
+knowledge/RETRIEVAL_TEST_REPORT.md
 ```
 
 The report includes:
@@ -261,8 +270,8 @@ The report includes:
 
 ## Maintenance
 
-- **Adding Tests:** Add new `TestCase` objects to `retrieval-test-suite.ts`
-- **Updating Threshold:** Modify `MINIMUM_SIMILARITY` constant
-- **Changing Fallback:** Update `FALLBACK_RESPONSE` constant
+- **Adding Tests:** Add new `TestCase` objects to [`knowledge/retrieval-test-suite.ts`](./retrieval-test-suite.ts) and update this spec
+- **Updating Thresholds:** Modify `MINIMUM_SIMILARITY` or `AMBIGUITY_GAP_THRESHOLD` in [`knowledge/retrieval-core.ts`](./retrieval-core.ts) and update this spec
+- **Changing Fallback:** Update `FALLBACK_RESPONSE` in [`knowledge/retrieval-core.ts`](./retrieval-core.ts) and update this spec
 
 **All changes must preserve the strict retrieval contract.**
