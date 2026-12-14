@@ -13,7 +13,7 @@
 
 ## Pre-Flight Verification Workflow
 
-Before opening a pull request, contributors must run local pre-flight checks to ensure CI pipelines pass on first attempt:
+Before opening a pull request, contributors must run local pre-flight checks to ensure CI pipelines pass on first attempt (see [docs/SCRIPTS.md](./docs/SCRIPTS.md) for the complete root npm script reference):
 
 1. **Environment Sanity (`npm run verify:doctor`):**
    Confirms repo root resolution, root and `astro` dependencies, node modules, branch hygiene, `gitleaks` executable on `PATH`, and CSP alignment.
@@ -131,6 +131,15 @@ See [docs/DESIGN_PHASE1_SPEC.md](./docs/DESIGN_PHASE1_SPEC.md) for the design sp
 - Astro components are server-rendered by default; use islands only for interactive behavior.
 - Always prefer Tailwind `hover:`/`focus:`/`enabled:` variants over inline `onMouseEnter`/`onMouseLeave`.
 
+### Export Reachability Gate
+
+CI enforces export reachability across `astro/src/` and `netlify/functions/lib/` using the TypeScript AST analyzer in `scripts/lib/export-reachability.ts` and the Vitest suite in `scripts/__tests__/production-import-graph.test.ts`:
+
+- Every named value export and barrel re-export in reachable production modules must have at least one non-test production caller (including Astro frontmatter and inline `<script>` blocks). Imports from `*.test.*`, `*.spec.*`, or `__tests__/` files do not count as production callers.
+- Keep internal helpers unexported unless they are consumed by another production module.
+- Only add intentional unit-test isolation or state-inspection hooks (such as cache/state reset functions) to `EXPORT_REACHABILITY_ALLOWLIST` in `scripts/__tests__/production-import-graph.test.ts` using `<posixRelPath>#<symbolName>` format.
+- Remove allowlist entries as soon as a symbol is deleted or gains a production caller; CI fails via `staleAllowlistEntries` if any allowlist entry becomes stale.
+
 ## Images
 
 - Store images in the R2 bucket (`mailbox-plus-images`)
@@ -166,10 +175,11 @@ All real-store photos referenced in article bodies (`/articles/store-library/`) 
 
 ## Adding a New Service Page
 
-1. Create a service config in `astro/src/config/services/`
-2. Add the route/slug in the config (file-based pages are generated from config)
-3. Add page metadata in `astro/src/config/pageMeta.ts`
-4. Run `npm run build` to verify
+1. Create or update a service configuration object under `astro/src/config/services/` and register it in `astro/src/config/services.ts` (`services`).
+2. Dynamic routing is handled automatically by `astro/src/pages/[...slug].astro` via `resolveDynamicServicePaths()` in `astro/src/utils/slug-routing.ts` — do not create a separate `.astro` page unless a custom static layout is intentionally required.
+3. Do **not** add manual service entries to `astro/src/config/pageMeta.ts`: service metadata (`title`, `description`, geo metadata, and schemas) is auto-generated from `services` in `astro/src/config/pageMeta.ts`, and `astro/src/layouts/ServiceLayout.astro` passes `service.pageTitle`, `service.metaDescription`, canonical URL, and structured schemas to `<BaseLayout>`.
+4. **Static route overrides & collision protection:** If a service slug intentionally has a dedicated static page file in `astro/src/pages/`, register its normalized slug in `STATIC_SERVICE_SLUGS` in `astro/src/utils/slug-routing.ts`. Otherwise, `resolveDynamicServicePaths()` throws a slug collision error during build to prevent ambiguous routes.
+5. Run `npm run build`, `npm run seo:check-routes`, and `npm run seo:check-metadata` to verify route generation and rendered metadata.
 
 ## Adding a New Article
 

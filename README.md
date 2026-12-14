@@ -6,14 +6,14 @@ The official website for Mailbox Plus — a community-focused pack & ship retail
 
 ## Tech Stack
 
-| Layer     | Technology                                                    |
-| --------- | ------------------------------------------------------------- |
-| Framework | Astro 5 (SSG) + React islands                                 |
-| Language  | TypeScript (strict)                                           |
-| Styling   | Tailwind CSS 3 + CSS custom properties (design tokens)        |
-| Testing   | Vitest (unit, in `astro/`), Playwright (E2E, in `tests/e2e/`) |
-| CI/CD     | GitHub Actions → Netlify                                      |
-| Analytics | Google Analytics 4, Meta Pixel                                |
+| Layer     | Technology                                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------------------------- |
+| Framework | Astro 7 (SSG) + React islands                                                                                    |
+| Language  | TypeScript (strict)                                                                                              |
+| Styling   | Tailwind CSS 3 + CSS custom properties (design tokens)                                                           |
+| Testing   | Vitest (5-project root suite: `unit`, `unit-dom`, `retrieval`, `seo`, `a11y`), Playwright (E2E, in `tests/e2e/`) |
+| CI/CD     | GitHub Actions → Netlify                                                                                         |
+| Analytics | Google Analytics 4, Meta Pixel                                                                                   |
 
 ## Project Layout
 
@@ -44,11 +44,14 @@ npm run dev             # Astro dev server
 npm run verify          # Verify local article/content changes before opening PR
 npm run build           # Production build (cd astro && npm run build) - required before running a11y audits
 npm run audit:a11y      # Run local axe-core accessibility audit (requires dist/ build output from npm run build)
-npm test                # Astro unit tests (vitest)
+npm test                # 5-project root Vitest suite (unit, unit-dom, retrieval, seo, a11y)
 npm run test:e2e        # Playwright E2E tests (launches preview server serving dist/)
 npm run check           # Astro type check (astro check)
 npm run lint            # ESLint
+npm run audit:quality   # Run repo-wide formatting, doc, token, article, SEO, and function quality gates
 ```
+
+See [docs/SCRIPTS.md](docs/SCRIPTS.md) for the complete categorized reference of all root npm scripts.
 
 ## Architecture
 
