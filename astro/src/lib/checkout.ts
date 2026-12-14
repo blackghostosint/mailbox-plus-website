@@ -8,7 +8,6 @@ import {
 } from './contracts';
 import { loadRecaptchaScript, executeRecaptcha } from './recaptcha-loader';
 import { executeAction } from './action-controller';
-import { announcePolite } from './announcer';
 
 const CHECKOUT_OVERLAY_ID = 'checkout-redirect-overlay';
 
@@ -22,7 +21,6 @@ export function showCheckoutOverlay(): void {
   if (!overlay) return;
   overlay.hidden = false;
   overlay.setAttribute('aria-busy', 'true');
-  announcePolite('Taking you to secure checkout…');
 }
 
 export function hideCheckoutOverlay(): void {
