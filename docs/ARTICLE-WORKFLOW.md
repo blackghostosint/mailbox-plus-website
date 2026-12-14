@@ -93,8 +93,8 @@ Pillar articles (query-targeted, e.g. `private-mailbox-vs-po-box`): same standar
 - **No image placeholders for files that don't exist** on the R2 CDN — broken images fail review.
 - **Store library photos must be registered in manifest.** Any in-body photo referencing `/articles/store-library/` must have a corresponding entry in `content/store-photos.json` (published via `npm run store-photos -- publish`) to pass pre-flight verification (`image:body`).
 - **Every internal URL ends with `/`** — in frontmatter (`relatedServices`) and in body links. Non-negotiable (see AGENTS.md).
-- `status: 'published'` from the start (use Netlify deploy previews for review — that's what they're for).
-- Frontmatter requirements: `title`, `description`, `slug`, `category`, `intentKey`, `pubDate`, `image`, `imageAlt`, `keywords`. `intentKey` must be unique repo-wide.
+- `status: 'published'` from the start (Netlify deploy previews are permanently disabled repo-wide per `docs/SOURCE_OF_TRUTH.md`; verify rendering locally with `npm run build` / `npm run preview` and review via the PR diff).
+- Frontmatter requirements: `title`, `description`, `slug`, `category`, `intentKey`, `pubDate`, `status`, `image`, `imageAlt`, `keywords`, `relatedServices`, `author`. `intentKey` must be unique repo-wide.
 - Pillar conventions: `location: 'concord-township'` unless the article is explicitly about another town; slug is query-targeted (2–5 hyphenated words, no location prefix); `intentKey` matches slug exactly; `relatedServices` up to 3, most relevant first.
 - **No trademarked software names** (POS systems, postage software). Refer to them generically: "the point-of-sale software," "what the clerk marks in the system."
 
