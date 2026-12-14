@@ -133,9 +133,9 @@ curl -sI https://mailboxplusohio.com | grep -iE "content-security|x-frame|x-cont
 | Secret / Variable              | Where to update                                                                     | Impact                                                         |
 | ------------------------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `VITE_R2_PUBLIC_BASE_URL`      | Netlify dashboard → Environment variables                                           | Image URLs break                                               |
-| `VITE_GOOGLE_MAPS_KEY`         | Netlify dashboard → Environment variables                                           | Google Maps embed fails to render                              |
 | `VITE_RECAPTCHA_SITE_KEY`      | Netlify dashboard → Environment variables                                           | Contact form reCAPTCHA widget fails                            |
 | `RECAPTCHA_SITE_KEY`           | Netlify dashboard → Environment variables                                           | Form reCAPTCHA widget fails                                    |
+| `VITE_SITE_URL`                | Netlify dashboard → Environment variables                                           | Client canonical site URL override mismatches                  |
 | `VITE_NETLIFY_CONTEXT`         | Netlify dashboard → Environment variables                                           | Client build context mismatch                                  |
 | `VITE_SENTRY_DSN`              | Netlify + `.env` local                                                              | Error tracking stops                                           |
 | `VITE_SENTRY_ENVIRONMENT`      | Netlify dashboard → Environment variables                                           | Error tracking environment miscategorized                      |

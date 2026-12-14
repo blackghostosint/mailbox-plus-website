@@ -7,37 +7,52 @@ All environment variables are loaded from `.env` at build time via Vite's `impor
 | Variable                  | Description                                                      | Example                                               |
 | ------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
 | `VITE_R2_PUBLIC_BASE_URL` | Public R2 bucket base URL for images                             | `https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev` |
-| `VITE_GOOGLE_MAPS_KEY`    | Google Maps API key for embed                                    | `AIza...`                                             |
 | `VITE_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key for contact form (or `RECAPTCHA_SITE_KEY`) | `6Lc...`                                              |
 
 ## Client Build & Runtime Context Variables
 
-| Variable                  | Description                                                                             | Default       |
-| ------------------------- | --------------------------------------------------------------------------------------- | ------------- |
-| `VITE_NETLIFY_CONTEXT`    | Netlify deployment context passed to Vite client (`production`, `deploy-preview`, etc.) | `development` |
-| `VITE_SENTRY_DSN`         | Sentry DSN for error tracking                                                           | (none)        |
-| `VITE_SENTRY_ENVIRONMENT` | Sentry environment tag                                                                  | `production`  |
+| Variable                  | Description                                                                               | Default                       |
+| ------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------- |
+| `RECAPTCHA_SITE_KEY`      | Public reCAPTCHA v3 site key alias accepted alongside `VITE_RECAPTCHA_SITE_KEY`           | (none)                        |
+| `VITE_SITE_URL`           | Explicit site base URL override exposed to Vite client (`astro/src/config/siteConfig.ts`) | `https://mailboxplusohio.com` |
+| `VITE_NETLIFY_CONTEXT`    | Netlify deployment context passed to Vite client (`production`, `deploy-preview`, etc.)   | `development`                 |
+| `VITE_SENTRY_DSN`         | Sentry DSN for error tracking                                                             | (none)                        |
+| `VITE_SENTRY_ENVIRONMENT` | Sentry environment tag                                                                    | `production`                  |
 
 ## Netlify Function Variables
 
 These are set in the Netlify dashboard (Site settings > Environment variables) for production functions, or in local `.env` when executing functions locally. See [docs/API.md](./API.md) for per-endpoint contracts, middleware behavior, and which endpoints consume each variable:
 
-| Variable                | Description                                                                                                                     | Default / Fallback            |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| `NETLIFY_SITE_ID`       | Netlify Site ID for `@netlify/blobs` storage (rate limiting & response caching)                                                 | (none)                        |
-| `NETLIFY_AUTH_TOKEN`    | Netlify Auth Token for `@netlify/blobs` API access                                                                              | (none)                        |
-| `GOOGLE_PLACES_API_KEY` | Google Places API key for fetching live Google business reviews (`netlify/functions/reviews.ts`)                                | (none)                        |
-| `RECAPTCHA_SECRET_KEY`  | reCAPTCHA v3 server-side secret key (used by `netlify/functions/lib/recaptcha.ts` for token verification)                       | (none)                        |
-| `RECAPTCHA_MIN_SCORE`   | Minimum score threshold for reCAPTCHA v3 verification                                                                           | `0.5`                         |
-| `RESEND_API_KEY`        | Resend API key for sending contact form emails (`netlify/functions/sendEmail.ts`)                                               | (none)                        |
-| `STRIPE_SECRET_KEY`     | Stripe secret key for mailbox checkout sessions (`netlify/functions/create-checkout.ts`, `netlify/functions/verify-session.ts`) | `dummy_stripe_secret_key`     |
-| `CONTACT_EMAIL`         | Destination email for contact form submissions                                                                                  | `help@mailboxplusohio.com`    |
-| `SITE_URL`              | Site base URL for CORS origin checks and checkout redirect resolution                                                           | `https://mailboxplusohio.com` |
-| `CONTEXT`               | Netlify deployment context (`production`, `deploy-preview`, `branch-deploy`) in health checks                                   | `development`                 |
+| Variable                       | Description                                                                                                                     | Default / Fallback                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `NETLIFY_SITE_ID`              | Netlify Site ID for `@netlify/blobs` storage (rate limiting & response caching)                                                 | (none)                                             |
+| `NETLIFY_AUTH_TOKEN`           | Netlify Auth Token for `@netlify/blobs` API access                                                                              | (none)                                             |
+| `GOOGLE_PLACES_API_KEY`        | Google Places API key for fetching live Google business reviews (`netlify/functions/reviews.ts`)                                | (none)                                             |
+| `RECAPTCHA_ENTERPRISE_PROJECT` | Google Cloud project ID for reCAPTCHA Enterprise assessments (`netlify/functions/lib/recaptcha.ts`)                             | Falls back to classic `siteverify` when unset      |
+| `RECAPTCHA_ENTERPRISE_KEY_ID`  | reCAPTCHA Enterprise site key ID for server-side assessment requests (`netlify/functions/lib/recaptcha.ts`)                     | Falls back to classic `siteverify` when unset      |
+| `RECAPTCHA_SA_JSON_B64`        | Base64-encoded Google Cloud service account JSON for reCAPTCHA Enterprise JWT auth (`netlify/functions/lib/recaptcha.ts`)       | Falls back to classic `siteverify` when unset      |
+| `RECAPTCHA_SECRET_KEY`         | reCAPTCHA v3 server-side secret key (used by `netlify/functions/lib/recaptcha.ts` for token verification)                       | None — fails closed (verification returns `false`) |
+| `RECAPTCHA_MIN_SCORE`          | Minimum score threshold for reCAPTCHA v3 / Enterprise verification                                                              | `0.5`                                              |
+| `RESEND_API_KEY`               | Resend API key for sending contact form emails (`netlify/functions/sendEmail.ts`)                                               | None — fails closed with HTTP 500                  |
+| `STRIPE_SECRET_KEY`            | Stripe secret key for mailbox checkout sessions (`netlify/functions/create-checkout.ts`, `netlify/functions/verify-session.ts`) | None — fails closed with HTTP 500                  |
+| `CONTACT_EMAIL`                | Destination email for contact form submissions (`netlify/functions/sendEmail.ts` via `getContactEmail()`)                       | `help@mailboxplusohio.com`                         |
+| `SITE_URL`                     | Site base URL for CORS origin checks and checkout redirect resolution                                                           | `https://mailboxplusohio.com`                      |
 
-### reCAPTCHA Site Key vs. Secret Key
+## Netlify Platform Variables
+
+Injected automatically by Netlify during builds, preview deploys, and local `netlify dev` runs:
+
+| Variable           | Description                                                                                                                               | Default / Fallback                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `CONTEXT`          | Netlify deployment context (`production`, `deploy-preview`, `branch-deploy`) in health checks (`netlify/functions/health.ts`) and builds  | `unknown`                                 |
+| `DEPLOY_PRIME_URL` | Netlify deploy-preview / branch-deploy URL read in `astro/src/config/siteConfig.ts` when `CONTEXT` is `deploy-preview` or `branch-deploy` | `URL`, then `https://mailboxplusohio.com` |
+| `URL`              | Netlify primary site URL fallback read in `astro/src/config/siteConfig.ts` during preview/branch deploys                                  | `https://mailboxplusohio.com`             |
+| `NETLIFY_DEV`      | Set to `true` or `1` by `netlify dev` to indicate local development mode in `netlify/functions/lib/fallbacks.ts`                          | `false` (unset)                           |
+
+### reCAPTCHA Site Key vs. Secret Keys
 
 - **`VITE_RECAPTCHA_SITE_KEY` / `RECAPTCHA_SITE_KEY` (Public Site Key):** Loaded by front-end pages (`astro/src/pages/contact-us.astro`, `astro/src/pages/accessibility.astro`) to render the Google reCAPTCHA v3 client token generator. Safe for client bundles.
+- **`RECAPTCHA_ENTERPRISE_PROJECT`, `RECAPTCHA_ENTERPRISE_KEY_ID`, `RECAPTCHA_SA_JSON_B64` (Server Enterprise Secrets):** Kept strictly on the server/Netlify function runtime to verify tokens via the Google Cloud reCAPTCHA Enterprise assessments API. When all three are configured, Enterprise verification is preferred; otherwise verification falls back to classic `siteverify`. **Never** prefix with `VITE_` or expose to the client.
 - **`RECAPTCHA_SECRET_KEY` (Server Secret Key):** Kept strictly on the server/Netlify function runtime to verify user reCAPTCHA tokens against Google's verification endpoint. **Never** prefix with `VITE_` or expose to the client.
 
 ## Tooling & Pre-Flight Verification Variables

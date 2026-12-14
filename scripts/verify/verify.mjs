@@ -40,6 +40,17 @@ import {
 import { walkFiles } from '../lib/fs-traversal.ts';
 import { validateArticleFrontmatter } from '../lib/article-schema.ts';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
+import {
+  checkEnvExampleSectionPlacement,
+  extractEnvKeys,
+  extractEnvironmentDocTableKeys,
+  extractSecurityDocTableKeys,
+  findUndocumentedSourceEnvReads,
+  getExpectedEnvExampleKeys,
+  getExpectedEnvironmentDocKeys,
+  getExpectedSecurityDocKeys,
+  getManifestByName,
+} from '../lib/env-manifest.ts';
 import { validateMarkdownContent } from './check-doc-links.mjs';
 import { makeClaimsGate } from './claims-gate.js';
 import { makeSourceConstraintGate } from './source-constraint-gate.mjs';
@@ -353,46 +364,7 @@ function cmdHeadings() {
   for (const [h, c] of top) console.log(`  ${String(c).padStart(4)}  ${h}`);
 }
 
-const EXPECTED_ENV_MANIFEST = [
-  'VITE_R2_PUBLIC_BASE_URL',
-  'VITE_RECAPTCHA_SITE_KEY',
-  'RECAPTCHA_ENTERPRISE_PROJECT',
-  'RECAPTCHA_ENTERPRISE_KEY_ID',
-  'RECAPTCHA_SITE_KEY',
-  'VITE_NETLIFY_CONTEXT',
-  'VITE_SENTRY_DSN',
-  'VITE_SENTRY_ENVIRONMENT',
-  'NETLIFY_SITE_ID',
-  'NETLIFY_AUTH_TOKEN',
-  'GOOGLE_PLACES_API_KEY',
-  'RECAPTCHA_SECRET_KEY',
-  'RECAPTCHA_MIN_SCORE',
-  'RESEND_API_KEY',
-  'CONTACT_EMAIL',
-  'STRIPE_SECRET_KEY',
-  'SITE_URL',
-  'CONTEXT',
-  'GEMINI_API_KEY',
-  'GEMINI_TIMEOUT_SECONDS',
-  'OPENROUTER_API_KEY',
-  'MODEL_API_KEY',
-  'AUDIT_BASE_URL',
-  'BASE_URL',
-  'DIST_DIR',
-  'R2_PUBLIC_BASE',
-  'ARTICLE_DRAFTS_DIR',
-  'HEADING_OVERLAP_MAX',
-];
-
-function extractEnvKeys(content) {
-  const keys = new Set();
-  const re = /^(?:#\s*)?([A-Za-z_][A-Za-z0-9_]*)=/gm;
-  let match;
-  while ((match = re.exec(content)) !== null) {
-    keys.add(match[1]);
-  }
-  return keys;
-}
+const EXPECTED_ENV_MANIFEST = getExpectedEnvExampleKeys();
 
 function cmdDoctor() {
   check(
@@ -665,9 +637,12 @@ function cmdDoctor() {
     );
   }
 
-  // Environment completeness check (.env / .env.example verification)
+  // Environment completeness, section placement, docs parity, and source scan checks
   const envExamplePath = path.join(ROOT, '.env.example');
   const envPath = path.join(ROOT, '.env');
+  const envDocPath = path.join(ROOT, 'docs', 'ENVIRONMENT.md');
+  const securityDocPath = path.join(ROOT, 'docs', 'SECURITY.md');
+  const expectedEnvSet = new Set(EXPECTED_ENV_MANIFEST);
 
   if (!fs.existsSync(envExamplePath)) {
     check(
@@ -676,17 +651,35 @@ function cmdDoctor() {
       '.env.example missing from repository root',
       'create .env.example with expected environment variable manifest'
     );
+    check(
+      'env:section-placement',
+      false,
+      '.env.example missing from repository root',
+      'create .env.example with expected environment variable manifest'
+    );
   } else {
     const exampleContent = fs.readFileSync(envExamplePath, 'utf8');
     const exampleKeys = extractEnvKeys(exampleContent);
     const missingInExample = EXPECTED_ENV_MANIFEST.filter((k) => !exampleKeys.has(k));
+    const unexpectedInExample = [...exampleKeys].filter((k) => !expectedEnvSet.has(k));
 
-    if (missingInExample.length > 0) {
+    if (missingInExample.length > 0 || unexpectedInExample.length > 0) {
+      const parts = [];
+      if (missingInExample.length > 0) {
+        parts.push(
+          `.env.example missing ${missingInExample.length} key(s): ${missingInExample.join(', ')}`
+        );
+      }
+      if (unexpectedInExample.length > 0) {
+        parts.push(
+          `.env.example has ${unexpectedInExample.length} unmanifested key(s): ${unexpectedInExample.join(', ')}`
+        );
+      }
       check(
         'env:completeness',
         false,
-        `.env.example missing ${missingInExample.length} key(s): ${missingInExample.join(', ')}`,
-        'add missing environment variables to .env.example'
+        parts.join('; '),
+        'sync .env.example with scripts/lib/env-manifest.ts'
       );
     } else if (fs.existsSync(envPath)) {
       const dotEnvContent = fs.readFileSync(envPath, 'utf8');
@@ -714,7 +707,81 @@ function cmdDoctor() {
         `.env.example verified complete (${EXPECTED_ENV_MANIFEST.length} keys mapped); .env absent (copy .env.example to .env for local development)`
       );
     }
+
+    const placement = checkEnvExampleSectionPlacement(exampleContent);
+    check(
+      'env:section-placement',
+      placement.pass,
+      placement.pass
+        ? '.env.example Vite client section contains only client-safe variables'
+        : `non-client-safe variable(s) placed under Vite client section of .env.example: ${placement.misplaced.join(', ')}`,
+      'move server-only secrets out of Section 1 (Client Build & Frontend Assets) into Section 2 (Netlify Serverless Functions & Backend API)'
+    );
   }
+
+  // Docs parity check (docs/ENVIRONMENT.md and docs/SECURITY.md vs canonical manifest)
+  const manifestByName = getManifestByName();
+  const expectedEnvDocKeys = getExpectedEnvironmentDocKeys();
+  const expectedSecDocKeys = getExpectedSecurityDocKeys();
+  const docsParityIssues = [];
+
+  if (!fs.existsSync(envDocPath)) {
+    docsParityIssues.push('docs/ENVIRONMENT.md missing');
+  } else {
+    const envDocContent = fs.readFileSync(envDocPath, 'utf8');
+    const envDocKeys = extractEnvironmentDocTableKeys(envDocContent);
+    const missingInEnvDoc = expectedEnvDocKeys.filter((k) => !envDocKeys.has(k));
+    const staleInEnvDoc = [...envDocKeys].filter((k) => !manifestByName.has(k));
+
+    if (missingInEnvDoc.length > 0) {
+      docsParityIssues.push(`docs/ENVIRONMENT.md missing: ${missingInEnvDoc.join(', ')}`);
+    }
+    if (staleInEnvDoc.length > 0) {
+      docsParityIssues.push(
+        `docs/ENVIRONMENT.md has unmanifested key(s): ${staleInEnvDoc.join(', ')}`
+      );
+    }
+  }
+
+  if (!fs.existsSync(securityDocPath)) {
+    docsParityIssues.push('docs/SECURITY.md missing');
+  } else {
+    const secDocContent = fs.readFileSync(securityDocPath, 'utf8');
+    const secDocKeys = extractSecurityDocTableKeys(secDocContent);
+    const missingInSecDoc = expectedSecDocKeys.filter((k) => !secDocKeys.has(k));
+    const staleInSecDoc = [...secDocKeys].filter((k) => !manifestByName.has(k));
+
+    if (missingInSecDoc.length > 0) {
+      docsParityIssues.push(`docs/SECURITY.md missing: ${missingInSecDoc.join(', ')}`);
+    }
+    if (staleInSecDoc.length > 0) {
+      docsParityIssues.push(
+        `docs/SECURITY.md has unmanifested key(s): ${staleInSecDoc.join(', ')}`
+      );
+    }
+  }
+
+  check(
+    'env:docs-parity',
+    docsParityIssues.length === 0,
+    docsParityIssues.length === 0
+      ? `docs/ENVIRONMENT.md (${expectedEnvDocKeys.length} keys) and docs/SECURITY.md (${expectedSecDocKeys.length} keys) aligned with canonical manifest`
+      : docsParityIssues.join('; '),
+    'sync docs/ENVIRONMENT.md and docs/SECURITY.md with scripts/lib/env-manifest.ts'
+  );
+
+  // Source scan check for undocumented process.env / import.meta.env reads
+  const undocumentedReads = findUndocumentedSourceEnvReads(ROOT);
+  check(
+    'env:source-scan',
+    undocumentedReads.length === 0,
+    undocumentedReads.length === 0
+      ? 'all process.env and import.meta.env reads in astro/src/, netlify/functions/, and scripts/ are accounted for in canonical manifest'
+      : `undocumented env read(s): ${undocumentedReads
+          .map((item) => `${item.key} (${item.files.join(', ')})`)
+          .join('; ')}`,
+    'register new runtime variables in scripts/lib/env-manifest.ts (and update .env.example, docs/ENVIRONMENT.md, docs/SECURITY.md) or add CI/runtime flags to IGNORED_SOURCE_ENV_VARS'
+  );
 }
 
 // ---------- article ----------
