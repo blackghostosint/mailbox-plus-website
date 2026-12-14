@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
 import { isMainModule, parseScriptArgs } from './lib/cli-utils.ts';
+import { checkKnowledgeSpecDrift } from './lib/check-knowledge-spec-drift.ts';
 import {
   EMBEDDING_MODEL,
   FALLBACK_RESPONSE,
@@ -265,18 +266,41 @@ export function runValidateKbCLI(): void {
   console.log(`🔍 Validating knowledge base embeddings: ${EMBEDDINGS_PATH}`);
 
   const result = validateKb(KB_PATH, META_PATH, EMBEDDINGS_PATH);
+  const specDriftResult = checkKnowledgeSpecDrift({
+    schemas: {
+      SourceSchema,
+      ConfidenceSchema,
+      ConstraintsSchema,
+      EscalationSchema,
+      KBEntrySchema,
+      KBSchema,
+      KBMetaSchema,
+    },
+  });
 
-  if (!result.success) {
-    console.error('\n❌ Knowledge Base validation failed with errors:');
-    result.errors.forEach((err) => console.error(`  ${err}`));
-    console.error(`\nFailed after checking ${result.entryCount} entries.`);
-    console.error(`\n💡 To fix missing or out-of-sync embeddings, run: npm run build:embeddings\n`);
+  if (!result.success || !specDriftResult.success) {
+    if (!result.success) {
+      console.error('\n❌ Knowledge Base validation failed with errors:');
+      result.errors.forEach((err) => console.error(`  ${err}`));
+      console.error(`\nFailed after checking ${result.entryCount} entries.`);
+      console.error(
+        `\n💡 To fix missing or out-of-sync embeddings, run: npm run build:embeddings\n`
+      );
+    }
+    if (!specDriftResult.success) {
+      console.error('\n❌ Knowledge specification drift check failed with errors:');
+      specDriftResult.errors.forEach((err) => console.error(`  ${err}`));
+      console.error(
+        `\n💡 Update the markdown specs under knowledge/ to match the active retrieval code, schemas, and docs/SOURCE_OF_TRUTH.md.\n`
+      );
+    }
     process.exit(1);
   } else {
     console.log(`\n✅ Knowledge Base dataset validated successfully!`);
     console.log(`✓ All ${result.entryCount} KB entries conform to KNOWLEDGE_SPEC.md rules.`);
     console.log(`✓ Knowledge base metadata manifest verified.`);
     console.log(`✓ Knowledge base embeddings and key coverage verified.`);
+    console.log(`✓ Knowledge specifications verified against code, schemas, and SOURCE_OF_TRUTH.`);
     process.exit(0);
   }
 }
