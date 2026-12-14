@@ -1,0 +1,151 @@
+{
+  "source_extracts": [
+    {
+      "label": "Spectrum unreturned equipment charge schedule",
+      "url": "https://www.spectrum.com/policies/spectrum-broadband-disclosure",
+      "quote": "Unreturned Equipment Charges ... Modem (wired & wireless) — Include, but are not limited to, standard modems, eMTA modems and gateway modems — $90.00; Wireless Router — Include, but are not limited to, WiFi modems and WiFi Routers — $90.00; Spectrum WiFi Extender — $60.00 (Rev. 11/19/26)"
+    },
+    {
+      "label": "Spectrum power-supply return requirement",
+      "url": "https://www.spectrum.net/support/internet/returning-your-spectrum-equipment",
+      "quote": "Please note that power supplies that came with your equipment must also be returned."
+    },
+    {
+      "label": "Spectrum fiber equipment that stays at the premises",
+      "url": "https://www.spectrum.net/support/internet/returning-your-spectrum-equipment",
+      "quote": "Fiber customers should not return: The Spectrum Optical Network Unit (SONU) modem ... This device must remain plugged in and operational at the premises. The Universal Power Supply cord (shown right)."
+    },
+    {
+      "label": "Spectrum Store drop-off and receipt",
+      "url": "https://www.spectrum.net/support/internet/returning-your-spectrum-equipment",
+      "quote": "To avoid unreturned equipment charges, please bring your equipment to any Spectrum Store. ... At the end of your visit, you'll get a receipt detailing the equipment you returned as well as the date."
+    },
+    {
+      "label": "Select Spectrum Stores (incl. Ohio) no longer accepting in-person returns",
+      "url": "https://www.spectrum.net/support/internet/returning-your-spectrum-equipment",
+      "quote": "Select Spectrum Stores are no longer accepting in-person equipment returns. If your store isn't accepting returns, find a UPS Store and your equipment will be packaged and returned to Spectrum at no additional cost. [Ohio list includes Mentor,OH-Plaza; Mayfield Heights,OH-Golden Gate; Beachwood,OH-Chagrin]"
+    },
+    {
+      "label": "The UPS Store return route",
+      "url": "https://www.spectrum.net/support/internet/returning-your-spectrum-equipment",
+      "quote": "equipment may be returned to The UPS Store. Tell the associate that you're returning Spectrum equipment, and they'll package and ship it to Spectrum. Keep your receipt to track your return."
+    },
+    {
+      "label": "Home shipment return kit and exceptions",
+      "url": "https://www.spectrum.net/support/internet/returning-your-spectrum-equipment",
+      "quote": "contact us to request a home shipment return kit, which includes a cardboard box with a return label and bubble wrap. Exceptions: Spectrum Apple TV or Spectrum Mobile devices can't be returned in a home shipment kit. For Multi-AP Spectrum WiFi Extenders, request a specialized return kit."
+    },
+    {
+      "label": "Smart Device return window and packaging condition",
+      "url": "https://www.spectrum.com/policies/terms-of-service/returnpolicy",
+      "quote": "You may return a Smart Device within fourteen (14) days from the date of purchase. Returns are allowed only if Spectrum receives the Smart Device in its original, unopened packaging, and without any material alterations or damages to the device."
+    },
+    {
+      "label": "Spectrum T&C non-returned equipment liability window",
+      "url": "https://www.spectrum.com/policies/residential-general-terms-and-conditions-of-service",
+      "quote": "Subscriber must return all Equipment upon substitution of use (upgrade, downgrade or swap-out) or termination of Service. ... If Subscriber fails to return any Equipment within ten (10) days of termination, Subscriber shall be liable to Spectrum in accordance with Spectrum's then current schedule of charges for non-returned Equipment."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$90",
+      "scope": "Spectrum unreturned-equipment charge for a modem (wired & wireless) or wireless router, per the broadband pricing disclosure (Rev. 11/19/26)"
+    },
+    {
+      "value": "$60",
+      "scope": "Spectrum unreturned-equipment charge for a Spectrum WiFi Extender, per the broadband pricing disclosure (Rev. 11/19/26)"
+    },
+    {
+      "value": "$90.00",
+      "scope": "same charge, exact disclosure-table form"
+    },
+    {
+      "value": "$60.00",
+      "scope": "same charge, exact disclosure-table form"
+    },
+    {
+      "value": "14 days",
+      "scope": "Smart Device (incl. Spectrum Apple TV) refund/return window from purchase, original unopened packaging required (Return Policy page)"
+    },
+    {
+      "value": "fourteen (14) days",
+      "scope": "same window, Return Policy wording"
+    },
+    {
+      "value": "10 days",
+      "scope": "T&C liability window after termination for non-returned equipment (receipt only; not asserted in copy)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street number, 7554 Fredle Drive, Concord Township — siteConfig.ts / SOURCE_OF_TRUTH.md"
+    },
+    {
+      "value": "2",
+      "scope": "list ordinal in frontmatter faqs array"
+    },
+    {
+      "value": "2026-08-12",
+      "scope": "existing pubDate metadata; not a claim in the article copy"
+    },
+    {
+      "value": "2026-12-14",
+      "scope": "surgery lastModified metadata set for this retarget"
+    },
+    {
+      "value": "4",
+      "scope": "count of major carriers the counter is an authorized drop-off for (USPS, UPS, FedEx, DHL) — approved-store-claims.json capability #3"
+    },
+    {
+      "value": "three",
+      "scope": "narrative counts in body scenes (three boxes routed, three different carriers in an afternoon); rhetorical, no carrier policy asserted"
+    },
+    {
+      "value": "2 types",
+      "scope": "Spectrum's return locations: its own stores and The UPS Store — per the support page's listed options"
+    },
+    {
+      "value": "twenty",
+      "scope": "narrative scene detail: 'a twenty-minute phone call' describing the reader's cancellation call; not an operational promise or carrier fact"
+    },
+    {
+      "value": "one",
+      "scope": "prose pronoun/ordinal uses ('this one constantly', 'the right one out', 'one misstep', 'one trip', 'Step one', 'one afternoon'); rhetorical, no factual assertion"
+    },
+    {
+      "value": "One",
+      "scope": "prose ordinal use ('One warning about Apple TV'); rhetorical, no factual assertion"
+    },
+    {
+      "value": "Ten minutes",
+      "scope": "narrative idiom 'Ten minutes of fear, one trip'; not an operational promise or carrier fact"
+    },
+    {
+      "value": "one mi",
+      "scope": "prose phrase 'one misstep away' (literal token form); rhetorical, no factual assertion"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "Mailbox Plus[^.!?]*(accept|take)[^.!?]*Spectrum equipment",
+      "reason": "The store is NOT in Spectrum's return network (Spectrum lists only its own stores and The UPS Store); the article's honest-refusal posture must never flip into an acceptance claim — approved-store-claims.json forbids claiming Spectrum equipment returns."
+    },
+    {
+      "forbid": "\\$\\s?90\\s*(?:for\\s+(?:a|the)\\s+)?(?:WiFi\\s+)?extender\\b|\\$\\s?60\\s*(?:for\\s+(?:a|the)\\s+)?(?:wired(?:\\s*&\\s*wireless)?\\s+|wireless\\s+)?(?:modem|router)\\b",
+      "reason": "$90 is the modem/router charge and $60 the WiFi-extender charge; swapping the amounts overstates or understates the fee."
+    },
+    {
+      "forbid": "Spectrum[^.!?]*14 days[^.!?]*(refund|return)[^.!?]*(opened|shrink wrap removed)",
+      "reason": "The 14-day Smart Device refund requires original UNOPENED packaging; an opened device is not refund-eligible."
+    },
+    {
+      "forbid": "(?<!not )(?<!never )return\\s+(?:the\\s+)?SONU",
+      "reason": "Fiber customers must leave the SONU modem and its Universal Power Supply cord plugged in at the premises."
+    }
+  ],
+  "required_when": [
+    {
+      "trigger": "power supply",
+      "qualifier": "the power supplies that came with the equipment — owned accessories the customer bought separately are not Spectrum's"
+    }
+  ]
+}
