@@ -351,6 +351,12 @@ describe('generate-llms-articles', () => {
       expect(output).not.toMatch(/We can help at our Concord Township counter/i);
       expect(output).not.toMatch(/a bicycle wheel/i);
       expect(output).not.toMatch(/We ship weird-shaped stuff/i);
+      expect(output).not.toMatch(/Forever stamps/i);
+      expect(output).not.toMatch(/metered mail/i);
+      expect(output).not.toMatch(/Same-day service/i);
+      expect(output).not.toMatch(/before 3 PM/i);
+      expect(output).not.toMatch(/We guarantee tracking numbers/i);
+      expect(output).not.toMatch(/not from a UPS Store or drop box/i);
 
       const internalLinks = [...output.matchAll(/https:\/\/mailboxplusohio\.com[^\s)\]>]*/g)].map(
         (m) => m[0]

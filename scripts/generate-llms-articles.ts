@@ -136,10 +136,16 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
   '/pack-ship/package-receiving/':
     'Package receiving in Concord Township for mailbox holders and walk-in non-holders ($10.00/package non-holder fee). We accept deliveries from UPS, FedEx, USPS, and DHL and sign for deliveries if required.',
+  '/pack-ship/postage-stamps/':
+    'USPS mailing and domestic shipping services in Concord Township, OH, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.',
+  '/copy-print/document-printing/':
+    'In-house B&W and color document printing in Concord Township from USB, email, or cloud in 8.5×11, LEGAL, and 11×17 sizes.',
   '/mail-forwarding-concord-township/':
     'Mail forwarding from Concord Township, Ohio for private mailbox holders via USPS, UPS, FedEx, and DHL.',
   '/happy-returns/':
     'Official Happy Returns Bar in Concord Township (#1 locator for 44077). Bring your QR code — scan, bag, and receipt with no box or label needed.',
+  '/chewy-prescription-mail-in/':
+    'Domestic FedEx shipping and pre-labeled drop-offs in Concord Township for mailing pet prescriptions to Chewy Pharmacy.',
   '/drop-off-a-prepaid-label-from-your-phone/':
     'Show us your QR code or email your prepaid PDF label ($2.00 flat label printing) — we print, attach, and drop it off for you.',
   '/print-amazon-return-label/':
@@ -150,10 +156,14 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Carrier reference overview of regulated everyday items that carriers restrict for shipping. Check published UPS, FedEx, USPS, and DHL rules directly before shipping.',
   '/guide/prohibited-restricted-items/':
     'Carrier reference overview of items that UPS, FedEx, USPS, and DHL prohibit or restrict. Check published carrier rules directly before shipping.',
+  '/guide/shipping-ammunition/':
+    'Carrier reference overview of published UPS, FedEx, and USPS restrictions on shipping ammunition. Check published carrier regulations directly before shipping.',
   '/guide/shipping-batteries/':
     'Carrier reference overview of published UPS, FedEx, and USPS rules for shipping batteries. Check published carrier regulations directly before shipping.',
   '/ship-an-odd-shaped-or-oversized-item-in-concord-township-guitars-lamps-sports-equipment/':
     'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
+  '/ship-with-guaranteed-proof-and-tracking-concord-township/':
+    'Domestic shipping and pre-labeled drop-offs in Concord Township with UPS, FedEx, USPS, and DHL — compare live carrier rates side by side at one counter.',
 };
 
 const CORE_STATIC_PAGES: ReadonlyArray<{ title: string; path: string; description: string }> = [
