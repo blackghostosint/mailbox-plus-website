@@ -167,10 +167,21 @@ export function toAbsoluteSiteUrl(routePath: string): string {
 }
 
 export function stripHtmlTags(input: string): string {
-  return input
-    .replace(/<[^>]*>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let out = '';
+  let depth = 0;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === '<') {
+      depth++;
+    } else if (ch === '>') {
+      if (depth > 0) depth--;
+    } else if (depth === 0) {
+      out += ch;
+    }
+  }
+
+  return out.replace(/\s+/g, ' ').trim();
 }
 
 export function isIndexableService(service: Pick<Service, 'indexable' | 'robots'>): boolean {

@@ -74,6 +74,9 @@ describe('generate-llms-articles', () => {
       expect(
         stripHtmlTags('<a href="/happy-returns" class="link">Happy Returns</a> Drop-Off  in Mentor')
       ).toBe('Happy Returns Drop-Off in Mentor');
+      expect(stripHtmlTags('<scr<script>ipt>alert(1)</script>')).toBe('alert(1)');
+      expect(stripHtmlTags('<a title="x">ok</a> <script alert(1)')).toBe('ok');
+      expect(stripHtmlTags('plain > text <unclosed')).toBe('plain text');
     });
   });
 
