@@ -97,6 +97,10 @@ export function runSotCheck({ root = DEFAULT_ROOT, files = [], all = false } = {
     }
     const kbPath = path.join(root, 'knowledge', 'kb.entries.json');
     if (existsSync(kbPath)) targets.push(kbPath);
+    for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
+      const llmsPath = path.join(root, 'public', llmsFile);
+      if (existsSync(llmsPath)) targets.push(llmsPath);
+    }
   } else {
     for (const f of files) {
       const abs = path.isAbsolute(f) ? f : path.resolve(root, f);
