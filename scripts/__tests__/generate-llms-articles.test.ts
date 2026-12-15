@@ -112,12 +112,14 @@ describe('generate-llms-articles', () => {
       expect(result).toContain('### mailbox-rentals');
       expect(result).toContain('### pack-ship');
       expect(result).toContain(
-        '- [UPS Shipping Guide](https://mailboxplusohio.com/articles/ups-shipping-guide/): A comprehensive guide to UPS shipping.'
+        '- [UPS Shipping Guide](https://mailboxplusohio.com/articles/ups-shipping-guide/)'
       );
+      expect(result).not.toContain('A comprehensive guide to UPS shipping.');
       expect(result).toContain('Published 2026-02-10, updated 2026-02-15.');
       expect(result).toContain(
-        '- [Mailbox Benefits](https://mailboxplusohio.com/articles/mailbox-benefits/): Why rent a mailbox?'
+        '- [Mailbox Benefits](https://mailboxplusohio.com/articles/mailbox-benefits/)'
       );
+      expect(result).not.toContain('Why rent a mailbox?');
       expect(result).toContain('Published 2026-01-05.');
     });
 
@@ -278,6 +280,38 @@ describe('generate-llms-articles', () => {
       expect(rendered).toContain('(https://mailboxplusohio.com/copy-print/)');
       expect(rendered).toContain('(https://mailboxplusohio.com/copy-print/copies/)');
     });
+
+    it('applies a single neutral description rule to all competitor alternative pages', () => {
+      const sample: Service[] = [
+        makeMockService({
+          id: 'alt-eastlake',
+          category: 'pack-ship',
+          serviceName: 'Mail Boxes Etc. Alternative',
+          slug: '/mail-boxes-etc-alternative-eastlake',
+          city: 'Eastlake',
+          metaDescription: 'Eastlake has no shipping store. No UPS Store, no FedEx Office.',
+        }),
+        makeMockService({
+          id: 'alt-concord',
+          category: 'copy-print',
+          serviceName: 'Office Depot Alternative',
+          slug: '/office-depot-alternative-concord-township',
+          city: 'Concord Township',
+          metaDescription: 'The best Office Depot alternative in town.',
+        }),
+      ];
+
+      const rendered = renderServicesCatalog(sample);
+      expect(rendered).toContain(
+        '- [Mail Boxes Etc. Alternative](https://mailboxplusohio.com/mail-boxes-etc-alternative-eastlake/): Independent local pack-and-ship center serving Eastlake, OH from Concord Township offering UPS, FedEx, USPS, and DHL shipping, packing, printing, private mailbox rentals, and walk-in notary.'
+      );
+      expect(rendered).toContain(
+        '- [Office Depot Alternative](https://mailboxplusohio.com/office-depot-alternative-concord-township/): Independent local pack-and-ship center in Concord Township, OH offering UPS, FedEx, USPS, and DHL shipping, packing, printing, private mailbox rentals, and walk-in notary.'
+      );
+      expect(rendered).not.toMatch(/no shipping store/i);
+      expect(rendered).not.toMatch(/No UPS Store/i);
+      expect(rendered).not.toMatch(/The best Office Depot/i);
+    });
   });
 
   describe('renderLlmsTxt & renderLlmsFullTxt', () => {
@@ -298,11 +332,14 @@ describe('generate-llms-articles', () => {
       expect(output).toContain('## Services');
       expect(output).toContain('## Articles');
 
-      // Unapproved site-copy claims stripped from Services catalog descriptions
+      // Unapproved site-copy claims & competitor-absence claims stripped from Services catalog
       expect(output).not.toMatch(/Rated 5\.0/i);
       expect(output).not.toMatch(/does everything FedEx Office does/i);
       expect(output).not.toMatch(/Damage-free delivery guaranteed/i);
       expect(output).not.toMatch(/The best Office Depot/i);
+      expect(output).not.toMatch(/no shipping store/i);
+      expect(output).not.toMatch(/No UPS Store/i);
+      expect(output).not.toMatch(/Post Office closes at/i);
       expect(output).not.toMatch(/in under 60 seconds/i);
       expect(output).not.toMatch(/Takes 2 minutes/i);
       expect(output).not.toMatch(/in 30 seconds/i);
@@ -350,6 +387,11 @@ describe('generate-llms-articles', () => {
       expect(output).toContain('1 mail-forwarding batch/mo (shipping at cost)');
 
       // Canonical policies & pricing
+      expect(output).toContain(`- **Phone:** ${facts.phone}\n`);
+      expect(output).not.toContain(`${facts.phone} (${facts.phone_alt})`);
+      expect(output).toContain(
+        '- **Amazon Returns:** Accepted ONLY with a pre-printed carrier shipping label already on the package. NO Amazon QR codes are accepted. Mailbox Plus is not an official Amazon Hub or return desk.'
+      );
       expect(output).toContain('Month-to-month, no term commitment, cancel anytime');
       expect(output).toContain('Free 4-hour text + email notifications');
       expect(output).toContain('Refundable when you cancel and return the key.');

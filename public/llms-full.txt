@@ -14,7 +14,7 @@ This document is generated deterministically from canonical store data for use b
 - **Legal Business Name:** Mailbox Plus Ohio, LLC
 - **Tagline:** Shipping shouldn't cost you an hour.
 - **Location:** 7554 Fredle Drive, Concord Township, OH 44077 (Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90)
-- **Phone:** (440) 709-1946 (440-709-1946)
+- **Phone:** (440) 709-1946
 - **Email:** help@mailboxplusohio.com
 - **Operating Hours (Regular Store Hours Only):**
   - Monday – Friday: 9:00 AM - 6:00 PM
@@ -48,7 +48,7 @@ This document is generated deterministically from canonical store data for use b
   1. **Happy Returns Bar** — official location (#1 locator for 44077; scan QR, bag, receipt — no box or label needed).
   2. **FedEx Easy Returns** — QR-code returns accepted (no box or label needed).
   3. **USPS Label Broker** — QR-code label printing supported.
-- **Amazon Returns:** Accepted ONLY with a pre-printed carrier shipping label already attached (or customer emails PDF for $2.00 flat label printing). NO Amazon QR codes are accepted. Mailbox Plus is not an official Amazon Hub or return desk.
+- **Amazon Returns:** Accepted ONLY with a pre-printed carrier shipping label already on the package. NO Amazon QR codes are accepted. Mailbox Plus is not an official Amazon Hub or return desk.
 - **Other Accepted Drop-Off Partners:** Nuuly returns, SpeedX drop-offs, Vinted drop-offs (via SpeedX, FedEx, or USPS), and pre-labeled returns via UPS, FedEx, USPS, and DHL.
 - **Carrier Equipment Returns:** Mailbox Plus does NOT accept AT&T, Verizon, Spectrum, Cox, or Xfinity carrier equipment returns.
 

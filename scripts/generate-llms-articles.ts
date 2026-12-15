@@ -107,6 +107,8 @@ const SERVICE_CATEGORY_LABELS: Record<ServiceCategory, string> = {
   'micro-problem': 'Shipping Guides & How-Tos',
 };
 
+const COMPETITOR_ALTERNATIVE_SLUG_PATTERN = /-alternative(?:-|$)/i;
+
 const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
   '/pack-ship/dhl-express/':
     'DHL Express Service Point in Concord Township. Pre-labeled DHL drop-offs accepted (no in-store international shipment processing).',
@@ -124,8 +126,6 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Shipping, mailing, and pack & ship services in Concord Township (44077). UPS, FedEx, USPS, DHL, mailbox rentals, notary, and printing. Call (440) 709-1946.',
   '/shipping-center-concord-township/':
     'Full-service shipping store in Concord Township (44077). UPS, FedEx, USPS, and DHL shipping, packing, printing, and mailbox rentals. Open Mon–Sat. Call (440) 709-1946.',
-  '/fedex-office-alternative-eastlake/':
-    'Looking for a FedEx Office alternative near Eastlake, OH? Mailbox Plus offers authorized FedEx shipping plus UPS, USPS, DHL, mailboxes, printing, and notary.',
   '/pack-ship/professional-packing/':
     'Professional packing services in Concord Township. We pack fragile, valuable, and odd-shaped items with carrier-compliant materials.',
   '/pack-ship/artwork-shipping/':
@@ -136,8 +136,6 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
   '/pack-ship/package-receiving/':
     'Package receiving in Concord Township for mailbox holders and walk-in non-holders ($10.00/package non-holder fee). We accept deliveries from UPS, FedEx, USPS, and DHL and sign for deliveries if required.',
-  '/office-depot-alternative-concord-township/':
-    'Local Office Depot alternative in Concord Township for printing, shipping, and business services. Locally owned and operated.',
   '/mail-forwarding-concord-township/':
     'Mail forwarding from Concord Township, Ohio for private mailbox holders via USPS, UPS, FedEx, and DHL.',
   '/happy-returns/':
@@ -253,6 +251,18 @@ export function getLLMArticles(
   }));
 }
 
+function getServiceCatalogDescription(service: Service, canonicalPath: string): string {
+  if (COMPETITOR_ALTERNATIVE_SLUG_PATTERN.test(canonicalPath)) {
+    const cityLabel = selectPlainText(service.city);
+    const areaClause =
+      cityLabel && cityLabel.toLowerCase() !== 'concord township'
+        ? ` serving ${cityLabel}, OH from Concord Township`
+        : ' in Concord Township, OH';
+    return `Independent local pack-and-ship center${areaClause} offering UPS, FedEx, USPS, and DHL shipping, packing, printing, private mailbox rentals, and walk-in notary.`;
+  }
+  return selectPlainText(SERVICE_DESCRIPTION_OVERRIDES[canonicalPath], service.metaDescription);
+}
+
 export function renderServicesCatalog(serviceList: readonly Service[]): string {
   const indexable = serviceList.filter((s) => isIndexableService(s));
   const byCat = new Map<ServiceCategory, Service[]>();
@@ -288,7 +298,7 @@ export function renderServicesCatalog(serviceList: readonly Service[]): string {
       seenUrls.add(url);
 
       const title = selectPlainText(s.serviceName, s.pageTitle, canonicalPath);
-      const desc = selectPlainText(SERVICE_DESCRIPTION_OVERRIDES[canonicalPath], s.metaDescription);
+      const desc = getServiceCatalogDescription(s, canonicalPath);
       lines.push(`- [${title}](${url})${desc ? `: ${desc}` : ''}`);
     }
     lines.push('');
@@ -321,8 +331,7 @@ export function articleSection(
     lines.push(`### ${cat}`);
     lines.push('');
     for (const a of byCat.get(cat)!.sort((x, y) => x.slug.localeCompare(y.slug))) {
-      const desc = a.description ? `: ${a.description}` : '';
-      lines.push(`- [${a.title}](${toAbsoluteSiteUrl(`/articles/${a.slug}/`)})${desc}`);
+      lines.push(`- [${a.title}](${toAbsoluteSiteUrl(`/articles/${a.slug}/`)})`);
       lines.push(
         `  Published ${fmtDate(a.pubDate)}${a.lastModified ? `, updated ${fmtDate(a.lastModified)}` : ''}.`
       );
@@ -488,7 +497,7 @@ export function renderLlmsFullTxt(params: {
     `- **Legal Business Name:** ${facts.legal_name}`,
     "- **Tagline:** Shipping shouldn't cost you an hour.",
     `- **Location:** ${fullAddress} (${facts.address.plaza}, next to ${facts.address.neighbor}, just off Crile Road, minutes from ${highways})`,
-    `- **Phone:** ${facts.phone} (${facts.phone_alt})`,
+    `- **Phone:** ${facts.phone}`,
     `- **Email:** ${facts.email}`,
     '- **Operating Hours (Regular Store Hours Only):**',
     `  - Monday – Friday: ${facts.hours.monday_friday}`,
@@ -522,8 +531,7 @@ export function renderLlmsFullTxt(params: {
     '  1. **Happy Returns Bar** — official location (#1 locator for 44077; scan QR, bag, receipt — no box or label needed).',
     '  2. **FedEx Easy Returns** — QR-code returns accepted (no box or label needed).',
     '  3. **USPS Label Broker** — QR-code label printing supported.',
-    '- **Amazon Returns:** Accepted ONLY with a pre-printed carrier shipping label already attached (or customer emails PDF for ' +
-      `${facts.label_printing_flat} flat label printing). NO Amazon QR codes are accepted. Mailbox Plus is not an official Amazon Hub or return desk.`,
+    '- **Amazon Returns:** Accepted ONLY with a pre-printed carrier shipping label already on the package. NO Amazon QR codes are accepted. Mailbox Plus is not an official Amazon Hub or return desk.',
     '- **Other Accepted Drop-Off Partners:** Nuuly returns, SpeedX drop-offs, Vinted drop-offs (via SpeedX, FedEx, or USPS), and pre-labeled returns via UPS, FedEx, USPS, and DHL.',
     '- **Carrier Equipment Returns:** Mailbox Plus does NOT accept AT&T, Verizon, Spectrum, Cox, or Xfinity carrier equipment returns.',
     '',
