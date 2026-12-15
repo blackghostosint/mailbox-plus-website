@@ -9,7 +9,16 @@ if len(sys.argv) > 1 and sys.argv[1]:
     VAULT = sys.argv[1]
 else:
     default_vault = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'vault'))
-    VAULT = os.environ.get('VAULT_PATH', default_vault)
+    VAULT = os.environ.get('VAULT_PATH') or default_vault
+
+if not os.path.isdir(VAULT):
+    print(
+        f'ERROR: Vault directory not found: {VAULT}\n'
+        'Usage: python3 scripts/vault-sync/verify-links.py <vault-path>\n'
+        '   or: VAULT_PATH=/path/to/vault python3 scripts/vault-sync/verify-links.py',
+        file=sys.stderr,
+    )
+    sys.exit(1)
 KNOWLEDGE = os.path.join(VAULT, 'Knowledge')
 PLANNING = os.path.join(VAULT, 'Planning')
 TEMPLATES = os.path.join(VAULT, 'Templates')

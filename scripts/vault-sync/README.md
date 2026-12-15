@@ -49,10 +49,10 @@ SSH_HOST=user@host VAULT_REMOTE_PATH=/remote/path npm run vault:sync
 ## What it generates (Knowledge/ section "Website Sync")
 
 - Business Identity, Positioning (regenerated)
-- Services index + 6 per-category full notes
-- FAQ Hub (all site FAQs), Service Areas (18), Locations (10)
-- Articles Index (116 articles from frontmatter)
-- Knowledge Hub (rewritten to link the new section)
+- Services index + per-category full notes (from live service configs)
+- FAQ Hub (all deduplicated site FAQs), Service Areas, Locations
+- Articles Index (published articles from frontmatter; `draft` and `draft-noindex` excluded)
+- Staging manifest (`/tmp/vault-stage/Knowledge/vault-manifest.json` in the staging directory only; never copied to the vault upload destination)
 
 ## Rules
 
@@ -60,5 +60,6 @@ SSH_HOST=user@host VAULT_REMOTE_PATH=/remote/path npm run vault:sync
 - Curated notes (Shipping, Private Mailboxes, Copy and Print, Document
   Services, Returns, Pricing, PostalMate, Carrier Equipment Returns) stay
   human-authored SoT summaries and are cross-linked to the synced notes.
-- Verify links after each sync: `python3 scripts/vault-sync/verify-links.py`
-  (run on the server against the vault path).
+- Verify links after each sync by passing the vault path argument or `VAULT_PATH`:
+  `python3 scripts/vault-sync/verify-links.py <vault-path>` or
+  `VAULT_PATH=<vault-path> python3 scripts/vault-sync/verify-links.py`.

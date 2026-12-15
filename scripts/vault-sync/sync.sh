@@ -115,13 +115,47 @@ mkdir -p "$STAGE_TEMP" "$UPLOAD_TEMP"
 python3 "$GEN" "$TARGET_TMP_DATA" "$STAGE_TEMP"
 
 echo "==> [3/4] Staging upload set"
-cp "$STAGE_TEMP/Business Identity.md" "$STAGE_TEMP/Positioning.md" "$STAGE_TEMP/Services.md" \
-   "$STAGE_TEMP"/Services\ *.md "$STAGE_TEMP/FAQ Hub.md" "$STAGE_TEMP/Service Areas.md" \
-   "$STAGE_TEMP/Locations.md" "$STAGE_TEMP/Articles Index.md" "$UPLOAD_TEMP/" 2>/dev/null || true
-# Knowledge Hub is written separately (it also points at curated notes)
-if [ -f "$STAGE_TEMP/Knowledge Hub.md" ]; then
-  cp "$STAGE_TEMP/Knowledge Hub.md" "$UPLOAD_TEMP/" 2>/dev/null || true
-fi
+python3 - "$STAGE_TEMP" "$UPLOAD_TEMP" <<'PY'
+import json
+import shutil
+import sys
+from pathlib import Path
+
+stage_dir = Path(sys.argv[1])
+upload_dir = Path(sys.argv[2])
+manifest_path = stage_dir / 'vault-manifest.json'
+
+if not manifest_path.is_file():
+    print(f'ERROR: Missing manifest file: {manifest_path}', file=sys.stderr)
+    sys.exit(1)
+
+try:
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+except Exception as exc:
+    print(f'ERROR: Failed to parse {manifest_path}: {exc}', file=sys.stderr)
+    sys.exit(1)
+
+files = manifest.get('files')
+if not isinstance(files, list) or not files:
+    print(f'ERROR: Manifest {manifest_path} must declare a non-empty "files" list', file=sys.stderr)
+    sys.exit(1)
+
+for name in files:
+    if (
+        not isinstance(name, str)
+        or not name.endswith('.md')
+        or '/' in name
+        or '\\' in name
+        or Path(name).name != name
+    ):
+        print(f'ERROR: Invalid manifest filename entry: {name!r}', file=sys.stderr)
+        sys.exit(1)
+    src = stage_dir / name
+    if not src.is_file():
+        print(f'ERROR: Manifest file missing from staging directory: {name}', file=sys.stderr)
+        sys.exit(1)
+    shutil.copy2(src, upload_dir / name)
+PY
 
 # Atomically replace final STAGE and UPLOAD directories
 atomic_swap_dir "$STAGE_TEMP" "$STAGE"
