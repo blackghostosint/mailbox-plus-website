@@ -102,6 +102,7 @@ def gen_identity():
   business facts change, re-run the vault-sync script rather than editing here.
 """
     (OUT / 'Business Identity.md').write_text(body)
+    return ['Business Identity.md']
 
 # ---------- 2. Positioning ----------
 def gen_positioning():
@@ -140,6 +141,7 @@ def gen_positioning():
   ("Shipping shouldn't cost you an hour.") is the current one.
 """
     (OUT / 'Positioning.md').write_text(body)
+    return ['Positioning.md']
 
 # ---------- 3. Services catalog: per-category notes + index ----------
 SERVICE_CAT_NAMES = {
@@ -183,6 +185,7 @@ def _svc_detail(s):
     return '\n'.join(out)
 
 def gen_services():
+    generated = []
     # Per-category full notes
     for cat, svcs in services.items():
         catname = SERVICE_CAT_NAMES.get(cat, cat)
@@ -202,6 +205,7 @@ def gen_services():
             body += f"\nRelated: {link}, [[FAQ Hub]], [[Service Areas]]\n"
         fname = f'Services {catname}.md'
         (OUT / fname).write_text(body)
+        generated.append(fname)
     # Index note
     extra = 'related: "[[Knowledge Hub]], [[FAQ Hub]], [[Service Areas]]"'
     body = fm('Services', 'mailbox-plus, services, catalog', 'astro/src/config/services/*.ts (config index)', extra)
@@ -224,34 +228,29 @@ def gen_services():
 - Regenerated from website service configs on sync.
 """
     (OUT / 'Services.md').write_text(body)
+    generated.append('Services.md')
+    return generated, len(services)
 
-# ---------- 4. FAQ Hub (171 FAQs) ----------
+# ---------- 4. FAQ Hub ----------
 def gen_faqs():
     extra = 'related: "[[Services]], [[Knowledge Hub]]"'
-    body = fm('FAQ Hub', 'mailbox-plus, faq, questions', 'astro/src/config/faqs/*.ts (all FAQ configs)', extra)
-    body += """
-# FAQ Hub — 171 FAQs from the Website
-
-> Every FAQ from the site's FAQ configs, organized by category. Answers are the
-> site's actual answers.
-
-"""
+    sections = []
     total = 0
     # general FAQs
-    body += "\n## General Shipping\n\n"
-    for f in faqs['generalShipping']:
-        body += f"### {f['question']}\n\n{clean_text(f['answer'])}\n\n"
+    sections.append("\n## General Shipping\n\n")
+    for f in faqs.get('generalShipping', []):
+        sections.append(f"### {f['question']}\n\n{clean_text(f['answer'])}\n\n")
         total += 1
-    body += "\n## General Copy & Print\n\n"
-    for f in faqs['generalCopyPrint']:
-        body += f"### {f['question']}\n\n{clean_text(f['answer'])}\n\n"
+    sections.append("\n## General Copy & Print\n\n")
+    for f in faqs.get('generalCopyPrint', []):
+        sections.append(f"### {f['question']}\n\n{clean_text(f['answer'])}\n\n")
         total += 1
-    body += "\n## General Home & Business\n\n"
-    for f in faqs['generalHomeBusiness']:
-        body += f"### {f['question']}\n\n{clean_text(f['answer'])}\n\n"
+    sections.append("\n## General Home & Business\n\n")
+    for f in faqs.get('generalHomeBusiness', []):
+        sections.append(f"### {f['question']}\n\n{clean_text(f['answer'])}\n\n")
         total += 1
     # category FAQs (group by category dir)
-    cats = faqs['categories']
+    cats = faqs.get('categories', {})
     # group by prefix before ':'
     grouped = {}
     for key, arr in cats.items():
@@ -261,14 +260,14 @@ def gen_faqs():
         'pack-ship': 'Pack & Ship',
         'copy-print': 'Copy & Print',
         'home-business': 'Home & Business',
-        'specialty': 'Specialty',
         'notary': 'Notary',
     }
-    for prefix in ['pack-ship', 'copy-print', 'home-business', 'specialty', 'notary']:
+    ordered_prefixes = ['pack-ship', 'copy-print', 'home-business', 'notary']
+    for prefix in ordered_prefixes:
         arr = grouped.get(prefix, [])
         if not arr:
             continue
-        body += f"\n## {CAT_LABELS.get(prefix, prefix)}\n\n"
+        sections.append(f"\n## {CAT_LABELS.get(prefix, prefix)}\n\n")
         # dedupe by question
         seen = set()
         for f in arr:
@@ -276,10 +275,21 @@ def gen_faqs():
             if q in seen:
                 continue
             seen.add(q)
-            body += f"### {q}\n\n{clean_text(f['answer'])}\n\n"
+            sections.append(f"### {q}\n\n{clean_text(f['answer'])}\n\n")
             total += 1
+
+    body = fm('FAQ Hub', 'mailbox-plus, faq, questions', 'astro/src/config/faqs/*.ts (all FAQ configs)', extra)
+    body += f"""
+# FAQ Hub — {total} FAQs from the Website
+
+> Every FAQ from the site's FAQ configs, organized by category. Answers are the
+> site's actual answers.
+
+"""
+    body += ''.join(sections)
     body += f"\n---\n\n**Total FAQs in this note: {total}.**\n"
     (OUT / 'FAQ Hub.md').write_text(body)
+    return ['FAQ Hub.md'], total
 
 # ---------- 5. Service Areas ----------
 def gen_areas():
@@ -313,6 +323,7 @@ def gen_areas():
                 body += f"  - **{f['question']}** — {clean_text(f['answer'])[:150]}\n"
         body += "\n"
     (OUT / 'Service Areas.md').write_text(body)
+    return ['Service Areas.md'], len(areas)
 
 # ---------- 6. Locations ----------
 def gen_locations():
@@ -349,6 +360,7 @@ def gen_locations():
 - Regenerated from locations config on sync.
 """
     (OUT / 'Locations.md').write_text(body)
+    return ['Locations.md'], len(locations['primary']) + len(locations['secondary'])
 
 # ---------- 7. Articles index ----------
 def gen_articles():
@@ -373,6 +385,8 @@ def gen_articles():
             def getf(key):
                 mm = re.search(rf'^{key}:\s*(.+)$', fm_block, re.M)
                 return mm.group(1).strip().strip("'\"") if mm else ''
+            if getf('status').lower() in ('draft', 'draft-noindex'):
+                continue
             articles.append({
                 'title': getf('title'),
                 'slug': getf('slug'),
@@ -397,16 +411,37 @@ def gen_articles():
             body += "\n"
     body += f"\n---\n\n**Total articles: {len(articles)}.**\n"
     (OUT / 'Articles Index.md').write_text(body)
+    return ['Articles Index.md'], len(articles)
 
 # ---------- run all ----------
 OUT.mkdir(parents=True, exist_ok=True)
-gen_identity()
-gen_positioning()
-gen_services()
-gen_faqs()
-gen_areas()
-gen_locations()
-gen_articles()
+generated_files = []
+generated_files.extend(gen_identity())
+generated_files.extend(gen_positioning())
+service_files, service_category_count = gen_services()
+generated_files.extend(service_files)
+faq_files, faq_count = gen_faqs()
+generated_files.extend(faq_files)
+area_files, service_area_count = gen_areas()
+generated_files.extend(area_files)
+location_files, location_count = gen_locations()
+generated_files.extend(location_files)
+article_files, article_count = gen_articles()
+generated_files.extend(article_files)
+
+manifest = {
+    'generatedAt': TODAY,
+    'files': sorted(generated_files),
+    'counts': {
+        'faqs': faq_count,
+        'articles': article_count,
+        'serviceCategories': service_category_count,
+        'serviceAreas': service_area_count,
+        'locations': location_count,
+    },
+}
+(OUT / 'vault-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+
 print('Generated:')
 for f in sorted(OUT.iterdir()):
     print(f'  {f.name}: {f.stat().st_size} bytes')

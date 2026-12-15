@@ -399,7 +399,7 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
         const mockGenPath = path.join(tmpDir, 'vault-generate.py');
         fs.writeFileSync(
           mockGenPath,
-          'import sys, os\nos.makedirs(sys.argv[2], exist_ok=True)\nopen(os.path.join(sys.argv[2], "Business Identity.md"), "w").write("test content")\n'
+          'import json, sys, os\nos.makedirs(sys.argv[2], exist_ok=True)\nopen(os.path.join(sys.argv[2], "Business Identity.md"), "w").write("test content")\nopen(os.path.join(sys.argv[2], "vault-manifest.json"), "w").write(json.dumps({"files": ["Business Identity.md"]}))\n'
         );
 
         const res = spawnSync('bash', [vaultSyncScript], {
@@ -408,6 +408,9 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
             ...process.env,
             REPO: tmpDir,
             GEN: mockGenPath,
+            TMP_DATA: path.join(tmpDir, 'vault-data.json'),
+            STAGE: path.join(tmpDir, 'stage/Knowledge'),
+            UPLOAD: path.join(tmpDir, 'upload'),
             DRY_RUN: '1',
           },
           encoding: 'utf8',
@@ -439,7 +442,7 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
         const mockGenPath = path.join(tmpDir, 'vault-generate.py');
         fs.writeFileSync(
           mockGenPath,
-          'import sys, os\nos.makedirs(sys.argv[2], exist_ok=True)\nopen(os.path.join(sys.argv[2], "Business Identity.md"), "w").write("test content")\n'
+          'import json, sys, os\nos.makedirs(sys.argv[2], exist_ok=True)\nopen(os.path.join(sys.argv[2], "Business Identity.md"), "w").write("test content")\nopen(os.path.join(sys.argv[2], "vault-manifest.json"), "w").write(json.dumps({"files": ["Business Identity.md"]}))\n'
         );
 
         const destDir = path.join(tmpDir, 'synced-notes');
@@ -450,6 +453,9 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
             ...process.env,
             REPO: tmpDir,
             GEN: mockGenPath,
+            TMP_DATA: path.join(tmpDir, 'vault-data.json'),
+            STAGE: path.join(tmpDir, 'stage/Knowledge'),
+            UPLOAD: path.join(tmpDir, 'upload'),
             DRY_RUN: '0',
             DEST_DIR: destDir,
           },
