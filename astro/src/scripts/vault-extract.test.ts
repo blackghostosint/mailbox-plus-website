@@ -1,4 +1,4 @@
-// vault-sync extractor — run as: npx vitest run scripts/vault-extract.test.ts
+// vault-sync extractor — run as: npx vitest run src/scripts/vault-extract.test.ts
 // Writes /tmp/vault-data.json with all website config data for vault sync.
 import { describe, it } from 'vitest';
 import process from 'node:process';
