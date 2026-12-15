@@ -193,7 +193,36 @@ jobs:
           retention-days: 14
 
       - name: Run vault sync dry-run
-        run: npm run vault:sync
+        run: |
+          npm run vault:sync
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          stage = Path('/tmp/vault-stage/Knowledge')
+          upload = Path('/tmp/vault-upload')
+          manifest_path = stage / 'vault-manifest.json'
+          assert manifest_path.is_file(), f'Missing {manifest_path}'
+          manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+          files = manifest.get('files', [])
+          assert isinstance(files, list) and files, 'Manifest files list is empty'
+          assert 'Knowledge Hub.md' not in files, 'Unexpected Knowledge Hub.md in manifest'
+          stage_md = sorted(p.name for p in stage.glob('*.md'))
+          upload_files = sorted(p.name for p in upload.iterdir())
+          assert stage_md == sorted(files), f'Stage mismatch: {stage_md} != {sorted(files)}'
+          assert upload_files == sorted(files), f'Upload mismatch: {upload_files} != {sorted(files)}'
+          assert not (upload / 'vault-manifest.json').exists(), 'vault-manifest.json leaked into upload dir'
+          counts = manifest.get('counts', {})
+          for key in ('faqs', 'articles', 'serviceCategories', 'serviceAreas', 'locations'):
+              assert isinstance(counts.get(key), int) and counts[key] > 0, f'Invalid count for {key}: {counts.get(key)}'
+          faq_text = (stage / 'FAQ Hub.md').read_text(encoding='utf-8')
+          heading_m = re.search(r'^# FAQ Hub — (\d+) FAQs from the Website$', faq_text, re.M)
+          footer_m = re.search(r'^\*\*Total FAQs in this note: (\d+)\.\*\*$', faq_text, re.M)
+          assert heading_m and footer_m, 'Missing FAQ Hub heading or footer count'
+          assert int(heading_m.group(1)) == int(footer_m.group(1)) == counts['faqs'], 'FAQ Hub count mismatch'
+          print(f'Verified vault manifest: {len(files)} notes, counts={counts}')
+          PY
         env:
           DRY_RUN: '1'
 
