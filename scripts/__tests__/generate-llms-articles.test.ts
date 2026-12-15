@@ -306,6 +306,10 @@ describe('generate-llms-articles', () => {
       expect(output).not.toMatch(/in under 60 seconds/i);
       expect(output).not.toMatch(/Takes 2 minutes/i);
       expect(output).not.toMatch(/in 30 seconds/i);
+      expect(output).not.toMatch(/porch pirate/i);
+      expect(output).not.toMatch(/travel light/i);
+      expect(output).not.toMatch(/frame protection and axle guards/i);
+      expect(output).not.toMatch(/clubs arrive ready to play/i);
 
       const internalLinks = [...output.matchAll(/https:\/\/mailboxplusohio\.com[^\s)\]>]*/g)].map(
         (m) => m[0]

@@ -130,6 +130,12 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Professional packing services in Concord Township. We pack fragile, valuable, and odd-shaped items with carrier-compliant materials.',
   '/pack-ship/artwork-shipping/':
     'Custom packing and domestic shipping for paintings, framed artwork, and fragile items in Concord Township.',
+  '/pack-ship/bicycle-shipping/':
+    'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
+  '/pack-ship/golf-club-shipping/':
+    'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
+  '/pack-ship/package-receiving/':
+    'Package receiving in Concord Township for mailbox holders and walk-in non-holders ($10.00/package non-holder fee). We accept deliveries from UPS, FedEx, USPS, and DHL and sign for deliveries if required.',
   '/office-depot-alternative-concord-township/':
     'Local Office Depot alternative in Concord Township for printing, shipping, and business services. Locally owned and operated.',
   '/mail-forwarding-concord-township/':
