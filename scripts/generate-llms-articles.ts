@@ -148,6 +148,14 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Have a prepaid PDF Amazon return label? Email it to help@mailboxplusohio.com or show us your phone for $2.00 flat label printing. No Amazon QR codes accepted.',
   '/print-return-label-without-printer/':
     'No printer at home? Email your prepaid PDF shipping label to help@mailboxplusohio.com or bring it on your phone for $2.00 flat label printing.',
+  '/guide/common-hazardous-items/':
+    'Carrier reference overview of regulated everyday items that carriers restrict for shipping. Check published UPS, FedEx, USPS, and DHL rules directly before shipping.',
+  '/guide/prohibited-restricted-items/':
+    'Carrier reference overview of items that UPS, FedEx, USPS, and DHL prohibit or restrict. Check published carrier rules directly before shipping.',
+  '/guide/shipping-batteries/':
+    'Carrier reference overview of published UPS, FedEx, and USPS rules for shipping batteries. Check published carrier regulations directly before shipping.',
+  '/ship-an-odd-shaped-or-oversized-item-in-concord-township-guitars-lamps-sports-equipment/':
+    'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
 };
 
 const CORE_STATIC_PAGES: ReadonlyArray<{ title: string; path: string; description: string }> = [

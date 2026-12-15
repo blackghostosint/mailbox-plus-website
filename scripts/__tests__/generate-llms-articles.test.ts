@@ -310,6 +310,10 @@ describe('generate-llms-articles', () => {
       expect(output).not.toMatch(/travel light/i);
       expect(output).not.toMatch(/frame protection and axle guards/i);
       expect(output).not.toMatch(/clubs arrive ready to play/i);
+      expect(output).not.toMatch(/\bhazmat\b/i);
+      expect(output).not.toMatch(/We can help at our Concord Township counter/i);
+      expect(output).not.toMatch(/a bicycle wheel/i);
+      expect(output).not.toMatch(/We ship weird-shaped stuff/i);
 
       const internalLinks = [...output.matchAll(/https:\/\/mailboxplusohio\.com[^\s)\]>]*/g)].map(
         (m) => m[0]
