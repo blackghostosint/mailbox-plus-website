@@ -516,7 +516,7 @@ async function main() {
       // any K2.6 advisory rescore preserved in the escalation column.
       try {
         const logPath =
-          process.env.REVIEW_SCORE_LOG || '/home/blackghost/work/batch_articles/review_scores.csv';
+          process.env.REVIEW_SCORE_LOG || '/home/frank/work/batch_articles/review_scores.csv';
         const slug = path.basename(filePath).replace(/\.md$/, '');
         const words = content.split(/\s+/).filter(Boolean).length;
         const esc = result.escalation

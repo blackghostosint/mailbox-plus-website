@@ -76,18 +76,29 @@ const { runClaimsGate } = makeClaimsGate(fs, path);
 const { runSourceConstraintGate } = makeSourceConstraintGate(fs, path);
 
 // HEAD a URL with curl (no fetch dependency, hard timeout). Returns status code string or 'ERR'.
+// HEADSTATUS_METHOD_FALLBACK(b528e6b39f45): an origin answering HEAD with 405/501/400 is
+// refusing the METHOD, not the resource -- Amazon product pages return 405 to HEAD and 200 to
+// GET. A method refusal must never be scored "unreachable source": re-probe with a 1-byte
+// ranged GET (the cheapest request that still proves the URL resolves) and report its code.
+const HEAD_INCONCLUSIVE = new Set(['400', '405', '501', 'ERR', '', '000']);
+
 function headStatus(url) {
-  try {
-    return execFileSync(
-      'curl',
-      ['-sI', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '10', url],
-      { cwd: ROOT }
-    )
-      .toString()
-      .trim();
-  } catch {
-    return 'ERR';
-  }
+  const probe = (args) => {
+    try {
+      return execFileSync(
+        'curl',
+        [...args, '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '10', url],
+        { cwd: ROOT }
+      )
+        .toString()
+        .trim();
+    } catch {
+      return 'ERR';
+    }
+  };
+  const head = probe(['-sI']);
+  if (!HEAD_INCONCLUSIVE.has(head)) return head;
+  return probe(['-s', '-r', '0-0']);
 }
 
 let gray;
