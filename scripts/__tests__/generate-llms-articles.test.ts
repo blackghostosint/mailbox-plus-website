@@ -120,6 +120,38 @@ describe('generate-llms-articles', () => {
       );
       expect(result).toContain('Published 2026-01-05.');
     });
+
+    it('excludes LEGACY_ARTICLE_BACKLOG articles so the index matches the full-text export', () => {
+      const backlogEntry = [...LEGACY_ARTICLE_BACKLOG][0];
+      const backlogRelPath = backlogEntry.split('#')[0];
+
+      const mockArticles: ArticleItem[] = [
+        {
+          slug: 'legacy-article',
+          title: 'Legacy Backlog Article',
+          description: 'Legacy desc',
+          category: 'mailbox-rentals',
+          pubDate: '2026-01-01',
+          lastModified: null,
+          content: 'Legacy body',
+          relPath: backlogRelPath,
+        },
+        {
+          slug: 'clean-article',
+          title: 'Clean Article',
+          description: 'Clean desc',
+          category: 'pack-ship',
+          pubDate: '2026-02-01',
+          lastModified: null,
+          content: 'Clean body',
+          relPath: 'content/articles/pack-ship/clean-article.md',
+        },
+      ];
+
+      const result = articleSection(mockArticles);
+      expect(result).not.toContain('Legacy Backlog Article');
+      expect(result).toContain('Clean Article');
+    });
   });
 
   describe('fullSection', () => {
@@ -266,6 +298,15 @@ describe('generate-llms-articles', () => {
       expect(output).toContain('## Services');
       expect(output).toContain('## Articles');
 
+      // Unapproved site-copy claims stripped from Services catalog descriptions
+      expect(output).not.toMatch(/Rated 5\.0/i);
+      expect(output).not.toMatch(/does everything FedEx Office does/i);
+      expect(output).not.toMatch(/Damage-free delivery guaranteed/i);
+      expect(output).not.toMatch(/The best Office Depot/i);
+      expect(output).not.toMatch(/in under 60 seconds/i);
+      expect(output).not.toMatch(/Takes 2 minutes/i);
+      expect(output).not.toMatch(/in 30 seconds/i);
+
       const internalLinks = [...output.matchAll(/https:\/\/mailboxplusohio\.com[^\s)\]>]*/g)].map(
         (m) => m[0]
       );
@@ -295,8 +336,10 @@ describe('generate-llms-articles', () => {
       expect(output).toContain('$40/mo');
       expect(output).toContain('Business Small');
       expect(output).toContain('$35/mo');
+      expect(output).toContain('Digital Business Card page + 250 business cards (first run)');
       expect(output).toContain('Business Large');
       expect(output).toContain('$50/mo');
+      expect(output).toContain('1 mail-forwarding batch/mo (shipping at cost)');
 
       // Canonical policies & pricing
       expect(output).toContain('Month-to-month, no term commitment, cancel anytime');

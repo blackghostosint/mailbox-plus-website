@@ -5,7 +5,7 @@
  *   - `content/facts.json` (store identity, hours, contact details, approved pricing & policies)
  *   - `shared/mailboxTiers.ts` (personal & business private mailbox tiers and fees)
  *   - `astro/src/config/services.ts` (all indexable service catalog entries)
- *   - `content/articles/` (published articles; `LEGACY_ARTICLE_BACKLOG` excluded from full text)
+ *   - `content/articles/` (published articles; `LEGACY_ARTICLE_BACKLOG` excluded from both feeds)
  *
  * Run automatically during `npm run prebuild` so public feeds cannot drift from canonical data.
  * Also runnable manually:
@@ -116,6 +116,32 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'UPS Authorized Shipping Outlet in Concord Township. Domestic Ground and Air shipping, plus pre-labeled drop-offs (including pre-labeled international drop-offs; no in-store international shipment processing).',
   '/home-business/fax-services/':
     'Digital fax send and receive in Concord Township, OH 44077 — digital-only service with no customer-operated physical fax machine and no printed confirmation slip.',
+  '/domestic-package-shipping-company-concord-ohio/':
+    'Domestic package shipping in Concord Township (44077). UPS, FedEx, USPS, and DHL shipping and professional packing. Call (440) 709-1946.',
+  '/pack-and-ship-concord-ohio/':
+    'Pack and ship in Concord Township (44077). Full-service packing and shipping with UPS, FedEx, DHL, and USPS. Call (440) 709-1946.',
+  '/pack-and-ship-services-concord-township/':
+    'Shipping, mailing, and pack & ship services in Concord Township (44077). UPS, FedEx, USPS, DHL, mailbox rentals, notary, and printing. Call (440) 709-1946.',
+  '/shipping-center-concord-township/':
+    'Full-service shipping store in Concord Township (44077). UPS, FedEx, USPS, and DHL shipping, packing, printing, and mailbox rentals. Open Mon–Sat. Call (440) 709-1946.',
+  '/fedex-office-alternative-eastlake/':
+    'Looking for a FedEx Office alternative near Eastlake, OH? Mailbox Plus offers authorized FedEx shipping plus UPS, USPS, DHL, mailboxes, printing, and notary.',
+  '/pack-ship/professional-packing/':
+    'Professional packing services in Concord Township. We pack fragile, valuable, and odd-shaped items with carrier-compliant materials.',
+  '/pack-ship/artwork-shipping/':
+    'Custom packing and domestic shipping for paintings, framed artwork, and fragile items in Concord Township.',
+  '/office-depot-alternative-concord-township/':
+    'Local Office Depot alternative in Concord Township for printing, shipping, and business services. Locally owned and operated.',
+  '/mail-forwarding-concord-township/':
+    'Mail forwarding from Concord Township, Ohio for private mailbox holders via USPS, UPS, FedEx, and DHL.',
+  '/happy-returns/':
+    'Official Happy Returns Bar in Concord Township (#1 locator for 44077). Bring your QR code — scan, bag, and receipt with no box or label needed.',
+  '/drop-off-a-prepaid-label-from-your-phone/':
+    'Show us your QR code or email your prepaid PDF label ($2.00 flat label printing) — we print, attach, and drop it off for you.',
+  '/print-amazon-return-label/':
+    'Have a prepaid PDF Amazon return label? Email it to help@mailboxplusohio.com or show us your phone for $2.00 flat label printing. No Amazon QR codes accepted.',
+  '/print-return-label-without-printer/':
+    'No printer at home? Email your prepaid PDF shipping label to help@mailboxplusohio.com or bring it on your phone for $2.00 flat label printing.',
 };
 
 const CORE_STATIC_PAGES: ReadonlyArray<{ title: string; path: string; description: string }> = [
@@ -262,9 +288,16 @@ export function renderServicesCatalog(serviceList: readonly Service[]): string {
   );
 }
 
-export function articleSection(articles: ArticleItem[]): string {
+export function articleSection(
+  articles: ArticleItem[],
+  excludedRelPaths: Set<string> = getLegacyBacklogPaths()
+): string {
+  const eligible = articles.filter((a) => {
+    if (!a.relPath) return true;
+    return !excludedRelPaths.has(a.relPath.replace(/\\/g, '/'));
+  });
   const byCat = new Map<string, ArticleItem[]>();
-  for (const a of articles) {
+  for (const a of eligible) {
     if (!byCat.has(a.category)) byCat.set(a.category, []);
     byCat.get(a.category)!.push(a);
   }
@@ -322,21 +355,41 @@ export function fullSection(
   );
 }
 
+function formatTierAgreementSummary(tier: MailboxTierDefinition): string {
+  if (tier.tierKey === 'business_small') {
+    return `${tier.agreementSummary}, Digital Business Card page + 250 business cards (first run)`;
+  }
+  if (tier.tierKey === 'business_large') {
+    return tier.agreementSummary.replace(
+      '1 forwarding batch/mo',
+      '1 mail-forwarding batch/mo (shipping at cost)'
+    );
+  }
+  return tier.agreementSummary;
+}
+
 function formatTierBullet(tier: MailboxTierDefinition): string {
-  return `- **${tier.name}** — $${tier.monthlyPrice}/mo: ${tier.packageInclusionSummary} (${tier.agreementSummary}).`;
+  return `- **${tier.name}** — $${tier.monthlyPrice}/mo: ${tier.packageInclusionSummary} (${formatTierAgreementSummary(tier)}).`;
 }
 
 function formatTierTableRow(tier: MailboxTierDefinition): string {
   const prefix = tier.segment === 'business' ? 'Business Mailbox' : 'Personal Mailbox';
-  return `| **${prefix}: ${tier.name}** | $${tier.monthlyPrice}/mo | Month-to-month, no term commitment, cancel anytime. ${tier.packageInclusionSummary}. |`;
+  const extraDetail =
+    tier.tierKey === 'business_small'
+      ? ' Includes Digital Business Card page + 250 business cards (first run).'
+      : tier.tierKey === 'business_large'
+        ? ' Includes 1 mail-forwarding batch/mo (shipping at cost).'
+        : '';
+  return `| **${prefix}: ${tier.name}** | $${tier.monthlyPrice}/mo | Month-to-month, no term commitment, cancel anytime. ${tier.packageInclusionSummary}.${extraDetail} |`;
 }
 
 export function renderLlmsTxt(params: {
   facts: FactsJson;
   services: readonly Service[];
   articles: ArticleItem[];
+  excludedRelPaths?: Set<string>;
 }): string {
-  const { facts, services, articles } = params;
+  const { facts, services, articles, excludedRelPaths } = params;
   const fullAddress = `${facts.address.street}, ${facts.address.city}, ${facts.address.state} ${facts.address.zip}`;
   const sundayHours = facts.hours.sunday_closed ? 'Closed' : 'Open';
   const highways =
@@ -364,7 +417,7 @@ export function renderLlmsTxt(params: {
     '',
     renderServicesCatalog(services).trimEnd(),
     '',
-    articleSection(articles).trimEnd(),
+    articleSection(articles, excludedRelPaths).trimEnd(),
   ];
 
   return (
@@ -574,7 +627,12 @@ export function runGenerateLLMsArticles(options?: {
   const articles = getLLMArticles(contentDir, rootDir);
   console.log(`[llms] loaded ${articles.length} published articles`);
 
-  const expectedLlms = renderLlmsTxt({ facts, services: serviceList, articles });
+  const expectedLlms = renderLlmsTxt({
+    facts,
+    services: serviceList,
+    articles,
+    excludedRelPaths: options?.excludedRelPaths,
+  });
   const expectedFull = renderLlmsFullTxt({
     facts,
     articles,

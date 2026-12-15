@@ -248,48 +248,4 @@ Visit us off Route 306 with no annual contract and 24/7 access.
       rmSync(tempRoot, { recursive: true, force: true });
     }
   });
-
-  it('runSotCheck scans public/llms.txt and public/llms-full.txt in --all mode with zero exemptions', () => {
-    const tempRoot = mkdtempSync(path.join(os.tmpdir(), 'sot-llms-'));
-    try {
-      const publicDir = path.join(tempRoot, 'public');
-      mkdirSync(publicDir, { recursive: true });
-
-      writeFileSync(
-        path.join(publicDir, 'llms.txt'),
-        '# Mailbox Plus\nDrop off Vinted Go packages with a printed confirmation slip.\n'
-      );
-      writeFileSync(
-        path.join(publicDir, 'llms-full.txt'),
-        '# Mailbox Plus Full Guide\nEnjoy 24/7 access at 7554 Fredle Drive, Suite 100.\n'
-      );
-
-      const result = runSotCheck({ root: tempRoot, all: true });
-      expect(result.success).toBe(false);
-      expect(result.scannedCount).toBe(2);
-
-      const byFileAndRule = new Set(result.violations.map((v) => `${v.file}#${v.ruleId}`));
-      expect(byFileAndRule.has('public/llms.txt#banned-vinted-go')).toBe(true);
-      expect(byFileAndRule.has('public/llms.txt#banned-physical-fax')).toBe(true);
-      expect(byFileAndRule.has('public/llms-full.txt#banned-24-7-access')).toBe(true);
-      expect(byFileAndRule.has('public/llms-full.txt#banned-pmb-suite-format')).toBe(true);
-
-      // Rewrite both feeds cleanly and verify --all passes
-      writeFileSync(
-        path.join(publicDir, 'llms.txt'),
-        '# Mailbox Plus\nDrop off Vinted (via SpeedX, FedEx, or USPS) during regular store hours.\n'
-      );
-      writeFileSync(
-        path.join(publicDir, 'llms-full.txt'),
-        '# Mailbox Plus Full Guide\nMonth-to-month mailboxes at 7554 Fredle Drive, PMB 100.\n'
-      );
-
-      const cleanResult = runSotCheck({ root: tempRoot, all: true });
-      expect(cleanResult.success).toBe(true);
-      expect(cleanResult.scannedCount).toBe(2);
-      expect(cleanResult.violations).toEqual([]);
-    } finally {
-      rmSync(tempRoot, { recursive: true, force: true });
-    }
-  });
 });

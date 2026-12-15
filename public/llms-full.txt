@@ -72,8 +72,8 @@ This document is generated deterministically from canonical store data for use b
 
 ### Business Mailbox Tiers (Month-to-Month)
 
-- **Business Small** — $35/mo: 10 packages/mo, then $5 each (up to 3 recipients) (business filing address, up to 3 recipients, 10 packages/mo included, text & email alerts).
-- **Business Large** — $50/mo: 25 packages/mo, then $5 each + free notarizations (25 packages/mo included, free notarizations, 1 forwarding batch/mo, text & email alerts).
+- **Business Small** — $35/mo: 10 packages/mo, then $5 each (up to 3 recipients) (business filing address, up to 3 recipients, 10 packages/mo included, text & email alerts, Digital Business Card page + 250 business cards (first run)).
+- **Business Large** — $50/mo: 25 packages/mo, then $5 each + free notarizations (25 packages/mo included, free notarizations, 1 mail-forwarding batch/mo (shipping at cost), text & email alerts).
 
 ---
 
@@ -101,8 +101,8 @@ This document is generated deterministically from canonical store data for use b
 | **Personal Mailbox: Small · +10 Packages** | $25/mo | Month-to-month, no term commitment, cancel anytime. 10 packages/mo, then $5 each. |
 | **Personal Mailbox: Large · Mail Only** | $30/mo | Month-to-month, no term commitment, cancel anytime. Mail only. |
 | **Personal Mailbox: Large · +10 Packages** | $40/mo | Month-to-month, no term commitment, cancel anytime. 10 packages/mo, then $5 each. |
-| **Business Mailbox: Business Small** | $35/mo | Month-to-month, no term commitment, cancel anytime. 10 packages/mo, then $5 each (up to 3 recipients). |
-| **Business Mailbox: Business Large** | $50/mo | Month-to-month, no term commitment, cancel anytime. 25 packages/mo, then $5 each + free notarizations. |
+| **Business Mailbox: Business Small** | $35/mo | Month-to-month, no term commitment, cancel anytime. 10 packages/mo, then $5 each (up to 3 recipients). Includes Digital Business Card page + 250 business cards (first run). |
+| **Business Mailbox: Business Large** | $50/mo | Month-to-month, no term commitment, cancel anytime. 25 packages/mo, then $5 each + free notarizations. Includes 1 mail-forwarding batch/mo (shipping at cost). |
 | **Mailbox Key Deposit** | $5.00 | Refundable when you cancel and return the key. |
 | **PMB Package Overage** | $5.00 / package | $5/package beyond the included monthly count. |
 | **PMB Oversized Package Fee** | $5.00 flat | $5 flat (length over 18 inches or weight over 20 lbs). |
