@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import {
   fmtDate,
   toAbsoluteSiteUrl,
-  stripHtmlTags,
+  selectPlainText,
   isIndexableService,
   getLegacyBacklogPaths,
   loadCanonicalFacts,
@@ -60,7 +60,7 @@ describe('generate-llms-articles', () => {
     });
   });
 
-  describe('toAbsoluteSiteUrl & stripHtmlTags', () => {
+  describe('toAbsoluteSiteUrl & selectPlainText', () => {
     it('normalizes internal routes with a trailing slash', () => {
       expect(toAbsoluteSiteUrl('/')).toBe('https://mailboxplusohio.com/');
       expect(toAbsoluteSiteUrl('/pack-ship')).toBe('https://mailboxplusohio.com/pack-ship/');
@@ -70,13 +70,16 @@ describe('generate-llms-articles', () => {
       expect(toAbsoluteSiteUrl('/services/')).toBe('https://mailboxplusohio.com/services/');
     });
 
-    it('strips HTML tags and collapses whitespace from service names', () => {
+    it('skips tag-bearing text in favor of clean plain-text fallbacks', () => {
       expect(
-        stripHtmlTags('<a href="/happy-returns" class="link">Happy Returns</a> Drop-Off  in Mentor')
-      ).toBe('Happy Returns Drop-Off in Mentor');
-      expect(stripHtmlTags('<scr<script>ipt>alert(1)</script>')).toBe('alert(1)');
-      expect(stripHtmlTags('<a title="x">ok</a> <script alert(1)')).toBe('ok');
-      expect(stripHtmlTags('plain > text <unclosed')).toBe('plain text');
+        selectPlainText(
+          '<a href="/happy-returns" class="link">Happy Returns</a> Drop-Off in Mentor',
+          'Happy Returns Drop-Off in Mentor | Mailbox Plus'
+        )
+      ).toBe('Happy Returns Drop-Off in Mentor | Mailbox Plus');
+      expect(selectPlainText('<scr<script>ipt>alert(1)</script>')).toBe('');
+      expect(selectPlainText('plain > text', 'Clean  Fallback')).toBe('Clean Fallback');
+      expect(selectPlainText(undefined, '  Normal   spacing  ')).toBe('Normal spacing');
     });
   });
 
@@ -297,6 +300,9 @@ describe('generate-llms-articles', () => {
 
       // Canonical policies & pricing
       expect(output).toContain('Month-to-month, no term commitment, cancel anytime');
+      expect(output).toContain('Free 4-hour text + email notifications');
+      expect(output).toContain('Refundable when you cancel and return the key.');
+      expect(output).not.toMatch(/within 10 days/i);
       expect(output).toContain('$2.00 flat');
       expect(output).toContain('$1.00/lb');
       expect(output).toContain('Digital fax send and receive only');

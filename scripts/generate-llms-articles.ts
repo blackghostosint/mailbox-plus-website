@@ -166,22 +166,14 @@ export function toAbsoluteSiteUrl(routePath: string): string {
   return `${BASE}${toCanonicalUrlPath(routePath)}`;
 }
 
-export function stripHtmlTags(input: string): string {
-  let out = '';
-  let depth = 0;
-
-  for (let i = 0; i < input.length; i++) {
-    const ch = input[i];
-    if (ch === '<') {
-      depth++;
-    } else if (ch === '>') {
-      if (depth > 0) depth--;
-    } else if (depth === 0) {
-      out += ch;
-    }
+export function selectPlainText(...candidates: Array<string | undefined>): string {
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    if (candidate.includes('<') || candidate.includes('>')) continue;
+    const normalized = candidate.replace(/\s+/g, ' ').trim();
+    if (normalized) return normalized;
   }
-
-  return out.replace(/\s+/g, ' ').trim();
+  return '';
 }
 
 export function isIndexableService(service: Pick<Service, 'indexable' | 'robots'>): boolean {
@@ -255,9 +247,8 @@ export function renderServicesCatalog(serviceList: readonly Service[]): string {
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
 
-      const title = stripHtmlTags(s.serviceName || s.pageTitle || s.slug);
-      const desc =
-        SERVICE_DESCRIPTION_OVERRIDES[canonicalPath] ?? stripHtmlTags(s.metaDescription || '');
+      const title = selectPlainText(s.serviceName, s.pageTitle, canonicalPath);
+      const desc = selectPlainText(SERVICE_DESCRIPTION_OVERRIDES[canonicalPath], s.metaDescription);
       lines.push(`- [${title}](${url})${desc ? `: ${desc}` : ''}`);
     }
     lines.push('');
@@ -402,7 +393,7 @@ export function renderLlmsFullTxt(params: {
   const pricingTableRows = [
     ...CONSUMER_MAILBOX_TIER_DEFS.map(formatTierTableRow),
     ...BUSINESS_MAILBOX_TIER_DEFS.map(formatTierTableRow),
-    `| **Mailbox Key Deposit** | ${facts.pmb_pricing.key_deposit_refundable} | ${MAILBOX_FEES.keyDeposit.agreementDetail}. |`,
+    `| **Mailbox Key Deposit** | ${facts.pmb_pricing.key_deposit_refundable} | Refundable when you cancel and return the key. |`,
     `| **PMB Package Overage** | ${facts.pmb_pricing.overage_per_package} / package | ${MAILBOX_FEES.overage.agreementDetail}. |`,
     `| **PMB Oversized Package Fee** | ${facts.pmb_pricing.oversized_flat} flat | ${MAILBOX_FEES.oversized.agreementDetail}. |`,
     `| **PMB Long-Hold Storage** | ${facts.pmb_pricing.long_hold_after_5_days_per_day} / package / day | ${MAILBOX_FEES.storage.agreementDetail}. |`,
@@ -477,7 +468,7 @@ export function renderLlmsFullTxt(params: {
     '- **Access:** Available during regular store hours only (no 24/7 access).',
     `- **Address Formatting:** Real street address formatted with \`#\` or \`PMB\` (for example, \`${facts.address.street}, PMB ###, ${facts.address.city}, ${facts.address.state} ${facts.address.zip}\`).`,
     '- **Setup Requirement:** Mandatory one-time in-person USPS Form 1583 with two valid forms of ID (primary photo ID + secondary proof of current address).',
-    '- **Notifications & Signing:** Free text + email alerts and signature acceptance ("we sign for your deliveries if required") apply to package-receiving ($25/mo+) and Business tiers only. Mail-Only tiers are mail only (no package receiving, no signing, no notifications).',
+    '- **Notifications & Signing:** Free 4-hour text + email notifications and signature acceptance ("we sign for your deliveries if required") apply to package-receiving ($25/mo+) and Business tiers only. Mail-Only tiers are mail only (no package receiving, no signing, no notifications).',
     '- **Virtual Mail & Forwarding:** Third-party virtual mail supported via Anytime Mail, iPostal1, and PostScan; mail forwarding is offered.',
     '',
     '### Personal Mailbox Tiers (Month-to-Month)',

@@ -60,7 +60,7 @@ This document is generated deterministically from canonical store data for use b
 - **Access:** Available during regular store hours only (no 24/7 access).
 - **Address Formatting:** Real street address formatted with `#` or `PMB` (for example, `7554 Fredle Drive, PMB ###, Concord Township, OH 44077`).
 - **Setup Requirement:** Mandatory one-time in-person USPS Form 1583 with two valid forms of ID (primary photo ID + secondary proof of current address).
-- **Notifications & Signing:** Free text + email alerts and signature acceptance ("we sign for your deliveries if required") apply to package-receiving ($25/mo+) and Business tiers only. Mail-Only tiers are mail only (no package receiving, no signing, no notifications).
+- **Notifications & Signing:** Free 4-hour text + email notifications and signature acceptance ("we sign for your deliveries if required") apply to package-receiving ($25/mo+) and Business tiers only. Mail-Only tiers are mail only (no package receiving, no signing, no notifications).
 - **Virtual Mail & Forwarding:** Third-party virtual mail supported via Anytime Mail, iPostal1, and PostScan; mail forwarding is offered.
 
 ### Personal Mailbox Tiers (Month-to-Month)
@@ -103,7 +103,7 @@ This document is generated deterministically from canonical store data for use b
 | **Personal Mailbox: Large · +10 Packages** | $40/mo | Month-to-month, no term commitment, cancel anytime. 10 packages/mo, then $5 each. |
 | **Business Mailbox: Business Small** | $35/mo | Month-to-month, no term commitment, cancel anytime. 10 packages/mo, then $5 each (up to 3 recipients). |
 | **Business Mailbox: Business Large** | $50/mo | Month-to-month, no term commitment, cancel anytime. 25 packages/mo, then $5 each + free notarizations. |
-| **Mailbox Key Deposit** | $5.00 | $5 refundable, collected at sign-up, refunded on key return within 10 days of termination. |
+| **Mailbox Key Deposit** | $5.00 | Refundable when you cancel and return the key. |
 | **PMB Package Overage** | $5.00 / package | $5/package beyond the included monthly count. |
 | **PMB Oversized Package Fee** | $5.00 flat | $5 flat (length over 18 inches or weight over 20 lbs). |
 | **PMB Long-Hold Storage** | $1.00 / package / day | $1/package/day after 5 days held. |
