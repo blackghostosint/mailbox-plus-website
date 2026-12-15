@@ -1,0 +1,208 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Pub 52 \u00a7453.37 hemp-based products (original 2019)",
+      "url": "https://about.usps.com/postal-bulletin/2019/pb22521/html/updt_002.htm",
+      "quote": "Hemp and hemp-based products, including cannabidiol (CBD) with the tetrahydrocannabinol (THC) concentration of such hemp (or its derivatives) not exceeding a 0.3 percent limit are permitted to be mailed only when: a. The mailer complies with all applicable federal, state, and local laws (such as the Agricultural Act of 2014 and the Agricultural Improvement Act of 2018) pertaining to hemp production, processing, distribution, and sales; and b. The mailer retains records establishing compliance with such laws, including laboratory test results, licenses, or compliance reports, for no less than 2"
+    },
+    {
+      "label": "USPS Pub 52 \u00a7453.37 revision (effective Aug 26, 2021) \u2014 CURRENT",
+      "url": "https://about.usps.com/postal-bulletin/2021/pb22579/html/updt_002.htm",
+      "quote": "Hemp and hemp-based products, including cannabidiol (CBD) with the tetrahydrocannabinol (THC) concentration of such hemp (or its derivatives) not exceeding a .03 percent limit are permitted to be mailed in domestic mail only when: a. The mailer complies with all applicable federal, state, and local laws, and plans approved by the USDA under 7 CFR Part 990 pertaining to hemp production, processing, distribution, and sales; and b. The mailer retains records establishing compliance with such laws and plans, including laboratory test results, licenses, or compliance reports, for no less than 3 yea"
+    },
+    {
+      "label": "USPS domestic restrictions page \u2014 marijuana prohibited, hemp/CBD restricted",
+      "url": "https://www.usps.com/ship/shipping-restrictions.htm",
+      "quote": "Domestically Prohibited Items \u2014 You can't send these items in the U.S. mail: ... Marijuana (medical or otherwise); hemp/CBD is allowed, but restricted"
+    },
+    {
+      "label": "USPS international restrictions \u2014 hemp/CBD prohibited internationally",
+      "url": "https://www.usps.com/international/shipping-restrictions.htm",
+      "quote": "Internationally Prohibited Items \u2014 These items may not be sent from the United States to any country: ... Hemp-based products (including cannabidiol [CBD]) ... Marijuana (medical or otherwise)"
+    },
+    {
+      "label": "UPS hemp/CBD/marijuana policy",
+      "url": "https://www.ups.com/us/en/support/shipping-support/shipping-special-care-regulated-items/prohibited-items/hemp-cbd-marijuana",
+      "quote": "UPS accepts for transportation hemp derivatives or products containing hemp derivatives only as permitted by all applicable federal, state, and local laws... All shipments within the U.S. containing hemp or hemp derivatives must use UPS Adult Signature Required service... UPS prohibits the shipment of any synthetic or lab-made cannabinoid compound and their derivatives... The shipment of marijuana, as defined in 21 U.S.C \u00a7 802(16), is prohibited under any circumstances... UPS will not accept shipments of hemp or hemp derivatives from any location that sells marijuana or marijuana products. Hem"
+    },
+    {
+      "label": "FedEx FASC guidance \u2014 marijuana shipping prohibitions (quote exactly per brief)",
+      "url": "https://www.fedex.com/en-us/shipping/fedex-authorized-ship-center/shipsource/what-not-to-ship.html",
+      "quote": "Products containing marijuana have various names based on the chemical content or part of the plant used. Customers cannot ship cannabis, THC, or marijuana-derived CBD via FedEx\u2014even if it is legal in the origin or destination state. For more information, please consult the FedEx Service Guide for details regarding Prohibited Items."
+    },
+    {
+      "label": "DHL prohibited items \u2014 cannabis-derived products including CBD",
+      "url": "https://uk.express.dhl.com/what-you-can-and-cant-send/",
+      "quote": "Illegal narcotics and cannabis-derived products, including CBD ... This list includes items which are prohibited for carriage by any law, regulation or statute of any federal, state or local government of any country from, to or through which the items may be carried. The list is not exhaustive, and DHL may update this list from time to time and/or refuse to carry other items not listed below... All parcels, including gifts, cards and documents sent with DHL Express will be subject to inspection by a qualified DHL employee."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "0.3 percent",
+      "scope": "USPS Pub 52 \u00a7453.37 (2019 text): THC concentration limit for mailable hemp-based products including CBD"
+    },
+    {
+      "value": ".03 percent",
+      "scope": "USPS Pub 52 \u00a7453.37 revision effective Aug 26, 2021 (same limit, written as .03 in the official bulletin; the intended threshold is 0.3 percent)"
+    },
+    {
+      "value": "2 years",
+      "scope": "USPS Pub 52 \u00a7453.37 original (2019) records-retention requirement for lab results, licenses, compliance reports \u2014 superseded by the 3-year rule"
+    },
+    {
+      "value": "3 years",
+      "scope": "USPS Pub 52 \u00a7453.37 revision effective Aug 26, 2021 (CURRENT): mailer retains compliance records for no less than 3 years after the date of mailing \u2014 the article should use 3 years as the current standard"
+    },
+    {
+      "value": "453.37",
+      "scope": "USPS Publication 52 section number governing Hemp-based Products (Pub 52 part 453, Controlled Substances and Drugs)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus label printing service, flat fee (customer emails PDF)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal / tape-check service fee"
+    },
+    {
+      "value": "258",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5756",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "800",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "0.3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "26",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2021",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "52",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2019",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(hazmat|haz\\s?mat|flammable|flash[- ]?point|combustible liquid|49 cfr|lithium batter\\w*)\\b",
+      "reason": "Battery/hazmat topics are TOMBSTONED and HAZMAT/flammable-liquid/49 CFR claims are hard-forbidden; CBD oil must be framed as a carrier-rules topic only, never as a dangerous-goods topic"
+    },
+    {
+      "forbid": "\\$(7\\.50|50\\.00|250|100,000)\\b",
+      "reason": "USPS fee/penalty figures appear in fetched pages but the brief forbids citing them in this article unless registered as approved article claims \u2014 they are not part of the CBD spine"
+    },
+    {
+      "forbid": "\\b(we (?:do not|don'?t) ship cbd|we (?:cannot|can'?t) (?:accept|handle|ship) (?:hemp|cbd)|we (?:inspect|review) (?:lab results|compliance documents?))\\b",
+      "reason": "Invented store policy: Mailbox Plus has no approved CBD-specific counter policy; forbidden to invent one \u2014 only the approved 'not lawyers / cannot give legal advice' phrasing"
+    },
+    {
+      "forbid": "\\b(fedex (?:allows|accepts|will (?:ship|accept)) (?:hemp )?cbd)\\b",
+      "reason": "FedEx official page only prohibits cannabis/THC/marijuana-derived CBD; never claim or imply FedEx allows hemp CBD \u2014 direct readers to the FedEx Service Guide instead"
+    },
+    {
+      "forbid": "\\b(guaranteed (?:legal|delivery)|(?:100\\s?%|completely) legal to ship)\\b",
+      "reason": "No guarantees of legality or delivery; article is general information only and the mailer is responsible for compliance"
+    },
+    {
+      "forbid": "\\b(every carrier|all carriers)\\s+(?:prohibit|allow|accept|require)\\b",
+      "reason": "No categorical absolutes about what every carrier or agency does \u2014 carrier rules differ and must be stated per-carrier from official sources"
+    },
+    {
+      "forbid": "\\b(mailbox plus (?:ships|sells|accepts|handles|advises on|carries)\\b[^.]*(?:cbd|hemp|cannabis|thc))\\b",
+      "reason": "Never say or imply Mailbox Plus ships, sells, accepts, handles, inspects, or advises on CBD \u2014 store mention limited to approved pre-labeled drop-off, label printing, and no-legal-advice facts"
+    },
+    {
+      "forbid": "\\b(no\\s+annual\\s+contract|30[- ]day\\s+risk[- ]free|24\\/?7|route\\s?306|capital\\s+plaza|pet\\s+supplies\\s+plus|vinted\\s+go|everything\\s+prints\\s+here|we\\s+are\\s+mail\\s+experts)\\b",
+      "reason": "Standing store-fact forbidden phrases from store_facts.forbidden; never appear in this or any article"
+    },
+    {
+      "forbid": "\\b(?:under|in|about)\\s+(?:two|three|ten|2|3|10)\\s+minutes\\b",
+      "reason": "Invented turnaround numbers are forbidden; only 'most visits are done in under ten minutes' is approved and it is not needed for this article \u2014 simplest to avoid all turnaround claims"
+    }
+  ],
+  "required_when": []
+}
