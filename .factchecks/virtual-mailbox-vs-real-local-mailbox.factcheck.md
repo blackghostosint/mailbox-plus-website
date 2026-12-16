@@ -6,3 +6,16 @@
 | 2   | 7554 Fredle Drive, Concord Township, OH 44077 store address                                                                                                                                                                                | ✅      | astro/src/config/siteConfig.ts                                                                                         |
 | 3   | Store hours (Mon-Fri till 6, Sat till 2)                                                                                                                                                                                                   | ✅      | astro/src/config/siteConfig.ts contact.hours                                                                           |
 | 4   | Phone (440) 709-1946                                                                                                                                                                                                                       | ✅      | astro/src/config/siteConfig.ts contact.phone                                                                           |
+
+---
+
+## 2026-12-16 — Fast-Track Surgery Addendum (title/meta/quickAnswer retarget, body untouched)
+
+90d GSC (2026-09-17 → 2026-12-15, page-filtered): 893 imp, 0 clicks. Head query cloud "is a virtual mailbox a real street address" (203 imp @ pos 2.7 + ~51 imp variants, 0 clicks); legitimacy cluster ("are virtual mailbox services legit" 72 @ 3.5, 0 clicks); safety/worth-it queries at pos 45+ unrendered. Title never answered the head question.
+
+| #   | claim (new in metadata/FAQs only)                                                                            | verdict | source URL                                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 5   | A virtual mailbox is a real street address at a registered CMRA / partner store (title, quickAnswer, FAQ 1)  | ✅      | rows 1-3 this receipt (CMRA store facts); body §"The Middleman You Never Meet" — unchanged body prose                    |
+| 6   | National platforms license their app to local mail stores which do the physical work (FAQ 2)                 | ✅      | iPostal1 / Anytime Mailbox operator pages, verified 2026-09-24 round — unchanged body §"The Middleman You Never Meet"    |
+| 7   | Middleman plans start around $10/month; per-page scan + per-piece forwarding fees stack (FAQ 3, description) | ✅      | registered numeric_claims $10 (iPostal1/Anytime entry pricing, 2026-09-24 round); body §"The Honest Trade-Off" unchanged |
+| 8   | Direct personal mailbox tiers start at $15/month (quickAnswer, description)                                  | ✅      | row 1 this receipt (site pricing pages) — unchanged                                                                      |
