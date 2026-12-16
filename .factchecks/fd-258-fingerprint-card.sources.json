@@ -1,0 +1,317 @@
+{
+  "source_extracts": [
+    {
+      "label": "FBI — FD-258 Applicant Fingerprint Form (official)",
+      "url": "https://www.fbi.gov/file-repository/cjis/fd-258.pdf/view",
+      "quote": "This file card (blue) is used for civil submissions to the FBI pertaining to individuals applying for criminal justice positions. To order hard copies in bulk, please go to https://forms.fbi.gov/cjis-fingerprinting-supply-requisition-form"
+    },
+    {
+      "label": "FBI LE — Fingerprint card ordering (agencies vs individuals)",
+      "url": "https://le.fbi.gov/science-and-lab/biometrics-and-fingerprints/biometrics/ordering-fingerprint-cards-and-training-aids",
+      "quote": "Individuals cannot order fingerprint cards, but you can print the FD-1164 civil fingerprint card. ... Is there a cost for the fingerprint cards? No, the fingerprint cards are free. ... FD-258 Applicant Cards: Request the number your agency needs (500 per package | 2,000 per box) ... All orders are normally processed within 2-3 business days and shipped using FedEx. ... Please allow 7-10 business days for delivery."
+    },
+    {
+      "label": "Certifix Live Scan — FD-258 mail-in fingerprinting (competitor reference)",
+      "url": "https://www.certifixlivescan.com/services/fd-258-fingerprint-card.html",
+      "quote": "We capture your fingerprints electronically and print them onto an official FD-258 fingerprint card for mail-in submission. ... The FD-258 is the official FBI fingerprint card used for background checks required by federal agencies, licensing boards, employers, and other organizations that accept mailed fingerprint submissions. ... Fingerprint cards are typically printed and mailed within 1–3 business days."
+    },
+    {
+      "label": "Minnesota boards guide — completing the FD-258 card",
+      "url": "https://mn.gov/boards/assets/Guide%20for%20Completing%20the%20FD-258%20Card_tcm21-393350.pdf",
+      "quote": "Do not write on the card until you check with your fingerprinting location. Some places will enter the information into their computer and then print it on the card, others will want you to hand write the information. ... The person who takes your prints must also sign the card"
+    },
+    {
+      "label": "Mailbox Plus SOURCE_OF_TRUTH — approved fingerprinting capability",
+      "url": "docs/SOURCE_OF_TRUTH.md (verified 2026-11-21, Frank Schwarz)",
+      "quote": "Digital Fingerprinting / Background Checks: Live Scan (Ohio BCI/FBI) via the fastfingerprints.com program — offered in store."
+    },
+    {
+      "label": "FastFingerprints contact page — card price (confirmed_facts_ledger)",
+      "url": "https://fastfingerprints.com/contact/",
+      "quote": "Fingerprint Cards - $35"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$35",
+      "scope": "FastFingerprints fingerprint card price (fastfingerprints.com/contact/), NOT a Mailbox Plus store-set price — anchor only with source attribution"
+    },
+    {
+      "value": "1",
+      "scope": "lower endpoint of Certifix '1–3 business days' card printing/mailing window (competitor reference only)"
+    },
+    {
+      "value": "3 business days",
+      "scope": "upper endpoint of Certifix '1–3 business days' card printing/mailing window (competitor reference only)"
+    },
+    {
+      "value": "2",
+      "scope": "lower endpoint of FBI LE '2-3 business days' agency order processing (agencies with ORI only)"
+    },
+    {
+      "value": "7",
+      "scope": "lower endpoint of FBI LE '7-10 business days' delivery allowance for agency card orders"
+    },
+    {
+      "value": "10 business days",
+      "scope": "upper endpoint of FBI LE '7-10 business days' delivery allowance for agency card orders"
+    },
+    {
+      "value": "500 per package",
+      "scope": "FBI LE packaging for FD-258 Applicant Cards (agency bulk orders)"
+    },
+    {
+      "value": "2,000 per box",
+      "scope": "FBI LE box quantity for FD-258 Applicant Cards (agency bulk orders)"
+    },
+    {
+      "value": "9:00 AM - 6:00 PM",
+      "scope": "Mailbox Plus Monday–Friday hours (store_facts)"
+    },
+    {
+      "value": "9:00 AM - 2:00 PM",
+      "scope": "Mailbox Plus Saturday hours (store_facts)"
+    },
+    {
+      "value": "$5",
+      "scope": "Mailbox Plus notary fee per signature (Ohio statutory cap; owner-verified)"
+    },
+    {
+      "value": "$1.00/lb",
+      "scope": "Mailbox Plus shredding price, no minimum, staples OK (owner-verified)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus flat label-printing fee (owner-verified)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal/tape-check fee (owner-verified)"
+    },
+    {
+      "value": "$10.00/package",
+      "scope": "Mailbox Plus non-holder walk-in package receiving fee (owner-verified)"
+    },
+    {
+      "value": "$5.00/package",
+      "scope": "Mailbox Plus PMB holder package overage fee beyond plan allowance (owner-verified)"
+    },
+    {
+      "value": "$15/mo",
+      "scope": "Personal PMB Small Mail-Only tier (new customers)"
+    },
+    {
+      "value": "$25/mo",
+      "scope": "Personal PMB Small +10 Packages tier (new customers)"
+    },
+    {
+      "value": "$30/mo",
+      "scope": "Personal PMB Large Mail-Only tier (new customers)"
+    },
+    {
+      "value": "$40/mo",
+      "scope": "Personal PMB Large +10 Packages tier (new customers)"
+    },
+    {
+      "value": "$35/mo",
+      "scope": "Business Small PMB tier — NEVER cited as a personal-tier starting price"
+    },
+    {
+      "value": "$50/mo",
+      "scope": "Business Large PMB tier (new customers)"
+    },
+    {
+      "value": "$5.00",
+      "scope": "Refundable key deposit, returned when customer cancels and returns key"
+    },
+    {
+      "value": "10 packages/mo",
+      "scope": "Included package allowance on +10 Personal tiers and Business Small PMB"
+    },
+    {
+      "value": "25 packages/mo",
+      "scope": "Included package allowance on Business Large PMB"
+    },
+    {
+      "value": "18\"",
+      "scope": "Oversized-package length threshold (over 18\" length OR 20 lbs = $5.00 flat)"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "Oversized-package weight threshold (over 18\" length OR 20 lbs = $5.00 flat)"
+    },
+    {
+      "value": "5 days",
+      "scope": "Long-hold threshold: held longer than 5 days = $1.00/package/day"
+    },
+    {
+      "value": "258",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$15",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$25",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$40",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "500",
+      "scope": "FD-258 Applicant Cards ordered from FBI by agencies: shipped 500 per package",
+      "evidence_url": "https://le.fbi.gov/science-and-lab/biometrics-and-fingerprints/biometrics/ordering-fingerprint-cards-and-training-aids"
+    },
+    {
+      "value": "000",
+      "scope": "Part of '2,000 per box': FD-258 Applicant Cards ordered from FBI by agencies ship 2,000 per box",
+      "evidence_url": "https://le.fbi.gov/science-and-lab/biometrics-and-fingerprints/biometrics/ordering-fingerprint-cards-and-training-aids"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned PMB wording — use 'no term commitment' (SOURCE_OF_TRUTH §4)"
+    },
+    {
+      "forbid": "\\b(?:24/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fingerprinting|drop[- ]?off|pickup)\\b",
+      "reason": "No 24/7 anything; services during store hours only (SOURCE_OF_TRUTH §4)"
+    },
+    {
+      "forbid": "\\b(?:from|starting\\s+at)\\s+\\$35\\s*(?:/|\\s*per\\s*)mo(?:nth)?\\b(?![^.]*(?:business\\s+small|business\\s+class))",
+      "reason": "$35/mo is Business Small only; never a personal-tier starting price (SOURCE_OF_TRUTH §4)"
+    },
+    {
+      "forbid": "\\b(?:cheapest|best\\s+(?:price|fingerprinting)|lowest\\s+price|#1\\s+(?:fingerprint|fd-258))\\b",
+      "reason": "Superlatives forbidden; Happy Returns #1 locator for 44077 is the only exception (§7)"
+    },
+    {
+      "forbid": "\\b(?:we|mailbox\\s+plus)\\s+(?:prints?|will\\s+print)\\s+(?:your\\s+)?(?:prints?\\s+)?onto\\s+(?:an?\\s+)?(?:official\\s+)?fd-?258\\b",
+      "reason": "FD-258 card-printing is a FastFingerprints program capability, not an approved Mailbox Plus store claim — requires owner sign-off (SOT §5 approves Live Scan via fastfingerprints.com only)"
+    },
+    {
+      "forbid": "\\b(?:guaranteed\\s+(?:same-hour|in\\s+(?:under\\s+)?(?:two|three|2|3)\\s+minutes)|in\\s+under\\s+(?:three|3)\\s+minutes)\\b",
+      "reason": "No invented turnaround promises (§7); only 'most visits are done in under ten minutes' is approved"
+    },
+    {
+      "forbid": "\\b(?:route|rt\\.?|sr|oh)[- ]?306\\b|\\bcapital\\s+plaza\\b|\\bpet\\s+supplies\\s+plus\\b",
+      "reason": "Wrong road/plaza/neighbor — use Crile Road, Gristmill Village, next to Pub Frato (§1)"
+    },
+    {
+      "forbid": "7554\\s+fredle\\s+(?:dr\\.?|drive)\\s*,?\\s*suite\\b",
+      "reason": "PMB addresses use # or PMB, never Suite (§4)"
+    },
+    {
+      "forbid": "\\b(?:we\\s+keep\\s+the\\s+forms\\s+in\\s+stock\\s+and\\s+(?:we\\s+)?fill\\s+them\\s+out\\s+for\\s+you|fill\\s+out\\s+(?:usps|certified\\s+mail|coa|forwarding)\\s+forms?\\s+for\\s+you)\\b",
+      "reason": "Staff does not fill out USPS/Certified Mail/COA forms for customers (§2)"
+    },
+    {
+      "forbid": "\\b(?:never\\s+get\\s+a\\s+door\\s+tag|no\\s+door\\s+tag\\s+will\\s+ever)\\b",
+      "reason": "No absolute door-tag guarantees (§2)"
+    },
+    {
+      "forbid": "\\$1\\.25\\s*(?:/|\\s*per\\s*)(?:lb|pound)\\b",
+      "reason": "Stale shredding price; canonical is $1.00/lb (§5)"
+    },
+    {
+      "forbid": "\\b(?:passport\\s+photos?|plus\\s+points|vinted\\s+go)\\b",
+      "reason": "Not offered / not live / wrong service name (§3, §5)"
+    },
+    {
+      "forbid": "\\b(?:physical\\s+fax\\s+machine|printed\\s+confirmation\\s+slip)\\b",
+      "reason": "Fax is digital send/receive only (§5)"
+    },
+    {
+      "forbid": "\\$30\\s*(?:/|\\s*per\\s*)month\\s+unlimited\\b",
+      "reason": "Invented receiving fee; non-holder walk-in is $10/pkg, PMB overage $5/pkg (§4)"
+    }
+  ],
+  "required_when": []
+}
