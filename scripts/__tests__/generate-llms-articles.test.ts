@@ -7,7 +7,9 @@ import {
   toAbsoluteSiteUrl,
   selectPlainText,
   isIndexableService,
+  LLM_FEED_EXCLUDED_ARTICLES,
   getLegacyBacklogPaths,
+  getExcludedArticlePaths,
   loadCanonicalFacts,
   renderServicesCatalog,
   articleSection,
@@ -123,9 +125,10 @@ describe('generate-llms-articles', () => {
       expect(result).toContain('Published 2026-01-05.');
     });
 
-    it('excludes LEGACY_ARTICLE_BACKLOG articles so the index matches the full-text export', () => {
+    it('excludes LEGACY_ARTICLE_BACKLOG and LLM_FEED_EXCLUDED_ARTICLES so the index matches the full-text export', () => {
       const backlogEntry = [...LEGACY_ARTICLE_BACKLOG][0];
       const backlogRelPath = backlogEntry.split('#')[0];
+      const feedExcludedRelPath = LLM_FEED_EXCLUDED_ARTICLES[0];
 
       const mockArticles: ArticleItem[] = [
         {
@@ -137,6 +140,16 @@ describe('generate-llms-articles', () => {
           lastModified: null,
           content: 'Legacy body',
           relPath: backlogRelPath,
+        },
+        {
+          slug: 'certified-mail-return-receipt-vs-carrier-signature',
+          title: 'Certified Mail With Return Receipt vs Carrier Signature Required',
+          description: 'Return receipt desc',
+          category: 'pack-ship',
+          pubDate: '2026-01-15',
+          lastModified: null,
+          content: 'PS Form 3811 body',
+          relPath: feedExcludedRelPath,
         },
         {
           slug: 'clean-article',
@@ -152,7 +165,9 @@ describe('generate-llms-articles', () => {
 
       const result = articleSection(mockArticles);
       expect(result).not.toContain('Legacy Backlog Article');
+      expect(result).not.toContain('certified-mail-return-receipt-vs-carrier-signature');
       expect(result).toContain('Clean Article');
+      expect(getExcludedArticlePaths().has(feedExcludedRelPath)).toBe(true);
     });
   });
 
@@ -189,9 +204,10 @@ describe('generate-llms-articles', () => {
       expect(result).toContain('Content A');
     });
 
-    it('excludes LEGACY_ARTICLE_BACKLOG articles from the full-text export', () => {
+    it('excludes LEGACY_ARTICLE_BACKLOG and LLM_FEED_EXCLUDED_ARTICLES from the full-text export', () => {
       const backlogEntry = [...LEGACY_ARTICLE_BACKLOG][0];
       const backlogRelPath = backlogEntry.split('#')[0];
+      const feedExcludedRelPath = LLM_FEED_EXCLUDED_ARTICLES[0];
 
       const mockArticles: ArticleItem[] = [
         {
@@ -203,6 +219,16 @@ describe('generate-llms-articles', () => {
           lastModified: null,
           content: 'Legacy body with 24/7 access',
           relPath: backlogRelPath,
+        },
+        {
+          slug: 'certified-mail-return-receipt-vs-carrier-signature',
+          title: 'Certified Mail With Return Receipt vs Carrier Signature Required',
+          description: 'Return receipt desc',
+          category: 'pack-ship',
+          pubDate: '2026-01-15',
+          lastModified: null,
+          content: 'PS Form 3811 green card body',
+          relPath: feedExcludedRelPath,
         },
         {
           slug: 'clean-article',
@@ -219,9 +245,12 @@ describe('generate-llms-articles', () => {
       const result = fullSection(mockArticles);
       expect(result).not.toContain('Legacy Backlog Article');
       expect(result).not.toContain('Legacy body with 24/7 access');
+      expect(result).not.toContain('certified-mail-return-receipt-vs-carrier-signature');
+      expect(result).not.toContain('PS Form 3811 green card body');
       expect(result).toContain('Clean Article');
       expect(result).toContain('Clean body content');
       expect(getLegacyBacklogPaths().has(backlogRelPath)).toBe(true);
+      expect(getExcludedArticlePaths().has(feedExcludedRelPath)).toBe(true);
     });
   });
 

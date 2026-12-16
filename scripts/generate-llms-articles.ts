@@ -5,7 +5,7 @@
  *   - `content/facts.json` (store identity, hours, contact details, approved pricing & policies)
  *   - `shared/mailboxTiers.ts` (personal & business private mailbox tiers and fees)
  *   - `astro/src/config/services.ts` (all indexable service catalog entries)
- *   - `content/articles/` (published articles; `LEGACY_ARTICLE_BACKLOG` excluded from both feeds)
+ *   - `content/articles/` (published articles; `LEGACY_ARTICLE_BACKLOG` and `LLM_FEED_EXCLUDED_ARTICLES` excluded from both feeds)
  *
  * Run automatically during `npm run prebuild` so public feeds cannot drift from canonical data.
  * Also runnable manually:
@@ -230,11 +230,31 @@ export function isIndexableService(service: Pick<Service, 'indexable' | 'robots'
   return true;
 }
 
+/**
+ * Additional published articles excluded from both LLM feeds (`public/llms.txt` and
+ * `public/llms-full.txt`) without modifying `content/articles/` or protected `scripts/verify/`
+ * paths. Excluded pages remain live on the website.
+ */
+export const LLM_FEED_EXCLUDED_ARTICLES: readonly string[] = [
+  // SOT §2 line 46 approves only accepting a Certified Mail letter and stamping PS Form 3800
+  // (no Return Receipt / PS Form 3811 entry, line 53 forbids USPS forms work, and article cites
+  // carrier prices absent from SOT). Excluded from AI feeds pending owner article update/ruling.
+  'content/articles/pack-ship/certified-mail-return-receipt-vs-carrier-signature.md',
+];
+
 export function getLegacyBacklogPaths(): Set<string> {
   const paths = new Set<string>();
   for (const entry of LEGACY_ARTICLE_BACKLOG) {
     const filePath = String(entry).split('#')[0]?.replace(/\\/g, '/');
     if (filePath) paths.add(filePath);
+  }
+  return paths;
+}
+
+export function getExcludedArticlePaths(): Set<string> {
+  const paths = getLegacyBacklogPaths();
+  for (const relPath of LLM_FEED_EXCLUDED_ARTICLES) {
+    paths.add(relPath.replace(/\\/g, '/'));
   }
   return paths;
 }
@@ -324,7 +344,7 @@ export function renderServicesCatalog(serviceList: readonly Service[]): string {
 
 export function articleSection(
   articles: ArticleItem[],
-  excludedRelPaths: Set<string> = getLegacyBacklogPaths()
+  excludedRelPaths: Set<string> = getExcludedArticlePaths()
 ): string {
   const eligible = articles.filter((a) => {
     if (!a.relPath) return true;
@@ -358,7 +378,7 @@ export function articleSection(
 
 export function fullSection(
   articles: ArticleItem[],
-  excludedRelPaths: Set<string> = getLegacyBacklogPaths()
+  excludedRelPaths: Set<string> = getExcludedArticlePaths()
 ): string {
   const lines: string[] = ['## Articles (Full Text)', ''];
   const eligible = articles.filter((a) => {
