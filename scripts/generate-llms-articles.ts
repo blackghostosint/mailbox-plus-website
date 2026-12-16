@@ -109,7 +109,13 @@ const SERVICE_CATEGORY_LABELS: Record<ServiceCategory, string> = {
 
 const COMPETITOR_ALTERNATIVE_SLUG_PATTERN = /-alternative(?:-|$)/i;
 
+const SERVICE_TITLE_OVERRIDES: Readonly<Record<string, string>> = {
+  '/ship-with-guaranteed-proof-and-tracking-concord-township/': 'Ship with Proof & Tracking',
+};
+
 const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
+  '/pack-ship/':
+    'Compare UPS, FedEx, USPS, and DHL side by side in Concord Township. Custom packing for fragile items and pre-labeled drop-offs for all four carriers at one counter.',
   '/pack-ship/dhl-express/':
     'DHL Express Service Point in Concord Township. Pre-labeled DHL drop-offs accepted (no in-store international shipment processing).',
   '/pack-ship/fedex-shipping/':
@@ -136,10 +142,14 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
   '/pack-ship/golf-club-shipping/':
     'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
+  '/pack-ship/package-drop-offs/':
+    'Pre-labeled package drop-offs in Concord Township (44077) for UPS, FedEx, USPS, and DHL at one counter. Open Mon–Sat.',
   '/pack-ship/package-receiving/':
     'Package receiving in Concord Township for mailbox holders and walk-in non-holders ($10.00/package non-holder fee). We accept deliveries from UPS, FedEx, USPS, and DHL and sign for deliveries if required.',
   '/pack-ship/postage-stamps/':
     'USPS mailing and domestic shipping services in Concord Township, OH, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.',
+  '/pack-ship/usps-services/':
+    'USPS mailing, Certified Mail (PS Form 3800), and domestic shipping in Concord Township, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.',
   '/copy-print/':
     'Copy & Print services in Concord Township — in-house B&W and color copies, document printing (8.5×11, LEGAL, 11×17), laminating, graphic design, and ordered print products (business cards, flyers, brochures, postcards, posters, and banners). Real people, no self-serve kiosks.',
   '/copy-print/document-printing/':
@@ -331,7 +341,12 @@ export function renderServicesCatalog(serviceList: readonly Service[]): string {
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
 
-      const title = selectPlainText(s.serviceName, s.pageTitle, canonicalPath);
+      const title = selectPlainText(
+        SERVICE_TITLE_OVERRIDES[canonicalPath],
+        s.serviceName,
+        s.pageTitle,
+        canonicalPath
+      );
       const desc = getServiceCatalogDescription(s, canonicalPath);
       lines.push(`- [${title}](${url})${desc ? `: ${desc}` : ''}`);
     }

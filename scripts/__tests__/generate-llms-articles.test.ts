@@ -391,6 +391,22 @@ describe('generate-llms-articles', () => {
       expect(output).not.toMatch(/before 3 PM/i);
       expect(output).not.toMatch(/We guarantee tracking numbers/i);
       expect(output).not.toMatch(/not from a UPS Store or drop box/i);
+      expect(output).not.toMatch(/Free package drop-offs?/i);
+      expect(output).not.toMatch(/\bNo charge\b/i);
+      expect(output).not.toMatch(/No post office lines/i);
+      expect(output).not.toContain('[Ship with Guaranteed Proof & Tracking]');
+      expect(output).toContain(
+        '[Ship with Proof & Tracking](https://mailboxplusohio.com/ship-with-guaranteed-proof-and-tracking-concord-township/):'
+      );
+      expect(output).toContain(
+        '/pack-ship/): Compare UPS, FedEx, USPS, and DHL side by side in Concord Township. Custom packing for fragile items and pre-labeled drop-offs for all four carriers at one counter.'
+      );
+      expect(output).toContain(
+        '/pack-ship/package-drop-offs/): Pre-labeled package drop-offs in Concord Township (44077) for UPS, FedEx, USPS, and DHL at one counter. Open Mon–Sat.'
+      );
+      expect(output).toContain(
+        '/pack-ship/usps-services/): USPS mailing, Certified Mail (PS Form 3800), and domestic shipping in Concord Township, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.'
+      );
 
       const internalLinks = [...output.matchAll(/https:\/\/mailboxplusohio\.com[^\s)\]>]*/g)].map(
         (m) => m[0]
