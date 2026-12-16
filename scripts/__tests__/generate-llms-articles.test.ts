@@ -383,6 +383,11 @@ describe('generate-llms-articles', () => {
       expect(output).not.toMatch(/Forever stamps/i);
       expect(output).not.toMatch(/metered mail/i);
       expect(output).not.toMatch(/Same-day service/i);
+      expect(output).not.toMatch(/same-day/i);
+      expect(output).not.toMatch(/Real people, fast turnaround/i);
+      expect(output).toContain(
+        '/home-business/document-scanning/): In-store document scanning in Concord Township — virtually any format or volume offered in store.'
+      );
       expect(output).not.toMatch(/before 3 PM/i);
       expect(output).not.toMatch(/We guarantee tracking numbers/i);
       expect(output).not.toMatch(/not from a UPS Store or drop box/i);
@@ -427,6 +432,10 @@ describe('generate-llms-articles', () => {
       expect(output).toContain(
         '- **Amazon Returns:** Accepted ONLY with a pre-printed carrier shipping label already on the package. NO Amazon QR codes are accepted. Mailbox Plus is not an official Amazon Hub or return desk.'
       );
+      expect(output).toContain(
+        '- **Certified Mail:** Can accept a Certified Mail letter and stamp PS Form 3800.'
+      );
+      expect(output).not.toContain('customers complete their own');
       expect(output).toContain('Month-to-month, no term commitment, cancel anytime');
       expect(output).toContain('Free 4-hour text + email notifications');
       expect(output).toContain('Refundable when you cancel and return the key.');

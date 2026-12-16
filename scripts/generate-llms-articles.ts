@@ -116,6 +116,8 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Authorized FedEx ShipCenter in Concord Township. Domestic Express, Ground, and Home Delivery shipping, plus pre-labeled drop-offs (including pre-labeled international drop-offs; no in-store international shipment processing).',
   '/pack-ship/ups-authorized-shipper-outlet/':
     'UPS Authorized Shipping Outlet in Concord Township. Domestic Ground and Air shipping, plus pre-labeled drop-offs (including pre-labeled international drop-offs; no in-store international shipment processing).',
+  '/home-business/document-scanning/':
+    'In-store document scanning in Concord Township — virtually any format or volume offered in store.',
   '/home-business/fax-services/':
     'Digital fax send and receive in Concord Township, OH 44077 — digital-only service with no customer-operated physical fax machine and no printed confirmation slip.',
   '/domestic-package-shipping-company-concord-ohio/':
@@ -138,6 +140,8 @@ const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
     'Package receiving in Concord Township for mailbox holders and walk-in non-holders ($10.00/package non-holder fee). We accept deliveries from UPS, FedEx, USPS, and DHL and sign for deliveries if required.',
   '/pack-ship/postage-stamps/':
     'USPS mailing and domestic shipping services in Concord Township, OH, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.',
+  '/copy-print/':
+    'Copy & Print services in Concord Township — in-house B&W and color copies, document printing (8.5×11, LEGAL, 11×17), laminating, graphic design, and ordered print products (business cards, flyers, brochures, postcards, posters, and banners). Real people, no self-serve kiosks.',
   '/copy-print/document-printing/':
     'In-house B&W and color document printing in Concord Township from USB, email, or cloud in 8.5×11, LEGAL, and 11×17 sizes.',
   '/mail-forwarding-concord-township/':
@@ -549,7 +553,7 @@ export function renderLlmsFullTxt(params: {
     `- **Label Printing:** ${facts.label_printing_flat} flat — email your PDF label to ${facts.email} or bring it to the counter.`,
     `- **Re-Seal / Tape-Check Service:** ${facts.reseal_price}.`,
     '- **Shipping Insurance / Declared-Value Coverage:** Third-party shipping insurance through Marsh up to $50,000 per package when packing meets policy standards.',
-    '- **Certified Mail:** Can accept a Certified Mail letter and stamp PS Form 3800 (customers complete their own USPS/Certified Mail forms).',
+    '- **Certified Mail:** Can accept a Certified Mail letter and stamp PS Form 3800.',
     '- **Alcohol Policy:** Cannot ship consumer alcohol outbound. Inbound alcohol shipments are accepted, and staff signs if required.',
     '- **Visit Speed:** Most visits are done in under ten minutes.',
     '',

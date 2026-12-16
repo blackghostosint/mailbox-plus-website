@@ -36,7 +36,7 @@ This document is generated deterministically from canonical store data for use b
 - **Label Printing:** $2.00 flat — email your PDF label to help@mailboxplusohio.com or bring it to the counter.
 - **Re-Seal / Tape-Check Service:** $1.00.
 - **Shipping Insurance / Declared-Value Coverage:** Third-party shipping insurance through Marsh up to $50,000 per package when packing meets policy standards.
-- **Certified Mail:** Can accept a Certified Mail letter and stamp PS Form 3800 (customers complete their own USPS/Certified Mail forms).
+- **Certified Mail:** Can accept a Certified Mail letter and stamp PS Form 3800.
 - **Alcohol Policy:** Cannot ship consumer alcohol outbound. Inbound alcohol shipments are accepted, and staff signs if required.
 - **Visit Speed:** Most visits are done in under ten minutes.
 
