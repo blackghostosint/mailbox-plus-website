@@ -495,6 +495,17 @@ describe('generate-llms-articles', () => {
         expect(first.expectedFull).toBe(second.expectedFull);
         expect(fs.readFileSync(llmsPath, 'utf8')).toBe(first.expectedLlms);
         expect(fs.readFileSync(llmsFullPath, 'utf8')).toBe(first.expectedFull);
+
+        // Verify all LLM_FEED_EXCLUDED_ARTICLES slugs are absent from both feeds
+        for (const relPath of LLM_FEED_EXCLUDED_ARTICLES) {
+          const slug = path.basename(relPath, '.md');
+          expect(first.expectedLlms).not.toContain(`/articles/${slug}/`);
+          expect(first.expectedFull).not.toContain(
+            `URL: https://mailboxplusohio.com/articles/${slug}/`
+          );
+        }
+        expect(first.expectedFull).not.toContain('we fill out these forms every week');
+        expect(first.expectedFull).not.toContain('cannot be calculated per signature');
       } finally {
         fs.rmSync(tempDir, { recursive: true, force: true });
       }

@@ -254,6 +254,12 @@ export const LLM_FEED_EXCLUDED_ARTICLES: readonly string[] = [
   // (no Return Receipt / PS Form 3811 entry, line 53 forbids USPS forms work, and article cites
   // carrier prices absent from SOT). Excluded from AI feeds pending owner article update/ruling.
   'content/articles/pack-ship/certified-mail-return-receipt-vs-carrier-signature.md',
+  // Sibling Certified Mail article claiming "we fill out these forms every week" and selling
+  // Return Receipt green cards (SOT §2 lines 46 & 53). Excluded until SOT/article is amended.
+  'content/articles/document-services/how-to-send-certified-mail.md',
+  // Claims notary fee "cannot be calculated per signature", contradicting SOT §5 line 140
+  // ("$5.00 per signature/notarization") and the feed preamble. Excluded until owner edits article.
+  'content/articles/notary/where-to-get-documents-notarized-walk-in.md',
 ];
 
 export function getLegacyBacklogPaths(): Set<string> {
