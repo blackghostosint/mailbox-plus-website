@@ -506,6 +506,9 @@ describe('generate-llms-articles', () => {
         }
         expect(first.expectedFull).not.toContain('we fill out these forms every week');
         expect(first.expectedFull).not.toContain('cannot be calculated per signature');
+        expect(first.expectedFull).not.toContain('Return Receipt Electronic');
+        expect(first.expectedFull).not.toMatch(/porch\s+pirat/i);
+        expect(first.expectedFull).not.toMatch(/forever\s+stamp/i);
       } finally {
         fs.rmSync(tempDir, { recursive: true, force: true });
       }

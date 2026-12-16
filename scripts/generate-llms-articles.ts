@@ -257,9 +257,22 @@ export const LLM_FEED_EXCLUDED_ARTICLES: readonly string[] = [
   // Sibling Certified Mail article claiming "we fill out these forms every week" and selling
   // Return Receipt green cards (SOT §2 lines 46 & 53). Excluded until SOT/article is amended.
   'content/articles/document-services/how-to-send-certified-mail.md',
+  // Included articles discussing USPS Return Receipt pricing/options absent from SOT §2 line 46.
+  'content/articles/pack-ship/shipping-mailing-service-explained.md',
+  'content/articles/document-services/usps-certified-mail-vs-courier-services.md',
   // Claims notary fee "cannot be calculated per signature", contradicting SOT §5 line 140
   // ("$5.00 per signature/notarization") and the feed preamble. Excluded until owner edits article.
   'content/articles/notary/where-to-get-documents-notarized-walk-in.md',
+  // Porch-pirate / porch-theft framing absent from SOT §4 (and removed from preamble/catalog).
+  // Note: what-is-a-private-mailbox-pmb.md also references Forever stamps.
+  'content/articles/mailbox-rentals/mailbox-rental-cost-comparison.md',
+  'content/articles/mailbox-rentals/pmb-vs-po-box-comparison.md',
+  'content/articles/mailbox-rentals/porch-piracy-prevention-package-receiving-guide.md',
+  'content/articles/mailbox-rentals/what-is-a-private-mailbox-pmb.md',
+  'content/articles/pack-ship/ups-schedule-pickup-guide.md',
+  // Forever stamp rates / postage pricing absent from SOT §2 (and removed from preamble/catalog).
+  'content/articles/pack-ship/envelope-sizes-usps-chart.md',
+  'content/articles/pack-ship/forever-stamp-rates-and-postage-weight-guide.md',
 ];
 
 export function getLegacyBacklogPaths(): Set<string> {
