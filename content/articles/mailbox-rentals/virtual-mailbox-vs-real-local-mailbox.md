@@ -10,7 +10,7 @@ status: 'published'
 articleType: 'comparison'
 quickAnswer: >-
   Yes. A virtual mailbox is a real street address — a registered CMRA address at a
-  partner pack-and-ship store, not the national brand''s own building. iPostal1,
+  partner pack-and-ship store, not the national brand's own building. iPostal1,
   Anytime Mailbox, and PostScan Mail all list stores like ours as the actual mail
   location. The address is real; the trade-off is the middleman layer: per-page scan
   fees, per-piece forwarding fees, and support routed through a call center. Renting
