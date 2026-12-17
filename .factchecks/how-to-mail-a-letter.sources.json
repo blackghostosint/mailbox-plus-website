@@ -1,0 +1,358 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS domestic letter guide",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "For just 1 $0.82 First-Class Mail® Forever® stamp, you can send 1 oz (about 4 sheets of regular, 8-1/2\" x 11\" paper in a rectangular envelope) to anywhere in the U.S.!"
+    },
+    {
+      "label": "USPS domestic letter guide (size limits)",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "Envelopes must be rectangular and made of paper to qualify for letter prices. Your envelope can be a maximum of 11-1/2\" long x 6-1/8\" high. (A standard No. 10 envelope is 9-1/2\" long x 4-1/8\" high.)"
+    },
+    {
+      "label": "USPS domestic letter guide (addressing)",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "Envelopes: Write your address (the \"return\" or \"sender\" address) in the top left corner. Write the delivery address (the \"recipient\" address) in the bottom center."
+    },
+    {
+      "label": "USPS domestic letter guide (postmark)",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "Postmarks: If you want to ensure that your mail receives a postmark on the day you mail it, ask a retail associate at a Post Office retail counter to hand-cancel it for free."
+    },
+    {
+      "label": "USPS domestic letter guide (postcard stamp)",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "Save money using a $0.65 postcard stamp to send a standard-sized postcard anywhere in the U.S."
+    },
+    {
+      "label": "USPS domestic letter guide (nonmachinable)",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "TIP: If your envelope can't fit through USPS mail processing machines, or is rigid, lumpy or has clasps, string, or buttons, it's \"nonmachinable\" and you'll have to pay $0.49 more to send it."
+    },
+    {
+      "label": "USPS international letters guide",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "When you send a letter from the U.S. to another country, the address may be a little different, but it's still easy and affordable: it only costs $1.75 to send a 1 oz letter (or postcard) using a USPS® Global Forever® stamp."
+    },
+    {
+      "label": "USPS international letters guide (flats)",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "the postage for international flats starts at $3.30"
+    },
+    {
+      "label": "USPS First-Class Mail pricing FAQ",
+      "url": "https://faq.usps.com/articles/Knowledge/Types-of-First-Class-Mail",
+      "quote": "Estimated delivery time is one (1) to five (5) business days (not including Sundays and postal holidays) for First-Class Mail."
+    },
+    {
+      "label": "USPS First-Class Mail pricing FAQ (per-ounce pricing)",
+      "url": "https://faq.usps.com/articles/Knowledge/Types-of-First-Class-Mail",
+      "quote": "First-Class Mail Letter | First ounce: $0.82 * Each additional ounce: $0.29"
+    },
+    {
+      "label": "USPS domestic mail requirements FAQ",
+      "url": "https://faq.usps.com/articles/Knowledge/Requirements-and-Standards-for-Sending-Domestic-Mail",
+      "quote": "you can go to any USPS retail counter and request a postal employee to manually postmark, or \"hand-cancel\", up to 50 items for free."
+    },
+    {
+      "label": "USPS addressing guide",
+      "url": "https://www.usps.com/send/address-an-envelope-popup.htm",
+      "quote": "Print or type your address in the upper-left corner on the front of the envelope."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$0.82",
+      "scope": "First-Class Mail Forever stamp price for a 1 oz letter anywhere in the U.S. (usps.com, live-pull at draft time per task note)"
+    },
+    {
+      "value": "$0.29",
+      "scope": "Each additional ounce over 1 oz on a First-Class Mail letter, retail"
+    },
+    {
+      "value": "$0.65",
+      "scope": "Standard postcard stamp, domestic, 1 oz"
+    },
+    {
+      "value": "$1.69",
+      "scope": "Starting postage for a domestic First-Class Mail large envelope (flat), 1 oz"
+    },
+    {
+      "value": "$1.75",
+      "scope": "Global Forever stamp price for a 1 oz international letter or postcard to any country"
+    },
+    {
+      "value": "$3.30",
+      "scope": "Starting postage for an international First-Class Mail International flat (large envelope)"
+    },
+    {
+      "value": "$0.49",
+      "scope": "Nonmachinable surcharge for rigid/lumpy/clasped/square/vertical envelopes"
+    },
+    {
+      "value": "1 oz",
+      "scope": "Weight covered by a single First-Class Mail Forever stamp (about 4 sheets of 8.5x11 paper)"
+    },
+    {
+      "value": "4 sheets",
+      "scope": "Approximate sheet count per 1 oz of regular 8-1/2\" x 11\" paper per USPS"
+    },
+    {
+      "value": "1/4\"",
+      "scope": "Maximum thickness of a machinable letter envelope (domestic and international)"
+    },
+    {
+      "value": "11-1/2\"",
+      "scope": "Maximum letter envelope length (domestic and international)"
+    },
+    {
+      "value": "6-1/8\"",
+      "scope": "Maximum letter envelope height (domestic and international)"
+    },
+    {
+      "value": "9-1/2\"",
+      "scope": "Length of a standard No. 10 envelope per USPS"
+    },
+    {
+      "value": "4-1/8\"",
+      "scope": "Height of a standard No. 10 envelope per USPS"
+    },
+    {
+      "value": "1",
+      "scope": "Lower endpoint of First-Class Mail estimated delivery window, in business days (not including Sundays and postal holidays)"
+    },
+    {
+      "value": "5 business days",
+      "scope": "Upper endpoint of First-Class Mail estimated delivery window (not including Sundays and postal holidays)"
+    },
+    {
+      "value": "50 items",
+      "scope": "Maximum items hand-canceled free at a USPS retail counter upon request"
+    },
+    {
+      "value": "3.5 oz",
+      "scope": "Maximum weight for First-Class Mail International correspondence letters"
+    },
+    {
+      "value": "15.994 oz",
+      "scope": "Weight under which a First-Class Mail International large envelope (flat) of nonnegotiable documents may be sent"
+    },
+    {
+      "value": "$0.71",
+      "scope": "Stamped postcard retail price (First-Class Mail postcard, USPS-stamped card)"
+    },
+    {
+      "value": "$0.78",
+      "scope": "First-Class Mail Metered Mail letter, first ounce, retail"
+    },
+    {
+      "value": "$1.50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.05",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "234",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$11.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$12.90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$11.12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$35.65",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$5.55",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "11",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3800",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "10",
+      "scope": "No. 10 standard business envelope (9-1/2\" long x 4-1/8\" high) per USPS domestic letter guide",
+      "evidence_url": "https://www.usps.com/ship/letters.htm"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\$1\\s*[-\\u2013]\\s*\\$2\\s*(?:label|print)",
+      "reason": "Label printing is a flat $2.00, not a $1–$2 range — blocks understated pricing"
+    },
+    {
+      "forbid": "in\\s+under\\s+(?:two|3)\\s+minutes|guaranteed\\s+same[- ]hour|in\\s+two\\s+minutes",
+      "reason": "Banned quantitative turnaround promises; only \"most visits are done in under ten minutes\" is approved"
+    },
+    {
+      "forbid": "we\\s+are\\s+mail\\s+experts",
+      "reason": "Banned phrasing; must be \"we are package experts, not your attorneys… we cannot give legal advice\""
+    },
+    {
+      "forbid": "fill\\s+(?:them\\s+out|out\\s+(?:usps|certified\\s+mail|coa|forwarding)\\s+forms?)\\s+for\\s+you",
+      "reason": "Mailbox Plus does not fill out USPS/Certified Mail/COA/forwarding forms for customers"
+    },
+    {
+      "forbid": "in[- ]store\\s+international\\s+ship(?:ment|ping)s?\\s+(?:are\\s+)?(?:processed|accepted)",
+      "reason": "Only pre-labeled international drop-offs accepted; in-store international processing is forbidden"
+    },
+    {
+      "forbid": "no\\s+door\\s+tag\\s+will\\s+ever|never\\s+get\\s+a\\s+door\\s+tag",
+      "reason": "Absolute door-tag guarantees are banned"
+    },
+    {
+      "forbid": "guaranteed\\s+delivery\\b(?!.*carrier)",
+      "reason": "\"Guaranteed delivery\" is banned unless citing a specific carrier-guaranteed service"
+    },
+    {
+      "forbid": "(?:cheapest|lowest\\s+price|\\bbest\\b\\s+(?:mail|shipping|store))",
+      "reason": "Banned superlatives; Mailbox Plus does not compete on lowest price"
+    },
+    {
+      "forbid": "\\b(?:no\\s+annual\\s+contract|30[- ]day\\s+risk[- ]free|24/7\\s+access)\\b",
+      "reason": "Banned unapproved guarantee/offer language per SOURCE_OF_TRUTH §4"
+    },
+    {
+      "forbid": "route\\s+306|capital\\s+plaza|pet\\s+supplies\\s+plus",
+      "reason": "Wrong road/plaza/neighbor claims; store is off Crile Road, in Gristmill Village, next to Pub Frato"
+    },
+    {
+      "forbid": "passport\\s+photos?|plus\\s+points|amazon\\s+qr\\s+codes?\\s+(?:are\\s+)?accepted",
+      "reason": "Unoffered/unlaunched services: passport photos, Plus Points rewards, Amazon QR codes are NOT offered"
+    },
+    {
+      "forbid": "\\$1\\.25\\s*(?:\\/|\\s*per\\s*)(?:lb|pound)",
+      "reason": "Stale shredding price; canonical is $1.00/lb — protects against stale-config bleed"
+    },
+    {
+      "forbid": "first[- ]class\\s+mail\\s+(?:is\\s+)?guaranteed",
+      "reason": "First-Class Mail is explicitly not a guaranteed service per USPS FAQ — blocks misstating carrier service terms"
+    },
+    {
+      "forbid": "forever\\s+stamp\\s+costs?\\s+\\$(?!0\\.82\\b)\\d",
+      "reason": "Live-pull rule: any stated Forever stamp price other than the verified current $0.82 (as of fetched source) is a stale/hallucinated rate — writer must re-verify at draft time"
+    }
+  ],
+  "required_when": []
+}
