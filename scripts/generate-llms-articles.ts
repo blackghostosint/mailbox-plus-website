@@ -273,6 +273,7 @@ export const LLM_FEED_EXCLUDED_ARTICLES: readonly string[] = [
   // Forever stamp rates / postage pricing absent from SOT §2 (and removed from preamble/catalog).
   'content/articles/pack-ship/envelope-sizes-usps-chart.md',
   'content/articles/pack-ship/forever-stamp-rates-and-postage-weight-guide.md',
+  'content/articles/pack-ship/how-to-mail-a-letter.md',
 ];
 
 export function getLegacyBacklogPaths(): Set<string> {
