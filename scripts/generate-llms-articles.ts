@@ -270,6 +270,7 @@ export const LLM_FEED_EXCLUDED_ARTICLES: readonly string[] = [
   'content/articles/mailbox-rentals/porch-piracy-prevention-package-receiving-guide.md',
   'content/articles/mailbox-rentals/what-is-a-private-mailbox-pmb.md',
   'content/articles/pack-ship/ups-schedule-pickup-guide.md',
+  'content/articles/pack-ship/usps-delivery-instructions-explained.md',
   // Forever stamp rates / postage pricing absent from SOT §2 (and removed from preamble/catalog).
   'content/articles/pack-ship/envelope-sizes-usps-chart.md',
   'content/articles/pack-ship/forever-stamp-rates-and-postage-weight-guide.md',
