@@ -43,7 +43,7 @@
 - **Label printing service:** **`$2.00 flat`** (customer emails PDF, we print — NOT `$1–$2`).
 - **Re-seal / tape-check service:** **`$1.00`** (`content/facts.json`, PR #457).
 - **Shipping insurance / declared-value coverage:** Third-party shipping insurance / declared-value coverage through **Marsh**, an established insurer, with coverage available up to **$50,000 per package** when packing meets the policy's standard (PR #828).
-- **Certified Mail:** Can accept a Certified Mail letter and stamp **PS Form 3800** (PR #953).
+- **Certified Mail:** Can accept a Certified Mail letter and stamp **PS Form 3800** (PR #953) — the **customer** fills out the form; staff check and stamp it. Staff do **NOT** fill out USPS forms for customers (only Form 1583, §4; owner ruling 2026-12-18).
 - **Alcohol (outbound & inbound):** **Cannot** ship consumer alcohol outbound (`"we can't take your bottle outbound either. Not won't — can't."` — PR #894). **Can** receive inbound alcohol shipments, and we sign for the deliveries if needed (owner confirmed 2026-11-21). Citing published carrier alcohol rules IS publishable.
 - **Visit speed (approved phrasing):** `"most visits are done in under ten minutes"` is approved (PR #725).
 - **Pricing philosophy:** We compete on **trust, convenience, expert packaging, and friendly service** — we do **NOT** compete on lowest price.

@@ -83,7 +83,7 @@ The system assumes you'll be back next week and have learned the choreography by
 
 ## What We See Every Week at the Counter
 
-At Mailbox Plus in Concord Township, we fill out these forms every week. We see the landlord with the 3-day notice (Ohio's ORC 1923.04 names certified mail, return receipt requested as a permitted method for it), the business owner disputing a charge, the homeowner documenting a complaint. They all walk in with the same half-finished envelope and the same question: am I doing this right?
+At Mailbox Plus in Concord Township, we see these forms every week. We see the landlord with the 3-day notice (Ohio's ORC 1923.04 names certified mail, return receipt requested as a permitted method for it), the business owner disputing a charge, the homeowner documenting a complaint. They all walk in with the same half-finished envelope and the same question: am I doing this right?
 
 That's the question we answer before anything gets stamped. Which proof your situation needs, which options to skip, whether the document should be notarized before it mails — [our notary service](/home-business/notary-services/) runs at the same counter. You're not studying a rate sheet in line — someone who does this weekly is checking the work while you watch.
 
@@ -109,7 +109,7 @@ Mail it right and the letter leaves your hands once. You keep the dated receipt.
 
 ## Bring the Envelope, Not a Finished Package
 
-You do not need the forms half-filled out, the card folded correctly, or the fee schedule memorized before you walk in. Bring the letter however it is — plain envelope, kitchen-table address, no tape. We'll ask the one or two questions that matter, fill out the form, fold the card, weigh it on the counter scale, and hand you back a receipt with everything attached the way it needs to be. If your situation needs a notary's stamp on the document before it mails, we handle that at the same counter, in the same stop. The confusion stops here.
+You do not need the forms half-filled out, the card folded correctly, or the fee schedule memorized before you walk in. Bring the letter however it is — plain envelope, kitchen-table address, no tape. We'll ask the one or two questions that matter, check the form you filled out, stamp it, fold the card, weigh it on the counter scale, and hand you back a receipt with everything attached the way it needs to be. If your situation needs a notary's stamp on the document before it mails, we handle that at the same counter, in the same stop. The confusion stops here.
 
 Mailbox Plus is at 7554 Fredle Drive, Concord Township — open Monday through Friday, 9:00 AM to 6:00 PM, and Saturday, 9:00 AM to 2:00 PM. Bring the envelope. Take the proof.
 
