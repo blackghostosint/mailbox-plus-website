@@ -1,0 +1,273 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Delivery Instructions overview (usps.com/manage)",
+      "url": "https://www.usps.com/manage/",
+      "quote": "If your package doesn't fit in your mailbox and you won't be home to receive it, you can provide USPS Delivery Instructions online and authorize your carrier to leave it in a specified location. Just track your package and select \"Delivery Instructions.\" You can request that your package be left with a neighbor or held at a Post Office for pickup. For the cost of additional postage, you can have your package sent to a different domestic address. You can also change your shipping service option, upgrading to Priority Mail Express\u00ae service or Priority Mail\u00ae service, as well as add insurance and "
+    },
+    {
+      "label": "USPS Delivery Instructions eligibility (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "The main eligibility condition is a barcode. Your mailpiece must bear a USPS Tracking\u00ae barcode or an Extra Service barcode so that you can check online and confirm eligibility."
+    },
+    {
+      "label": "USPS Delivery Instructions ineligibility list (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "Not Eligible You should note that these items / situations ARE NOT eligible for Delivery Instructions: Shipments that are insured for $500 or more; International mail items; Mailpiece is out for delivery, or already delivered; Addressed to a military address; Delivery signature is required; Shipments with Collect on Delivery service; Address with an active Hold Mail request; Item has an active Hold For Pickup; Item has an active USPS Package Intercept\u00ae service; The address has a Temporary Forwarding service; Item has an invalid, insufficient or otherwise undeliverable address"
+    },
+    {
+      "label": "USPS Delivery Instructions free vs paid options (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "No Cost Options: Delivery (redelivery) to a specific location at your address. Delivery to a neighbor's home. (MUST be on the same carrier route). Hold for Pickup at your post office (your ZIP Code). Postage / Upgrade Fee Options: Directing mail item delivery to a different domestic address (outside your carrier's route/ZIP Code) \u2013 Pay the additional postage. Hold for Pick up at a different Post Office (different ZIP Code) \u2013 Pay the additional postage. Upgrading mail service to Priority Mail\u00ae or Priority Mail Express\u00ae - Pay the upgrade fee. Adding Extra Services (when eligible) - Pay the Extra"
+    },
+    {
+      "label": "USPS Delivery Instructions cannot be canceled (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "Can I cancel my USPS Delivery Instructions request? No. Once you submit your request, it is final."
+    },
+    {
+      "label": "USPS Delivery Instructions location options (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "You can request that your eligible mailpiece be left at the following locations options if the item does not fit in your mailbox: Front Door; Back Door; Side Door; In/At Mailbox; On the Porch; Neighbor [address required - must be on the same street, ZIP Code, and delivery route as your address]; Garage; Other [additional instructions required]"
+    },
+    {
+      "label": "USPS Delivery Instructions account requirement (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "The system will ask you to login to your USPS.com account (you can set one up at that time, if you don't already have one)."
+    },
+    {
+      "label": "USPS Delivery Instructions estimated postage for address change (FAQ)",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Delivery-Instructions-The-Basics",
+      "quote": "When the online request is made, you will be provided with an \"estimated postage\" amount. It's \"estimated\" because USPS must later weigh and rate your package when it arrives at the Post Office\u2122 in order to assess the actual postage due. If the amount calculated at the Post Office is more than the estimate given to you online, we will collect the difference upon delivery."
+    },
+    {
+      "label": "USPS tracking page eligibility link (tools.usps.com)",
+      "url": "https://tools.usps.com/tracking/tracking",
+      "quote": "Click Change Delivery Instructions on the tracking results page to leave your request. If you do not see the Change Delivery Instructions link, your package is not eligible for the Delivery Instructions service."
+    },
+    {
+      "label": "USPS Electronic Signature Online via Informed Delivery (usps.com/manage)",
+      "url": "https://www.usps.com/manage/",
+      "quote": "Informed Delivery for personal accounts includes USPS Electronic Signature Online\u00ae (USPS eSOL\u00ae), a feature that allows you to digitally sign for incoming packages that require a signature including Priority Mail Express\u00ae, Signature Confirmation\u2122, and those insured for $500 or more."
+    },
+    {
+      "label": "USPS Hold Mail duration (usps.com/manage)",
+      "url": "https://www.usps.com/manage/",
+      "quote": "If you're going out of town for a while, you can submit a USPS Hold Mail\u00ae request online and we'll keep your mail safely at your local Post Office until you return. You can schedule the service for a minimum of 3 days and a maximum of 30 days in advance of your date or by 2 AM CST (Mon.\u2013Sat.) on the start date."
+    },
+    {
+      "label": "Mailbox Plus PMB pricing (source of truth)",
+      "url": "docs/SOURCE_OF_TRUTH.md",
+      "quote": "Personal / Everyday PMB Tiers (new customers \u2014 from $15/mo, month-to-month only) ... Small \u00b7 Mail Only $15/mo ... Small \u00b7 +10 Packages $25/mo ... Large \u00b7 Mail Only $30/mo ... Large \u00b7 +10 Packages $40/mo ... Business Small $35/mo ... Business Large $50/mo ... Non-holder walk-in package receiving fee is $10.00/package (owner confirmed 2026-11-21; PMB holder overage beyond plan allowance is $5.00/package)."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$500",
+      "scope": "USPS Delivery Instructions are NOT available for shipments insured for $500 or more (eligibility exclusion, per faq.usps.com); also the insured-amount threshold at which USPS eSOL digital signature applies (usps.com/manage)"
+    },
+    {
+      "value": "$15",
+      "scope": "Mailbox Plus Personal PMB Small Mail-Only monthly price (new customers, month-to-month) \u2014 mail only, no package receiving"
+    },
+    {
+      "value": "$25",
+      "scope": "Mailbox Plus Personal PMB Small +10 Packages monthly price (new customers, month-to-month)"
+    },
+    {
+      "value": "$30",
+      "scope": "Mailbox Plus Personal PMB Large Mail-Only monthly price (new customers, month-to-month)"
+    },
+    {
+      "value": "$40",
+      "scope": "Mailbox Plus Personal PMB Large +10 Packages monthly price (new customers, month-to-month)"
+    },
+    {
+      "value": "$35",
+      "scope": "Mailbox Plus Business Small PMB monthly price (new customers, month-to-month) \u2014 never cite as a personal-tier starting price"
+    },
+    {
+      "value": "$50",
+      "scope": "Mailbox Plus Business Large PMB monthly price (new customers, month-to-month)"
+    },
+    {
+      "value": "$10",
+      "scope": "Mailbox Plus non-holder walk-in package receiving fee, per package (owner-confirmed 2026-11-21)"
+    },
+    {
+      "value": "$5",
+      "scope": "Mailbox Plus PMB holder package overage fee per package beyond monthly allowance; also $5.00 refundable key deposit; also $5.00 flat oversized-package fee (over 18\" length OR 20 lbs)"
+    },
+    {
+      "value": "10 packages",
+      "scope": "Monthly package allowance included on Mailbox Plus +10 Packages tiers and Business Small tier (then $5/pkg)"
+    },
+    {
+      "value": "25 packages",
+      "scope": "Monthly package allowance included on Mailbox Plus Business Large tier (then $5/pkg)"
+    },
+    {
+      "value": "3 days",
+      "scope": "USPS Hold Mail minimum scheduling window (minimum of 3 days in advance of start date, per usps.com/manage)"
+    },
+    {
+      "value": "30 days",
+      "scope": "USPS Hold Mail maximum scheduling window (maximum of 30 days in advance, per usps.com/manage); NOT a Mailbox Plus '30-day risk-free' offer \u2014 that phrasing is banned"
+    },
+    {
+      "value": "2021",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2025",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "24",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "000",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "234",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$10.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$5.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bwe(?:'ll| will| can)? (?:enter|submit|set up|set|place|fill out|handle|take care of) (?:your |the |a )?(?:usps )?delivery instructions\\b",
+      "reason": "Mailbox Plus staff does not fill out or submit USPS forms/Delivery Instructions for customers \u2014 the recipient sets them up online via their own USPS.com account (SOURCE_OF_TRUTH \u00a72 forbidden claims). Pattern targets affirmative staff-action claims only and will not match compliant guidance like 'you set up Delivery Instructions yourself online' or 'we cannot enter your Delivery Instructions for you'."
+    },
+    {
+      "forbid": "\\b(?:delivery instructions|usps delivery instructions) (?:can be|may be|could be|is|are) (?:canceled|cancelled)\\b",
+      "reason": "USPS FAQ states 'Once you submit your request, it is final' \u2014 requests cannot be canceled. Affirmative-violation pattern avoids matching the compliant FAQ question 'Can I cancel my USPS Delivery Instructions request?' or negated guidance like 'cannot be canceled'."
+    },
+    {
+      "forbid": "\\b(?:all|every) (?:usps )?delivery instructions (?:options|requests|services) (?:are|is) free\\b",
+      "reason": "Only the no-cost options are free; redirect to a different address, different-Post Office Hold For Pickup, service upgrades, and Extra Services carry postage/fees (faq.usps.com). Targets only false universal-free claims."
+    },
+    {
+      "forbid": "\\b(?:free )?delivery instructions (?:are|is) available for (?:international|apo|fpo|dpo|military)\\b",
+      "reason": "Service is domestic-only and not available for APO/FPO/DPO or international mail (usps.com/manage, faq.usps.com). Affirmative-violation pattern only."
+    },
+    {
+      "forbid": "\\b(?:no door tag will ever|never get a door tag|you(?:'ll| will) never (?:see|get) a door tag)\\b",
+      "reason": "Absolute door-tag guarantees are banned (SOURCE_OF_TRUTH \u00a72, PR #1002). Matches only the affirmative guarantee, not compliant mentions of door tags."
+    },
+    {
+      "forbid": "\\b(?:we|staff|mailbox plus) (?:can|will) (?:add|enter|set) (?:up )?(?:signature|insurance|extra services?) (?:for you|on your behalf)\\b",
+      "reason": "Extra Services and upgrades are added by the recipient through their USPS.com account, not by Mailbox Plus staff on the customer's behalf. Affirmative staff-action pattern only."
+    },
+    {
+      "forbid": "\\b(?:from|starting at) \\$35\\s*(?:\\/|\\s*per\\s*)mo(?:nth)?\\b(?![^.]{0,80}\\b(?:business|llc|dba)\\b)",
+      "reason": "Personal PMBs start at $15/mo; $35/mo is Business Small only (store_facts banned-personal-35-anchor). Negative lookahead excludes compliant business-context citations."
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned phrasing \u2014 use 'no term commitment' (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup|digital\\s+notifications?)\\b",
+      "reason": "Mailbox Plus has no 24/7 access or services \u2014 store hours only (SOURCE_OF_TRUTH \u00a71, \u00a74)."
+    },
+    {
+      "forbid": "\\bguaranteed (?:same[- ]day|next[- ]day|delivery)\\b",
+      "reason": "Never promise 'Guaranteed delivery' unless citing a specific carrier-guaranteed service (SOURCE_OF_TRUTH \u00a72)."
+    },
+    {
+      "forbid": "\\$30\\s*(?:\\/|\\s*per\\s*)month\\s+unlimited\\b|\\$30\\/mo\\s+unlimited\\b",
+      "reason": "Invented receiving fee \u2014 non-holder walk-in receiving is $10/package; PMB overage is $5/package (store_facts banned-invented-unlimited-receiving)."
+    }
+  ],
+  "required_when": []
+}
