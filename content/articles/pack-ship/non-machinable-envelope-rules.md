@@ -82,7 +82,7 @@ We can weigh your letter and check it against every criterion on that list — t
 
 ![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
 
-We can also accept a Certified Mail letter and stamp PS Form 3800 for you — you fill out the form, we apply the round stamp. What we don't do is fill out USPS forms on your behalf; that part stays in your hands, and we'll point you to exactly what needs your signature.
+We can also accept a Certified Mail letter and stamp PS Form 3800 for you — you fill out the form, we apply the round stamp. What we don't do is fill out USPS forms on your behalf — the one exception is USPS Form 1583, which we fill out with you when you set up a mailbox — that part stays in your hands, and we'll point you to exactly what needs your signature.
 
 If your envelope is headed somewhere the Postal Service can't take it efficiently — or if it's not really a letter at all — our [pack and ship counter](/pack-ship/) handles the whole job: boxes, custom packing, tape, weighing, and labels, all in one stop. And if the piece is a return or an outbound item headed to a carrier we serve, we take pre-labeled drop-offs for UPS, FedEx, USPS, DHL, and SpeedX at the same counter.
 
