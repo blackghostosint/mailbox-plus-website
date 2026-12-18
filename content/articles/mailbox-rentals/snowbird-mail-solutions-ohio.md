@@ -1,6 +1,6 @@
 ---
 title: 'How Do Snowbirds Handle Their Mail? The 30-Day Problem and the Fix'
-description: 'USPS holds your mail 30 days max and forwarding expires mid-trip. How snowbirds handle mail in two states: a real street address that holds everything, from $15/month.'
+description: 'USPS holds your mail 30 days max and forwarding runs on a 12-month clock. How snowbirds handle mail in two states: a real street address that holds everything, from $15/month.'
 slug: 'snowbird-mail-solutions-ohio'
 category: 'mailbox-rentals'
 intentKey: 'snowbird-mail-solutions-ohio'
@@ -40,7 +40,7 @@ faqs:
   - question: 'How long will USPS hold my mail?'
     answer: 'USPS Hold Mail runs from a minimum of 3 days to a maximum of 30 days — enough for a vacation, not for a six-month winter. Longer trips call for change-of-address forwarding instead, which expires after 12 months and never touches Marketing Mail unless the sender paid forwarding postage.'
   - question: 'Do UPS and FedEx packages get forwarded when I file a change of address?'
-    answer: 'No. USPS forwarding only touches USPS mail — a UPS, FedEx, or DHL package addressed to your Ohio home is delivered to your Ohio home, signature requirement and all. A private mailbox at a street address receives from all four carriers while you are gone.'
+    answer: 'No. USPS forwarding only touches USPS mail — a UPS, FedEx, or DHL package addressed to your Ohio home is delivered to your Ohio home, signature requirement and all. A package plan at a private mailbox ($25/month and up) receives from all four carriers, signed for when required, while you are gone.'
   - question: 'Where can I rent a mailbox for the winter in Lake County, Ohio?'
     answer: 'Mailbox Plus rents private mailboxes at 7554 Fredle Drive in Concord Township — month-to-month, no term commitment. Setup takes about ten minutes with USPS Form 1583 and two forms of ID, and the same box carries you season after season.'
 ---
