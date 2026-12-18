@@ -107,7 +107,7 @@ While you're gone:
 
 - **Mail arrives and we hold it.** No 30-day clock, no forwarding deadline, no "sign up again next season." Your box stays yours, month to month, all winter.
 - **Packages from every carrier get signed for** by a staff member and held in a locked building. A FedEx box with a signature requirement arrives in November — it waits for you, not on a porch.
-- **We notify you within four hours** of mail arriving. You check in from your phone in Naples or Fort Myers and see what's in the box.
+- **On a package-receiving plan, we notify you within four hours** of a delivery arriving. You check in from your phone in Naples or Fort Myers and see what's in the box.
 - **You decide what happens next.** Call us when you're ready and we'll have it all waiting when you roll through. Or set up **mail forwarding** — we bundle it up and send it to your Florida address, weekly, bi-weekly, monthly, or just when you call and say "send it all." You can even use our [digital mailbox option](/home-business/digital-mailbox-rental/) to see scans of your envelopes from anywhere and tell us to open, forward, or shred.
 
 Then in April, you drive home, walk in, and pick up the stack. The same store, the same people, the same box number — season after season. No forms filed in October. No forms canceled in April. The address is the constant; you're the variable.
