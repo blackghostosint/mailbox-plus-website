@@ -1,26 +1,39 @@
 ---
-title: 'How to Return Your Spectrum Equipment (Without Getting Charged)'
-description: 'Spectrum charges $90 for an unreturned modem or router. Here is exactly what to return, where it has to go, and the one thing fiber customers must never bring back.'
+title: "How Much Is Spectrum's Unreturned Equipment Fee? $90 Modem, $60 Extender"
+description: 'Spectrum bills $90 for an unreturned modem or router and $60 for a WiFi extender. Here is what to return, where to drop it off, and the fiber gear that stays in your wall.'
 slug: 'spectrum-equipment-return-guide'
 category: 'pack-ship'
 intentKey: 'spectrum-equipment-return-guide'
+articleType: 'guide'
 pubDate: '2026-08-12T12:00:00-05:00'
+lastModified: '2026-12-14T09:30:00-05:00'
 status: 'published'
 image: 'articles/pack-ship/spectrum-equipment-return-guide-featured.webp'
 imageAlt: 'A Spectrum internet modem and its power supply on a clean counter, ready to be returned, warm natural light in a local shipping store — Mailbox Plus packing and shipping in Concord Township, OH.'
+quickAnswer: >-
+  Spectrum charges a $90 unreturned-equipment fee for a modem (wired or wireless) or wireless router and $60 for a Spectrum WiFi extender. Return the rented equipment and every power supply with it. Select Ohio Spectrum Stores — including Mentor and Mayfield Heights — no longer take in-person returns, so The UPS Store is the reliable drop-off: hand over the gear, keep the receipt. Fiber customers leave the SONU modem and its Universal Power Supply cord plugged in at home.
 location: 'concord-township'
 keywords:
   [
-    'return Spectrum equipment',
-    'how to return Spectrum router',
-    'Spectrum equipment return near me',
-    'Spectrum unreturned equipment fee',
+    'spectrum unreturned equipment fee',
+    'how much does spectrum charge for unreturned equipment',
+    'how to return spectrum equipment',
+    'return spectrum equipment to ups store',
   ]
-relatedServices: ['/pack-ship', '/pack-ship/package-drop-offs', '/home-business/mailbox-rental']
-author: 'Mailbox Plus Team'
+relatedServices: ['/pack-ship/', '/pack-ship/package-drop-offs/', '/home-business/mailbox-rental/']
+author: 'Reviewed by Frank Schwarz, COO'
+faqs:
+  - question: 'How much does Spectrum charge for unreturned equipment?'
+    answer: "$90 for a modem (wired or wireless) or a wireless router, and $60 for a Spectrum WiFi extender, per Spectrum's broadband pricing disclosure. The charge only lands on your final bill if the equipment never comes back."
+  - question: 'Where do I drop off Spectrum equipment?'
+    answer: 'Select Ohio Spectrum Stores — including Mentor and Mayfield Heights — no longer take in-person equipment returns, so The UPS Store is the reliable drop-off. Tell the associate you are returning Spectrum equipment and keep the receipt. Fiber customers leave the SONU modem and its Universal Power Supply cord plugged in at home.'
+  - question: 'Do you have to return the power supply with a Spectrum modem?'
+    answer: 'Yes — Spectrum requires the power supplies that came with your equipment to go back along with the modem or router. The supply is the small box with a cord that plugs into the wall outlet.'
+  - question: 'What Spectrum equipment should fiber customers leave alone?'
+    answer: 'The SONU modem and its Universal Power Supply cord. Fiber customers leave both plugged in and operational at home — everything else rented from Spectrum goes back.'
 ---
 
-## The Scene That Starts Everything
+## A Small Job With a Hidden Tax
 
 You finally canceled your Spectrum internet. That was a twenty-minute phone call and a small relief. Then the confirmation email mentioned a return, and a figure you did not want to think about: an unreturned equipment fee.
 
@@ -42,7 +55,7 @@ Third, the fiber gotcha. If you are a fiber customer, **do not return the SONU m
 
 And fourth, knowing what belongs to you. The cables, the extenders, and the gear you bought yourself are yours. Only the rented and leased equipment has to come back.
 
-## What It Actually Feels Like
+## What the Friction Costs in Real Terms
 
 It is the uncertainty that wears on you. You stand at the table and ask the same questions out loud: Do I take this to Spectrum or to a shipping store? Do I need a box? Do I have to return that little power box? Am I a fiber customer, and is that white thing supposed to stay in the wall?
 
@@ -50,7 +63,7 @@ Every wrong answer has a cost. Take the wrong box in and the clerk shrugs. Leave
 
 So the pile sits there for a week, then two. It is not that the equipment is heavy — it is the paperwork, the unknown, the feeling that you are one misstep away from being charged for the privilege of returning something you do not want.
 
-## Why It Should Not Be This Way
+## The Rule That Only Helps One Side
 
 You rented a box from a company to receive the internet you paid for. When the service ends, you should hand the box back and be done. That is a fair, simple transaction.
 
@@ -58,11 +71,9 @@ It should not require decoding a return policy to avoid being billed for equipme
 
 The good news is that once you know the two or three things that actually matter, the whole thing takes one trip.
 
-## What We See Every Day
+## The Independent Option, Itemized
 
-This is the part where we tell you the truth, even though it costs us a sale.
-
-Mailbox Plus is a full-service shipping and returns store in Concord Township. Returns are our entire business — we run one of the busiest return counters in Lake County. So the first question people ask us when they cancel their Spectrum service is: "Can you take my Spectrum equipment?"
+Mailbox Plus is a full-service shipping and returns store in Concord Township. Returns are our entire business — the return counter stays busy all day. So the first question people ask us when they cancel their Spectrum service is: "Can you take my Spectrum equipment?"
 
 The honest answer is no, and we will tell you that to your face.
 
@@ -81,25 +92,31 @@ Here is the whole thing, stripped down, from Spectrum's own published process.
 - **A Spectrum Store.** Bring the equipment in and you get a receipt right there detailing what you returned and the date. You can book a store appointment online to skip the line.
 - **The UPS Store.** Tell the associate you are returning Spectrum equipment. They package and ship it to Spectrum for you — you just hand over the equipment. Keep the receipt to track the return.
 
+**One Ohio wrinkle.** Select Spectrum Stores no longer accept in-person equipment returns — the list includes Mentor, Mayfield Heights, and Beachwood. If your store is on it, take the equipment to The UPS Store instead, where it will be packed and shipped to Spectrum at no additional cost.
+
 **Step three — the home kit, if you need it.** If you cannot get to a Spectrum Store or The UPS Store, contact Spectrum and request a **home shipment return kit** — a cardboard box with a return label and bubble wrap. Note the exceptions: Spectrum Apple TV and Spectrum Mobile devices cannot be returned in a home kit, and Multi-AP WiFi extenders need a specialized kit.
 
 **One warning about Apple TV.** If you are returning a Spectrum Apple TV device, it is only eligible for a refund within 14 days of purchase, through The UPS Store, in its original packaging and same condition. Removed shrink wrap disqualifies it.
 
 **And if your account is already disconnected**, contact Spectrum first before you drop anything off. Spectrum's own page points disconnected customers to customer service for help completing the return.
 
-That is the entire procedure. Ten minutes of fear, one trip.
+That is the entire procedure. One trip. One receipt. No $90 charge.
 
 ## What We Can Do for You
 
 The moment your return is not Spectrum equipment — and most returns are not — that is our counter.
 
-We handle the returns that do not fit one box or one carrier. An online order that needs to go back to a brand with a Happy Returns or Nuuly label: we scan the QR code on your phone, bag it, hand you a receipt — no printer, no box, no label required. We are an authorized drop-off for all four major carriers, so your UPS return, FedEx return, USPS return, and DHL return all leave from the same counter. One stop instead of three.
+We handle the returns that do not fit one box or one carrier. An online order that needs to go back to a brand with a Happy Returns label: we scan the QR code on your phone, bag it, hand you a receipt — no printer, no box, no label required. A Nuuly return: we take it as a drop-off, same counter, same receipt. We are an authorized drop-off for all four major carriers, so your UPS return, FedEx return, USPS return, and DHL return all leave from the same counter. One stop instead of three.
 
-We also sell you the thing you are probably missing right now: time. We pack and ship for you — box, tape, fragile packing, the whole job — so you hand us the item and walk out with a receipt. We print labels. We offer notary services. And if the reason you are always dealing with returns and shipments is that your home address is getting too tangled up in your business, we rent private mailboxes.
+The pile costs you something else too: the afternoon you keep not spending on it. We pack and ship for you — box, tape, fragile packing, the whole job — so you hand us the item and walk out with a receipt. We print labels.
+
+![A sealed cardboard box on the parcel scale at the Mailbox Plus counter in Concord Township, ready for its carrier](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/packing/box-on-scale-01.webp)
+
+We offer notary services. And if the reason you are always dealing with returns and shipments is that your home address is getting too tangled up in your business, we rent private mailboxes — a [private mailbox](/articles/what-is-a-private-mailbox-pmb/) keeps your home address off every shipping label you print. And if a package of yours ever goes back because it could not be delivered, here is [what happens to returned packages](/articles/what-happens-to-returned-packages/).
 
 When your equipment return is Spectrum, we will point you honestly to where it has to go. When it is anything else, we will take it, pack it, and ship it from the same counter. [See what we handle at our pack-and-ship counter →](/pack-ship/)
 
-## What You Lose by Not Acting
+## What Waiting Actually Costs You
 
 If the Spectrum gear sits on your table, the fee is not the only cost.
 
@@ -107,20 +124,20 @@ First, the money. $90 for a modem, $90 for a router, $60 for an extender — cha
 
 Second, the fiber mistake. If you bring in the SONU modem you were supposed to leave behind, you have turned a simple return into a repair call. That is the cruelest version — good intentions, wrong box.
 
-And third, the habit of avoidance. The person who puts off the Spectrum return is the same person who lets returns pile up, drives to three different carriers in one afternoon, and treats shipping like a chore instead of a two-minute errand. That is the pattern worth breaking.
+And third, the pile itself. The return sits on the table not because anyone procrastinates, but because the rules live in three different places — a pricing disclosure, a fiber exception, a power-supply detail nobody mentions until the bill arrives. Once you know the two or three things that actually matter, the pile is a one-trip errand.
 
-## Your Afternoon After the Change
+## Zero Mental Overhead
 
-You gather the modem, the router, the extender, and both power supplies into a bag — and you leave the white SONU modem exactly where Spectrum wants it, plugged in at your wall. You drive to the authorized location, tell the associate you are returning Spectrum equipment, and walk out with a receipt in under ten minutes.
+You gather the modem, the router, the extender, and both power supplies into a bag — and you leave the white SONU modem exactly where Spectrum wants it, plugged in at your wall. You drive to the authorized location, tell the associate you are returning Spectrum equipment, and walk out with a receipt in hand.
 
 Your account shows the return. No $90 fee. The pile is gone from your dining room table, and with it the low hum of anxiety you had stopped noticing.
 
-Now the rest of your returns, and your next shipment, are one counter. You walk into Mailbox Plus at 7554 Fredle Drive in Concord Township, drop the Amazon box and the Zappos box and the Etsy box, and the person at the counter routes all three to their carriers while you wait. Under three minutes. Receipts in hand, you walk out.
+Now the rest of your returns, and your next shipment, are one counter. You walk into Mailbox Plus at 7554 Fredle Drive in Concord Township, drop the Amazon box and the Zappos box and the Etsy box, and the person at the counter routes all three to their carriers while you wait. Receipts in hand, you walk out.
 
-## Bring It In
+## Transfer the Friction to Our Counter
 
 Returning equipment should not be a scavenger hunt, and shipping should not be a three-stop errand.
 
-Bring your Spectrum gear to a Spectrum Store or The UPS Store to clear your account — and leave the fiber SONU modem in the wall. Bring everything else to us. Pack-and-ship, printed labels, Happy Returns drop-offs, all four carriers at one counter, at 7554 Fredle Drive in Concord Township.
+You do not need the pile sorted before you walk in anywhere. If it is Spectrum gear, our counter sends you to the right door with the right list — what goes back, what stays in the wall, and which Ohio stores will actually take it. If it is anything else, it never leaves: pack-and-ship, printed labels, Happy Returns drop-offs, all four carriers at one counter, at 7554 Fredle Drive in Concord Township.
 
 [Visit Mailbox Plus →](/contact-us/)
