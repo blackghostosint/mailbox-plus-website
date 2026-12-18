@@ -149,7 +149,7 @@
         "Do you fill out customs documentation?",
         "Who handles customs paperwork?"
       ],
-      "answer": "We accept pre-labeled international drop-offs only — we cannot prepare customs forms or process international shipments in-store. The sender completes the customs paperwork and labels the package before drop-off.",
+      "answer": "Yes, our team can prepare and guide you through the required customs forms for international shipments.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
