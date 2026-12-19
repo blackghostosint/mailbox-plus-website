@@ -1,0 +1,97 @@
+{
+  "source_extracts": [
+    {
+      "label": "Store identity, hours, location",
+      "url": "docs/SOURCE_OF_TRUTH.md §1",
+      "quote": "Address: 7554 Fredle Drive, Concord Township, OH 44077. Hours: Monday–Friday 9:00 AM – 6:00 PM; Saturday 9:00 AM – 2:00 PM; Sunday closed. Plaza: Gristmill Village, next to Pub Frato. Approved phrasing for articles: \"just off Crile Road, minutes from SR-44 and I-90\"."
+    },
+    {
+      "label": "Carriers, rates, packing, drop-offs",
+      "url": "docs/SOURCE_OF_TRUTH.md §2",
+      "quote": "Authorized shipping center and drop-off outlet for USPS, UPS, FedEx, and DHL. \"We pull live rates from all four carriers — UPS, FedEx, USPS, and DHL — side by side.\" Boxes for sale (many sizes plus custom boxes), custom box making built in-house, full-service professional packing for fragile/high-value items. Staff boxes, custom-packs, tapes, weighs, and prints labels at the counter for items brought in unboxed or untaped. Accepts pre-labeled drop-off packages for UPS, FedEx, USPS, and DHL. Pre-labeled international drop-offs accepted; NO in-store international shipment processing."
+    },
+    {
+      "label": "Amazon returns",
+      "url": "docs/SOURCE_OF_TRUTH.md §3",
+      "quote": "Amazon returns: accepted ONLY with a pre-printed carrier label already on the package. NO Amazon QR codes accepted. We are NOT an official Amazon hub or Amazon return desk."
+    },
+    {
+      "label": "Drive time: central Painesville → store",
+      "url": "https://router.project-osrm.org/route/v1/driving/-81.245657,41.7244885;-81.24164826876654,41.664989741819",
+      "quote": "Painesville (Nominatim centroid 41.7244885,-81.2456570, 44077) → store: 4.4 mi, 10.0 min. (OSRM public router (router.project-osrm.org), driving profile, free-flow estimate, queried 2026-12-19; origin = Nominatim centroid for the named place, destination = store coordinates 41.664989741819, -81.24164826876654 (content/facts.json))"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "7554",
+      "scope": "Store street number — 7554 Fredle Drive (docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "value": "44",
+      "scope": "SR-44 route number (approved phrasing 'minutes from SR-44 and I-90', docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "value": "90",
+      "scope": "I-90 route number (approved phrasing) "
+    },
+    {
+      "value": "9",
+      "scope": "Weekday and Saturday opening hour — 9:00 AM (docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "value": "00",
+      "scope": "Minutes field of the published hours (9:00, 6:00, 2:00)"
+    },
+    {
+      "value": "6",
+      "scope": "Weekday closing hour — 6:00 PM (docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "value": "2",
+      "scope": "Saturday closing hour — 2:00 PM (docs/SOURCE_OF_TRUTH.md §1); list marker"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Drive time central Painesville → store, OSRM 10.0 min (receipt row 5)"
+    },
+    {
+      "value": "1",
+      "scope": "List marker / 'one carrier', 'one counter' narrative count"
+    },
+    {
+      "value": "3",
+      "scope": "List marker"
+    },
+    {
+      "value": "4",
+      "scope": "Count: four carriers — UPS, FedEx, USPS, DHL (docs/SOURCE_OF_TRUTH.md §2); list marker"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\b(cheapest|lowest[- ]priced|most affordable|#1|number[- ]one)\\b",
+      "reason": "Superlatives are forbidden without owner sign-off (docs/SOURCE_OF_TRUTH.md §7.1; content/approved-store-claims.json)"
+    },
+    {
+      "forbid": "\\bRoute 306\\b|\\bSR[- ]?306\\b",
+      "reason": "Store is not on Route 306 (docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "forbid": "\\b(all|every) (mailbox )?plans?[^.]{0,40}(carrier|deliver)",
+      "reason": "Mail-Only tiers do not take carrier packages"
+    },
+    {
+      "forbid": "\\bvinted go\\b",
+      "reason": "Never call the service 'Vinted Go' (docs/SOURCE_OF_TRUTH.md §3)"
+    },
+    {
+      "forbid": "40[- ]minute",
+      "reason": "The old '40-minute round trip to Mentor' claim was unsourced and removed"
+    },
+    {
+      "forbid": "\\bDHL\\b[^.\\n]{0,12}\\(International\\)",
+      "reason": "DHL is not processed as an in-store international service — pre-labeled drop-offs only (docs/SOURCE_OF_TRUTH.md §2)"
+    }
+  ],
+  "required_when": []
+}
