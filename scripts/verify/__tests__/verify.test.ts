@@ -421,6 +421,57 @@ author: Reviewed by Frank Schwarz, COO
       }
     }
   });
+
+  it('accepts Mailbox Plus Editorial Team — Verified Against Store Policy in content:reviewer-entity', () => {
+    const fs = require('node:fs');
+    const testArticlePath = path.join(
+      ROOT,
+      'content',
+      'articles',
+      'document-services',
+      'temp-editorial-attribution-test.md'
+    );
+    const content = `---
+title: Editorial Attribution Test Article
+description: A test article description that satisfies the target character length requirement for metadata.
+slug: temp-editorial-attribution-test
+category: document-services
+intentKey: temp-editorial-attribution-test-key
+pubDate: 2026-12-19T00:00:00Z
+status: published
+image: articles/document-services/test-featured.webp
+imageAlt: A test featured image alternative text description
+keywords: test, article
+relatedServices:
+  - /home-business/document-scanning/
+author: 'Mailbox Plus Editorial Team — Verified Against Store Policy'
+---
+
+Body copy.
+`;
+    try {
+      fs.writeFileSync(testArticlePath, content, 'utf8');
+      let stdout = '';
+      try {
+        stdout = execSync(
+          `node scripts/verify/verify.mjs article content/articles/document-services/temp-editorial-attribution-test.md --strict --offline --json`,
+          { cwd: ROOT, encoding: 'utf8' }
+        );
+      } catch (err: any) {
+        stdout = err.stdout;
+      }
+      const parsed = JSON.parse(stdout);
+      const revCheck = parsed.results.find(
+        (r: { name: string }) => r.name === 'content:reviewer-entity'
+      );
+      expect(revCheck).toBeDefined();
+      expect(revCheck.pass).toBe(true);
+    } finally {
+      if (fs.existsSync(testArticlePath)) {
+        fs.unlinkSync(testArticlePath);
+      }
+    }
+  });
 });
 
 describe('verify.mjs usage', () => {

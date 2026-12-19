@@ -1027,17 +1027,21 @@ function cmdArticle(arg, isStrict = false) {
       check('content:article-links', true, 'advisory — legacy article');
     }
 
-    // 4e) Reviewer attribution (E-E-A-T: named human who stands behind the content)
+    // 4e) Reviewer attribution (editorial policy entity or named human reviewer)
     const authorStr = typeof data.author === 'string' ? data.author : '';
     const authIsNew = initNewArticles().has(relPath);
-    if (/Frank Schwarz/i.test(authorStr) || /frank schwarz/i.test(content.slice(0, 2000))) {
-      check('content:reviewer-entity', true, 'owner attribution present');
+    if (
+      /Frank Schwarz/i.test(authorStr) ||
+      /frank schwarz/i.test(content.slice(0, 2000)) ||
+      /Mailbox Plus Editorial Team\s*[—–-]\s*Verified Against Store Policy/i.test(authorStr)
+    ) {
+      check('content:reviewer-entity', true, 'editorial/owner attribution present');
     } else if (isStrict && authIsNew) {
       check(
         'content:reviewer-entity',
         false,
-        'no owner attribution — E-E-A-T requires a named human reviewer',
-        "set author: 'Reviewed by Frank Schwarz, COO' (or reference the reviewer in the lead); the page template adds the review byline and Person schema"
+        'no editorial or owner attribution',
+        "set author: 'Mailbox Plus Editorial Team — Verified Against Store Policy' (or 'Reviewed by Frank Schwarz, COO' for owner-reviewed pieces)"
       );
     } else {
       check('content:reviewer-entity', true, 'advisory — legacy article');

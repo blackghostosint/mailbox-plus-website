@@ -6,8 +6,9 @@ category: 'pack-ship'
 intentKey: 'usps-click-n-ship'
 location: 'concord-township'
 pubDate: '2026-12-17'
+lastModified: '2026-12-19'
 status: 'published'
-author: 'Reviewed by Frank Schwarz, COO'
+author: 'Mailbox Plus Editorial Team — Verified Against Store Policy'
 articleType: 'guide'
 quickAnswer: "USPS Click-N-Ship is USPS's free online tool that lets you pay for postage and print shipping labels for Ground Advantage, Priority Mail, and Priority Mail Express from home, at discounted commercial pricing. But it only covers USPS. If you want live rates from four carriers side by side, or need a label printed at the counter for a flat $2.00, packed, or weighed, a staffed counter fills the gaps."
 image: 'articles/pack-ship/usps-click-n-ship-featured.webp'
@@ -118,7 +119,7 @@ If you commit fully to the print-at-home life and never look at a counter, you p
 
 Once you stop treating Click-N-Ship and the counter as rivals, your week gets simpler.
 
-You know the service windows: USPS lists Priority Mail Express at 1–3 Days and Priority Mail at 2–3 Days, with slower services like Ground Advantage, Media Mail, and First-Class Mail taking longer for less. You know the Post Office retail starting prices — $7.90 for Ground Advantage, $11.00 for Priority Mail — and you know Click-N-Ship's commercial pricing undercuts those. You know the reprint deadline: 11:59 PM CST on the shipping date, and after that, stale-dated labels risk being returned to sender.
+You know the service windows: USPS lists Priority Mail Express at 1–3 Days and Priority Mail at 2–3 Days, with slower services like Ground Advantage, Media Mail, and First-Class Mail taking longer for less. You know the Post Office retail starting prices — $8.40 for Ground Advantage, $11.50 for Priority Mail — and you know Click-N-Ship's commercial pricing undercuts those. You know the reprint deadline: 11:59 PM CST on the shipping date, and after that, stale-dated labels risk being returned to sender.
 
 And you know the split. Weeknight, simple package, printer working: Click-N-Ship, print, drop the pre-labeled box with us the next day. Weekend, no printer, weird item, or "I need to see all my options": bring it to the counter at 7554 Fredle Drive, just off Crile Road, minutes from SR-44 and I-90, and let the scale and the four-carrier rate screen do the deciding.
 

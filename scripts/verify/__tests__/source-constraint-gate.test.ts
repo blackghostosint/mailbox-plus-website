@@ -184,14 +184,65 @@ describe('source-constraint-gate', () => {
   });
 
   describe('parseValueToken normalization', () => {
-    it('normalizes currency, word numbers, and units', () => {
+    it('normalizes currency, word numbers, clock times, comma thousands, and units', () => {
       const mockFs = createMockFs({});
       const { parseValueToken } = makeSourceConstraintGate(mockFs, path);
       expect(parseValueToken('$15')).toBe('$15');
+      expect(parseValueToken('$100,000')).toBe('$100000');
+      expect(parseValueToken('3,456')).toBe('3456');
+      expect(parseValueToken('9:00 AM')).toBe('9:00');
+      expect(parseValueToken('11:59 PM CST')).toBe('11:59');
       expect(parseValueToken('five')).toBe('5');
       expect(parseValueToken('10 minutes')).toBe('10 minutes');
       expect(parseValueToken('5%')).toBe('5%');
       expect(parseValueToken('tuesday')).toBeNull();
+    });
+  });
+
+  describe('clock times & comma-grouped numbers (anti-bogus-split)', () => {
+    it('treats 9:00 AM / 6:00 PM as clock tokens without splitting into bare 00', () => {
+      const sources = {
+        numeric_claims: [
+          { value: '9:00 AM', scope: 'store open' },
+          { value: '6:00 PM', scope: 'store close' },
+        ],
+      };
+      const mockFs = createMockFs({ [`${slug}.sources.json`]: sources });
+      const { runSourceConstraintGate } = makeSourceConstraintGate(mockFs, path);
+      const { check, must } = createCheckCollector();
+      runSourceConstraintGate(slug, 'Open 9:00 AM to 6:00 PM weekdays.', check, '/root', '/drafts');
+      expect(must('source:number-coverage')[0].pass).toBe(true);
+    });
+
+    it('treats $100,000 and 3,456 as single numbers without splitting into bare 000 or 456', () => {
+      const sources = {
+        numeric_claims: [
+          { value: '$100,000', scope: 'maximum statutory civil penalty' },
+          { value: '3,456', scope: 'two cubic feet in cubic inches' },
+        ],
+      };
+      const mockFs = createMockFs({ [`${slug}.sources.json`]: sources });
+      const { runSourceConstraintGate } = makeSourceConstraintGate(mockFs, path);
+      const { check, must } = createCheckCollector();
+      runSourceConstraintGate(
+        slug,
+        'Up to $100,000 penalty; over 3,456 cubic inches.',
+        check,
+        '/root',
+        '/drafts'
+      );
+      expect(must('source:number-coverage')[0].pass).toBe(true);
+    });
+
+    it('still fails unregistered clock times like 4:37 PM', () => {
+      const sources = {
+        numeric_claims: [{ value: '9:00 AM', scope: 'store open' }],
+      };
+      const mockFs = createMockFs({ [`${slug}.sources.json`]: sources });
+      const { runSourceConstraintGate } = makeSourceConstraintGate(mockFs, path);
+      const { check, must } = createCheckCollector();
+      runSourceConstraintGate(slug, 'Cutoff is 4:37 PM sharp.', check, '/root', '/drafts');
+      expect(must('source:number-coverage')[0].pass).toBe(false);
     });
   });
 
