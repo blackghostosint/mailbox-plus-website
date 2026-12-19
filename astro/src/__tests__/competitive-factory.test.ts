@@ -71,13 +71,12 @@ describe('competitive service factory builder', () => {
       carrier: 'dhl-drop-off',
       municipality: 'Chardon',
       preposition: 'Near',
-      tagline: 'Easy Drop',
     });
 
     expect(presetPage.id).toBe('dhl-drop-off-chardon');
     expect(presetPage.slug).toBe('/dhl-drop-off-chardon');
     expect(presetPage.canonicalUrl).toBe('/dhl-drop-off-chardon/');
-    expect(presetPage.pageTitle).toBe('DHL Drop-Off Near Chardon — Easy Drop | Mailbox Plus');
+    expect(presetPage.pageTitle).toBe('DHL Drop-Off Near Chardon | Mailbox Plus');
     expect(presetPage.content?.[2]?.body).toContain(
       LAKE_COUNTY_MUNICIPALITIES.Chardon.highwayRoutes
     );
@@ -103,17 +102,16 @@ describe('competitive service factory builder', () => {
     });
     expect(shortPackShip.pageTitle).toBe('Pack & Ship in Madison | Mailbox Plus');
     expect((shortPackShip.headJsonLd as Record<string, unknown>).name).toBe(
-      'Pack & Ship in Madison — Drop Off or Ship From Madison, OH | Mailbox Plus'
+      'Pack & Ship in Madison | Mailbox Plus'
     );
 
     const fullFedexOfficeAlt = createCompetitiveService({
       carrier: 'fedex-office-alternative',
       municipality: 'Mentor',
-      tagline: 'Compare All 4 Carriers',
       shortTitle: false,
     });
     expect(fullFedexOfficeAlt.pageTitle).toBe(
-      'FedEx Office Alternative in Mentor — Compare All 4 Carriers | Mailbox Plus'
+      'FedEx Office Alternative in Mentor | Mailbox Plus'
     );
   });
 
@@ -251,7 +249,7 @@ describe('competitive service factory builder', () => {
       const byId = new Map(competitivePages.map((p) => [p.id, p]));
 
       expect(byId.get('dhl-drop-off-chardon')?.pageTitle).toBe(
-        'DHL Drop-Off Near Chardon — Easy Drop | Mailbox Plus'
+        'DHL Drop-Off Near Chardon | Mailbox Plus'
       );
       expect(byId.get('fedex-drop-off-mentor')?.heroTitle).toBe(
         'Skip the FedEx Office Line — FedEx Drop-Off in Mentor'

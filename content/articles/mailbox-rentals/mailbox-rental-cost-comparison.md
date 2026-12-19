@@ -1,5 +1,5 @@
 ---
-title: 'Cheapest Mailbox Rental: What Each Option Actually Costs Per Month'
+title: 'Mailbox Rental Costs: What Each Option Actually Costs Per Month'
 description: 'Cheapest mailbox rental compared honestly: PO box, UPS Store box, virtual mailbox, and a real private mailbox. Sticker prices vs. what you actually pay per month.'
 slug: 'mailbox-rental-cost-comparison'
 category: 'mailbox-rentals'

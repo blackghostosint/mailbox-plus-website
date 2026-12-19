@@ -118,7 +118,6 @@ interface BaseCompetitiveOptions {
   carrier: CompetitiveCarrierType;
   routeSlug?: string;
   preposition?: 'in' | 'Near';
-  tagline?: string;
   shortTitle?: boolean;
   introRoutes?: string;
   imagePath?: string;
@@ -724,8 +723,7 @@ function buildCarrierTemplate(
 
   switch (carrier) {
     case 'fedex-drop-off': {
-      const tagline = input.tagline ?? 'Authorized Location Near You';
-      const heroTitle = `FedEx Drop-Off ${prep} ${city} — ${tagline}`;
+      const heroTitle = `FedEx Drop-Off ${prep} ${city}`;
       const fullTitle = `${heroTitle} | Mailbox Plus`;
       const displayTitle = input.shortTitle
         ? `FedEx Drop-Off in ${city} | Mailbox Plus`
@@ -766,10 +764,9 @@ function buildCarrierTemplate(
     }
 
     case 'happy-returns': {
-      const tagline = input.tagline ?? 'Fast & Easy';
-      const heroTitle = `Happy Returns Drop-Off ${prep} ${city} — ${tagline}`;
+      const heroTitle = `Happy Returns Drop-Off ${prep} ${city}`;
       const fullTitle = `${heroTitle} | Mailbox Plus`;
-      const linkedServiceName = `<a href="/happy-returns" class="text-[var(--color-primary)] hover:underline">Happy Returns</a> Drop-Off ${prep} ${city} — ${tagline} | Mailbox Plus`;
+      const linkedServiceName = `<a href="/happy-returns" class="text-[var(--color-primary)] hover:underline">Happy Returns</a> Drop-Off ${prep} ${city} | Mailbox Plus`;
 
       return buildDropOffCarrierOutput({
         params,
@@ -791,8 +788,7 @@ function buildCarrierTemplate(
     }
 
     case 'ups-drop-off': {
-      const tagline = input.tagline ?? 'In & Out Fast';
-      const heroTitle = `UPS Drop-Off ${prep} ${city} — ${tagline}`;
+      const heroTitle = `UPS Drop-Off ${prep} ${city}`;
       const fullTitle = `${heroTitle} | Mailbox Plus`;
       const displayTitle = input.shortTitle ? `UPS Drop-Off in ${city} | Mailbox Plus` : fullTitle;
 
@@ -811,8 +807,7 @@ function buildCarrierTemplate(
     }
 
     case 'dhl-drop-off': {
-      const tagline = input.tagline ?? 'Quick & Easy';
-      const heroTitle = `DHL Drop-Off ${prep} ${city} — ${tagline}`;
+      const heroTitle = `DHL Drop-Off ${prep} ${city}`;
       const fullTitle = `${heroTitle} | Mailbox Plus`;
       const displayTitle = input.shortTitle ? `DHL Drop-Off in ${city} | Mailbox Plus` : fullTitle;
 
@@ -831,8 +826,7 @@ function buildCarrierTemplate(
     }
 
     case 'fedex-office-alternative': {
-      const tagline = input.tagline ?? '4 Carriers, 1 Counter';
-      const heroTitle = `FedEx Office Alternative ${prep} ${city} — ${tagline}`;
+      const heroTitle = `FedEx Office Alternative ${prep} ${city}`;
       const fullTitle = `${heroTitle} | Mailbox Plus`;
       const shortTitleText = `FedEx Office Alternative in ${city} | Mailbox Plus`;
       const displayTitle = input.shortTitle === false ? fullTitle : shortTitleText;
@@ -885,8 +879,7 @@ function buildCarrierTemplate(
       return buildUpsStoreAlternativeTemplate(params, input.upsStoreVariant);
 
     case 'pack-and-ship': {
-      const tagline = input.tagline ?? `Drop Off or Ship From ${city}, OH`;
-      const heroTitle = `Pack & Ship ${prep} ${city} — ${tagline}`;
+      const heroTitle = `Pack & Ship ${prep} ${city}`;
       const fullTitle = `${heroTitle} | Mailbox Plus`;
       const displayTitle = input.shortTitle ? `Pack & Ship in ${city} | Mailbox Plus` : fullTitle;
 

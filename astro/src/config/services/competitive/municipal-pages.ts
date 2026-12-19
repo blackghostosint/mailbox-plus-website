@@ -33,7 +33,6 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   },
   {
     municipality: 'Painesville',
-    tagline: 'Quick, Local, Reliable',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -43,7 +42,6 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Eastlake',
     preposition: 'Near',
-    tagline: 'Quick & Easy',
     overrides: {
       metaDescription:
         'Need a FedEx drop-off near Eastlake, OH? Mailbox Plus in Concord Township is your authorized FedEx ShipCenter — fast, local, reliable.',
@@ -52,7 +50,6 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Kirtland',
     preposition: 'Near',
-    tagline: 'Minutes Away',
     overrides: {
       metaDescription:
         'Looking for a FedEx drop-off near Kirtland, OH? Mailbox Plus is just 4 miles away on Fredle Drive in Concord Township.',
@@ -61,7 +58,6 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Chardon',
     preposition: 'Near',
-    tagline: 'Local Alternative',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -71,7 +67,6 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Madison',
     preposition: 'Near',
-    tagline: 'Worth the Drive',
     overrides: {
       metaDescription:
         'FedEx drop-off near Madison, OH. Mailbox Plus in Concord Township offers authorized FedEx shipping with friendly local service — 18 miles, worth it.',
@@ -80,7 +75,6 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Fairport Harbor',
     preposition: 'Near',
-    tagline: 'Local Service',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -92,12 +86,10 @@ const FEDEX_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
 const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Willoughby',
-    tagline: 'Fast & Easy',
     shortTitle: true,
   },
   {
     municipality: 'Mentor',
-    tagline: 'One Stop',
     overrides: {
       metaDescription:
         'Happy Returns drop-off near Mentor, OH. Mailbox Plus handles Happy Returns, FedEx Easy Returns, and all carrier returns at one counter.',
@@ -105,7 +97,6 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   },
   {
     municipality: 'Painesville',
-    tagline: 'Quick & Local',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -115,7 +106,6 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Eastlake',
     preposition: 'Near',
-    tagline: 'No Hassle',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -125,7 +115,6 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Kirtland',
     preposition: 'Near',
-    tagline: 'Minutes Away',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -135,7 +124,6 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Chardon',
     preposition: 'Near',
-    tagline: 'Local Service',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -145,7 +133,6 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Madison',
     preposition: 'Near',
-    tagline: 'Worth the Drive',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -155,7 +142,6 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Fairport Harbor',
     preposition: 'Near',
-    tagline: 'Easy Returns',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -167,11 +153,9 @@ const HAPPY_RETURNS_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
 const UPS_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Willoughby',
-    tagline: 'In & Out Fast',
   },
   {
     municipality: 'Mentor',
-    tagline: 'Quick & Easy',
     overrides: {
       metaDescription:
         'Looking for a UPS drop-off near Mentor, OH? Mailbox Plus accepts pre-labeled UPS packages at one counter — also FedEx, USPS, and DHL.',
@@ -180,7 +164,6 @@ const UPS_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Eastlake',
     preposition: 'Near',
-    tagline: 'No Waiting',
     overrides: {
       metaDescription:
         'UPS drop-off near Eastlake, OH. Bring your pre-labeled UPS package to Mailbox Plus — in and out fast, just off SR 2.',
@@ -189,7 +172,6 @@ const UPS_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Kirtland',
     preposition: 'Near',
-    tagline: 'Minutes Away',
     overrides: {
       metaDescription:
         'Need a UPS drop-off near Kirtland, OH? Mailbox Plus is just 4 miles away on Fredle Drive — drop UPS, FedEx, USPS, and DHL.',
@@ -198,7 +180,6 @@ const UPS_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Chardon',
     preposition: 'Near',
-    tagline: 'Local & Fast',
     overrides: {
       metaDescription:
         'Looking for a UPS drop-off near Chardon, OH? Mailbox Plus handles UPS, FedEx, USPS, and DHL — just off SR 44 near Concord Township.',
@@ -207,7 +188,6 @@ const UPS_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Madison',
     preposition: 'Near',
-    tagline: 'Worth the Drive',
     overrides: {
       metaDescription:
         'Need a UPS drop-off near Madison, OH? Mailbox Plus in Concord Township accepts UPS packages — just off I-90, 18 miles from Madison.',
@@ -218,11 +198,9 @@ const UPS_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
 const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Willoughby',
-    tagline: 'Quick & Easy',
   },
   {
     municipality: 'Mentor',
-    tagline: 'In & Out Fast',
     overrides: {
       metaDescription:
         'Looking for a DHL drop-off near Mentor, OH? Drop DHL Express packages at Mailbox Plus — all carriers accepted, no franchise wait.',
@@ -230,7 +208,6 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   },
   {
     municipality: 'Painesville',
-    tagline: 'Local & Fast',
     overrides: {
       metaDescription:
         'Need a DHL drop-off near Painesville, OH? Mailbox Plus handles DHL Express — and FedEx, UPS, USPS — all at one counter.',
@@ -239,7 +216,6 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Eastlake',
     preposition: 'Near',
-    tagline: 'No Hassle',
     overrides: {
       metaDescription:
         'DHL drop-off near Eastlake, OH. Bring your pre-labeled DHL package to Mailbox Plus — in and out fast, near SR 2.',
@@ -248,7 +224,6 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Kirtland',
     preposition: 'Near',
-    tagline: 'Minutes Away',
     overrides: {
       metaDescription:
         'Need a DHL drop-off near Kirtland, OH? Mailbox Plus is just 4 miles away on Fredle Drive — DHL, FedEx, UPS, USPS accepted.',
@@ -257,7 +232,6 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Chardon',
     preposition: 'Near',
-    tagline: 'Easy Drop',
     overrides: {
       metaDescription:
         'Looking for a DHL drop-off near Chardon, OH? Mailbox Plus handles DHL Express — just off SR 44 in Concord Township.',
@@ -266,7 +240,6 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Madison',
     preposition: 'Near',
-    tagline: 'Worth the Drive',
     overrides: {
       metaDescription:
         'Need a DHL drop-off near Madison, OH? Mailbox Plus accepts DHL Express packages — just off I-90, 18 miles from Madison.',
@@ -275,7 +248,6 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Fairport Harbor',
     preposition: 'Near',
-    tagline: 'Fast Service',
     shortTitle: true,
     overrides: {
       metaDescription:
@@ -287,11 +259,9 @@ const DHL_DROP_OFF_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
 const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Willoughby',
-    tagline: '4 Carriers, 1 Counter',
   },
   {
     municipality: 'Mentor',
-    tagline: 'Compare All 4 Carriers',
     overrides: {
       metaDescription:
         'Looking for a FedEx Office alternative near Mentor, OH? Mailbox Plus has FedEx, UPS, USPS, and DHL — plus packing, printing, and notary services.',
@@ -299,7 +269,6 @@ const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   },
   {
     municipality: 'Painesville',
-    tagline: 'More Options, Less Wait',
     imagePath: '/articles/pack-ship/fedex-office-alternative-mentor-featured.webp',
     overrides: {
       metaDescription:
@@ -309,7 +278,6 @@ const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Eastlake',
     preposition: 'Near',
-    tagline: 'Smarter Choice',
     overrides: {
       metaDescription:
         'Looking for a FedEx Office alternative near Eastlake, OH? Mailbox Plus does everything FedEx Office does — plus UPS, USPS, DHL, mailboxes, and notary.',
@@ -318,7 +286,6 @@ const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Kirtland',
     preposition: 'Near',
-    tagline: 'Local & Fast',
     overrides: {
       metaDescription:
         'Need a FedEx Office alternative near Kirtland, OH? Mailbox Plus is 4 miles away with FedEx, UPS, USPS, DHL, printing, and notary services.',
@@ -327,7 +294,6 @@ const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Chardon',
     preposition: 'Near',
-    tagline: 'More Choices',
     imagePath: '/articles/pack-ship/fedex-office-alternative-mentor-featured.webp',
     overrides: {
       metaDescription:
@@ -337,7 +303,6 @@ const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Madison',
     preposition: 'Near',
-    tagline: 'Worth the Drive',
     overrides: {
       metaDescription:
         'Need a FedEx Office alternative near Madison, OH? Mailbox Plus offers FedEx, UPS, USPS, and DHL — plus printing, mailboxes, and notary — all locally owned.',
@@ -346,7 +311,6 @@ const FEDEX_OFFICE_ALT_ENTRIES: ReadonlyArray<MunicipalDropOffEntry> = [
   {
     municipality: 'Fairport Harbor',
     preposition: 'Near',
-    tagline: 'Better Service',
     overrides: {
       metaDescription:
         'Looking for a FedEx Office alternative near Fairport Harbor, OH? Mailbox Plus does FedEx, UPS, USPS, and DHL — one counter, locally owned.',

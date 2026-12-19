@@ -1,5 +1,5 @@
 ---
-title: 'Cheapest Mailbox Rental Options: USPS PO Box vs The UPS Store vs Independent PMB'
+title: 'Mailbox Rental Costs Compared: USPS PO Box vs The UPS Store vs Independent PMB'
 description: 'Which mailbox rental is actually cheapest? A PO Box wins on sticker price but fails on packages, a franchise store mailbox is priced per location, and an independent PMB starts at $15 a month. Here is the real cost of each — including fees the sticker price hides.'
 slug: 'cheapest-mailbox-rental-options-compared'
 category: 'mailbox-rentals'
