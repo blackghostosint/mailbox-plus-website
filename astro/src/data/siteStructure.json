@@ -525,12 +525,12 @@
         {
           "id": "fedex-drop-off-eastlake",
           "url": "/fedex-drop-off-eastlake",
-          "title": "FedEx Drop-Off Near Eastlake — Quick & Easy | Mailbox Plus"
+          "title": "FedEx Drop-Off Near Eastlake | Mailbox Plus"
         },
         {
           "id": "fedex-drop-off-kirtland",
           "url": "/fedex-drop-off-kirtland",
-          "title": "FedEx Drop-Off Near Kirtland — Minutes Away | Mailbox Plus"
+          "title": "FedEx Drop-Off Near Kirtland | Mailbox Plus"
         },
         {
           "id": "fedex-drop-off-chardon",
@@ -540,7 +540,7 @@
         {
           "id": "fedex-drop-off-madison",
           "url": "/fedex-drop-off-madison",
-          "title": "FedEx Drop-Off Near Madison — Worth the Drive | Mailbox Plus"
+          "title": "FedEx Drop-Off Near Madison | Mailbox Plus"
         },
         {
           "id": "fedex-drop-off-fairport-harbor",
@@ -550,107 +550,107 @@
         {
           "id": "happy-returns-willoughby",
           "url": "/happy-returns-willoughby",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off in Willoughby — Fast & Easy | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off in Willoughby | Mailbox Plus"
         },
         {
           "id": "happy-returns-mentor",
           "url": "/happy-returns-mentor",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off in Mentor — One Stop | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off in Mentor | Mailbox Plus"
         },
         {
           "id": "happy-returns-painesville",
           "url": "/happy-returns-painesville",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off in Painesville — Quick & Local | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off in Painesville | Mailbox Plus"
         },
         {
           "id": "happy-returns-eastlake",
           "url": "/happy-returns-eastlake",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Eastlake — No Hassle | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Eastlake | Mailbox Plus"
         },
         {
           "id": "happy-returns-kirtland",
           "url": "/happy-returns-kirtland",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Kirtland — Minutes Away | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Kirtland | Mailbox Plus"
         },
         {
           "id": "happy-returns-chardon",
           "url": "/happy-returns-chardon",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Chardon — Local Service | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Chardon | Mailbox Plus"
         },
         {
           "id": "happy-returns-madison",
           "url": "/happy-returns-madison",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Madison — Worth the Drive | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Madison | Mailbox Plus"
         },
         {
           "id": "happy-returns-fairport-harbor",
           "url": "/happy-returns-fairport-harbor",
-          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Fairport Harbor — Easy Returns | Mailbox Plus"
+          "title": "<a href=\"/happy-returns\" class=\"text-[var(--color-primary)] hover:underline\">Happy Returns</a> Drop-Off Near Fairport Harbor | Mailbox Plus"
         },
         {
           "id": "ups-drop-off-willoughby",
           "url": "/ups-drop-off-willoughby",
-          "title": "UPS Drop-Off in Willoughby — In & Out Fast | Mailbox Plus"
+          "title": "UPS Drop-Off in Willoughby | Mailbox Plus"
         },
         {
           "id": "ups-drop-off-mentor",
           "url": "/ups-drop-off-mentor",
-          "title": "UPS Drop-Off in Mentor — Quick & Easy | Mailbox Plus"
+          "title": "UPS Drop-Off in Mentor | Mailbox Plus"
         },
         {
           "id": "ups-drop-off-eastlake",
           "url": "/ups-drop-off-eastlake",
-          "title": "UPS Drop-Off Near Eastlake — No Waiting | Mailbox Plus"
+          "title": "UPS Drop-Off Near Eastlake | Mailbox Plus"
         },
         {
           "id": "ups-drop-off-kirtland",
           "url": "/ups-drop-off-kirtland",
-          "title": "UPS Drop-Off Near Kirtland — Minutes Away | Mailbox Plus"
+          "title": "UPS Drop-Off Near Kirtland | Mailbox Plus"
         },
         {
           "id": "ups-drop-off-chardon",
           "url": "/ups-drop-off-chardon",
-          "title": "UPS Drop-Off Near Chardon — Local & Fast | Mailbox Plus"
+          "title": "UPS Drop-Off Near Chardon | Mailbox Plus"
         },
         {
           "id": "ups-drop-off-madison",
           "url": "/ups-drop-off-madison",
-          "title": "UPS Drop-Off Near Madison — Worth the Drive | Mailbox Plus"
+          "title": "UPS Drop-Off Near Madison | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-willoughby",
           "url": "/dhl-drop-off-willoughby",
-          "title": "DHL Drop-Off in Willoughby — Quick & Easy | Mailbox Plus"
+          "title": "DHL Drop-Off in Willoughby | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-mentor",
           "url": "/dhl-drop-off-mentor",
-          "title": "DHL Drop-Off in Mentor — In & Out Fast | Mailbox Plus"
+          "title": "DHL Drop-Off in Mentor | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-painesville",
           "url": "/dhl-drop-off-painesville",
-          "title": "DHL Drop-Off in Painesville — Local & Fast | Mailbox Plus"
+          "title": "DHL Drop-Off in Painesville | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-eastlake",
           "url": "/dhl-drop-off-eastlake",
-          "title": "DHL Drop-Off Near Eastlake — No Hassle | Mailbox Plus"
+          "title": "DHL Drop-Off Near Eastlake | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-kirtland",
           "url": "/dhl-drop-off-kirtland",
-          "title": "DHL Drop-Off Near Kirtland — Minutes Away | Mailbox Plus"
+          "title": "DHL Drop-Off Near Kirtland | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-chardon",
           "url": "/dhl-drop-off-chardon",
-          "title": "DHL Drop-Off Near Chardon — Easy Drop | Mailbox Plus"
+          "title": "DHL Drop-Off Near Chardon | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-madison",
           "url": "/dhl-drop-off-madison",
-          "title": "DHL Drop-Off Near Madison — Worth the Drive | Mailbox Plus"
+          "title": "DHL Drop-Off Near Madison | Mailbox Plus"
         },
         {
           "id": "dhl-drop-off-fairport-harbor",
@@ -727,17 +727,17 @@
     {
       "id": "pack-and-ship-madison",
       "url": "/pack-and-ship-madison",
-      "title": "Pack & Ship in Madison — Drop Off or Ship From Madison, OH | Mailbox Plus"
+      "title": "Pack & Ship in Madison | Mailbox Plus"
     },
     {
       "id": "pack-and-ship-kirtland",
       "url": "/pack-and-ship-kirtland",
-      "title": "Pack & Ship in Kirtland — Drop Off or Ship From Kirtland, OH | Mailbox Plus"
+      "title": "Pack & Ship in Kirtland | Mailbox Plus"
     },
     {
       "id": "pack-and-ship-willoughby",
       "url": "/pack-and-ship-willoughby",
-      "title": "Pack & Ship in Willoughby — Drop Off or Ship From Willoughby, OH | Mailbox Plus"
+      "title": "Pack & Ship in Willoughby | Mailbox Plus"
     },
     {
       "id": "mailbox-rental-eastlake",
