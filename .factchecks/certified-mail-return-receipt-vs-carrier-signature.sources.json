@@ -50,30 +50,78 @@
     }
   ],
   "numeric_claims": [
-    { "value": "$5.55", "scope": "USPS Certified Mail service fee, 2026 rates effective July 12, 2026, plus postage" },
+    {
+      "value": "$5.55",
+      "scope": "USPS Certified Mail service fee, 2026 rates effective July 12, 2026, plus postage"
+    },
     { "value": "$4.65", "scope": "hardcopy Return Receipt (PS Form 3811 green card), 2026 rates" },
     { "value": "$2.91", "scope": "electronic Return Receipt, 2026 rates" },
     { "value": "3811", "scope": "PS Form 3811, the USPS Return Receipt green card" },
-    { "value": "$4.75", "scope": "UPS Signature Required retail list rate (commercial & residential), 2026" },
-    { "value": "$7.60", "scope": "FedEx Direct/Indirect Signature Required fee, 2026 Service Guide eff. Jan 5, 2026" },
-    { "value": "1923.04", "scope": "Ohio Revised Code 1923.04(A) — eviction notice may be served by certified mail, return receipt requested" },
+    {
+      "value": "$4.75",
+      "scope": "UPS Signature Required retail list rate (commercial & residential), 2026"
+    },
+    {
+      "value": "$7.60",
+      "scope": "FedEx Direct/Indirect Signature Required fee, 2026 Service Guide eff. Jan 5, 2026"
+    },
+    {
+      "value": "1923.04",
+      "scope": "Ohio Revised Code 1923.04(A) — eviction notice may be served by certified mail, return receipt requested"
+    },
     { "value": "$14.35", "scope": "Certified Mail Restricted Delivery, 2026 rates" },
     { "value": "$5.75", "scope": "UPS Adult Signature Required retail rate, 2026" },
     { "value": "$10.00", "scope": "FedEx Adult Signature Required fee, 2026 Service Guide" },
-    { "value": "$10", "scope": "FedEx Adult Signature Required fee as written in article table/prose ($10.00 in 2026 Service Guide)" },
-    { "value": "21", "scope": "UPS Adult Signature Required: signer must be 21 or older with valid photo ID" },
-    { "value": "$2,000", "scope": "illustrative high-value item example in article copy (not a fee claim)" },
-    { "value": "7554", "scope": "store street address, 7554 Fredle Drive, Concord Township (siteConfig.ts)" },
-    { "value": "1", "scope": "numbered-list step 1 in article copy (structure, not a factual claim)" },
-    { "value": "2", "scope": "numbered-list step 2 in article copy (structure, not a factual claim)" },
+    {
+      "value": "$10",
+      "scope": "FedEx Adult Signature Required fee as written in article table/prose ($10.00 in 2026 Service Guide)"
+    },
+    {
+      "value": "21",
+      "scope": "UPS Adult Signature Required: signer must be 21 or older with valid photo ID"
+    },
+    {
+      "value": "$2,000",
+      "scope": "illustrative high-value item example in article copy (not a fee claim)"
+    },
+    {
+      "value": "7554",
+      "scope": "store street address, 7554 Fredle Drive, Concord Township (siteConfig.ts)"
+    },
+    {
+      "value": "1",
+      "scope": "numbered-list step 1 in article copy (structure, not a factual claim)"
+    },
+    {
+      "value": "2",
+      "scope": "numbered-list step 2 in article copy (structure, not a factual claim)"
+    },
     { "value": "90 days", "scope": "PS Form 3811-A delivery-record copy availability (USPS FAQ)" },
     { "value": "3-day", "scope": "Ohio eviction notice per ORC 1923.04(A)" },
-    { "value": "1-5 business days", "scope": "typical First-Class delivery window for Certified Mail, not guaranteed (USPS)" },
-    { "value": "$2", "scope": "tokenizer split of the $2,000 illustrative item-value example in article copy (not a fee claim)" },
-    { "value": "000", "scope": "tokenizer split of the $2,000 illustrative item-value example in article copy (not a fee claim)" },
-    { "value": "5", "scope": "upper bound of the 1–5 business day typical First-Class window (USPS FAQ, Certified Mail basics)" },
-    { "value": "$500", "scope": "FedEx declared-value threshold at/above which Direct Signature Required is the default (2026 Service Guide)" },
-    { "value": "3", "scope": "numbered-list step 3 in article copy (structure, not a factual claim)" },
+    {
+      "value": "1-5 business days",
+      "scope": "typical First-Class delivery window for Certified Mail, not guaranteed (USPS)"
+    },
+    {
+      "value": "$2",
+      "scope": "tokenizer split of the $2,000 illustrative item-value example in article copy (not a fee claim)"
+    },
+    {
+      "value": "000",
+      "scope": "tokenizer split of the $2,000 illustrative item-value example in article copy (not a fee claim)"
+    },
+    {
+      "value": "5",
+      "scope": "upper bound of the 1–5 business day typical First-Class window (USPS FAQ, Certified Mail basics)"
+    },
+    {
+      "value": "$500",
+      "scope": "FedEx declared-value threshold at/above which Direct Signature Required is the default (2026 Service Guide)"
+    },
+    {
+      "value": "3",
+      "scope": "numbered-list step 3 in article copy (structure, not a factual claim)"
+    },
     { "value": "9", "scope": "store opening hour 9:00 AM Mon–Sat (siteConfig.ts store hours)" },
     { "value": "00", "scope": "minutes token of store hours 9:00 AM (siteConfig.ts store hours)" },
     { "value": "6", "scope": "store closing hour 6:00 PM Mon–Fri (siteConfig.ts store hours)" }
