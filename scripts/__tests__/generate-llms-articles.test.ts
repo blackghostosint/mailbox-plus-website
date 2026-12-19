@@ -288,13 +288,15 @@ describe('generate-llms-articles', () => {
       ];
 
       const rendered = renderServicesCatalog(sample);
-      expect(rendered).toContain('- [Pack & Ship](https://mailboxplusohio.com/pack-ship/):');
-      expect(rendered).toContain('- [Copies](https://mailboxplusohio.com/copy-print/copies/):');
+      expect(rendered).toContain('- [Pack & Ship](https://mailboxplusohio.com/pack-ship/)\n');
+      expect(rendered).toContain('- [Copies](https://mailboxplusohio.com/copy-print/copies/)\n');
+      expect(rendered).not.toContain('Multi-carrier shipping.');
+      expect(rendered).not.toContain('B&W and color copies.');
       expect(rendered).not.toContain('hidden-service');
       expect(rendered).not.toContain('noindex-service');
     });
 
-    it('includes every indexable service slug from astro/src/config/services.ts with trailing slashes', () => {
+    it('includes every indexable service slug from astro/src/config/services.ts as title+URL lines with no descriptions', () => {
       const rendered = renderServicesCatalog(canonicalServices);
       const indexableServices = canonicalServices.filter((s) => isIndexableService(s));
       expect(indexableServices.length).toBeGreaterThan(0);
@@ -302,7 +304,13 @@ describe('generate-llms-articles', () => {
       for (const s of indexableServices) {
         const expectedUrl = `https://mailboxplusohio.com${toCanonicalUrlPath(s.slug)}`;
         expect(expectedUrl.endsWith('/')).toBe(true);
-        expect(rendered).toContain(`(${expectedUrl})`);
+        expect(rendered).toContain(`(${expectedUrl})\n`);
+      }
+
+      const itemLines = rendered.split('\n').filter((line) => line.startsWith('- '));
+      expect(itemLines.length).toBeGreaterThan(0);
+      for (const line of itemLines) {
+        expect(line).toMatch(/^- \[[^\]]+\]\(https:\/\/mailboxplusohio\.com\/[^)]*\/\)$/);
       }
 
       expect(rendered).toContain('(https://mailboxplusohio.com/pack-ship/)');
@@ -310,7 +318,7 @@ describe('generate-llms-articles', () => {
       expect(rendered).toContain('(https://mailboxplusohio.com/copy-print/copies/)');
     });
 
-    it('applies a single neutral description rule to all competitor alternative pages', () => {
+    it('omits raw metaDescription copy for competitor alternative and service pages', () => {
       const sample: Service[] = [
         makeMockService({
           id: 'alt-eastlake',
@@ -332,10 +340,10 @@ describe('generate-llms-articles', () => {
 
       const rendered = renderServicesCatalog(sample);
       expect(rendered).toContain(
-        '- [Mail Boxes Etc. Alternative](https://mailboxplusohio.com/mail-boxes-etc-alternative-eastlake/): Independent local pack-and-ship center serving Eastlake, OH from Concord Township offering UPS, FedEx, USPS, and DHL shipping, packing, printing, private mailbox rentals, and walk-in notary.'
+        '- [Mail Boxes Etc. Alternative](https://mailboxplusohio.com/mail-boxes-etc-alternative-eastlake/)'
       );
       expect(rendered).toContain(
-        '- [Office Depot Alternative](https://mailboxplusohio.com/office-depot-alternative-concord-township/): Independent local pack-and-ship center in Concord Township, OH offering UPS, FedEx, USPS, and DHL shipping, packing, printing, private mailbox rentals, and walk-in notary.'
+        '- [Office Depot Alternative](https://mailboxplusohio.com/office-depot-alternative-concord-township/)'
       );
       expect(rendered).not.toMatch(/no shipping store/i);
       expect(rendered).not.toMatch(/No UPS Store/i);
@@ -361,7 +369,7 @@ describe('generate-llms-articles', () => {
       expect(output).toContain('## Services');
       expect(output).toContain('## Articles');
 
-      // Unapproved site-copy claims & competitor-absence claims stripped from Services catalog
+      // Unapproved site-copy claims & competitor-absence claims absent from Services catalog
       expect(output).not.toMatch(/Rated 5\.0/i);
       expect(output).not.toMatch(/does everything FedEx Office does/i);
       expect(output).not.toMatch(/Damage-free delivery guaranteed/i);
@@ -385,27 +393,43 @@ describe('generate-llms-articles', () => {
       expect(output).not.toMatch(/Same-day service/i);
       expect(output).not.toMatch(/same-day/i);
       expect(output).not.toMatch(/Real people, fast turnaround/i);
-      expect(output).toContain(
-        '/home-business/document-scanning/): In-store document scanning in Concord Township — virtually any format or volume offered in store.'
-      );
       expect(output).not.toMatch(/before 3 PM/i);
       expect(output).not.toMatch(/We guarantee tracking numbers/i);
       expect(output).not.toMatch(/not from a UPS Store or drop box/i);
       expect(output).not.toMatch(/Free package drop-offs?/i);
       expect(output).not.toMatch(/\bNo charge\b/i);
       expect(output).not.toMatch(/No post office lines/i);
+      // Regression guards for flagged description claims & HTML entity leaks
+      expect(output).not.toMatch(/fast local turnaround/i);
+      expect(output).not.toMatch(/Envelope scans within 4 hours/i);
+      expect(output).not.toMatch(/Takes about 5 minutes/i);
+      expect(output).not.toMatch(/in under 10 minutes/i);
+      expect(output).not.toMatch(/no franchise wait/i);
+      expect(output).not.toMatch(/shorter waits/i);
+      expect(output).not.toMatch(/without the corporate lines/i);
+      expect(output).not.toMatch(/Tired of waiting in line/i);
+      expect(output).not.toMatch(/no waiting in franchise lines/i);
+      expect(output).not.toMatch(/in and out fast/i);
+      expect(output).not.toMatch(/handle all your .*printing locally/i);
+      expect(output).not.toMatch(/Order 100 or 10,000/i);
+      expect(output).not.toMatch(/design, printing, and USPS paperwork/i);
+      expect(output).not.toMatch(/USPS stamps/i);
+      expect(output).not.toMatch(/digital mail scanning/i);
+      expect(output).not.toMatch(/We scan your envelopes/i);
+      expect(output).not.toMatch(/micro-cut/i);
+      expect(output).not.toMatch(/P-4 security/i);
+      expect(output).not.toMatch(/full insurance/i);
+      expect(output).not.toMatch(/handwritten note/i);
+      expect(output).not.toMatch(/Volume discounts available/i);
+      expect(output).not.toMatch(/appointments required/i);
+      expect(output).not.toContain('&apos;');
       expect(output).not.toContain('[Ship with Guaranteed Proof & Tracking]');
       expect(output).toContain(
-        '[Ship with Proof & Tracking](https://mailboxplusohio.com/ship-with-guaranteed-proof-and-tracking-concord-township/):'
+        '- [Ship with Proof & Tracking](https://mailboxplusohio.com/ship-with-guaranteed-proof-and-tracking-concord-township/)\n'
       );
+      expect(output).toContain('- [Pack & Ship](https://mailboxplusohio.com/pack-ship/)\n');
       expect(output).toContain(
-        '/pack-ship/): Compare UPS, FedEx, USPS, and DHL side by side in Concord Township. Custom packing for fragile items and pre-labeled drop-offs for all four carriers at one counter.'
-      );
-      expect(output).toContain(
-        '/pack-ship/package-drop-offs/): Pre-labeled package drop-offs in Concord Township (44077) for UPS, FedEx, USPS, and DHL at one counter. Open Mon–Sat.'
-      );
-      expect(output).toContain(
-        '/pack-ship/usps-services/): USPS mailing, Certified Mail (PS Form 3800), and domestic shipping in Concord Township, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.'
+        '- [Document Scanning](https://mailboxplusohio.com/home-business/document-scanning/)\n'
       );
 
       const internalLinks = [...output.matchAll(/https:\/\/mailboxplusohio\.com[^\s)\]>]*/g)].map(
@@ -509,6 +533,9 @@ describe('generate-llms-articles', () => {
         expect(first.expectedFull).not.toContain('Return Receipt Electronic');
         expect(first.expectedFull).not.toMatch(/porch\s+pirat/i);
         expect(first.expectedFull).not.toMatch(/forever\s+stamp/i);
+        expect(first.expectedFull).not.toMatch(/has a fax machine/i);
+        expect(first.expectedFull).not.toMatch(/The confirmation prints/i);
+        expect(first.expectedFull).not.toMatch(/printed confirmation sheet/i);
       } finally {
         fs.rmSync(tempDir, { recursive: true, force: true });
       }

@@ -107,77 +107,8 @@ const SERVICE_CATEGORY_LABELS: Record<ServiceCategory, string> = {
   'micro-problem': 'Shipping Guides & How-Tos',
 };
 
-const COMPETITOR_ALTERNATIVE_SLUG_PATTERN = /-alternative(?:-|$)/i;
-
 const SERVICE_TITLE_OVERRIDES: Readonly<Record<string, string>> = {
   '/ship-with-guaranteed-proof-and-tracking-concord-township/': 'Ship with Proof & Tracking',
-};
-
-const SERVICE_DESCRIPTION_OVERRIDES: Readonly<Record<string, string>> = {
-  '/pack-ship/':
-    'Compare UPS, FedEx, USPS, and DHL side by side in Concord Township. Custom packing for fragile items and pre-labeled drop-offs for all four carriers at one counter.',
-  '/pack-ship/dhl-express/':
-    'DHL Express Service Point in Concord Township. Pre-labeled DHL drop-offs accepted (no in-store international shipment processing).',
-  '/pack-ship/fedex-shipping/':
-    'Authorized FedEx ShipCenter in Concord Township. Domestic Express, Ground, and Home Delivery shipping, plus pre-labeled drop-offs (including pre-labeled international drop-offs; no in-store international shipment processing).',
-  '/pack-ship/ups-authorized-shipper-outlet/':
-    'UPS Authorized Shipping Outlet in Concord Township. Domestic Ground and Air shipping, plus pre-labeled drop-offs (including pre-labeled international drop-offs; no in-store international shipment processing).',
-  '/home-business/document-scanning/':
-    'In-store document scanning in Concord Township — virtually any format or volume offered in store.',
-  '/home-business/fax-services/':
-    'Digital fax send and receive in Concord Township, OH 44077 — digital-only service with no customer-operated physical fax machine and no printed confirmation slip.',
-  '/domestic-package-shipping-company-concord-ohio/':
-    'Domestic package shipping in Concord Township (44077). UPS, FedEx, USPS, and DHL shipping and professional packing. Call (440) 709-1946.',
-  '/pack-and-ship-concord-ohio/':
-    'Pack and ship in Concord Township (44077). Full-service packing and shipping with UPS, FedEx, DHL, and USPS. Call (440) 709-1946.',
-  '/pack-and-ship-services-concord-township/':
-    'Shipping, mailing, and pack & ship services in Concord Township (44077). UPS, FedEx, USPS, DHL, mailbox rentals, notary, and printing. Call (440) 709-1946.',
-  '/shipping-center-concord-township/':
-    'Full-service shipping store in Concord Township (44077). UPS, FedEx, USPS, and DHL shipping, packing, printing, and mailbox rentals. Open Mon–Sat. Call (440) 709-1946.',
-  '/pack-ship/professional-packing/':
-    'Professional packing services in Concord Township. We pack fragile, valuable, and odd-shaped items with carrier-compliant materials.',
-  '/pack-ship/artwork-shipping/':
-    'Custom packing and domestic shipping for paintings, framed artwork, and fragile items in Concord Township.',
-  '/pack-ship/bicycle-shipping/':
-    'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
-  '/pack-ship/golf-club-shipping/':
-    'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
-  '/pack-ship/package-drop-offs/':
-    'Pre-labeled package drop-offs in Concord Township (44077) for UPS, FedEx, USPS, and DHL at one counter. Open Mon–Sat.',
-  '/pack-ship/package-receiving/':
-    'Package receiving in Concord Township for mailbox holders and walk-in non-holders ($10.00/package non-holder fee). We accept deliveries from UPS, FedEx, USPS, and DHL and sign for deliveries if required.',
-  '/pack-ship/postage-stamps/':
-    'USPS mailing and domestic shipping services in Concord Township, OH, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.',
-  '/pack-ship/usps-services/':
-    'USPS mailing, Certified Mail (PS Form 3800), and domestic shipping in Concord Township, plus UPS, FedEx, and DHL shipping and pre-labeled drop-offs at one counter.',
-  '/copy-print/':
-    'Copy & Print services in Concord Township — in-house B&W and color copies, document printing (8.5×11, LEGAL, 11×17), laminating, graphic design, and ordered print products (business cards, flyers, brochures, postcards, posters, and banners). Real people, no self-serve kiosks.',
-  '/copy-print/document-printing/':
-    'In-house B&W and color document printing in Concord Township from USB, email, or cloud in 8.5×11, LEGAL, and 11×17 sizes.',
-  '/mail-forwarding-concord-township/':
-    'Mail forwarding from Concord Township, Ohio for private mailbox holders via USPS, UPS, FedEx, and DHL.',
-  '/happy-returns/':
-    'Official Happy Returns Bar in Concord Township (#1 locator for 44077). Bring your QR code — scan, bag, and receipt with no box or label needed.',
-  '/chewy-prescription-mail-in/':
-    'Domestic FedEx shipping and pre-labeled drop-offs in Concord Township for mailing pet prescriptions to Chewy Pharmacy.',
-  '/drop-off-a-prepaid-label-from-your-phone/':
-    'Show us your QR code or email your prepaid PDF label ($2.00 flat label printing) — we print, attach, and drop it off for you.',
-  '/print-amazon-return-label/':
-    'Have a prepaid PDF Amazon return label? Email it to help@mailboxplusohio.com or show us your phone for $2.00 flat label printing. No Amazon QR codes accepted.',
-  '/print-return-label-without-printer/':
-    'No printer at home? Email your prepaid PDF shipping label to help@mailboxplusohio.com or bring it on your phone for $2.00 flat label printing.',
-  '/guide/common-hazardous-items/':
-    'Carrier reference overview of regulated everyday items that carriers restrict for shipping. Check published UPS, FedEx, USPS, and DHL rules directly before shipping.',
-  '/guide/prohibited-restricted-items/':
-    'Carrier reference overview of items that UPS, FedEx, USPS, and DHL prohibit or restrict. Check published carrier rules directly before shipping.',
-  '/guide/shipping-ammunition/':
-    'Carrier reference overview of published UPS, FedEx, and USPS restrictions on shipping ammunition. Check published carrier regulations directly before shipping.',
-  '/guide/shipping-batteries/':
-    'Carrier reference overview of published UPS, FedEx, and USPS rules for shipping batteries. Check published carrier regulations directly before shipping.',
-  '/ship-an-odd-shaped-or-oversized-item-in-concord-township-guitars-lamps-sports-equipment/':
-    'Custom box making, full-service packing, and domestic shipping for oversized and odd-shaped items in Concord Township via UPS, FedEx, USPS, and DHL.',
-  '/ship-with-guaranteed-proof-and-tracking-concord-township/':
-    'Domestic shipping and pre-labeled drop-offs in Concord Township with UPS, FedEx, USPS, and DHL — compare live carrier rates side by side at one counter.',
 };
 
 const CORE_STATIC_PAGES: ReadonlyArray<{ title: string; path: string; description: string }> = [
@@ -275,6 +206,9 @@ export const LLM_FEED_EXCLUDED_ARTICLES: readonly string[] = [
   'content/articles/pack-ship/envelope-sizes-usps-chart.md',
   'content/articles/pack-ship/forever-stamp-rates-and-postage-weight-guide.md',
   'content/articles/pack-ship/how-to-mail-a-letter.md',
+  // Physical fax machine & printed confirmation slip claims contradicting SOT §5 (digital fax only).
+  'content/articles/document-services/hambden-fax.md',
+  'content/articles/document-services/mentor-fax.md',
 ];
 
 export function getLegacyBacklogPaths(): Set<string> {
@@ -314,18 +248,6 @@ export function getLLMArticles(
     content: art.content,
     relPath: art.relPath.replace(/\\/g, '/'),
   }));
-}
-
-function getServiceCatalogDescription(service: Service, canonicalPath: string): string {
-  if (COMPETITOR_ALTERNATIVE_SLUG_PATTERN.test(canonicalPath)) {
-    const cityLabel = selectPlainText(service.city);
-    const areaClause =
-      cityLabel && cityLabel.toLowerCase() !== 'concord township'
-        ? ` serving ${cityLabel}, OH from Concord Township`
-        : ' in Concord Township, OH';
-    return `Independent local pack-and-ship center${areaClause} offering UPS, FedEx, USPS, and DHL shipping, packing, printing, private mailbox rentals, and walk-in notary.`;
-  }
-  return selectPlainText(SERVICE_DESCRIPTION_OVERRIDES[canonicalPath], service.metaDescription);
 }
 
 export function renderServicesCatalog(serviceList: readonly Service[]): string {
@@ -368,8 +290,7 @@ export function renderServicesCatalog(serviceList: readonly Service[]): string {
         s.pageTitle,
         canonicalPath
       );
-      const desc = getServiceCatalogDescription(s, canonicalPath);
-      lines.push(`- [${title}](${url})${desc ? `: ${desc}` : ''}`);
+      lines.push(`- [${title}](${url})`);
     }
     lines.push('');
   }
