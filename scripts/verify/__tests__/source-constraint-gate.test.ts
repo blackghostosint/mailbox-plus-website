@@ -244,6 +244,26 @@ describe('source-constraint-gate', () => {
       runSourceConstraintGate(slug, 'Cutoff is 4:37 PM sharp.', check, '/root', '/drafts');
       expect(must('source:number-coverage')[0].pass).toBe(false);
     });
+
+    it('fails closed when only split fragments ("9" + "00" or "$1" + "000") are allowlisted', () => {
+      const sources = {
+        numeric_claims: [
+          { value: '9', scope: 'bare digit' },
+          { value: '00', scope: 'zeros' },
+          { value: '$1', scope: 'dollar' },
+          { value: '000', scope: 'zeros' },
+        ],
+      };
+      const mockFs = createMockFs({ [`${slug}.sources.json`]: sources });
+      const { runSourceConstraintGate } = makeSourceConstraintGate(mockFs, path);
+      const { check: c1, must: m1 } = createCheckCollector();
+      runSourceConstraintGate(slug, 'Open 9:00 AM sharp.', c1, '/root', '/drafts');
+      expect(m1('source:number-coverage')[0].pass).toBe(false);
+
+      const { check: c2, must: m2 } = createCheckCollector();
+      runSourceConstraintGate(slug, 'Fee is $1,000 maximum.', c2, '/root', '/drafts');
+      expect(m2('source:number-coverage')[0].pass).toBe(false);
+    });
   });
 
   describe('compileGateRegex — Python-style leading inline flags (2026-11-17 held-draft class)', () => {

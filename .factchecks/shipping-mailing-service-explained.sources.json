@@ -58,16 +58,11 @@
     { "value": "3", "scope": "Three carriers / three steps / three days narrative" },
     { "value": "4", "scope": "Four people in line / four carriers" },
     { "value": "3 days", "scope": "Illustrative box sitting in trunk" },
-    { "value": "10", "scope": "ten minutes approved counter speed phrasing" },
     {
       "value": "ten minutes",
       "scope": "Approved counter speed phrasing ('most visits are done in under ten minutes')"
     },
     { "value": "7554", "scope": "Mailbox Plus street address (7554 Fredle Drive)" },
-    { "value": "44077", "scope": "Concord Township OH ZIP code" },
-    { "value": "440", "scope": "Store phone area code (440-709-1946)" },
-    { "value": "709", "scope": "Store phone prefix (440-709-1946)" },
-    { "value": "1946", "scope": "Store phone line (440-709-1946)" },
     { "value": "9:00 AM", "scope": "Store opening hour (content/facts.json)" },
     { "value": "6:00 PM", "scope": "Store weekday closing hour (content/facts.json)" },
     { "value": "2:00 PM", "scope": "Store Saturday closing hour (content/facts.json)" }

@@ -91,7 +91,7 @@ You came for numbers, so here are the published retail figures as of late 2026 �
 
 Two things the table cannot tell you:
 
-1. **UPS and FedEx prices are quoted, not posted.** They move with weight, zone, and service level, and the honest answer is "let me run it" — see our [FedEx Ground vs USPS Ground Advantage comparison](/articles/fedex-ground-vs-usps-ground-advantage/) or [USPS Flat Rate Boxes math guide](/articles/usps-flat-rate-boxes/) for how size and weight shift the bill.
+1. **UPS and FedEx prices are quoted, not posted.** They move with weight, zone, and service level, and the honest answer is "let me run it" — see our [FedEx Ground and USPS Ground Advantage comparison](/articles/fedex-ground-vs-usps-ground-advantage/) or [USPS Flat Rate Boxes math guide](/articles/usps-flat-rate-boxes/) for how size and weight shift the bill.
 2. **Online and commercial rates are usually lower than the retail counter.** USPS Click-N-Ship and commercial pricing regularly run cheaper — a Priority Mail Flat Rate Envelope is $11.97 at commercial pricing versus $13.90 retail. If you already printed a label PDF at home, we print emailed PDFs for $2.00 flat, or you can compare carriers live at the counter before buying.
 
 Packing service and materials are priced at the counter based on the box and the job — ask, and you will get a number before anything is charged, not after.
@@ -120,6 +120,6 @@ And the feeling is not triumph. It is silence — the errand that had been narra
 
 ## Bring the Mess to Us
 
-You do not need to know which carrier is cheapest. You do not need a box, tape, a label printer, or an opinion about dimensional weight. You do not need to have anything figured out before you arrive.
+You do not need to know which carrier costs less. You do not need a box, tape, a label printer, or an opinion about dimensional weight. You do not need to have anything figured out before you arrive.
 
 Bring the item loose, bring the address, and put it on the counter at 7554 Fredle Drive, Concord Township — open Monday through Friday 9:00 AM to 6:00 PM, Saturday 9:00 AM to 2:00 PM (see our [packing and shipping services](/pack-ship/)). Taking the mess from here is literally why the counter exists. Call us at 440-709-1946 if you want to ask about your specific box first — or just bring it in.

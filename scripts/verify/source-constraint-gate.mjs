@@ -234,22 +234,6 @@ export function makeSourceConstraintGate(fs, path) {
       const norm = parseValueToken(t.token);
       if (norm === null) continue;
       if (allowedValues.has(norm)) continue;
-      // Backward compatibility for legacy sources.json files that registered split parts
-      if (/^\d{1,2}:\d{2}$/.test(norm)) {
-        const [hh, mm] = norm.split(':');
-        if (allowedValues.has(String(Number(hh))) && allowedValues.has(mm)) continue;
-      }
-      if (/,/.test(t.token)) {
-        const parts = t.token.replace(/^\$/, '').split(',');
-        const prefix = t.token.startsWith('$') ? '$' : '';
-        if (
-          parts.length >= 2 &&
-          allowedValues.has(`${prefix}${parts[0]}`) &&
-          parts.slice(1).every((p) => allowedValues.has(p))
-        ) {
-          continue;
-        }
-      }
       uncovered.push(`${t.token} ("…${t.ctx || ''}…")`);
     }
     const uniqUncovered = [...new Set(uncovered)];
