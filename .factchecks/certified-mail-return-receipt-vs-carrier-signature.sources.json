@@ -1,0 +1,129 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS 2026 extra services price list",
+      "url": "https://www.usps.com/business/prices/2026/dom-extra-services.csv",
+      "quote": "Certified Mail $5.55; Return Receipt (hardcopy, PS Form 3811) $4.65; Return Receipt Electronic $2.91 — rates effective July 12, 2026 (verified 2026-10-22, receipt rows 1-2)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "USPS Notice 123 (price list)",
+      "url": "https://pe.usps.com/text/dmm300/Notice123.htm",
+      "quote": "Certified Mail $5.55 plus postage; Certified Mail Restricted Delivery $14.35 (verified 2026-10-22, receipt rows 1, 3)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "USPS FAQ — Return Receipt basics",
+      "url": "https://faq.usps.com/s/article/Return-Receipt-The-Basics",
+      "quote": "Return Receipt must be purchased at the time of mailing; shows recipient's signature, delivery date, and delivery address if different; PS Form 3811-A delivery-record copy available 90 days (verified 2026-10-22, receipt rows 4-5)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "UPS retail value-added pricing",
+      "url": "https://www.ups.com/assets/resources/media/en_US/value-added_pricing_retail.pdf",
+      "quote": "Signature Required $4.75 (commercial & residential); Adult Signature Required $5.75 (verified 2026-10-22, receipt row 6)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "FedEx 2026 Service Guide",
+      "url": "https://www.fedex.com/content/dam/fedex/us-united-states/services/Service_Guide_2026.pdf",
+      "quote": "U.S. Package Services signature fees $7.60 Indirect / $7.60 Direct / $10.00 Adult, effective Jan 5, 2026; Direct Signature Required is default for declared value ≥ $500 (verified 2026-10-22, receipt rows 7-8)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "Ohio Revised Code 1923.04",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1923.04",
+      "quote": "3-day eviction notice may be given by certified mail, return receipt requested — one of several allowed methods (verified 2026-10-22, receipt row 9)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "UPS signature requirements support page",
+      "url": "https://www.ups.com/us/en/support/shipping-support/shipping-services/signature-requirements",
+      "quote": "UPS Adult Signature Required = signer 21+ with valid government photo ID (verified 2026-10-22, receipt row 10)",
+      "verified": "2026-10-22"
+    },
+    {
+      "label": "USPS FAQ — Certified Mail basics",
+      "url": "https://faq.usps.com/s/article/Certified-Mail-The-Basics",
+      "quote": "Certified Mail provides proof of mailing and delivery record; moves at the speed of the underlying mail class, not guaranteed (verified 2026-10-22, receipt row 11)",
+      "verified": "2026-10-22"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$5.55",
+      "scope": "USPS Certified Mail service fee, 2026 rates effective July 12, 2026, plus postage"
+    },
+    { "value": "$4.65", "scope": "hardcopy Return Receipt (PS Form 3811 green card), 2026 rates" },
+    { "value": "$2.91", "scope": "electronic Return Receipt, 2026 rates" },
+    { "value": "3811", "scope": "PS Form 3811, the USPS Return Receipt green card" },
+    {
+      "value": "$4.75",
+      "scope": "UPS Signature Required retail list rate (commercial & residential), 2026"
+    },
+    {
+      "value": "$7.60",
+      "scope": "FedEx Direct/Indirect Signature Required fee, 2026 Service Guide eff. Jan 5, 2026"
+    },
+    {
+      "value": "1923.04",
+      "scope": "Ohio Revised Code 1923.04(A) — eviction notice may be served by certified mail, return receipt requested"
+    },
+    { "value": "$14.35", "scope": "Certified Mail Restricted Delivery, 2026 rates" },
+    { "value": "$5.75", "scope": "UPS Adult Signature Required retail rate, 2026" },
+    { "value": "$10.00", "scope": "FedEx Adult Signature Required fee, 2026 Service Guide" },
+    {
+      "value": "$10",
+      "scope": "FedEx Adult Signature Required fee as written in article table/prose ($10.00 in 2026 Service Guide)"
+    },
+    {
+      "value": "21",
+      "scope": "UPS Adult Signature Required: signer must be 21 or older with valid photo ID"
+    },
+    {
+      "value": "$2,000",
+      "scope": "illustrative high-value item example in article copy (not a fee claim)"
+    },
+    {
+      "value": "7554",
+      "scope": "store street address, 7554 Fredle Drive, Concord Township (siteConfig.ts)"
+    },
+    {
+      "value": "1",
+      "scope": "numbered-list step 1 in article copy (structure, not a factual claim)"
+    },
+    {
+      "value": "2",
+      "scope": "numbered-list step 2 in article copy (structure, not a factual claim)"
+    },
+    { "value": "90 days", "scope": "PS Form 3811-A delivery-record copy availability (USPS FAQ)" },
+    { "value": "3-day", "scope": "Ohio eviction notice per ORC 1923.04(A)" },
+    {
+      "value": "1-5 business days",
+      "scope": "typical First-Class delivery window for Certified Mail, not guaranteed (USPS)"
+    },
+    {
+      "value": "$2",
+      "scope": "tokenizer split of the $2,000 illustrative item-value example in article copy (not a fee claim)"
+    },
+    {
+      "value": "000",
+      "scope": "tokenizer split of the $2,000 illustrative item-value example in article copy (not a fee claim)"
+    },
+    {
+      "value": "5",
+      "scope": "upper bound of the 1–5 business day typical First-Class window (USPS FAQ, Certified Mail basics)"
+    },
+    {
+      "value": "$500",
+      "scope": "FedEx declared-value threshold at/above which Direct Signature Required is the default (2026 Service Guide)"
+    },
+    {
+      "value": "3",
+      "scope": "numbered-list step 3 in article copy (structure, not a factual claim)"
+    },
+    { "value": "9", "scope": "store opening hour 9:00 AM Mon–Sat (siteConfig.ts store hours)" },
+    { "value": "00", "scope": "minutes token of store hours 9:00 AM (siteConfig.ts store hours)" },
+    { "value": "6", "scope": "store closing hour 6:00 PM Mon–Fri (siteConfig.ts store hours)" }
+  ]
+}
