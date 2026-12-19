@@ -50,12 +50,16 @@ export function initDataLayer<T extends Record<string, any> = DataLayerWindow>(
   }
 
   if (!win.gtag) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    win.gtag = function (...args: any[]) {
+    // gtag.js requires `arguments` objects in dataLayer (the official snippet is
+    // `dataLayer.push(arguments)`). Pushing plain Arrays (`Array.from(args)`)
+    // is silently consumed by the gtag queue processor WITHOUT dispatching any
+    // collect hit — no GA4 event ever leaves the browser. Do not "modernize" this.
+    // eslint-disable-next-line prefer-rest-params
+    win.gtag = function () {
       if (!win.dataLayer) {
         win.dataLayer = [];
       }
-      win.dataLayer.push(Array.from(args));
+      win.dataLayer.push(arguments);
     };
   }
 
