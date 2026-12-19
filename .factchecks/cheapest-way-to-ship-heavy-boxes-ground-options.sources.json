@@ -1,0 +1,132 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Ground Advantage",
+      "url": "https://www.usps.com/ship/ground-advantage.htm",
+      "quote": "Prices start at $8.40 at a Post Office™ location. … Ground Advantage packages are delivered in 2-5 days … Packages greater than 15.999 oz are charged by the pound up to 70 lbs (rounded up). (fetched 2026-12-19)"
+    },
+    {
+      "label": "UPS package size and weight limits",
+      "url": "https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight",
+      "quote": "UPS packages can weight up to a maximum 150 lbs. The maximum length for UPS packages is 108 inches. Packages can be up to 165 inches in length and girth combined. UPS uses dimensional weight to calculate shipping costs when a package is large relative to its weight. (fetched 2026-12-19)"
+    },
+    {
+      "label": "FedEx Ground limits",
+      "url": "https://www.fedex.com/en-us/shipping/ground.html",
+      "quote": "Packages up to 150 lbs., 108\" in length and 165\" in length plus girth (L+2W+2H) can be shipped. (fetched 2026-12-19)"
+    },
+    {
+      "label": "UPS ground fuel surcharge history",
+      "url": "https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/fuel-surcharges",
+      "quote": "The U.S. Ground Domestic … Fuel Surcharge will continue to be based on the National U.S. Average On-Highway Diesel Fuel Price and adjusted weekly. 90-Day history, Domestic Ground Surcharge: 09/28/2026 30.25%; 11/02/2026 30.25%; 12/21/2026 28.50%. (fetched 2026-12-19; range across the 13 weekly rows is 28.50%–30.25%)"
+    },
+    {
+      "label": "FedEx fuel surcharge",
+      "url": "https://www.fedex.com/en-us/shipping/fuel-surcharge.html",
+      "quote": "Fuel surcharge is subject to weekly adjustment. The fuel surcharge for FedEx Ground®, FedEx Home Delivery® … is based on the weekly published national U.S. on-highway average price for a gallon of diesel fuel. (fetched 2026-12-19)"
+    },
+    {
+      "label": "USPS time-limited price change",
+      "url": "https://about.usps.com/newsroom/national-releases/2026/0325-usps-announces-transportation-related-time-limited-price-change.htm",
+      "quote": "The planned price change … is an 8 percent increase that would affect base postage prices on … Priority Mail Express, Priority Mail, USPS Ground Advantage, and Parcel Select. … would remain in place until midnight Central Time on Jan. 17, 2027. (USPS newsroom, March 25, 2026; fetched 2026-12-19)"
+    },
+    {
+      "label": "Store facts",
+      "url": "docs/SOURCE_OF_TRUTH.md §1–2",
+      "quote": "Authorized shipping center and drop-off outlet for USPS, UPS, FedEx, and DHL; 'We pull live rates from all four carriers — UPS, FedEx, USPS, and DHL — side by side'; independent, not a franchise; 7554 Fredle Drive, 'just off Crile Road, minutes from SR-44 and I-90'."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$8.40",
+      "scope": "USPS Ground Advantage starting price at a Post Office location (usps.com/ship/ground-advantage.htm, fetched 2026-12-19). Replaces stale $7.90."
+    },
+    {
+      "value": "2",
+      "scope": "USPS Ground Advantage delivery window lower bound ('2-5 days'); also narrative word-count of 'two shipments' (hypothetical split) — no price claim"
+    },
+    {
+      "value": "5 days",
+      "scope": "USPS Ground Advantage delivery window upper bound ('2-5 days')"
+    },
+    {
+      "value": "28.5",
+      "scope": "Lowest UPS Domestic Ground fuel surcharge in the 90-day history, 28.50% (12/21/2026 row, ups.com fuel-surcharges, fetched 2026-12-19); also FedEx Ground 28.50% for Dec 14–20, 2026"
+    },
+    {
+      "value": "30.25",
+      "scope": "Highest UPS Domestic Ground fuel surcharge in the 90-day history, 30.25% (09/28/2026 and 11/02/2026 rows, fetched 2026-12-19)"
+    },
+    {
+      "value": "50",
+      "scope": "Illustrative FAQ question wording only ('50-pound box') — no price or threshold is claimed for 50 lbs"
+    },
+    {
+      "value": "108",
+      "scope": "UPS and FedEx Ground maximum package length, 108 inches (ups.com / fedex.com, fetched 2026-12-19)"
+    },
+    {
+      "value": "165",
+      "scope": "UPS and FedEx Ground maximum length plus girth, 165 inches (ups.com / fedex.com, fetched 2026-12-19)"
+    },
+    {
+      "value": "7554",
+      "scope": "Store street number — 7554 Fredle Drive (siteConfig / docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "value": "8",
+      "scope": "USPS time-limited 8 percent price increase on Priority Mail Express, Priority Mail, Ground Advantage, Parcel Select (USPS newsroom 2026-03-25)"
+    },
+    {
+      "value": "17",
+      "scope": "Date: the USPS time-limited increase was set to remain until Jan. 17, 2027 (USPS newsroom 2026-03-25)"
+    },
+    {
+      "value": "1",
+      "scope": "Numbered-list marker / 'a pound lighter' narrative reference — no numeric claim"
+    },
+    {
+      "value": "3",
+      "scope": "Count: three ground carriers (USPS, UPS, FedEx) and list marker"
+    },
+    {
+      "value": "4",
+      "scope": "Count: four carriers (UPS, FedEx, USPS, DHL) per docs/SOURCE_OF_TRUTH.md §2"
+    },
+    {
+      "value": "70",
+      "scope": "USPS Ground Advantage maximum weight, 70 lbs (usps.com, fetched 2026-12-19)"
+    },
+    {
+      "value": "150",
+      "scope": "UPS Ground and FedEx Ground maximum weight, 150 lbs (ups.com / fedex.com, fetched 2026-12-19)"
+    },
+    {
+      "value": "70 pounds",
+      "scope": "USPS Ground Advantage maximum weight, 70 pounds (usps.com, fetched 2026-12-19)"
+    },
+    {
+      "value": "150 pounds",
+      "scope": "UPS Ground and FedEx Ground maximum weight, 150 pounds (ups.com / fedex.com, fetched 2026-12-19)"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\b(cheapest|lowest[- ]priced|most affordable|#1|number[- ]one)\\b(?![- ](way|route)[- ]to[- ]ship)",
+      "reason": "Superlatives are forbidden without owner sign-off (docs/SOURCE_OF_TRUTH.md §7.1; content/approved-store-claims.json). Negative lookahead exempts only the legacy slug/intentKey/keyword 'cheapest way to ship …', which are search-target strings, not claims."
+    },
+    {
+      "forbid": "\\bRoute 306\\b|\\bSR[- ]?306\\b",
+      "reason": "Store is not on Route 306 (docs/SOURCE_OF_TRUTH.md §1)"
+    },
+    {
+      "forbid": "\\b(all|every) (mailbox )?plans?[^.]{0,40}(carrier|deliver)",
+      "reason": "Mail-Only tiers do not take carrier packages"
+    },
+    {
+      "forbid": "\\bvinted go\\b",
+      "reason": "Never call the service 'Vinted Go' (docs/SOURCE_OF_TRUTH.md §3)"
+    }
+  ],
+  "required_when": []
+}
