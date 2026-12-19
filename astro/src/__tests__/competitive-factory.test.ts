@@ -110,9 +110,7 @@ describe('competitive service factory builder', () => {
       municipality: 'Mentor',
       shortTitle: false,
     });
-    expect(fullFedexOfficeAlt.pageTitle).toBe(
-      'FedEx Office Alternative in Mentor | Mailbox Plus'
-    );
+    expect(fullFedexOfficeAlt.pageTitle).toBe('FedEx Office Alternative in Mentor | Mailbox Plus');
   });
 
   it('supports selective field overrides without mutating shared templates across calls', () => {
