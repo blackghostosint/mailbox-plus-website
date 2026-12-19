@@ -21,8 +21,16 @@ describe('hydration-helpers', () => {
       mockWin.gtag!('config', 'G-W2J1KV96YJ', { send_page_view: true });
 
       expect(mockWin.dataLayer?.length).toBe(2);
-      expect(mockWin.dataLayer![0]).toEqual(['js', '2026-09-17']);
-      expect(mockWin.dataLayer![1]).toEqual(['config', 'G-W2J1KV96YJ', { send_page_view: true }]);
+      // Regression: gtag.js only dispatches hits for `arguments` objects pushed
+      // to dataLayer (official snippet form); plain Arrays are consumed silently
+      // and no collect request is ever sent. Entries must NOT be Arrays.
+      expect(Array.isArray(mockWin.dataLayer![0])).toBe(false);
+      expect(Array.from(mockWin.dataLayer![0])).toEqual(['js', '2026-09-17']);
+      expect(Array.from(mockWin.dataLayer![1])).toEqual([
+        'config',
+        'G-W2J1KV96YJ',
+        { send_page_view: true },
+      ]);
     });
 
     it('preserves existing dataLayer array if already initialized', () => {
