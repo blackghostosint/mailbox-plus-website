@@ -356,7 +356,7 @@ export const carrierServices: Service[] = [
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white font-bold text-lg mb-4">1</div>
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2 text-lg">Bring Your Item</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Letter, package, or certified mail \u2014 we handle it all. No post office forms to fill out.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Letter, package, or certified mail \u2014 we handle it all at one counter. You fill out the USPS form; we check it, stamp it, and send it.</p>
               </div>
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white font-bold text-lg mb-4">2</div>

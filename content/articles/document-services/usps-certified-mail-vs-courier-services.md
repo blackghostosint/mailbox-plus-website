@@ -74,7 +74,7 @@ Because we are a USPS-approved retail location and an authorized shipper for Fed
 
 Be honest about what each one does well, because Ohio Civil Rule 4.1 forces the choice: certified return receipt for court, courier for speed.
 
-If you are serving papers, here is the deal: Ohio Civil Rule 4.1 wants that return receipt signature. A courier's tracking printout will not cut it with the clerk the way a certified receipt does. We will fill the card out for you — and for a landlord notice, the same logic applies: Ohio's three-day notice to vacate can be delivered several ways, but certified mail with a return receipt is what gives you a record of when it landed and who took it, which matters if the eviction goes before a magistrate.
+If you are serving papers, here is the deal: Ohio Civil Rule 4.1 wants that return receipt signature. A courier's tracking printout will not cut it with the clerk the way a certified receipt does. You fill out the card and we check it and stamp it at the counter — and for a landlord notice, the same logic applies: Ohio's three-day notice to vacate can be delivered several ways, but certified mail with a return receipt is what gives you a record of when it landed and who took it, which matters if the eviction goes before a magistrate.
 
 For price: about $9.28 for a one-ounce letter with an electronic return receipt, all-in, at 2026 rates. Nothing in the courier world touches that for a signed, tracked legal document. And the Form 3800 receipt is stamped the moment it is accepted — the proof-of-mailing date courts ask about first.
 
@@ -90,7 +90,7 @@ So: court or landlord? Certified. Urgent envelope or thick file? Courier. Not su
 ## Walk In. Set It Down. Walk Out.
 
 1. **Bring the letter or package in, loose or ready.** Tell the counter what it is — court filing, eviction notice, contract dispute, or just urgent. That one sentence determines the whole recommendation.
-2. **We match the service to the requirement.** Certified Mail with an electronic return receipt printed and filled out for you, or a courier shipment with the right signature option selected — you see the price of each before anything is decided.
+2. **We match the service to the requirement.** Certified Mail with an electronic return receipt printed at the counter — you fill in the sender portion, we check it and stamp it — or a courier shipment with the right signature option selected — you see the price of each before anything is decided.
 3. **Walk out with your receipt.** Form 3800 in hand, or a courier tracking number on your receipt — either way, the proof starts the moment you leave the counter. If you chose the electronic return receipt, the signed PDF arrives by email after delivery, ready to file.
 
 ## What You Give Up by Defaulting
@@ -103,7 +103,7 @@ So: court or landlord? Certified. Urgent envelope or thick file? Courier. Not su
 
 ## The Easy Version of This Trip
 
-Next time, it takes one trip and ten minutes. You drive in from Mentor or over from Painesville, turn off the main road onto Fredle Drive, and park right at the door. You put the envelope on the counter, say the word "certified," and you hear the printer spit out the Form 3800 while the clerk fills in the green card — your number, the date, the address, everything the court will eventually ask to see, in your hand before the ink dries. If part of the file also has to move overnight, it goes out the same door on a different carrier, in the same visit. You are back in the car with the receipt still warm from the printer, and the paper trail that protects you is already in motion.
+Next time, it takes one trip and ten minutes. You drive in from Mentor or over from Painesville, turn off the main road onto Fredle Drive, and park right at the door. You put the envelope on the counter, say the word "certified," and you hear the printer spit out the Form 3800, you fill in the sender portion, and the clerk checks the green card — your number, the date, the address, everything the court will eventually ask to see, in your hand before the ink dries. If part of the file also has to move overnight, it goes out the same door on a different carrier, in the same visit. You are back in the car with the receipt still warm from the printer, and the paper trail that protects you is already in motion.
 
 ## Stop By and See
 
