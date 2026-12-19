@@ -1,0 +1,141 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Hold Mail limits",
+      "url": "https://www.usps.com/manage/hold-mail.htm",
+      "quote": "USPS Hold Mail ® service can hold your mail safely at your local Post Office ™ facility until you return, for a minimum of 3 days and a maximum of 30 days.",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "USPS forwarding duration",
+      "url": "https://www.usps.com/manage/forward.htm",
+      "quote": "Standard mail forwarding lasts 12 months.",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "USPS Marketing Mail forwarding exclusion",
+      "url": "https://www.usps.com/manage/forward.htm",
+      "quote": "USPS Marketing Mail ® is not forwarded unless the sender has paid forwarding postage.",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "USPS forwarding is piece-by-piece",
+      "url": "https://www.usps.com/manage/forward.htm",
+      "quote": "Once your change of address is active, mail will be forwarded to your new address as it comes, piece by piece.",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "USPS Extended Mail Forwarding increments",
+      "url": "https://www.usps.com/manage/forward.htm",
+      "quote": "You can pay to extend mail forwarding for 6, 12, or 18 more months (18 months is the maximum).",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "USPS temporary change of address window",
+      "url": "https://www.usps.com/manage/forward.htm",
+      "quote": "If you're only relocating for 15 days up to 1 year (like going to school or staying with family or friends), submit a temporary change of address request.",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "USPS COA activation lead time",
+      "url": "https://www.usps.com/manage/forward.htm",
+      "quote": "Once your request is approved, allow at least 7-10 business days for it to go into effect.",
+      "accessed": "2026-12-18"
+    },
+    {
+      "label": "Store canonical pricing + setup + notifications (owner-approved)",
+      "url": "docs/SOURCE_OF_TRUTH.md#4-private-mailbox-rentals-pmb--pricing-rules",
+      "quote": "Small · Mail Only $15/mo — mail only (no carrier package receiving, no signing, no notifications); Small · +10 Packages $25/mo — all 4 carriers deliver, we sign if required; mandatory one-time in-person USPS Form 1583 (~10 minutes) with two valid forms of ID; free 4-hour text + email notifications on package-receiving tiers"
+    },
+    {
+      "label": "Store address (owner-approved canonical)",
+      "url": "docs/SOURCE_OF_TRUTH.md#1-store-identity-location--hours-canonical",
+      "quote": "7554 Fredle Drive, Concord Township, OH 44077"
+    },
+    {
+      "label": "1,200-mile Ohio-to-Florida drive distance",
+      "url": "OSRM route query 2026-12-18: Concord Township (41.6650,-81.2416) → Naples FL (26.5895,-81.8848) = 1,228 mi; → Fort Myers (25.9155,-80.1937) = 1,243 mi",
+      "quote": "Article's '1,200 miles away' is a conservative round of the OSRM-verified 1,228–1,243-mile drive range."
+    }
+  ],
+  "numeric_claims": [
+    { "value": "30 days", "scope": "USPS Hold Mail maximum" },
+    { "value": "30", "scope": "USPS Hold Mail maximum (title token '30-Day')" },
+    { "value": "3 days", "scope": "USPS Hold Mail minimum" },
+    { "value": "3", "scope": "USPS Hold Mail minimum (bare token)" },
+    { "value": "12 months", "scope": "USPS standard mail forwarding duration" },
+    { "value": "12", "scope": "USPS extended forwarding increment (6, 12, or 18 more months)" },
+    { "value": "6", "scope": "USPS extended forwarding increment" },
+    { "value": "18", "scope": "USPS extended forwarding maximum increment" },
+    {
+      "value": "15 days",
+      "scope": "USPS temporary change-of-address minimum window (15 days up to 1 year)"
+    },
+    { "value": "7-10", "scope": "business days for a USPS change of address to go into effect" },
+    {
+      "value": "2",
+      "scope": "numbered-list indices / 'two states' / 'two forms of ID' (SOT: two valid forms of ID for Form 1583)"
+    },
+    { "value": "1", "scope": "numbered-list index — no factual content" },
+    {
+      "value": "2 weeks",
+      "scope": "narrative illustration only (hypothetical debit-card scenario; 'two-week vacation' idiom) — NOT a USPS claim"
+    },
+    {
+      "value": "4",
+      "scope": "all four carriers accepted (SOT-approved store claim) / 'four winters' narrative"
+    },
+    {
+      "value": "4 hours",
+      "scope": "Mailbox Plus free text + email notification SLA on package-receiving tiers (SOT §4)"
+    },
+    { "value": "10 minutes", "scope": "in-person Form 1583 setup time (SOT §4: ~10 minutes)" },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583 — mandatory mailbox agent form (usps.com / SOT §4)"
+    },
+    { "value": "7554", "scope": "store street number, 7554 Fredle Drive (SOT §1)" },
+    {
+      "value": "200 miles",
+      "scope": "the '1,200 miles' tokenization: OSRM-verified Concord Township→Naples/Fort Myers drive = 1,228/1,243 mi; article's 1,200 is conservative"
+    },
+    {
+      "value": "6 months",
+      "scope": "typical snowbird season length 'four to six months' (hedged narrative, not a carrier claim)"
+    },
+    {
+      "value": "$15",
+      "scope": "Small Mail Only tier — mail only, NO package receiving, signing, or notifications"
+    },
+    { "value": "$25", "scope": "Small +10 Packages tier (all 4 carriers, we sign if required)" }
+  ],
+  "scope_rules": [
+    {
+      "pattern": "$15 juxtaposed with package-receiving/signing/every-carrier claims",
+      "reason": "Mail-Only-tier overreach — $15 tier is bare mail; package plans start at $25 (SOURCE_OF_TRUTH §4, PR #1008/#1009 anchors)"
+    },
+    {
+      "pattern": "signing claims without the 'when/if required' qualifier",
+      "reason": "Signing is only approved as 'we sign if required' (SOURCE_OF_TRUTH §4)"
+    },
+    {
+      "pattern": "24-hour / 24/7 access or after-hours service of any kind",
+      "reason": "NEVER-CLAIM owner ruling 2026-10-05 — store services run during regular store hours only"
+    },
+    {
+      "pattern": "Florida residency/domicile claims tied to the mailbox",
+      "reason": "Body already carries the honest-part disclaimer; a mailbox is a mailing address, not legal residency — never imply otherwise in metadata"
+    },
+    {
+      "pattern": "national-forwarding-service fee totals (e.g. '$20 or $30 a month')",
+      "reason": "Unverifiable invented figure — softened 2026-12-18 to qualitative 'a bill that quietly grows'; do not reintroduce a dollar total for third-party platforms"
+    }
+  ],
+  "required_when": [
+    { "claim": "signed for when required", "requires": "when required qualifier attached" },
+    {
+      "claim": "30 days / 12 months / 15 days / 7-10 business days",
+      "requires": "attributed to USPS Hold Mail / USPS forwarding / USPS COA respectively, never to Mailbox Plus"
+    }
+  ]
+}
