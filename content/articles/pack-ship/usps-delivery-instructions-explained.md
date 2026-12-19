@@ -20,7 +20,7 @@ relatedServices:
   - '/pack-ship/professional-packing/'
 faqs:
   - question: 'Can Mailbox Plus set up USPS Delivery Instructions for me?'
-    answer: 'No. Delivery Instructions are set up by the recipient online through their own USPS.com account, and Mailbox Plus staff does not fill out USPS forms for customers. What we can do is give your packages a staffed landing spot in the first place, through a package-receiving Private Mailbox or walk-in receiving.'
+    answer: 'No. Delivery Instructions are set up by the recipient online through their own USPS.com account, and Mailbox Plus staff does not fill out USPS forms for customers — the one exception is USPS Form 1583, which staff complete with you at mailbox setup. What we can do is give your packages a staffed landing spot in the first place, through a package-receiving Private Mailbox or walk-in receiving.'
   - question: 'Which packages are not eligible for USPS Delivery Instructions?'
     answer: 'Per USPS, the package needs a USPS Tracking or Extra Service barcode and must be domestic. Excluded: shipments insured for $500 or more, international mail, APO/FPO/DPO addresses, items already out for delivery or delivered, signature-required deliveries, COD shipments, and anything with an active Hold Mail, Hold For Pickup, Package Intercept, or Temporary Forwarding request.'
   - question: 'Can I cancel a Delivery Instructions request after submitting it?'
@@ -71,7 +71,7 @@ That's what people actually do with the tool's biggest blind spot. Delivery Inst
 
 We're Mailbox Plus, at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We're an independent pack-and-ship store, not a franchise, and we ship via USPS, UPS, FedEx, and DHL from one counter.
 
-Let's be plain about what we can't do, because it matters here: we do not fill out USPS forms for customers, and that includes Delivery Instructions. Those are set up by you, the recipient, through your own USPS.com account. If you walk in and ask us to redirect a package that's currently on a USPS truck, we'll tell you the truth — that request has to happen on your end, online, before the package is out for delivery.
+Let's be plain about what we can't do, because it matters here: we do not fill out USPS forms for customers — the one USPS form staff do complete with you is USPS Form 1583 when you set up a mailbox — and that includes Delivery Instructions. Those are set up by you, the recipient, through your own USPS.com account. If you walk in and ask us to redirect a package that's currently on a USPS truck, we'll tell you the truth — that request has to happen on your end, online, before the package is out for delivery.
 
 What we can do is change the destination side of the equation entirely. We rent Private Mailboxes month-to-month, no term commitment, cancel anytime, at a real street address — formatted with a # or PMB, never a "suite," because a PMB is not a suite and pretending otherwise causes its own delivery problems. Amazon in particular has opinions about where it will and won't deliver, which we break down in [Amazon PO Box Delivery: Why It Fails and the Street-Address Fix in Concord Township](/articles/amazon-po-box-delivery/).
 
@@ -81,7 +81,7 @@ Personal mailbox tiers run $15 per month for mail-only, $25 for a small box with
 
 ## From Handoff to Receipt
 
-Setting up a mailbox is deliberately unglamorous. You come in, we fill out USPS Form 1583 together — it's a short in-person visit — and you bring one valid government photo ID plus one proof of current address. Each authorized recipient on the box needs their own ID check. There's a $5 refundable key deposit you get back when you cancel and return the key.
+Setting up a mailbox is deliberately unglamorous. You come in, we fill out USPS Form 1583 together — the one USPS form staff fill out for a customer — a short in-person visit, and you bring one valid government photo ID plus one proof of current address. Each authorized recipient on the box needs their own ID check. There's a $5 refundable key deposit you get back when you cancel and return the key.
 
 From that point, all four carriers deliver to your box address. On the package-receiving tiers, we sign for your deliveries if required — which is the exact scenario Delivery Instructions can't touch. You get free text and email alerts when packages land. You pick things up during regular store hours, on your schedule, not the truck's.
 

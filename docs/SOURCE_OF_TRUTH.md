@@ -116,6 +116,7 @@
 - **Notifications:** Free 4-hour text + email notifications on **package-receiving & business tiers ONLY**; Mail-Only tiers are bare (no notifications).
 - **Signatures:** `"we sign for your deliveries if required"` — **ONLY qualified as "if required"** (PR #898), and anchor sign-for claims at `$25+` (never `$15` Mail-Only).
 - **Setup:** Mandatory one-time in-person **USPS Form 1583** (~10 minutes) with two valid forms of ID (primary photo ID + secondary proof of current address); each authorized recipient needs their own ID check.
+- **USPS forms (owner ruling 2026-12-18):** Staff do **NOT** fill out USPS forms for customers — including Delivery Instructions and Certified Mail forms. The **ONE** USPS form staff complete for a customer is **Form 1583** at mailbox setup. Any "we don't fill out USPS forms" line MUST carry this exception or it is a self-contradiction.
 - **Grandfathering:** Existing customers keep their current rate — published pricing is for new customers.
 - **Virtual Mail:** Third-party providers **`Anytime Mail`**, **`iPostal1`**, and **`PostScan`**.
 - **Mail Forwarding:** Offered.
