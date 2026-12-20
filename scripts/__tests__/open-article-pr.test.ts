@@ -64,6 +64,7 @@ describe('open-article-pr', () => {
       draft: true,
       dryRun: false,
       skipPreflight: false,
+      skipTruth: false,
       author: process.env.PR_AUTHOR || 'blackghostosint',
     });
 
@@ -81,6 +82,7 @@ describe('open-article-pr', () => {
       '--author',
       'alice',
       '--skip-preflight',
+      '--skip-truth',
       '--dry-run',
       '--unknown-flag',
     ]);
@@ -93,6 +95,7 @@ describe('open-article-pr', () => {
       draft: true,
       dryRun: true,
       skipPreflight: true,
+      skipTruth: true,
       author: 'alice',
     });
 

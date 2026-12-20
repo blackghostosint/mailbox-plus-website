@@ -26,6 +26,7 @@ import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import path from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
 import { extractPRSection, getPRContext } from './pr-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -45,7 +46,7 @@ const STATUS_MARKERS = /[⏳✅⚠]/g;
 const CLAIM_PATTERNS = [
   {
     category: 'superlative',
-    re: /\b(?:the\s+)?(?:best|cheapest|lowest[- ]priced|most affordable|top[- ]rated|#1|number[- ]one)\b/gi,
+    re: /\b(?:the\s+)?(?:best|cheapest|lowest[- ]priced|lowest[- ]cost|most affordable|top[- ]rated|#1|number[- ]one)\b/gi,
   },
   {
     category: 'experience-figure',
@@ -61,7 +62,7 @@ const CLAIM_PATTERNS = [
   },
   {
     category: 'turnaround-promise',
-    re: /\b(?:in\s+)?under\s+(?:\d+|two|three|five|ten)\s+minutes\b|\b(?:two|three|five)[- ]minute\s+(?:fix|turnaround|setup|drop[- ]?off)\b|\bguaranteed\s+same[- ](?:hour|day)\b/gi,
+    re: /\b(?:in\s+)?under\s+(?:\d+|two|three|five|ten)\s+minutes\b|\b(?:two|three|five)[- ]minute\s+(?:fix|turnaround|setup|drop[- ]?off)\b|\bguaranteed\s+same[- ](?:hour|day)\b|\b(?:in|takes)\s+about\s+a\s+minute\b/gi,
   },
 ];
 
@@ -87,6 +88,35 @@ function stripFrontmatter(text) {
   if (!text.startsWith('---')) return text;
   const end = text.indexOf('\n---', 3);
   return end === -1 ? text : text.slice(end + 4);
+}
+
+/**
+ * Extracts visible reader-facing copy for Rule-3 claim scanning:
+ * markdown body PLUS frontmatter `quickAnswer` and `faqs` (question/answer).
+ * Keeps SEO-only `title` / `description` / `keywords` excluded.
+ * @param {string} raw
+ * @returns {string}
+ */
+export function extractClaimScanText(raw) {
+  try {
+    const parsed = matter(raw);
+    const parts = [];
+    const data = parsed.data || {};
+    if (typeof data.quickAnswer === 'string' && data.quickAnswer.trim()) {
+      parts.push(data.quickAnswer);
+    }
+    if (Array.isArray(data.faqs)) {
+      for (const item of data.faqs) {
+        if (!item || typeof item !== 'object') continue;
+        if (typeof item.question === 'string' && item.question.trim()) parts.push(item.question);
+        if (typeof item.answer === 'string' && item.answer.trim()) parts.push(item.answer);
+      }
+    }
+    parts.push(parsed.content || '');
+    return parts.join('\n');
+  } catch {
+    return stripFrontmatter(raw);
+  }
 }
 
 /**
@@ -134,7 +164,7 @@ export function checkOwnerClaims({
       // Changed article not readable (deleted or outside checkout) — nothing to scan.
       continue;
     }
-    const content = stripFrontmatter(raw);
+    const content = extractClaimScanText(raw);
     for (const { category, re } of CLAIM_PATTERNS) {
       re.lastIndex = 0;
       const seen = new Set();
