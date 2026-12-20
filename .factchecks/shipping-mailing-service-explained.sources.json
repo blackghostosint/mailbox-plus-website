@@ -1,0 +1,79 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Mailing & Shipping Prices (fetched 2026-12-19)",
+      "url": "https://www.usps.com/business/prices.htm",
+      "quote": "First-Class Mail Letter Stamps From $0.82; USPS Ground Advantage From $8.40 at the Post Office (From $7.33 Commercial); Priority Mail From $11.50 at the Post Office (From $9.44 Commercial); Priority Mail Flat Rate Envelope $13.90 at the Post Office ($11.97 Commercial); Priority Mail Express From $37.05 at the Post Office (From $31.51 Commercial)."
+    },
+    {
+      "label": "USPS Insurance & Extra Services (fetched 2026-12-19)",
+      "url": "https://www.usps.com/ship/insurance-extra-services.htm",
+      "quote": "Certified Mail Cost $5.55; Return Receipt Cost $4.65 for mail receipt, $2.91 for email receipt."
+    },
+    {
+      "label": "Mailbox Plus Store Facts",
+      "url": "https://mailboxplusohio.com/contact-us/",
+      "quote": "7554 Fredle Drive, Concord Township, OH 44077; phone 440-709-1946; hours Monday-Friday 9:00 AM - 6:00 PM, Saturday 9:00 AM - 2:00 PM, closed Sunday."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$0.82",
+      "scope": "USPS First-Class Mail 1 oz stamp starting price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$8.40",
+      "scope": "USPS Ground Advantage Post Office retail starting price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$11.50",
+      "scope": "USPS Priority Mail Post Office retail starting price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$13.90",
+      "scope": "USPS Priority Mail Flat Rate Envelope Post Office retail price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$11.97",
+      "scope": "USPS Priority Mail Flat Rate Envelope Commercial price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$37.05",
+      "scope": "USPS Priority Mail Express Post Office retail starting price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$5.55",
+      "scope": "USPS Certified Mail extra service fee (usps.com/ship/insurance-extra-services.htm, 2026-12-19)"
+    },
+    {
+      "value": "$2.91",
+      "scope": "USPS Return Receipt Electronic fee (usps.com/ship/insurance-extra-services.htm, 2026-12-19)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus flat fee to print customer-emailed label PDF (SOURCE_OF_TRUTH §2)"
+    },
+    { "value": "1", "scope": "1 oz First-Class stamp weight / numbered list step 1" },
+    { "value": "2", "scope": "Numbered list step 2 / two pricing options" },
+    { "value": "3", "scope": "Three carriers (USPS, UPS, FedEx) / 3-step counter process" },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter speed phrasing ('most visits are done in under ten minutes')"
+    },
+    { "value": "7554", "scope": "Mailbox Plus street address (7554 Fredle Drive)" },
+    { "value": "9:00 AM", "scope": "Store opening hour (content/facts.json)" },
+    { "value": "6:00 PM", "scope": "Store weekday closing hour (content/facts.json)" },
+    { "value": "2:00 PM", "scope": "Store Saturday closing hour (content/facts.json)" }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\$7\\.90\\b|\\$11\\.00\\b|\\$12\\.90\\b|\\$11\\.12\\b|\\$35\\.65\\b",
+      "reason": "Stale September 2026 USPS retail/commercial prices superseded by live 2026-12-19 usps.com/business/prices.htm."
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:2|two|3|three)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)."
+    }
+  ],
+  "required_when": []
+}

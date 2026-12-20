@@ -67,11 +67,19 @@ export function makeSourceConstraintGate(fs, path) {
   }
 
   function parseValueToken(token) {
-    // Normalize "$15", "15", "five", "10-12", "$150.50", "5%" to a comparable string.
+    // Normalize "$15", "15", "five", "10-12", "$150.50", "5%", "9:00 AM", "$100,000" to a comparable string.
     const t = token
       .trim()
       .toLowerCase()
-      .replace(/^us?\$/, '$');
+      .replace(/^us?\$/, '$')
+      .replace(/(\d),(?=\d{3}\b)/g, '$1');
+    // clock times: "9:00", "9:00 AM", "11:59 PM CST" -> "9:00", "11:59"
+    const tm = t.match(
+      /^(\d{1,2}:\d{2})(?:\s*(?:am|pm)(?:\s*(?:est|edt|cst|cdt|mst|mdt|pst|pdt|et|ct|pt))?)?$/
+    );
+    if (tm) {
+      return tm[1];
+    }
     // word-number + optional unit: "five minutes", "twenty-four hours", "ten"
     const wm = t.match(
       /^([a-z-]+)(\s*(?:%|minutes?|mins?|min|hours?|hr|miles?|mi|days?|weeks?|months?|month|cases?|packages?|dollars?|inches?|pounds?|lbs?))?$/
@@ -108,16 +116,32 @@ export function makeSourceConstraintGate(fs, path) {
   }
 
   function extractNumericTokens(text) {
-    // strip URLs and R2/CDN asset paths — digits in links are not claims
-    const cleaned = text
+    // strip URLs, ISO timestamps, and R2/CDN asset paths — digits in links are not claims
+    let cleaned = text
       .replace(/\d{4}-\d{2}-\d{2}(?:T[\d:.+-]+Z?)?/g, ' ')
       .replace(/https?:\/\/\S+/g, ' ')
       .replace(/[\w./-]+\.(?:webp|png|jpg|jpeg|svg|json)\b/gi, ' ');
     const tokens = [];
-    // digit forms: $12.50, 10-12, 5%, 30 minutes, 24 cases
-    const digitRe =
-      /\$\d+(?:\.\d{1,2})?|\b\d{1,4}(?:-\d{1,4})?(?:\.\d+)?(?:\s*(?:%|minutes?|mins?|min|hours?|hr|miles?|mi|days?|weeks?|months?|month|cases?|packages?|dollars?|inches?|pounds?|lbs?))?\b/g;
+    // clock times first (9:00 AM, 11:59 PM CST, 6:00 PM) so they don't split into bare '9' and '00'
+    const timeRe =
+      /\b\d{1,2}:\d{2}(?:\s*(?:AM|PM)(?:\s*(?:EST|EDT|CST|CDT|MST|MDT|PST|PDT|ET|CT|PT))?)?\b/gi;
     let m;
+    while ((m = timeRe.exec(cleaned)) !== null) {
+      tokens.push({
+        token: m[0],
+        index: m.index,
+        isClockTime: true,
+        ctx: cleaned
+          .slice(Math.max(0, m.index - 40), m.index + m[0].length + 20)
+          .replace(/\s+/g, ' '),
+      });
+    }
+    // mask clock times with equal-length spaces so digitRe doesn't re-scan their pieces
+    cleaned = cleaned.replace(timeRe, (match) => ' '.repeat(match.length));
+
+    // digit forms: $100,000, $12.50, 3,456, 10-12, 5%, 30 minutes, 24 cases
+    const digitRe =
+      /\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?|\b(?:\d{1,3}(?:,\d{3})+|\d{1,4})(?:-(?:\d{1,3}(?:,\d{3})+|\d{1,4}))?(?:\.\d+)?(?:\s*(?:%|minutes?|mins?|min|hours?|hr|miles?|mi|days?|weeks?|months?|month|cases?|packages?|dollars?|inches?|pounds?|lbs?))?\b/g;
     while ((m = digitRe.exec(cleaned)) !== null) {
       const bare = m[0].replace(/\s.*/, '');
       if (/^(19|20)\d{2}$/.test(bare)) continue; // years 1900-2099 only — street numbers like 7554 must register
@@ -181,9 +205,17 @@ export function makeSourceConstraintGate(fs, path) {
     check('source:constraints', true, `${path.relative(ROOT, found)} loaded`);
 
     const numericClaims = Array.isArray(sources.numeric_claims) ? sources.numeric_claims : [];
-    const allowedValues = new Set(
-      numericClaims.map((c) => parseValueToken(String(c.value ?? ''))).filter(Boolean)
-    );
+    const allowedValues = new Set();
+    for (const c of numericClaims) {
+      const rawVal = String(c.value ?? '');
+      const parsed = parseValueToken(rawVal);
+      if (parsed) allowedValues.add(parsed);
+      // Also index any clock times embedded inside range strings like "9:00 AM - 6:00 PM"
+      const embeddedTimes = rawVal.match(/\b\d{1,2}:\d{2}\b/g);
+      if (embeddedTimes) {
+        for (const tm of embeddedTimes) allowedValues.add(tm);
+      }
+    }
     if (numericClaims.length === 0) {
       check(
         'source:numeric-claims',

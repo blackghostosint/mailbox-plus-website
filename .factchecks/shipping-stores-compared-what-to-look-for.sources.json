@@ -1,0 +1,58 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Ground Advantage (fetched 2026-12-19)",
+      "url": "https://www.usps.com/ship/ground-advantage.htm",
+      "quote": "Prices start at $8.40 at a Post Office™ location."
+    },
+    {
+      "label": "USPS Mailing & Shipping Prices (fetched 2026-12-19)",
+      "url": "https://www.usps.com/business/prices.htm",
+      "quote": "Priority Mail: From $11.50 at the Post Office (From $9.44 for Commercial Pricing)."
+    },
+    {
+      "label": "USPS Insurance & Extra Services (fetched 2026-12-19)",
+      "url": "https://www.usps.com/ship/insurance-extra-services.htm",
+      "quote": "Certified Mail Cost $5.55."
+    },
+    {
+      "label": "USPS Priority Mail transit time",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "quote": "Priority Mail delivers in 2-3 days."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$8.40",
+      "scope": "USPS Ground Advantage Post Office retail starting price (usps.com/ship/ground-advantage.htm, 2026-12-19)"
+    },
+    {
+      "value": "$11.50",
+      "scope": "USPS Priority Mail Post Office retail starting price (usps.com/business/prices.htm, 2026-12-19)"
+    },
+    {
+      "value": "$5.55",
+      "scope": "USPS Certified Mail fee on top of postage (usps.com/ship/insurance-extra-services.htm, 2026-12-19)"
+    },
+    { "value": "1", "scope": "Numbered list step 1 / one-carrier comparison" },
+    { "value": "2", "scope": "Numbered list step 2 / two-inch packing standard" },
+    { "value": "3", "scope": "Three carriers (USPS, UPS, FedEx) / 3-step counter flow" },
+    { "value": "4", "scope": "Four store-comparison criteria" },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter speed phrasing ('most visits done in under ten minutes')"
+    },
+    { "value": "7554", "scope": "Mailbox Plus street address (7554 Fredle Drive)" }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\$7\\.90\\b|\\$11\\.00\\b",
+      "reason": "Stale September 2026 USPS retail prices superseded by live 2026-12-19 usps.com fetch ($8.40 Ground Advantage, $11.50 Priority Mail)."
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:2|two|3|three)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)."
+    }
+  ],
+  "required_when": []
+}

@@ -447,6 +447,23 @@ describe('getArticleSchema', () => {
       name: 'Mailbox Plus',
     });
   });
+
+  it('supports Organization author without reviewedBy for policy-verified editorial articles', () => {
+    const schema = getArticleSchema(mockSiteConfig, {
+      headline: 'USPS Click-N-Ship Guide',
+      description: 'How Click-N-Ship works.',
+      datePublished: '2026-12-17',
+      authorName: 'Mailbox Plus Editorial Team — Verified Against Store Policy',
+      authorType: 'Organization',
+      url: '/articles/usps-click-n-ship',
+    });
+
+    expect(schema.author).toEqual({
+      '@type': 'Organization',
+      name: 'Mailbox Plus Editorial Team — Verified Against Store Policy',
+    });
+    expect(schema).not.toHaveProperty('reviewedBy');
+  });
 });
 
 describe('getBreadcrumbSchema', () => {

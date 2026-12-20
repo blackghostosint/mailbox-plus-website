@@ -386,6 +386,7 @@ export const getArticleSchema = (
     datePublished,
     dateModified,
     authorName,
+    authorType = 'Person',
     articleSection,
     keywords,
     url,
@@ -398,6 +399,7 @@ export const getArticleSchema = (
     datePublished: string;
     dateModified?: string;
     authorName?: string;
+    authorType?: 'Person' | 'Organization';
     articleSection?: string;
     keywords?: string[];
     url: string;
@@ -418,7 +420,7 @@ export const getArticleSchema = (
     datePublished,
     ...(dateModified && { dateModified }),
     author: {
-      '@type': 'Person',
+      '@type': authorType,
       name: authorName || config.name,
     },
     ...(reviewedByName && {
