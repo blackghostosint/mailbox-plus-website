@@ -47,7 +47,7 @@ Jane Smith
 Concord Township, OH 44077
 ```
 
-Miss the PMB tag and your mail bounces back to the sender. Here's the exact format that keeps it alive.
+Miss the PMB tag and USPS may return your mail to the sender. Here's the exact format that keeps it alive.
 
 ## What Is a PMB Number?
 
@@ -55,7 +55,7 @@ A PMB number is your box number at the store. The Postal Service has hard rules 
 
 When you rent a box from us, know this: we're registered with the USPS as a **Commercial Mail Receiving Agency (CMRA)** — that's the government's word for a shop allowed to receive your mail for you. And because one storefront receives mail for many different people, the Postal Service requires your mail to carry a designator that says which box is yours. Per the Domestic Mail Manual, that designator must be either **"PMB" or a # sign followed by your number**: PMB 123 or #123. Nothing else — "Box 123" or "Suite 123" will not do.
 
-Skip it, and the consequences are printed right in the rulebook: USPS may return the mail to the sender endorsed **"Undeliverable as Addressed, Missing PMB or # Sign."** Your envelopes don't sit in limbo. They go back.
+Skip it, and the consequences are printed right in the rulebook: USPS may return the mail to the sender endorsed **"Undeliverable as Addressed, Missing PMB or # Sign."** Your envelopes don't sit in limbo. USPS may send them back.
 
 So when you give out your address — to a bank, a supplier, your mother — give it exactly as issued: street address, then PMB and your number. That one line tells the entire mail system where your mail actually lives.
 
@@ -67,7 +67,7 @@ When Jane rents her box, she walks out with a card that reads like this: her nam
 
 **The address is a street address.** Not a box compartment in a post office lobby — an actual storefront on an actual road that any delivery driver can pull up to.
 
-**USPS prefers the PMB on its own line above the street address.** The combined same-line form (7554 Fredle Drive PMB 123) is also accepted. It reads like an apartment or suite number, which is exactly why banks and marketplaces that refuse box numbers will take it.
+**USPS prefers the PMB on its own line above the street address.** The combined same-line form (7554 Fredle Drive PMB 123) is also accepted. It gives your box a standard street-address format (using PMB or #), which is why some banks and marketplaces that refuse box numbers will accept it.
 
 **The recipient name is doing real work.** Your mail is addressed to you, care of the store. That's why every person on a shared PMB has to be authorized — more on that paperwork below.
 
@@ -75,7 +75,7 @@ If your CMRA's street address already carries its own secondary element (a suite
 
 ## PMB vs PO Box: The Honest Comparison
 
-Look at your last week of deliveries. See a brown UPS truck on your street? Then a PO Box already fails you — it only takes USPS. **A PMB wins, because it takes all four carriers and a PO Box physically cannot take any of them.** A PO Box is a numbered compartment inside the post office, and USPS is the complete list of carriers that deliver to it.
+Look at your last week of deliveries. See a brown UPS truck on your street? Then a PO Box already fails you — it only takes USPS. **A PMB on a package tier wins, because it takes all four carriers while a PO Box takes only USPS.** A PO Box is a numbered compartment inside the post office, and USPS is the complete list of carriers that deliver to it.
 
 But here's the honest concession: **a PO Box is cheaper.** If your mail is letters only — bills, cards, magazines, forever — and it always will be, a PO Box does the job for less money, run by the Post Office itself. We won't pretend that's not true. The comparison only tilts hard the moment a package from a non-USPS carrier enters your life, and for most people that moment isn't hypothetical.
 
@@ -84,7 +84,7 @@ Here's the counter version, the one that matters: hand me your PO Box mail and y
 |                          | PO Box                          | Private Mailbox (PMB)                                                    |
 | ------------------------ | ------------------------------- | ------------------------------------------------------------------------ |
 | **Address type**         | Box number at the post office   | Real street address at a CMRA store                                      |
-| **Who delivers**         | USPS only                       | USPS, FedEx, UPS, and DHL                                                |
+| **Who delivers**         | USPS only                       | USPS on all plans; FedEx, UPS, and DHL on package tiers                  |
 | **Packages from others** | Not deliverable                 | Signed for if required and held behind a locked counter on package tiers |
 | **Form to rent**         | PS Form 1093                    | PS Form 1583 + two forms of ID                                           |
 | **Who it fits**          | Letters only, on a tight budget | Anyone who gets packages or needs a street address                       |
@@ -96,9 +96,9 @@ One more row that doesn't fit in a table: institutions. Some banks, agencies, an
 Look at your own front porch. If you've ever flinched at a stranger reading your home address off a shipping label, you already know why this list exists. The pattern is always the same: a street address that isn't your home, receiving everything you get sent.
 
 - **You run a business from your kitchen** and feel your home address on every invoice and filing — a Business Small or Business Large PMB gives you a street address that reads like a firm, because a box number reads like a hobby.
-- **You sell online** and don't want your home address printed on a label any stranger on your porch can read.
+- **You sell online** and don't want your home address printed on a label any stranger on your porch can read — a Business Small or Business Large PMB covers that.
 - **Your porch takes more deliveries than it can defend** — at a PMB on a package tier, packages are signed for if required and held behind a locked counter.
-- **You travel, snowbird, or live on the road** and need a stable address that holds your mail while you're gone — and can scan and forward it when you're farther away. That's the [digital mailbox option](/home-business/digital-mailbox-rental/).
+- **You travel, snowbird, or live on the road** and need a stable address that holds your mail while you're gone — and can have your mail forwarded when you're farther away. Compare the [digital mailbox option](/home-business/digital-mailbox-rental/) if you want to manage mail online.
 - **Your bank, the DMV, or a marketplace refused a PO Box** — you need a street address, which some institutions accept when they refuse box numbers.
 
 And the honest flip side: if none of those describe you — you get letters, you get them at home just fine, nobody ships you anything — spend your money on something else. A PMB is a tool, not a trophy.
@@ -109,11 +109,11 @@ Getting a PMB at Mailbox Plus is a one-visit errand, not a project.
 
 **Step 1 — Come in with two forms of ID.** One photo ID and one showing your current address. That's the requirement on **PS Form 1583**, the USPS form that authorizes us to receive your mail. Federal rules require a completed 1583 for every private mailbox holder — you sign it in front of us at the counter, we verify your ID, and it takes about ten minutes. Bring the IDs and it's the only paperwork of the whole process.
 
-**Step 2 — Pick your plan.** Mail-only plans start at **$15/month**. If you want us to receive and sign for your carrier packages — the reason most people choose a PMB — the **$25 plan includes 10 packages a month** with carrier delivery and signing, and larger boxes run **$30 and $40**. Month-to-month, cancel anytime — no 12-month lock-in.
+**Step 2 — Pick your plan.** Mail-only plans start at **$15/month**. If you want us to receive and sign for your carrier packages — the reason most people choose a PMB — the **$25 plan includes 10 packages a month** with carrier delivery and signing if required, and larger boxes run **$30 and $40**. Month-to-month, no term commitment, cancel anytime.
 
 **Step 3 — Start using your address the same day.** You leave with your real street address and PMB number. On package tiers, all four carriers deliver; we sign for your packages if required and hold them securely. Setup takes about ten minutes, and your address is active that day.
 
-We're at **7554 Fredle Drive in Concord Township, Ohio** — just off Crile Road, minutes from SR-44 and I-90, serving Mentor, Painesville, Willoughby, Eastlake, Madison, and the rest of Lake County. You don't need to pre-tape a thing or memorize USPS rules. Bring whatever ID you have — if it's not enough, we'll tell you what is. Sit at the counter and we'll fill out Form 1583 with you. Walk out with a real street address, and we carry the confusing mail rules so you don't have to. [Rent a private mailbox](/private-mailbox-rental/) or stop in and ask us anything first — the questions are free.
+We're at **7554 Fredle Drive in Concord Township, Ohio** — just off Crile Road, minutes from SR-44 and I-90, serving Mentor, Painesville, Willoughby, Eastlake, Madison, and the rest of Lake County. You don't need to pre-tape a thing or memorize USPS rules. Bring two forms of ID for PS Form 1583 — one photo ID and one proof of current address from the USPS acceptable list; if you're missing one, we'll tell you what qualifies. Sit at the counter and we'll fill out Form 1583 with you. Walk out with a real street address, and we carry the confusing mail rules so you don't have to. [Rent a private mailbox](/private-mailbox-rental/) or stop in and ask us anything first — the questions are free.
 
 ## What You Lose by Choosing the Wrong Mailbox
 
@@ -121,15 +121,15 @@ This is the part of the PMB definition that actually costs people money:
 
 - **A PO Box costs you packages.** Not delays — deliveries. A FedEx or UPS package addressed to a box number is undeliverable as addressed, and the drive to the carrier's facility to claim it is on you.
 - **Your home address costs you privacy.** Every label and vendor form puts your home into systems you don't control, and porch pirates read delivery schedules better than you think.
-- **The wrong address format costs you mail.** Use "Box" or "Suite" instead of PMB or # at a CMRA address, and the Postal Service's own rule sends it back to the sender — missing PMB or # sign, undeliverable.
+- **The wrong address format costs you mail.** Use "Box" or "Suite" instead of PMB or # at a CMRA address, and the Postal Service's own rule may send it back to the sender endorsed "Undeliverable as Addressed, Missing PMB or # Sign."
 
-Picture the counter at 7554 Fredle Drive: we sign for your UPS box, slide it behind the locked glass, and you grab it on your way home. No porch pirate, no home address on the label.
+Picture the counter at 7554 Fredle Drive: on a package tier, we sign for your UPS box if required and slide it behind the locked glass, and you grab it on your way home. No porch pirate, no home address on the label.
 
 ## What Your First Week Looks Like
 
-A seller on Etsy rents a mailbox on a Tuesday. The bell chirps when she pushes through the glass door; she slides her license and a current lease, mortgage, or home or vehicle insurance policy across the counter (utility bills do not qualify under USPS rules), signs Form 1583 while we verify the IDs, and walks out with a real street address and her PMB number — the address is active that same day. That evening she updates her Etsy shop, her supplier accounts, and her return-address stamp.
+A seller on Etsy rents a Business Small mailbox on a Tuesday. The bell chirps when she pushes through the glass door; she slides her license and a current lease, mortgage, or home or vehicle insurance policy across the counter (utility bills do not qualify under USPS rules), signs Form 1583 while we verify the IDs, and walks out with a real street address and her PMB number — the address is active that same day. That evening she updates her Etsy shop, her supplier accounts, and her return-address stamp.
 
-Wednesday, a supplier ships her inventory to "7554 Fredle Drive PMB \_\_\_." The box lands on our counter with a thud — we sign for it and slide it behind the locked glass. She grabs it on the way home: no missed-delivery slip taped to a door her customers will never see, no home address printed on a label a stranger could read. Every carrier — USPS, FedEx, UPS, DHL — delivers to the same line, so nothing bounces the way it would to a PO Box. That's a private mailbox doing its whole job in one week, and it never touches her house.
+Wednesday, a supplier ships her inventory to "7554 Fredle Drive PMB \_\_\_." The box lands on our counter with a thud — on a package tier, we sign for it if required and slide it behind the locked glass. She grabs it on the way home: no missed-delivery slip taped to a door her customers will never see, no home address printed on a label a stranger could read. On a package tier, every carrier — USPS, FedEx, UPS, DHL — delivers to the same line, so nothing bounces the way it would to a PO Box. That's a private mailbox doing its whole job in one week, and it never touches her house.
 
 That seller walked out in ten minutes, and her address was live before she got back to her car. You will too — same counter, same form, zero prep. [Rent a private mailbox](/private-mailbox-rental/), or come see the counter at 7554 Fredle Drive first and we'll show you exactly what your address would look like before you spend a dollar.
 
