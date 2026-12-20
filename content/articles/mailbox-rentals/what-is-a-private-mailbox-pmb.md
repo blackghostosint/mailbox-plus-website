@@ -1,19 +1,13 @@
 ---
-title: 'PMB Meaning: What PMB on Your Address Means (and What It Costs)'
-description: 'PMB stands for Private Mailbox — a real street address at a CMRA, not a PO Box number. What the PMB on your address means, why USPS requires it, and what a private mailbox costs per month.'
+title: 'PMB Meaning: What PMB in Your Address Means (From $15/mo)'
+description: 'PMB means Private Mailbox — a numbered box at a CMRA with a real street address that takes USPS, FedEx, UPS, and DHL. Mail-only plans start at $15/month.'
 slug: 'what-is-a-private-mailbox-pmb'
 category: 'mailbox-rentals'
 intentKey: 'what-is-a-private-mailbox-pmb'
 articleType: 'guide'
-quickAnswer: >-
-  PMB stands for Private Mailbox — your own numbered box at a Commercial Mail
-  Receiving Agency (CMRA) like Mailbox Plus, giving you a real street address
-  instead of a PO Box number. USPS requires the PMB or # designator on mail to
-  a CMRA (PMB 123 or #123); missing it, the Postal Service returns the item as
-  undeliverable. Unlike a PO Box, a PMB accepts all four carriers — USPS, FedEx,
-  UPS, and DHL. Mail-only plans start at $15/month.
+quickAnswer: 'PMB stands for Private Mailbox — your numbered box at a Commercial Mail Receiving Agency (CMRA) like Mailbox Plus, giving you a real street address instead of a PO Box number. USPS requires a PMB or # designator (PMB 123 or #123); without it, mail is returned as undeliverable. Unlike a PO Box, a PMB accepts all four carriers — USPS, FedEx, UPS, and DHL. Mail-only plans start at $15/month.'
 pubDate: '2026-08-05T12:00:00-05:00'
-lastModified: '2026-10-13T12:00:00-04:00'
+lastModified: '2026-12-19'
 status: 'published'
 image: 'articles/mailbox-rentals/what-is-a-private-mailbox-pmb-featured.webp'
 imageAlt: 'A clean private mailbox address card showing PMB 123 on the address line, next to a stack of envelopes and a small package at a local mailbox store counter — Mailbox Plus mailbox rentals in Concord Township, OH.'
@@ -73,7 +67,7 @@ When Jane rents her box, she walks out with a card that reads like this: her nam
 
 **The address is a street address.** Not a box compartment in a post office lobby — an actual storefront on an actual road that any delivery driver can pull up to.
 
-**The PMB number rides on the same line as the street address.** That's the format the Postal Service prefers. It reads like an apartment or suite number, which is exactly why banks and marketplaces that refuse box numbers will take it.
+**USPS prefers the PMB designator on its own line above the street address** — PMB 123 above 7554 Fredle Drive — **and the combined same-line form (7554 Fredle Drive PMB 123) is also accepted.** It reads like an apartment or suite number, which is exactly why banks and marketplaces that refuse box numbers will take it.
 
 **The recipient name is doing real work.** Your mail is addressed to you, care of the store. That's why every person on a shared PMB has to be authorized — more on that paperwork below.
 
@@ -93,7 +87,7 @@ Here's the counter version, the one that matters: hand me your PO Box mail and y
 | **Who delivers**         | USPS only                       | USPS, FedEx, UPS, and DHL                          |
 | **Packages from others** | Not deliverable                 | Signed for and held behind a locked counter        |
 | **Form to rent**         | PS Form 1093                    | PS Form 1583 + two forms of ID                     |
-| **Best for**             | Letters only, on a tight budget | Anyone who gets packages or needs a street address |
+| **Good for**             | Letters only, on a tight budget | Anyone who gets packages or needs a street address |
 
 One more row that doesn't fit in a table: institutions. Some banks, agencies, and marketplaces reject box numbers on an application but accept a street address. If you've ever had an application bounced for "no PO Boxes," that rejection is the price of the box format itself. We've written a whole piece on [why PO Boxes get rejected and street addresses don't](/articles/why-po-boxes-get-rejected-street-address/).
 
@@ -117,7 +111,7 @@ Getting a PMB at Mailbox Plus is a one-visit errand, not a project.
 
 **Step 2 — Pick your plan.** Mail-only plans start at **$15/month**. If you want us to receive and sign for your carrier packages — the reason most people choose a PMB — the **$25 plan includes 10 packages a month** with carrier delivery and signing, and larger boxes run **$30 and $40**. Month-to-month, cancel anytime — no 12-month lock-in.
 
-**Step 3 — Start using your address the same day.** You leave with your real street address and PMB number. All four carriers deliver; we sign for your packages and hold them securely. Setup takes about ten minutes, and your address is active that day.
+**Step 3 — Start using your address the same day.** You leave with your real street address and PMB number. On package-receiving plans, all four carriers deliver; we sign for your deliveries if required and hold them securely. Setup takes about ten minutes, and your address is active that day.
 
 We're at **7554 Fredle Drive in Concord Township, Ohio** — just off Crile Road, minutes from SR-44 and I-90, serving Mentor, Painesville, Willoughby, Eastlake, Madison, and the rest of Lake County. You don't need to pre-tape a thing or memorize USPS rules. Bring whatever ID you have — if it's not enough, we'll tell you what is. Sit at the counter and we'll fill out Form 1583 with you. Walk out with a real street address, and we carry the confusing mail rules so you don't have to. [Rent a private mailbox](/private-mailbox-rental/) or stop in and ask us anything first — the questions are free.
 
