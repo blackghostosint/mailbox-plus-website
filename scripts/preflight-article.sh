@@ -10,18 +10,20 @@ trap 'rm -f "$LOG_FILE"' EXIT INT TERM
 
 echo "== article preflight =="
 
-# 1. LLM feeds in sync (failed: #620, #638)
+# 1. LLM feeds generation check (generated at build/CI time; never required in PR diffs)
+LLMS_CLEAN=1
+if ! git diff --quiet HEAD -- public/llms.txt public/llms-full.txt 2>/dev/null; then
+  LLMS_CLEAN=0
+fi
 if ! npm run prebuild >"$LOG_FILE" 2>&1; then
   echo "❌ feeds: prebuild failed"
   cat "$LOG_FILE"
   FAIL=1
 else
-  if ! git diff --quiet -- public/llms.txt public/llms-full.txt; then
-    echo "❌ feeds: llms.txt/llms-full.txt out of sync — run npm run prebuild, commit, and push again."
-    FAIL=1
-  else
-    echo "✅ feeds: in sync"
+  if [ "$LLMS_CLEAN" = "1" ]; then
+    git checkout -- public/llms.txt public/llms-full.txt 2>/dev/null || true
   fi
+  echo "✅ feeds: prebuild generation verified"
 fi
 
 # 2. copy review: DECOUPLED FROM PRE-PUSH.
@@ -109,11 +111,16 @@ for f in "${ARTICLES[@]}"; do
   else
     echo "✅ factcheck: $base"
   fi
-  # 3b. dedupe: drafts/ copy is a leftover that breaks claims-gate resolution (#663)
-  if [ -f "content/drafts/${base}.factcheck.md" ] && [ -f ".factchecks/${base}.factcheck.md" ]; then
-    echo "❌ factcheck: duplicate receipt in content/drafts/${base}.factcheck.md — delete it before pushing (canonical: .factchecks/)"
-    FAIL=1
-  fi
+  # 3b. dedupe: drafts/ copy is a leftover that breaks claims-gate resolution (#663) or leaves stale rates
+  for stale_draft in \
+    "content/drafts/${base}.factcheck.md" \
+    "content/drafts/${base}.sources.json" \
+    "content/drafts/${base}.md"; do
+    if [ -f "$stale_draft" ]; then
+      echo "❌ factcheck: stale draft/receipt leftover ${stale_draft} — delete it before pushing (canonical: .factchecks/)"
+      FAIL=1
+    fi
+  done
   # 3c. verdict column sanity (#664 — claims gate needs ✅/⚠️/owner-verified in the
   # VERDICT column of each receipt table row; a marker in any other column fails CI)
   node "${SCRIPT_DIR}/preflight-verify-verdicts.mjs" "${fc_path:-.factchecks/${base}.factcheck.md}" || FAIL=1

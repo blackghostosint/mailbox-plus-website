@@ -10,10 +10,15 @@
  * Pure deletion PRs (`fileStatuses` marking all touched articles `'removed'`) are exempt.
  */
 
+import path from 'node:path';
 import { isMainModule, parseScriptArgs } from '../lib/cli-utils.ts';
 import { getPRContext, parsePRCliArgs, sanitizePRBody } from './pr-utils.mjs';
 
 export const DEFAULT_MIN_SCORE = 50;
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 /**
  * @param {Object} [options]
@@ -38,19 +43,77 @@ export function checkArticlePaperwork({
     };
   }
 
-  if (fileStatuses) {
-    const nonDeleted = touched.filter((f) => fileStatuses[f.trim()] !== 'removed');
-    if (nonDeleted.length === 0) {
-      return {
-        success: true,
-        reason: 'deletions_only',
-        score: null,
-        message: 'article-paperwork (Rule 6): pure article deletion — paperwork not required',
-      };
-    }
+  const nonDeleted = fileStatuses
+    ? touched.filter((f) => fileStatuses[f.trim()] !== 'removed')
+    : touched;
+  if (nonDeleted.length === 0) {
+    return {
+      success: true,
+      reason: 'deletions_only',
+      score: null,
+      message: 'article-paperwork (Rule 6): pure article deletion — paperwork not required',
+    };
   }
 
   const clean = sanitizePRBody(body);
+  const slugs = [...new Set(nonDeleted.map((f) => path.basename(f.trim(), '.md')).filter(Boolean))];
+
+  if (slugs.length > 1) {
+    const missingReceipts = slugs.filter((slug) => {
+      const esc = escapeRegExp(slug);
+      return !new RegExp(
+        `(?:\\.factchecks?\\/${esc}\\.(?:factcheck\\.md|sources\\.json)|\\b${esc}\\.factcheck\\.md\\b)`,
+        'i'
+      ).test(clean);
+    });
+    if (missingReceipts.length > 0) {
+      return {
+        success: false,
+        reason: 'missing_receipt',
+        score: null,
+        message: `article-paperwork (Rule 6): multi-article PR is missing per-slug .factchecks/<slug>.factcheck.md receipt reference(s) for: ${missingReceipts.join(', ')}.`,
+      };
+    }
+
+    const lines = clean.split(/\r?\n/);
+    const perSlugScores = [];
+    const missingOrLowScores = [];
+    for (const slug of slugs) {
+      const esc = escapeRegExp(slug);
+      const slugRe = new RegExp(`\\b${esc}(?:\\.md)?\\b`, 'i');
+      const lineScores = [];
+      for (const ln of lines) {
+        if (!slugRe.test(ln)) continue;
+        const sm =
+          ln.match(
+            /(?:copy\s*(?:review\s*)?score|review\s+feedback)\s*[:=(]\s*(100|[1-9][0-9])\b/i
+          ) || ln.match(/\b(100|[1-9][0-9])\s*\/\s*100\b/i);
+        if (sm) lineScores.push(Number(sm[1]));
+      }
+      const best = lineScores.length > 0 ? Math.max(...lineScores) : null;
+      if (best === null || best < minScore) {
+        missingOrLowScores.push(`${slug}${best !== null ? ` (${best}/100)` : ''}`);
+      } else {
+        perSlugScores.push(best);
+      }
+    }
+    if (missingOrLowScores.length > 0) {
+      return {
+        success: false,
+        reason: 'missing_or_low_score',
+        score: null,
+        message: `article-paperwork (Rule 6): multi-article PR requires a per-slug passing score >= ${minScore} on each article line; missing or low for: ${missingOrLowScores.join(', ')}.`,
+      };
+    }
+    const minObserved = Math.min(...perSlugScores);
+    return {
+      success: true,
+      reason: 'verified',
+      score: minObserved,
+      message: `article-paperwork (Rule 6): verified per-slug receipt references and copy review scores for ${slugs.length} articles (min ${minObserved}/100)`,
+    };
+  }
+
   const hasReceipt = /\.factchecks?\/|fact-?check\s+receipt/i.test(clean);
   if (!hasReceipt) {
     return {
