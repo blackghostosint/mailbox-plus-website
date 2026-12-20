@@ -221,4 +221,30 @@ New article.
     const cats = new Set(r.detected!.map((d) => d.category));
     expect(cats.has('turnaround-promise')).toBe(true);
   });
+
+  it('scans quickAnswer and faqs frontmatter alongside body while catching lowest-cost and in-about-a-minute', () => {
+    const files = {
+      'content/articles/pack-ship/fm-copy.md': `---
+title: The Best Guide
+slug: fm-copy
+quickAnswer: >-
+  Walk in for the lowest-cost shipping rate in town.
+faqs:
+  - question: How fast is the counter?
+    answer: We price your box in about a minute.
+---
+The clerk prints the label and you are done.`,
+    };
+    const r = checkOwnerClaims({
+      body: '## Summary\nNo claims ledger.',
+      changedFiles: ['content/articles/pack-ship/fm-copy.md'],
+      readFile: mkReader(files),
+    });
+    expect(r.success).toBe(false);
+    expect(r.reason).toBe('missing_section');
+    const matches = new Set(r.detected!.map((d) => d.match.toLowerCase()));
+    expect(matches.has('the lowest-cost')).toBe(true);
+    expect(matches.has('in about a minute')).toBe(true);
+    expect(matches.has('the best')).toBe(false);
+  });
 });

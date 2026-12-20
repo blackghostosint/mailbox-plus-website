@@ -52,6 +52,7 @@ export function parseArgs(argv = process.argv) {
         draft: { type: 'boolean' },
         'dry-run': { type: 'boolean', default: false },
         'skip-preflight': { type: 'boolean', default: false },
+        'skip-truth': { type: 'boolean', default: false },
         author: { type: 'string' },
       },
       allowPositionals: true,
@@ -79,6 +80,7 @@ export function parseArgs(argv = process.argv) {
     draft,
     dryRun: Boolean(values['dry-run']),
     skipPreflight: Boolean(values['skip-preflight']),
+    skipTruth: Boolean(values['skip-truth']),
     author:
       typeof values.author === 'string'
         ? values.author
@@ -146,6 +148,18 @@ function main() {
     if (pre.status !== 0) {
       console.error('\n❌ Refusing to open PR: npm run preflight:article failed.');
       process.exit(pre.status || 1);
+    }
+  }
+
+  const touchesArticles = changedFiles.some((f) => f.trim().startsWith('content/articles/'));
+  if (!opts.skipPreflight && !opts.skipTruth && !opts.dryRun && touchesArticles) {
+    console.log('\n== open-article-pr: running npm run preflight:truth ==');
+    const truth = spawnSync('npm', ['run', 'preflight:truth'], { stdio: 'inherit' });
+    if (truth.status !== 0) {
+      console.error(
+        '\n❌ Refusing to open PR: npm run preflight:truth found semantic/Rule-3 objections before review.'
+      );
+      process.exit(truth.status || 1);
     }
   }
 

@@ -64,6 +64,7 @@
     "images:convert": "node scripts/convert-images.mjs",
     "preflight:article": "bash scripts/preflight-article.sh",
     "preflight:pr-body": "node scripts/verify/preflight-pr-body.mjs",
+    "preflight:truth": "node scripts/verify/preflight-truth.mjs",
     "pr:article": "node scripts/open-article-pr.mjs",
     "postbuild": "node scripts/verify-csp-inline.mjs"
   },
