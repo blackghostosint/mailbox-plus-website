@@ -53,11 +53,9 @@
       "value": "$2.00",
       "scope": "Mailbox Plus flat fee to print customer-emailed label PDF (SOURCE_OF_TRUTH §2)"
     },
-    { "value": "1", "scope": "1 oz First-Class stamp weight / 1 minute comparison / step count" },
-    { "value": "2", "scope": "Step count / two price things" },
-    { "value": "3", "scope": "Three carriers / three steps / three days narrative" },
-    { "value": "4", "scope": "Four people in line / four carriers" },
-    { "value": "3 days", "scope": "Illustrative box sitting in trunk" },
+    { "value": "1", "scope": "1 oz First-Class stamp weight / numbered list step 1" },
+    { "value": "2", "scope": "Numbered list step 2 / two pricing options" },
+    { "value": "3", "scope": "Three carriers (USPS, UPS, FedEx) / 3-step counter process" },
     {
       "value": "ten minutes",
       "scope": "Approved counter speed phrasing ('most visits are done in under ten minutes')"

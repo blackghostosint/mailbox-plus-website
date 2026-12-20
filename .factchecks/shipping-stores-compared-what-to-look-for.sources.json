@@ -34,18 +34,15 @@
       "value": "$5.55",
       "scope": "USPS Certified Mail fee on top of postage (usps.com/ship/insurance-extra-services.htm, 2026-12-19)"
     },
-    { "value": "1", "scope": "Step/item count" },
-    { "value": "2", "scope": "Step/item count and 2-inch cushioning rule" },
-    { "value": "3", "scope": "Three carriers / three steps" },
-    { "value": "4", "scope": "Four comparison criteria" },
-    { "value": "10", "scope": "ten-minute drive / under ten minutes approved phrasing" },
+    { "value": "1", "scope": "Numbered list step 1 / one-carrier comparison" },
+    { "value": "2", "scope": "Numbered list step 2 / two-inch packing standard" },
+    { "value": "3", "scope": "Three carriers (USPS, UPS, FedEx) / 3-step counter flow" },
+    { "value": "4", "scope": "Four store-comparison criteria" },
     {
       "value": "ten minutes",
       "scope": "Approved counter speed phrasing ('most visits done in under ten minutes')"
     },
-    { "value": "6:15", "scope": "Illustrative evening store-closing scenario" },
-    { "value": "7554", "scope": "Mailbox Plus street address (7554 Fredle Drive)" },
-    { "value": "one package", "scope": "Singular CTA reference" }
+    { "value": "7554", "scope": "Mailbox Plus street address (7554 Fredle Drive)" }
   ],
   "scope_rules": [
     {
