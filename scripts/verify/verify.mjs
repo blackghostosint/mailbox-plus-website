@@ -1386,6 +1386,23 @@ function cmdArticle(arg, isStrict = false) {
       check('gates:factcheck', true, 'no receipt (advisory in non-strict)');
     }
 
+    // 12b-ii) No stale unpublished draft/receipt leftovers in content/drafts/ for published articles
+    if (isStrict && String(data.status || 'published').toLowerCase() === 'published') {
+      const staleDrafts = [
+        path.join(ROOT, 'content', 'drafts', `${slug}.factcheck.md`),
+        path.join(ROOT, 'content', 'drafts', `${slug}.sources.json`),
+        path.join(ROOT, 'content', 'drafts', `${slug}.md`),
+      ].filter((p) => fs.existsSync(p));
+      check(
+        'gates:factcheck-drafts-clean',
+        staleDrafts.length === 0,
+        staleDrafts.length === 0
+          ? 'no stale leftovers in content/drafts/'
+          : `stale leftovers found: ${staleDrafts.map((p) => path.relative(ROOT, p)).join(', ')}`,
+        'delete stale content/drafts/<slug>.* files when shipping to content/articles/'
+      );
+    }
+
     // 12c) claims:verify — Layer A deterministic claim-verification (Frank, 2026-09-15).
     // Forbidden phrases, canonical value checks, receipt coverage of numeric claims,
     // source-URL resolution, and verdict sanity. Strict-only, executed in-process.
