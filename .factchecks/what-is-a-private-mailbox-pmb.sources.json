@@ -93,6 +93,11 @@
     {
       "value": "1 week",
       "scope": "narrative 'first week' timeframe (one week), no SLA claim"
+    },
+    {
+      "value": "10",
+      "scope": "packages per month included in Mailbox Plus Ohio '+10 Packages' plan tiers ($25 Small · +10 Packages and $40 Large · +10 Packages), with carrier delivery and signing",
+      "evidence_url": "https://mailboxplusohio.com/private-mailbox-rental/"
     }
   ],
   "scope_rules": [
