@@ -108,6 +108,23 @@ describe('check-article-paperwork (Rule 6)', () => {
     expect(res.message).toContain('slug-b');
   });
 
+  it('rejects multi-article PR sharing one line with both slugs and a single score', () => {
+    const res = checkArticlePaperwork({
+      body: [
+        '`slug-a.md`, `slug-b.md`: 88/100 PASS',
+        'Receipts: `.factchecks/slug-a.factcheck.md`, `.factchecks/slug-b.factcheck.md`',
+      ].join('\n'),
+      changedFiles: [
+        'content/articles/pack-ship/slug-a.md',
+        'content/articles/pack-ship/slug-b.md',
+      ],
+    });
+    expect(res.success).toBe(false);
+    expect(res.reason).toBe('missing_or_low_score');
+    expect(res.message).toContain('slug-a');
+    expect(res.message).toContain('slug-b');
+  });
+
   it('passes multi-article PR when every slug has its own receipt and passing score', () => {
     const res = checkArticlePaperwork({
       body: [

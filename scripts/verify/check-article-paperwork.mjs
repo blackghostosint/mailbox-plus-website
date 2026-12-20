@@ -84,6 +84,11 @@ export function checkArticlePaperwork({
       const lineScores = [];
       for (const ln of lines) {
         if (!slugRe.test(ln)) continue;
+        // Reject shared lines naming 2+ changed slugs so one score cannot cover multiple articles
+        const matchedSlugsOnLine = slugs.filter((s) =>
+          new RegExp(`\\b${escapeRegExp(s)}(?:\\.md)?\\b`, 'i').test(ln)
+        );
+        if (matchedSlugsOnLine.length !== 1) continue;
         const sm =
           ln.match(
             /(?:copy\s*(?:review\s*)?score|review\s+feedback)\s*[:=(]\s*(100|[1-9][0-9])\b/i
