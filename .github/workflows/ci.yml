@@ -118,12 +118,20 @@ jobs:
         run: |
           node scripts/verify/check-article-ownership.mjs "$PR_BODY_FILE" "$PR_FILES_FILE"
 
+      - name: Check article paperwork (rule 6)
+        if: github.event_name == 'pull_request'
+        run: |
+          node scripts/verify/check-article-paperwork.mjs "$PR_BODY_FILE" "$PR_FILES_FILE"
+
       - name: Check supply-chain actor (protected files = owner only)
         if: github.event_name == 'pull_request'
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           node scripts/verify/check-supply-chain-actor.mjs "$PR_FILES_FILE" "$PR_AUTHOR"
+
+      - name: Sync generated llms feeds in workspace (prevents PR feed conflicts)
+        run: npx tsx scripts/generate-llms-articles.ts --write
 
       - name: Run quality audits
         run: npm run audit:quality
@@ -242,7 +250,6 @@ jobs:
       - name: Verify generated static assets drift
         run: |
           npm run check:llms
-          git diff --exit-code public/llms.txt public/llms-full.txt
 
       - name: Run SEO route registry check
         run: npm run seo:check-routes

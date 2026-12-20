@@ -80,7 +80,7 @@ export const PR_GATES = Object.freeze([
     id: 'check-article-paperwork',
     script: 'scripts/verify/check-article-paperwork.mjs',
     rule: 'Rule 6',
-    enforcedInCi: false,
+    enforcedInCi: true,
     runInLocalPreflight: true,
   }),
 ]);
@@ -343,8 +343,8 @@ export function validatePaperworkDocParity(content, { minScore = DEFAULT_MIN_SCO
 }
 
 /**
- * Validates that .github/workflows/ci.yml enforces the expected CI PR gates,
- * omits check-article-paperwork.mjs, and defines the expected jobs.
+ * Validates that .github/workflows/ci.yml enforces all expected CI PR gates
+ * and defines the expected jobs.
  *
  * @param {string} ciYmlContent
  * @returns {{ ok: boolean, errors: string[] }}
@@ -356,12 +356,6 @@ export function validateCiWorkflowParity(ciYmlContent) {
     if (!ciYmlContent.includes(gate.script)) {
       errors.push(`.github/workflows/ci.yml is missing CI PR gate "${gate.script}".`);
     }
-  }
-
-  if (ciYmlContent.includes('check-article-paperwork.mjs')) {
-    errors.push(
-      '.github/workflows/ci.yml must not wire local-only scripts/verify/check-article-paperwork.mjs.'
-    );
   }
 
   for (const job of CI_WORKFLOW_JOBS.filter((j) => j.workflow === '.github/workflows/ci.yml')) {

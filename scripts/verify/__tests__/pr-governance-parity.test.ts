@@ -65,6 +65,7 @@ describe('PR governance registry & documentation parity', () => {
       'check-owner-claims',
       'check-article-ownership',
       'check-supply-chain-actor',
+      'check-article-paperwork',
     ]);
     expect(LOCAL_PR_BODY_GATES.map((g) => g.id)).toEqual([
       'check-auth-model',

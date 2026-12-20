@@ -129,7 +129,7 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
 
         expect(res.status).toBe(0);
         const output = res.stdout || '';
-        expect(output).toContain('✅ feeds: in sync');
+        expect(output).toContain('✅ feeds: prebuild generation verified');
         expect(output).toContain('✅ factcheck: test-article');
         expect(output).toContain('✅ seo: href slashes OK');
         expect(output).toContain('✅ ownership: article ownership verified');
@@ -180,7 +180,7 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
       }
     });
 
-    it('exits 1 when llms feeds are out of sync after prebuild', () => {
+    it('restores clean llms feeds modified by prebuild without blocking PRs', () => {
       const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'preflight-article-'));
       try {
         spawnSync('git', ['init'], { cwd: tmpDir });
@@ -195,13 +195,13 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
         spawnSync('git', ['add', '.'], { cwd: tmpDir });
         spawnSync('git', ['commit', '-m', 'Initial commit'], { cwd: tmpDir });
 
-        // prebuild script modifies public/llms.txt causing git diff
+        // prebuild script modifies public/llms.txt; preflight verifies prebuild and restores clean tracked feed
         fs.writeFileSync(
           path.join(tmpDir, 'package.json'),
           JSON.stringify({
             name: 'test-pkg',
             scripts: {
-              prebuild: 'echo "out of sync change" >> public/llms.txt',
+              prebuild: 'echo "generated update" >> public/llms.txt',
               'seo:check-href-slash': 'echo seo-ok',
               'verify:ownership': 'echo ownership-ok',
             },
@@ -214,9 +214,10 @@ describe('Shell Preflight Test Suite (scripts/__tests__/shell-preflight.test.ts)
           encoding: 'utf8',
         });
 
-        expect(res.status).toBe(1);
+        expect(res.status).toBe(0);
         const output = (res.stdout || '') + (res.stderr || '');
-        expect(output).toContain('❌ feeds: llms.txt/llms-full.txt out of sync');
+        expect(output).toContain('✅ feeds: prebuild generation verified');
+        expect(fs.readFileSync(path.join(tmpDir, 'public/llms.txt'), 'utf8')).toBe('llms original');
       } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
       }
