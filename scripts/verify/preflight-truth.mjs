@@ -27,7 +27,7 @@ import {
 import { detectLocalChangedFiles } from './pr-utils.mjs';
 
 const DEFAULT_NOUS_BASE_URL = 'https://inference-api.nousresearch.com/v1';
-const DEFAULT_TRUTH_MODEL = 'anthropic/claude-haiku-5.5';
+const DEFAULT_TRUTH_MODEL = 'google/gemini-helium';
 const ARTICLE_PATH_RE = /^content\/articles\/.*\.md$/;
 
 const TRUTH_SYSTEM_PROMPT = [
