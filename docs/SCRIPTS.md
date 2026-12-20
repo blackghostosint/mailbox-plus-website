@@ -95,4 +95,5 @@ Categorized reference for all 53 user-invocable root scripts defined in `package
 | ------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `preflight:article` | Run the complete local preflight suite before opening an article pull request (`scripts/preflight-article.sh`). |
 | `preflight:pr-body` | Validate PR body gates locally via `scripts/verify/preflight-pr-body.mjs`.                                      |
+| `preflight:truth`   | Run Runa-parity semantic truth and Rule-3 audit on changed articles via `scripts/verify/preflight-truth.mjs`.   |
 | `pr:article`        | Open a standardized article pull request via `scripts/open-article-pr.mjs`.                                     |
