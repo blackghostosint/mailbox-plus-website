@@ -100,7 +100,7 @@ Packing service and materials are priced at the counter based on the box and the
 
 1. **Walk in with the item.** Unwrapped is fine. No box, no tape, no label printed at midnight — bring the thing itself, and the address it is going to.
 2. **Put it on the counter.** We box it, cushion it, weigh it, price it across carriers, and tell you the options with the prices attached. You choose. That is the whole decision.
-3. **Leave with a receipt and a tracking number.** Most visits wrap up in under ten minutes, depending on the queue ahead of you — not the afternoon the post-office habit was charging you.
+3. **Leave with a receipt and a tracking number.** Most visits are done in under ten minutes, depending on the queue ahead of you — not the afternoon the post-office habit was charging you.
 
 If the errand also involves printing the return label, faxing the signed form, or a mailbox to receive the replies at, none of it requires a second trip.
 

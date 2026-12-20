@@ -150,7 +150,7 @@ const faqSchema = faqs && faqs.length > 0 ? getFAQSchema(siteConfig, faqs) : und
             <span>
               {isEditorialPolicyAuthor
                 ? author
-                : `By ${author}${!author.includes('Reviewed by') ? ' · Reviewed by Frank Schwarz, COO' : ''}`}
+                : `By ${author}${isFrankReviewed && !author.includes('Reviewed by') ? ' · Reviewed by Frank Schwarz, COO' : ''}`}
             </span>
           </div>
         )}
