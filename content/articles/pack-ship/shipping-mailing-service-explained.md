@@ -30,7 +30,7 @@ faqs:
   - question: 'Do I have to pack my own box before walking into Mailbox Plus?'
     answer: 'No. You can bring an unwrapped item and the destination address to 7554 Fredle Drive in Concord Township, and staff will box, custom-pack, tape, weigh, and label it across carriers.'
   - question: 'Can Mailbox Plus handle Certified Mail and documents in the same visit?'
-    answer: 'Yes. You fill out the Certified Mail form, and our counter accepts it, weighs it, and handles postage (USPS Certified Mail fee $5.55 plus postage), alongside document scanning, copying, faxing, and private mailbox rentals.'
+    answer: 'Yes. Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the Certified Mail form, alongside document scanning, copying, faxing, and private mailbox rentals.'
 ---
 
 ## What Should Take One Stop
@@ -47,7 +47,7 @@ The mechanism working against you is the Carrier Lock-In Counter. A USPS retail 
 
 So the box sits in your trunk for days while you wait for a free hour. Then you drive to the post office, park, stand in a line that moves at the speed of the one register that is open, and get to the counter only to learn the box you grabbed is the wrong size for the service you need. The clerk is not the problem — they are working inside the lock-in, where USPS can sell you USPS, and that is all.
 
-The cost of that habit is invisible because it never shows up on a receipt. It shows up as errands that take a morning instead of ten minutes, as packages you keep meaning to send, and as the quiet dread of the return label burning a hole in your inbox. It also costs real money: defaulting to one carrier means never seeing the cheaper option. USPS Ground Advantage starts at $8.40 at the post office, and a Priority Mail Flat Rate Envelope is $13.90 at the retail counter — but whether those are your lowest-total prices depends entirely on the weight, size, and destination of your specific box, which is exactly the comparison a multi-carrier counter runs in front of you in about a minute.
+The cost of that habit is invisible because it never shows up on a receipt. It shows up as errands that take a morning instead of ten minutes, as packages you keep meaning to send, and as the quiet dread of the return label burning a hole in your inbox. It also costs real money: defaulting to one carrier means never seeing the cheaper option. USPS Ground Advantage starts at $8.40 at the post office, and a Priority Mail Flat Rate Envelope is $13.90 at the retail counter — but whether those are the right options for your shipment depends entirely on the weight, size, and destination of your specific box, which is exactly the comparison a multi-carrier counter runs right on the screen in front of you.
 
 ## How It Feels, Honestly
 
@@ -69,7 +69,7 @@ This is legal, ordinary, and never explained. A retail shipping store exists pre
 
 At Mailbox Plus in Concord Township, you walk into a counter where USPS, UPS, and FedEx all live on the same screen. We are independent — not owned by any carrier — which means our job is the comparison, not the upsell.
 
-What that looks like in practice: you walk up, we pull all three carriers up on one screen, and your box gets priced by whichever service fits its weight, size, and deadline — not whichever service the building belongs to. Packing is part of the job, so you do not need to find a box first: staff boxes, custom-packs, tapes, and weighs items at the counter (see [professional packing](/pack-ship/professional-packing/)), and a properly packed box is also a box whose insurance claim can actually survive. And because we are independent, the same counter handles the paper parts of the same errand — Certified Mail (customer fills out the form, counter accepts and weighs it for postage; USPS fee $5.55) and return receipt options, printing and copying, faxes, [mailbox rentals](/mailbox-rental-concord-ohio/) that keep your home address off your shipments, even fingerprinting. Above all, you are dealing with clerks who pack boxes all week — so you do not have to learn the carriers' rulebooks.
+What that looks like in practice: you walk up, we pull all three carriers up on one screen, and your box gets priced by whichever service fits its weight, size, and deadline — not whichever service the building belongs to. Packing is part of the job, so you do not need to find a box first: staff boxes, custom-packs, tapes, and weighs items at the counter (see [professional packing](/pack-ship/professional-packing/)), and a properly packed box is also a box whose insurance claim can actually survive. And because we are independent, the same counter handles the paper parts of the same errand — Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the form, alongside return receipt options, printing and copying, faxes, [mailbox rentals](/mailbox-rental-concord-ohio/) that keep your home address off your shipments, even fingerprinting. Above all, you are dealing with clerks who pack boxes all week — so you do not have to learn the carriers' rulebooks.
 
 You are not buying postage. You are buying the peace of mind of someone else's competence.
 
@@ -107,7 +107,7 @@ If the errand also involves printing the return label, faxing the signed form, o
 ## What You Give Up by Defaulting
 
 - **Time.** The forgotten box in the trunk, the parking, the line, the second trip when the first one fails. Multiply that by every shipment you "keep meaning to send."
-- **Money.** Defaulting to one carrier means never seeing the cheaper rate. On a single box it is a few dollars. Across a year of shipments — eBay sales, client documents, family care packages — it is real money, and the comparison that would have caught it takes about a minute.
+- **Money.** Defaulting to one carrier means never seeing the cheaper rate. On a single box it is a few dollars. Across a year of shipments — eBay sales, client documents, family care packages — it is real money, and the comparison that would have caught it takes a quick side-by-side look.
 - **Confidence.** A box packed with the wrong cushioning is a claim waiting to be denied. The FedEx-vs-USPS question is the visible one; the packaging question is the one that costs you the vase.
 
 And underneath all three, the chronic drag: the errand you rehearse in the shower, morning after morning, before you ever leave the house.

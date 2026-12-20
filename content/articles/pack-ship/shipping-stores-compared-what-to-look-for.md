@@ -31,7 +31,7 @@ faqs:
   - question: 'Why does who packs the box matter for shipping insurance claims?'
     answer: 'UPS terms, FedEx rules tariffs, and USPS packaging standards all exclude or deny damage claims on packages that were not adequately cushioned and packed to carrier standards.'
   - question: 'Does Mailbox Plus handle packing and Certified Mail at the Concord Township counter?'
-    answer: 'Yes. Bring unwrapped items to 7554 Fredle Drive for staff packing and multi-carrier rate comparison; for Certified Mail, you fill out the USPS form and staff accept it, weigh it, and handle postage.'
+    answer: 'Yes. Bring unwrapped items to 7554 Fredle Drive for staff packing and multi-carrier rate comparison; Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the USPS form.'
 ---
 
 ## Where Your Afternoon Actually Goes
@@ -82,22 +82,22 @@ Walk into the post office with your box, and you're alone with a roll of tape. W
 
 **Claim exposure.** Post office: the mailer owns the packaging, so you do. Franchise: depends who packed it — and what it cost you. Independent counter: packed to standard by staff who know the rules.
 
-**Forms.** Post office handles Certified Mail and the green card. Franchise: sometimes. Independent counter: yes, you fill out the Certified Mail form and our counter accepts it, weighs it, and handles postage (USPS fee $5.55 on top of postage).
+**Forms.** Post office handles Certified Mail and the green card. Franchise: sometimes. Independent counter: Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the Certified Mail form.
 
-A few honest notes on that rundown. The post office is the lowest-cost retail stop to mail a letter, and if your item is a document, don't overthink it. The franchise store wins on ubiquity — there's one in nearly every retail plaza in America, and if that's what's open late on a Friday when your box has to go out, use it. What the independent counter wins is the combination: three carriers priced at once, packing done by people who ship every day, and no royalty structure inflating the price of corrugated cardboard.
+A few honest notes on that rundown. The post office is a direct retail stop to mail a letter, and if your item is a document, don't overthink it. The franchise store wins on ubiquity — there's one in nearly every retail plaza in America, and if that's what's open late on a Friday when your box has to go out, use it. What the independent counter wins is the combination: three carriers priced at once, packing done by people who ship every day, and no royalty structure inflating the price of corrugated cardboard.
 
 And the one criterion that outranks all the others: **who packed the box, and did they know the standard.** Everything else is secondary to that, because packaging is the difference between a claim that pays and a claim that gets denied.
 
 ## The Counter Engineered for Zero Friction
 
-That combination is what Mailbox Plus was built around. We're independent — no franchise royalties, no single-carrier mandate — which means when you set your item on our counter at 7554 Fredle Drive in Concord Township, the next words you hear are the prices, all three carriers, and the lowest-cost honest option to get your package where it's going. USPS Ground Advantage starts at $8.40 at the post office retail rate; sometimes that's your answer, sometimes UPS Ground is (see our [FedEx Ground and USPS Ground Advantage breakdown](/articles/fedex-ground-vs-usps-ground-advantage/) and [how to mail a letter guide](/articles/how-to-mail-a-letter/)), and you'll see rates on the same screen.
+That combination is what Mailbox Plus was built around. We're independent — no franchise royalties, no single-carrier mandate — which means when you set your item on our counter at 7554 Fredle Drive in Concord Township, the next words you hear are the prices, all three carriers, and the right carrier option to get your package where it's going. USPS Ground Advantage starts at $8.40 at the post office retail rate; sometimes that's your answer, sometimes UPS Ground is (see our [FedEx Ground and USPS Ground Advantage breakdown](/articles/fedex-ground-vs-usps-ground-advantage/) and [how to mail a letter guide](/articles/how-to-mail-a-letter/)), and you'll see rates on the same screen.
 
 The people behind that counter have packed everything from fragile heirloom china to an online seller's eBay box and laptops heading out by air. They know the two-inch cushioning rule and the box-in-box method not because a manual says so but because they've seen what happens to boxes that skipped it. When you leave our counter with a tracking number, you leave without the held breath.
 
 ## Three Steps, Start to Finish
 
 1. **Walk in with what you have.** Item in a grocery bag, in the original box, in nothing at all — it doesn't matter. No homework, no pre-packing, no printer labels.
-2. **Set it on the counter.** We box, custom-pack, tape, and weigh it, price it across USPS, UPS, and FedEx, and walk you through the options. If you need Certified Mail for a notice — the USPS fee is $5.55 on top of postage — you fill out the form and we accept and weigh it there too.
+2. **Set it on the counter.** We box, custom-pack, tape, and weigh it, price it across USPS, UPS, and FedEx, and walk you through the options. If you need Certified Mail for a notice, Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the form.
 3. **Walk out with the receipt.** Tracking number in your hand, package handed over the counter, most visits done in under ten minutes. You'll be back in the car before you'd have found a parking spot at the big-box plaza.
 
 ## What Waiting Actually Costs You
