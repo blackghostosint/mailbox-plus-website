@@ -1,8 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
+  callNousTruthReviewer,
   parseTruthVerdictJson,
   resolveNousConfig,
   runTruthPreflight,
@@ -111,5 +112,37 @@ describe('preflight-truth', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('pins reasoning_effort=high for google/gemini-helium and omits it for other models', async () => {
+    const bodies: Array<Record<string, unknown>> = [];
+    const fetchMock = vi.fn(async (_url: unknown, init?: { body?: string }) => {
+      bodies.push(JSON.parse(init?.body ?? '{}') as Record<string, unknown>);
+      return {
+        ok: true,
+        json: async () => ({
+          choices: [{ message: { content: '{"verdict":"APPROVE","objections":[]}' } }],
+        }),
+      };
+    });
+    const originalFetch = globalThis.fetch;
+    (globalThis as { fetch: unknown }).fetch = fetchMock;
+    try {
+      await callNousTruthReviewer(
+        { probe: true },
+        { apiKey: 'k', baseUrl: 'https://example.nous/v1', model: 'google/gemini-helium' }
+      );
+      await callNousTruthReviewer(
+        { probe: true },
+        { apiKey: 'k', baseUrl: 'https://example.nous/v1', model: 'meta/muse-ember-1.1' }
+      );
+    } finally {
+      (globalThis as { fetch: unknown }).fetch = originalFetch;
+    }
+    expect(bodies).toHaveLength(2);
+    expect(bodies[0].model).toBe('google/gemini-helium');
+    expect(bodies[0].reasoning_effort).toBe('high');
+    expect(bodies[1].model).toBe('meta/muse-ember-1.1');
+    expect(bodies[1]).not.toHaveProperty('reasoning_effort');
   });
 });
