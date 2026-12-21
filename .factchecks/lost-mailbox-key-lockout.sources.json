@@ -142,6 +142,18 @@
     {
       "value": "90",
       "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Mailbox Plus store opening time, Monday through Friday and Saturday (docs/SOURCE_OF_TRUTH.md store hours)"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Mailbox Plus store closing time, Monday through Friday (docs/SOURCE_OF_TRUTH.md store hours)"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Mailbox Plus store closing time, Saturday (docs/SOURCE_OF_TRUTH.md store hours)"
     }
   ],
   "scope_rules": [
