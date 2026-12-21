@@ -1,0 +1,279 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Postal Store — U.S. Flag 2026 Stamps product page (official carrier store, fetched 2026-12-21)",
+      "url": "https://store.usps.com/store/product/us-flag-2026-stamps-S_130104",
+      "quote": "U.S. Flag 2026 Stamps — Forever 82¢ | Multiple Stamp Formats. 1. Choose a Format: Sheet of 20 $16.40 / Book of 20 $16.40 / Coil of 100 $82.00 / Coil of 3,000 $2,460.00 ... available in panes and booklets of 20 and coils of 100, 3,000, and 10,000."
+    },
+    {
+      "label": "USPS.com homepage — live stamp pricing (official carrier domain, fetched 2026-12-20)",
+      "url": "https://www.usps.com/",
+      "quote": "Forever® Stamps: $0.82  \nPostcard Stamps: $0.65"
+    },
+    {
+      "label": "USPS.com homepage — repeated stamp pricing confirmation",
+      "url": "https://www.usps.com/",
+      "quote": "Stamp Pricing:   \nForever: **$0.82** | Postcard: **$0.65**"
+    },
+    {
+      "label": "Amazon search results — 100-stamp roll quantity reference (reseller, NOT official USPS pricing)",
+      "url": "https://www.amazon.com/roll-stamps-100/s?k=roll+of+stamps+100",
+      "quote": "Postage Stamp Dispenser for a Roll of 100 Stamps"
+    },
+    {
+      "label": "Amazon search results — reseller markup on 100 Forever stamps",
+      "url": "https://www.amazon.com/forever-stamps-roll-100-cheap/s?k=forever+stamps+roll+of+100+cheap",
+      "quote": "USPS Red White and Blue Forever Stamps - 100 Stamps\n4.7\n4.7 out of 5 stars\n(307)\n300+ bought in past month\nPrice, product page\n$109.95",
+      "archived_url": "https://web.archive.org/web/20261221161257/https://www.amazon.com/forever-stamps-roll-100-cheap/s?k=forever+stamps+roll+of+100+cheap",
+      "archived_note": "Live Amazon search page bot-walls plain fetchers (503); verbatim quotes captured 2026-12-20 and preserved in this 2026-12-21 archive snapshot."
+    },
+    {
+      "label": "Amazon search results — second reseller price and booklet-of-20 quantity reference",
+      "url": "https://www.amazon.com/forever-stamps-roll-100-cheap/s?k=forever+stamps+roll+of+100+cheap",
+      "quote": "Star Ribbon Forever First Class Postage Stamps Celebration Patriotic (100 Stamps)\n4.6\n4.6 out of 5 stars\n(476)\n1K+ bought in past month\nPrice, product page\n$111.50",
+      "archived_url": "https://web.archive.org/web/20261221161257/https://www.amazon.com/forever-stamps-roll-100-cheap/s?k=forever+stamps+roll+of+100+cheap",
+      "archived_note": "Live Amazon search page bot-walls plain fetchers (503); verbatim quotes captured 2026-12-20 and preserved in this 2026-12-21 archive snapshot."
+    },
+    {
+      "label": "Amazon search results — postcard roll of 100 reseller price",
+      "url": "https://www.amazon.com/forever-stamps-roll-100-cheap/s?k=forever+stamps+roll+of+100+cheap",
+      "quote": "United States Postal Service\nSeashells Postcard Stamps, Roll of 100\n4.6\n4.6 out of 5 stars\n(333)\nPrice, product page\n$90.00",
+      "archived_url": "https://web.archive.org/web/20261221161257/https://www.amazon.com/forever-stamps-roll-100-cheap/s?k=forever+stamps+roll+of+100+cheap",
+      "archived_note": "Live Amazon search page bot-walls plain fetchers (503); verbatim quotes captured 2026-12-20 and preserved in this 2026-12-21 archive snapshot."
+    },
+    {
+      "label": "Amazon product page — booklet-of-20 quantity reference (reseller, NOT official USPS pricing)",
+      "url": "https://www.amazon.com/United-States-Postal-Service-Non-denominated/dp/B0BX127THJ/ref=sr_1_18?sr=8-18",
+      "quote": "United States Postal Service Garden Delights (Booklet of 20) First-Class Mail Forever Postage Stamps Scott #5845-5848\n\n   $28.00"
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$0.82",
+      "scope": "USPS Forever stamp unit price, verified live on usps.com homepage (fetched 2026-12-20). The ONLY approved Forever-rate figure; writer must re-pull usps.com at draft time and update if changed."
+    },
+    {
+      "value": "$0.65",
+      "scope": "USPS Postcard stamp unit price, verified live on usps.com homepage (fetched 2026-12-20). Postcard rate only — do NOT apply to First-Class letters."
+    },
+    {
+      "value": "100",
+      "scope": "Stamps per standard USPS roll/coil — directly verified on the official USPS Postal Store product page ('Coil of 100 $82.00', fetched 2026-12-21)."
+    },
+    {
+      "value": "20",
+      "scope": "Stamps per standard USPS book/booklet — directly verified on the official USPS Postal Store product page ('Book of 20 $16.40', fetched 2026-12-21)."
+    },
+    {
+      "value": "$82.00",
+      "scope": "USPS Postal Store price for a Coil of 100 Forever stamps ('Coil of 100 $82.00', fetched 2026-12-21); equals 100 x the $0.82 live rate. Postal-store face price only — never a Mailbox Plus price."
+    },
+    {
+      "value": "$16.40",
+      "scope": "USPS Postal Store price for a Book of 20 Forever stamps ('Book of 20 $16.40', fetched 2026-12-21); equals 20 x the $0.82 live rate. Postal-store face price only — never a Mailbox Plus price."
+    },
+    {
+      "value": "$109.95",
+      "scope": "Amazon third-party reseller asking price for 'USPS Red White and Blue Forever Stamps - 100 Stamps' (fetched 2026-12-20). Reseller price only — explicitly NOT USPS pricing; use only to illustrate marketplace markup above $82.00 face value."
+    },
+    {
+      "value": "$111.50",
+      "scope": "Amazon third-party reseller asking price for 'Star Ribbon Forever First Class Postage Stamps (100 Stamps)' (fetched 2026-12-20). Reseller markup illustration only."
+    },
+    {
+      "value": "$35.99",
+      "scope": "Amazon third-party reseller asking price for a 'Four Flags' Booklet of 20 Forever stamps (fetched 2026-12-20). Reseller markup illustration only — above the $16.40 derived face value."
+    },
+    {
+      "value": "$90.00",
+      "scope": "Amazon third-party reseller asking price for 'Seashells Postcard Stamps, Roll of 100' at $1.13/count (fetched 2026-12-20). Reseller price only — NOT the $0.65 USPS postcard rate."
+    },
+    {
+      "value": "$1.25",
+      "scope": "USPS Change of Address online identity-verification fee, verified live on usps.com homepage (fetched 2026-12-20). Include ONLY if the article actually discusses the COA tool; never conflate with stamp pricing."
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH §2, §4)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH §2, §4)"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bforever\\s+stamp(?:s)?\\s+(?:cost|costs|is|are|go(?:es)?\\s+for)\\s+\\$0\\.(?!82\\b)\\d{2}\\b",
+      "reason": "Stale Forever-stamp prices from model memory (e.g., $0.73, $0.78) must never appear; the only approved live rate is $0.82 from usps.com, re-pulled at draft time. Pattern targets affirmative price claims only, so compliant historical/negated mentions are unaffected."
+    },
+    {
+      "forbid": "\\b(?:we|mailbox plus|our\\s+(?:store|counter|shop))\\s+(?:sell|sells|stock|stocks|carry|carries)\\s+(?:forever\\s+|postcard\\s+)?stamps\\b",
+      "reason": "Stamps-for-sale is NOT in docs/SOURCE_OF_TRUTH.md approved capabilities, so the store cannot be claimed as a stamp retailer without explicit owner sign-off. Targets affirmative store claims only."
+    },
+    {
+      "forbid": "\\b(?:costco|walmart|sam'?s\\s+club)\\s+(?:sells|charges|offers|prices)\\b|\\$\\d[\\d.]*\\s+(?:at|from)\\s+(?:costco|walmart|sam'?s\\s+club)\\b",
+      "reason": "Autocomplete shows 'cost of roll of stamps at costco' demand, but no live retailer price source was fetched — inventing Costco/Walmart/Sam's Club prices violates the no-invented-numbers rule. Affirmative price/sale claims only; 'we can't quote Costco' guidance won't match."
+    },
+    {
+      "forbid": "\\b(?:cheapest|lowest[- ]priced)\\s+(?:stamps|postage|roll\\s+of\\s+stamps)\\b|\\bbest\\s+price\\s+on\\s+(?:stamps|a\\s+roll|postage)\\b",
+      "reason": "Standing editorial rule §7 forbids superlatives ('cheapest', 'best', 'lowest price'); Mailbox Plus explicitly does not compete on lowest price. Scoped to stamp/postage contexts so compliant negated guidance elsewhere is untouched."
+    },
+    {
+      "forbid": "\\b(?:price\\s+is\\s+guaranteed|guaranteed\\s+(?:stamp|postage|roll)\\s+price)\\b|\\b(?:we\\s+)?(?:match|beat|beats|beating)\\s+(?:the\\s+)?(?:post\\s+office|usps)\\s+(?:stamp|postage)\\s+prices?\\b",
+      "reason": "No price guarantees or Post-Office price-matching claims are approved in docs/SOURCE_OF_TRUTH.md; stamp prices are carrier-controlled and volatile, and Mailbox Plus competes on trust/convenience, not price."
+    }
+  ],
+  "required_when": []
+}
