@@ -9,7 +9,7 @@ pubDate: '2026-12-20'
 status: 'published'
 author: 'Mailbox Plus Editorial Team — Verified Against Store Policy'
 articleType: 'guide'
-quickAnswer: 'USPS First-Class envelope rules come down to shape, size, thickness, and weight. A letter envelope must be rectangular and paper, at least 3.5 x 5 inches and no more than 6.125 inches high by 11.5 inches long, 0.009 to 1/4 inch thick, and 3.5 oz or less. A $0.82 Forever stamp covers the first ounce; each additional ounce adds $0.29. Bigger, thicker, or rigid envelopes shift to large-envelope pricing from $1.69, or package pricing.'
+quickAnswer: 'USPS First-Class envelope rules come down to shape, size, thickness, and weight. A letter envelope must be rectangular and paper, at least 3.5 x 5 inches and no more than 6.125 inches high by 11.5 inches long, 0.009 to 1/4 inch thick, and 3.5 oz or less. A $0.82 Forever stamp covers the first ounce; each additional ounce adds $0.29. Odd-shaped, square, or rigid letter-size envelopes pay a $0.49 nonmachinable surcharge (stamps start at $1.31). Bigger or thicker envelopes shift to large-envelope pricing from $1.69, and rigid, non-rectangular, or oversized flats shift to package pricing.'
 image: 'articles/pack-ship/usps-first-class-envelope-rules-featured.webp'
 imageAlt: 'Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup'
 keywords:
@@ -20,7 +20,7 @@ relatedServices:
   - '/pack-ship/professional-packing/'
 faqs:
   - question: 'How thick can a First-Class envelope be?'
-    answer: "A First-Class letter envelope must be between 0.009 and 1/4 inch thick to stay at letter prices. If it's thicker than 1/4 inch, rigid, or not uniformly thick, it gets priced as a large envelope (flat) or as a package, which costs more than a $0.82 stamp."
+    answer: "A First-Class letter envelope must be between 0.009 and 1/4 inch thick to stay at letter prices. If it's within letter dimensions and 1/4 inch thick or less, a rigid or lumpy envelope pays the $0.49 nonmachinable letter surcharge (odd-shaped envelope stamps start at $1.31). If it's thicker than 1/4 inch, it shifts to large-envelope (flat) pricing from $1.69 — and if a flat is rigid, non-rectangular, or not uniformly thick, it gets charged package prices via USPS Ground Advantage."
   - question: 'How many pages can I mail with one Forever stamp?'
     answer: 'The USPS rule of thumb is that 1 oz is about 4 sheets of regular 8.5x11 paper in a business-size envelope, and a $0.82 Forever stamp covers the first ounce. Each additional ounce adds $0.29, and letters top out at 3.5 oz.'
   - question: 'What happens if my envelope weighs more than 3.5 oz?'
