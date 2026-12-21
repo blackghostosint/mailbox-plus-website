@@ -159,6 +159,11 @@ export async function callNousTruthReviewer(payload, config) {
     },
     body: JSON.stringify({
       model: config.model,
+      // Measured 2026-12-20 (fallback probe battery): gemini-helium at its
+      // catalog-default medium APPROVEd the defective po-box-cost draft with
+      // 0 objections; at high it OBJECTs with real objections. Pin high for
+      // this model only — env-overridden models keep prior behavior.
+      ...(config.model === 'google/gemini-helium' ? { reasoning_effort: 'high' } : {}),
       temperature: 0,
       messages: [
         { role: 'system', content: TRUTH_SYSTEM_PROMPT },
