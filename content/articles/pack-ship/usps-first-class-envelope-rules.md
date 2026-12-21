@@ -9,7 +9,7 @@ pubDate: '2026-12-20'
 status: 'published'
 author: 'Mailbox Plus Editorial Team — Verified Against Store Policy'
 articleType: 'guide'
-quickAnswer: 'USPS First-Class envelope rules come down to shape, size, thickness, and weight. A letter envelope must be rectangular and paper, at least 3.5 x 5 inches and no more than 6.125 inches high by 11.5 inches long, 0.009 to 1/4 inch thick, and 3.5 oz or less. A $0.82 Forever stamp covers the first ounce; each additional ounce adds $0.29. Odd-shaped, square, or rigid letter-size envelopes pay a $0.49 nonmachinable surcharge (stamps start at $1.31). Bigger or thicker envelopes shift to large-envelope pricing from $1.69, and rigid, non-rectangular, or oversized flats shift to package pricing.'
+quickAnswer: 'USPS envelope rules are about shape, size, thickness, and weight. A letter must be rectangular and paper, 3.5 x 5 to 6.125 x 11.5 inches, 0.009 to 1/4 inch thick, and 3.5 oz or less. A $0.82 Forever stamp covers the first ounce; extra ounces add $0.29. Odd-shaped or rigid letters pay a $0.49 nonmachinable surcharge (stamps start at $1.31). Thicker envelopes shift to large-envelope pricing from $1.69; rigid or oversized flats shift to package pricing.'
 image: 'articles/pack-ship/usps-first-class-envelope-rules-featured.webp'
 imageAlt: 'Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup'
 keywords:
