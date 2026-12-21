@@ -1,0 +1,402 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS First-Class Mail hub \u2014 prices, weights, sizes, nonmachinable",
+      "url": "https://www.usps.com/ship/first-class-mail.htm",
+      "quote": "First-Class Mail Forever\u00ae stamps cost $0.82 (the current 1 oz price) and will never expire, even if the First-Class\u2122 postage rate goes up. ... Mail delivered in 1\u20135 days ... Our best-priced service for items up to 13 oz ... Maximum weight for First-Class Mail letters is 3.5 oz; for large First-Class Mail envelopes, the maximum weight is 13 oz. ... Standard-sized, rectangular envelope stamps start at $0.82. Square, oversized, or unusually shaped envelope stamps start at $1.31. ... Standard-sized, rectangular postcard stamps start at $0.65. Oversized postcards need letter stamps, which start at "
+    },
+    {
+      "label": "USPS FAQ \u2014 Types of First-Class Mail: retail price table, no tracking, not guaranteed",
+      "url": "https://faq.usps.com/articles/Knowledge/Types-of-First-Class-Mail",
+      "quote": "Estimated delivery time is one (1) to five (5) business days (not including Sundays and postal holidays) for First-Class Mail. ... First-Class Mail (retail) is: Not a guaranteed service. Delivery by a specific date or at a specific time is not available. ... No. First-Class Mail does not include USPS Tracking\u00ae. ... First-Class Mail Letter: First ounce: $0.82; Each additional ounce: $0.29 ... First-Class Mail Metered Mail Letter: First ounce: $0.78 ... First-Class Mail Flat (Large Envelope): First ounce: $1.69; Each additional ounce: + $0.29 (up to first 8 ounces), + $0.30 (8-11 ounces), + $0.3"
+    },
+    {
+      "label": "USPS How to Send a Letter \u2014 envelope rules, 1 oz = 4 sheets, nonmachinable $0.49",
+      "url": "https://www.usps.com/ship/letters.htm",
+      "quote": "For just 1 $0.82 First-Class Mail\u00ae Forever\u00ae stamp, you can send 1 oz (about 4 sheets of regular, 8-1/2\" x 11\" paper in a rectangular envelope) to anywhere in the U.S.! ... Envelopes must be rectangular and made of paper to qualify for letter prices. Your envelope can be a maximum of 11-1/2\" long x 6-1/8\" high. (A standard No. 10 envelope is 9-1/2\" long x 4-1/8\" high.) You can fold what you put in your envelope, but it needs to stay flat\u2014no more than 1/4\" thick. ... the postage for flats starts at $1.69. If your large envelope is nonrectangular, rigid (can't bend), or lumpy (not uniformly thick"
+    },
+    {
+      "label": "Postal Explorer DMM 601 \u2014 processing categories, aspect ratio, mailable minimums",
+      "url": "https://pe.usps.com/text/dmm300/601.htm",
+      "quote": "If the length (the dimension parallel to the address) of a letter-size mailpiece is not at least 5 inches, it is nonmailable. If the height (the dimension perpendicular to the length) of a letter-size mailpiece is not at least 3-1/2 inches, it is nonmailable. If the aspect ratio (length divided by height) is not within 1.3 to 2.5 (inclusive), the piece is a nonmachinable letter. ... [7-12-26] The Postal Service maximum mailpiece weight limit is 70 pounds (see 201.7.3) and the maximum dimension is 130 inches (length plus girth)."
+    },
+    {
+      "label": "Postal Explorer IMM 240 \u2014 First-Class Mail International letter standards (context only; domestic scope excludes)",
+      "url": "https://pe.usps.com/text/imm/immc2_017.htm",
+      "quote": "The weight limit for a letter-size First-Class Mail International mailpiece is 3.5 ounces. ... Not more than 11-1/2 inches long or 6-1/8 inches high or 1/4-inch thick."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$0.82",
+      "scope": "First-Class Mail Forever stamp / first ounce, standard rectangular letter envelope (usps.com/ship/first-class-mail.htm, fetched live)"
+    },
+    {
+      "value": "$1.31",
+      "scope": "Starting stamp price for square, oversized, or unusually shaped envelopes (nonmachinable-included letter price)"
+    },
+    {
+      "value": "$0.65",
+      "scope": "Standard-sized rectangular postcard stamp"
+    },
+    {
+      "value": "$0.71",
+      "scope": "Stamped postcard (USPS-branded stamped postcard retail price)"
+    },
+    {
+      "value": "$0.78",
+      "scope": "First-Class Mail metered letter, first ounce (PC Postage/metered, not regular stamps)"
+    },
+    {
+      "value": "$0.29",
+      "scope": "Each additional ounce for First-Class Mail letters; also flat additional ounce up to first 8 ounces"
+    },
+    {
+      "value": "$0.30",
+      "scope": "Flat (large envelope) additional-ounce price for 8\u201311 ounces"
+    },
+    {
+      "value": "$0.31",
+      "scope": "Flat (large envelope) additional-ounce price for 11\u201313 ounces"
+    },
+    {
+      "value": "$1.69",
+      "scope": "Starting price (first ounce) for large envelopes (flats)"
+    },
+    {
+      "value": "$0.49",
+      "scope": "Nonmachinable surcharge added to letter postage (usps.com/ship/letters.htm)"
+    },
+    {
+      "value": "1",
+      "scope": "Lower endpoint of First-Class Mail delivery range '1\u20135 days' (register bare endpoint token)"
+    },
+    {
+      "value": "5 days",
+      "scope": "Upper endpoint of First-Class Mail delivery range '1\u20135 days'"
+    },
+    {
+      "value": "5 business days",
+      "scope": "Upper endpoint of 'one (1) to five (5) business days' estimated delivery (excludes Sundays/holidays); also the 5-day wait before filing a missing-mail complaint"
+    },
+    {
+      "value": "3.5 oz",
+      "scope": "Maximum weight for First-Class Mail letters (retail); also commercial one-price ceiling up to 3.5 oz for presort/automation letters and cards"
+    },
+    {
+      "value": "13 oz",
+      "scope": "Maximum weight for First-Class Mail large envelopes (flats); also 'best-priced service for items up to 13 oz'"
+    },
+    {
+      "value": "3.5 inches",
+      "scope": "Minimum letter height (and minimum postcard height); letter min size 3\u00bd x 5 inches"
+    },
+    {
+      "value": "5 inches",
+      "scope": "Minimum letter length (dimension parallel to delivery address); below this a letter-size piece is nonmailable"
+    },
+    {
+      "value": "6.125 inches",
+      "scope": "Maximum letter height (6\u215b inches)"
+    },
+    {
+      "value": "11.5 inches",
+      "scope": "Maximum letter length (11\u00bd inches)"
+    },
+    {
+      "value": "0.009 inch",
+      "scope": "Minimum thickness for retail First-Class Mail letters"
+    },
+    {
+      "value": "1/4 inch",
+      "scope": "Maximum letter thickness (\u00bc inch); envelope must stay flat, no more than \u00bc inch thick"
+    },
+    {
+      "value": "0.007 inch",
+      "scope": "Minimum postcard thickness (and commercial letter minimum thickness)"
+    },
+    {
+      "value": "0.016 inch",
+      "scope": "Maximum postcard thickness"
+    },
+    {
+      "value": "4.25 inches",
+      "scope": "Maximum postcard height (4\u00bc inches); also nonmachinable trigger: more than 4\u00bc inches high or 6 inches long and less than 0.009 inch thick (international criteria)"
+    },
+    {
+      "value": "6 inches",
+      "scope": "Maximum postcard length; a No. 10 envelope comparison is 9\u00bd x 4\u215b inches"
+    },
+    {
+      "value": "9.5 inches",
+      "scope": "No. 10 envelope length (9\u00bd inches) \u2014 comparison example only"
+    },
+    {
+      "value": "4.125 inches",
+      "scope": "No. 10 envelope height (4\u215b inches) \u2014 comparison example only"
+    },
+    {
+      "value": "4 sheets",
+      "scope": "1 oz \u2248 about 4 sheets of regular 8.5x11 paper in a rectangular envelope (USPS rule of thumb)"
+    },
+    {
+      "value": "8.5x11",
+      "scope": "Paper size in USPS rule-of-thumb example (8-1/2\" x 11\")"
+    },
+    {
+      "value": "1.3",
+      "scope": "Lower bound of machinable letter aspect ratio (length \u00f7 height), inclusive"
+    },
+    {
+      "value": "2.5",
+      "scope": "Upper bound of machinable letter aspect ratio (length \u00f7 height), inclusive"
+    },
+    {
+      "value": "8 ounces",
+      "scope": "Flat additional-ounce price tier boundary: $0.29 applies up to first 8 ounces"
+    },
+    {
+      "value": "11 ounces",
+      "scope": "Flat additional-ounce price tier boundary: $0.30 applies 8\u201311 ounces"
+    },
+    {
+      "value": "500 mailpieces",
+      "scope": "Minimum quantity for First-Class Mail commercial (presorted letters and flats) bulk pricing"
+    },
+    {
+      "value": "70 pounds",
+      "scope": "USPS maximum mailpiece weight limit (all mail), effective 7-12-26 per DMM 601"
+    },
+    {
+      "value": "130 inches",
+      "scope": "USPS maximum mailpiece dimension (length plus girth), effective 7-12-26 per DMM 601"
+    },
+    {
+      "value": "$200",
+      "scope": "Overweight/oversize item fee for items reported in a manifest or found in the network (DMM 601, 7-12-26)"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3.5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "13",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "0.009",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "11",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "0.007",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "0.016",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "500",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\$0\\.(?:63|66|68|73)\\b",
+      "reason": "Stale/invented First-Class letter stamp prices (pre-2026 rates like $0.63/$0.66/$0.68/$0.73). Current verified stamp price is $0.82 per live-fetched usps.com; writer must live-pull at draft time."
+    },
+    {
+      "forbid": "\\bguaranteed\\s+(?:delivery|arrival|delivery\\s+date|in\\s+(?:1|one|two|2|three|3)\\s+days?)\\b",
+      "reason": "First-Class Mail is explicitly 'Not a guaranteed service' per faq.usps.com; also matches the store-wide ban on unqualified 'Guaranteed delivery' promises. Targets affirmative guarantees only."
+    },
+    {
+      "forbid": "\\bfirst[- ]class(?:\\s+mail)?[^.\\n]{0,40}\\b(?:includes|comes\\s+with|has|features)\\s+(?:free\\s+)?(?:usps\\s+)?tracking\\b",
+      "reason": "Ordinary First-Class Mail does NOT include USPS Tracking (faq.usps.com). Pattern requires affirmative verbs (includes/comes with/has/features) so compliant negated guidance like 'does not include USPS Tracking' or 'no tracking' will not match."
+    },
+    {
+      "forbid": "\\bfirst[- ]class(?:\\s+mail)?[^.\\n]{0,30}\\bin\\s+(?:1|one|a)\\s+day\\b",
+      "reason": "Verified delivery window is 1\u20135 days; an affirmative 'delivered in 1 day' claim overstates the usps.com window. The compliant range phrasing '1\u20135 days' does not match."
+    },
+    {
+      "forbid": "\\bup\\s+to\\s+(?:1/2|half|0\\.5)\\s*inch(?:es)?\\s+thick\\b",
+      "reason": "Letter maximum thickness is \u00bc inch per usps.com/ship/letters.htm and faq.usps.com; 'up to \u00bd inch thick' is a common wrong answer to 'how thick can a first class envelope be'. Scoped to affirmative 'up to' claims so negated correct guidance won't match."
+    },
+    {
+      "forbid": "\\b(?:letters?|envelopes?)\\s+(?:can\\s+weigh|weigh|up\\s+to|maximum\\s+(?:of\\s+)?)\\s*(?:a\\s+)?(?:maximum\\s+of\\s+)?16\\s*oz\\b",
+      "reason": "First-Class letters max at 3.5 oz and flats at 13 oz (usps.com); 16 oz is a package-class threshold, not a First-Class envelope limit. Requires affirmative letter/envelope context so compliant package-class statements won't match."
+    },
+    {
+      "forbid": "\\b(?:we|mailbox\\s*plus)\\s+(?:guarantee|promise)\\s+(?:that\\s+)?(?:your\\s+)?(?:first[- ]class\\s+)?(?:letter|mail|envelope)s?\\s+(?:will\\s+)?arrive\\b",
+      "reason": "Store may never promise delivery outcomes for carrier services (SOURCE_OF_TRUTH \u00a72: never promise 'Guaranteed delivery'); USPS itself states First-Class is not guaranteed."
+    },
+    {
+      "forbid": "\\bnonmachinable\\s+(?:surcharge|fee|fee\\s+is)\\s+(?:is\\s+)?\\$(?!0\\.49\\b)\\d",
+      "reason": "The verified nonmachinable surcharge add-on is $0.49 (usps.com/ship/letters.htm); any other dollar figure attached to the nonmachinable surcharge/fee is invented. Note: the $1.31 square-envelope stamp start is a price, not a surcharge, and is unaffected."
+    }
+  ],
+  "required_when": []
+}
