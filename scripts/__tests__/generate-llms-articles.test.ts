@@ -532,7 +532,11 @@ describe('generate-llms-articles', () => {
         expect(first.expectedFull).not.toContain('cannot be calculated per signature');
         expect(first.expectedFull).not.toContain('Return Receipt Electronic');
         expect(first.expectedFull).not.toMatch(/porch\s+pirat/i);
-        expect(first.expectedFull).not.toMatch(/forever\s+stamp/i);
+        // Consumer USPS explainers (e.g. roll-of-stamps-cost) may name USPS Forever stamps;
+        // ban claiming Mailbox Plus sells/carries them (store services stay guarded at L391/L416).
+        expect(first.expectedFull).not.toMatch(
+          /\b(?:we|mailbox\s+plus|our\s+(?:store|counter|team|staff))\s+(?:sell|sells|carry|carries|stock|stocks|offer|offers)\b[^.\n]{0,40}\bforever\s+stamp|\b(?:buy|purchase|pick\s+up)\s+forever\s+stamps?\s+(?:at|from)\s+(?:mailbox\s+plus|our\s+(?:store|counter))\b/i
+        );
         expect(first.expectedFull).not.toMatch(/has a fax machine/i);
         expect(first.expectedFull).not.toMatch(/The confirmation prints/i);
         expect(first.expectedFull).not.toMatch(/printed confirmation sheet/i);
