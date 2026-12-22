@@ -192,7 +192,7 @@ Visit us off Route 306 with no annual contract and 24/7 access.
         cwd: ROOT,
         encoding: 'utf8',
       });
-      expect(res.status).toBe(0);
+      expect(res.status, res.stderr || res.stdout).toBe(0);
       expect(res.stdout).toContain('source-of-truth:');
     });
   });
