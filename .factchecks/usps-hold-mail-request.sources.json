@@ -1,0 +1,277 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Hold Mail The Basics - service definition",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Hold-Mail-The-Basics",
+      "quote": "USPS Hold Mail\u00ae Service is a free service that pauses ALL mail delivery (letters and packages) to an address for a minimum of 3 days and a maximum of 30 days for ALL individuals at a specified eligible\\* address. Be sure to notate confirmation number for future reference in case changes are necessary."
+    },
+    {
+      "label": "USPS Hold Mail The Basics - online submission rules",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Hold-Mail-The-Basics",
+      "quote": "You will need to sign in to or create a USPS.com\u00ae account to begin an online USPS Hold Mail request. You can enter an online USPS Hold Mail request up to 30 days in advance of the start date or as early as the next scheduled delivery day. Online USPS Hold Mail requests submitted before 2:00 A.M. Central Time can begin on the same Postal business day. Online USPS Hold Mail requests submitted after 2:00 A.M. Central Time can begin on the next Postal business day at the earliest. Postal business days are Monday through Saturday, with the exception of Postal holidays."
+    },
+    {
+      "label": "USPS Hold Mail The Basics - in person / phone submission",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Hold-Mail-The-Basics",
+      "quote": "Please visit your local Post Office\u2122 location and complete PS Form 8076, Authorization to Hold Mail. You may locate the phone number and address using Post Office Locator. Requests made in person, in writing or by calling 1-800-ASK-USPS (1-800-275-8777) must be accepted by the closing of your local Post Office location or the Customer Care Center for the request to be completed by the next delivery schedule."
+    },
+    {
+      "label": "USPS Hold Mail The Basics - single package exclusion",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Hold-Mail-The-Basics",
+      "quote": "USPS Hold Mail service cannot be used to hold a single package or specific mail items, but you may be eligible to have a package held for pickup at your local Post Office - see USPS Delivery Instructions\u2122 - The Basics for more information."
+    },
+    {
+      "label": "USPS Hold Mail The Basics - duration limits and back-to-back holds",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Hold-Mail-The-Basics",
+      "quote": "USPS Hold Mail\u00ae requests must be for a minimum of 3 days and a maximum of 30 days. If you need mail held longer than 30 days, please sign up for a USPS Forward Mail service. Also, at least 3 days must elapse between the end of one USPS Hold Mail period and the start of the next one."
+    },
+    {
+      "label": "USPS Hold Mail The Basics - pickup window",
+      "url": "https://faq.usps.com/articles/Knowledge/USPS-Hold-Mail-The-Basics",
+      "quote": "Pick up your accumulated mail at your local Post Office\u2122 location. Mail must be picked up within 10 days or it will be returned to the senders."
+    },
+    {
+      "label": "USPS Receive Mail & Packages page - account requirement",
+      "url": "https://www.usps.com/manage/",
+      "quote": "If you're going out of town for a while, you can submit a USPS Hold Mail\u00ae request online and we'll keep your mail safely at your local Post Office until you return. You can schedule the service for a minimum of 3 days and a maximum of 30 days in advance of your date or by 2 AM CST (Mon.\u2013Sat.) on the start date."
+    },
+    {
+      "label": "USPS newsroom (2015) - one hold per address, PO Box note",
+      "url": "https://about.usps.com/news/state-releases/in/2015/in_2015_0608.htm",
+      "quote": "You can schedule up to 30 days in advance and also by 2 a.m. (CST) on your start date. Each address can have one Hold Mail scheduled at a time. A Hold Mail request is not necessary for a PO Box as mail will be allowed to accumulate for up to 30 days."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "3 days",
+      "scope": "Minimum duration of a USPS Hold Mail request (also the required gap between the end of one Hold Mail period and the start of the next), per faq.usps.com Hold Mail The Basics"
+    },
+    {
+      "value": "30 days",
+      "scope": "Maximum duration of a USPS Hold Mail request AND the maximum advance window for scheduling an online request, per faq.usps.com Hold Mail The Basics and usps.com/manage"
+    },
+    {
+      "value": "2:00 A.M. Central Time",
+      "scope": "Cutoff for online USPS Hold Mail (and edit/change/cancel) requests to begin on the same Postal business day; requests after 2:00 A.M. CT begin the next Postal business day at the earliest"
+    },
+    {
+      "value": "2 AM CST",
+      "scope": "Alternate phrasing of the same cutoff as stated on usps.com/manage ('by 2 AM CST (Mon.-Sat.) on the start date')"
+    },
+    {
+      "value": "10 days",
+      "scope": "Window to pick up accumulated Hold Mail at the Post Office before it is returned to senders, per faq.usps.com Hold Mail The Basics"
+    },
+    {
+      "value": "1-800-275-8777",
+      "scope": "USPS phone number for submitting Hold Mail requests in person/by phone (1-800-ASK-USPS), per faq.usps.com Hold Mail The Basics"
+    },
+    {
+      "value": "$1.25",
+      "scope": "USPS identity verification fee for online Change of Address requests ONLY (adjacent topic, usps.com/manage) - NOT a Hold Mail fee; Hold Mail is free"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8076",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "800",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "275",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8777",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:we|mailbox\\s+plus|our\\s+staff)[^.]{0,40}\\b(?:submit|place|file|handle|process)\\b[^.]{0,30}\\bhold\\s+mail\\b",
+      "reason": "Mailbox Plus staff do NOT submit or process USPS Hold Mail requests for customers; requests go through usps.com, the Post Office (PS Form 8076), or 1-800-ASK-USPS."
+    },
+    {
+      "forbid": "(?<!not )fill(?:ing)?\\s+out\\s+(?:your\\s+)?(?:usps|ps)\\s+forms?\\s+for\\s+(?:you|customers)",
+      "reason": "Staff do not fill out USPS forms for customers (owner ruling 2026-12-18); the lookbehind keeps compliant negated guidance ('we do NOT fill out USPS forms for you') from matching."
+    },
+    {
+      "forbid": "\\bhold\\s+mail\\b[^.]{0,30}\\b(?:fee|cost|price|charge)\\s+of\\s+\\$|\\bpaid\\s+hold\\s+mail\\b",
+      "reason": "USPS Hold Mail is a free service; any invented fee or paid framing is false. Pattern does not match 'free service' phrasing."
+    },
+    {
+      "forbid": "\\bhold(?:ing)?\\s+(?:your\\s+)?mail\\s+(?:for\\s+)?(?:up\\s+to\\s+)?(?:45|60|90|31)\\s*[- ]?days?\\b|\\b(?:minimum|maximum)\\s+(?:of\\s+)?(?:2|5|7|10|14|21|45|60|90)\\s+days?\\s+(?:hold|mail\\s+hold)\\b",
+      "reason": "Hold Mail duration limits are strictly 3-30 days per faq.usps.com; any other minimum/maximum or extended duration claim is false."
+    },
+    {
+      "forbid": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|hold|pickup)\\b",
+      "reason": "Mailbox Plus has no 24/7 access or service; store hours are Mon-Fri 9-6, Sat 9-2, Sun closed."
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b|\\b30[- ]day\\s+risk[- ]free\\b",
+      "reason": "Banned phrasing per store_facts; approved wording is 'Month-to-month, no term commitment, cancel anytime'."
+    },
+    {
+      "forbid": "\\b(?:cheapest|best|number\\s*1|#1)\\s+(?:hold\\s+mail|mail\\s+hold|usps\\s+hold)\\b",
+      "reason": "Superlatives are forbidden (only exception: Happy Returns #1 locator for 44077, unrelated to this topic)."
+    }
+  ],
+  "required_when": []
+}
