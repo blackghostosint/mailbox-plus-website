@@ -107,7 +107,15 @@ export function runSotCheck({ root = DEFAULT_ROOT, files = [], all = false } = {
   const allViolations = [];
   for (const abs of targets) {
     const rel = path.relative(root, abs).replace(/\\/g, '/');
-    const text = readFileSync(abs, 'utf8');
+    let text;
+    try {
+      text = readFileSync(abs, 'utf8');
+    } catch (err) {
+      if (all && err && typeof err === 'object' && 'code' in err && err.code === 'ENOENT') {
+        continue;
+      }
+      throw err;
+    }
     const fileViolations = scanTextForSotViolations(rel, text, rules);
     for (const v of fileViolations) {
       if (all && LEGACY_ARTICLE_BACKLOG.has(`${rel}#${v.ruleId}`)) {
