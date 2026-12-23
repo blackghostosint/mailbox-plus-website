@@ -1,0 +1,445 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS First-Class Mail International \u2014 Global Forever stamp price",
+      "url": "https://www.usps.com/international/first-class-mail-international.htm",
+      "quote": "Send 1 oz letters or postcards around the world with one Global Forever\u00ae stamp, which currently costs $1.75 and never expires, even if the postage price goes up."
+    },
+    {
+      "label": "USPS First-Class Mail International \u2014 service scope and weight limits",
+      "url": "https://www.usps.com/international/first-class-mail-international.htm",
+      "quote": "Can be used for postcards, letters up to 3.5 oz, and large envelopes (flats) up to 15.994 oz"
+    },
+    {
+      "label": "USPS First-Class Mail International \u2014 destination count",
+      "url": "https://www.usps.com/international/first-class-mail-international.htm",
+      "quote": "First-Class Mail International\u00ae (FCMI) service is the most affordable way to send letters and large envelopes to more than 180 countries, including Canada, Great Britain, and Australia."
+    },
+    {
+      "label": "USPS First-Class Mail International \u2014 stamp price floor",
+      "url": "https://www.usps.com/international/first-class-mail-international.htm",
+      "quote": "Stamps for standard-sized letters and standard-sized postcards up to 1 oz"
+    },
+    {
+      "label": "USPS International Mail & Shipping Services \u2014 flats and package service starting prices",
+      "url": "https://www.usps.com/international/mail-shipping-services.htm",
+      "quote": "Up to 1 lb (15.994 oz), documents only"
+    },
+    {
+      "label": "USPS International Mail & Shipping Services \u2014 Priority Mail Express International",
+      "url": "https://www.usps.com/international/mail-shipping-services.htm",
+      "quote": "Priority Mail Express International\u00ae"
+    },
+    {
+      "label": "USPS International Mail & Shipping Services \u2014 Priority Mail International",
+      "url": "https://www.usps.com/international/mail-shipping-services.htm",
+      "quote": "Priority Mail International\u00ae"
+    },
+    {
+      "label": "USPS International Mail & Shipping Services \u2014 First-Class Package International Service",
+      "url": "https://www.usps.com/international/mail-shipping-services.htm",
+      "quote": "First-Class Package International Service\u00ae"
+    },
+    {
+      "label": "USPS How to Send a Letter or Postcard: International \u2014 nonmachinable surcharge",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "If your letter can't fit through USPS\u00ae mail processing equipment, it's \"nonmachinable\" and you'll have to pay $0.49 more to send it."
+    },
+    {
+      "label": "USPS How to Send a Letter or Postcard: International \u2014 envelope size limits",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "Letter envelopes for international mail can be 11-1/2\" long x 6-1/8\" high. (A standard No. 10 envelope is 9-1/2\" long x 4-1/8\" high.) You can fold what you put in your envelope, but it needs to stay flat\u2014no more than 1/4\" thick."
+    },
+    {
+      "label": "USPS How to Send a Letter or Postcard: International \u2014 postcard dimensions",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "Standard postcards are usually made of thick paper (cardstock), are between 5-1/2\" to 6\" long and 3-1/2\" to 4-1/4\" high, and are no more than 0.016\" thick."
+    },
+    {
+      "label": "USPS How to Send a Letter or Postcard: International \u2014 AIRMAIL marking and customs",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "When you send using First-Class Mail International, you must write \"AIRMAIL/PAR AVION\" on the address side of your postcard, letter, or large envelope."
+    },
+    {
+      "label": "USPS How to Send a Letter or Postcard: International \u2014 customs form exemption",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "If you're just sending correspondence (no trading cards, bookmarks, stickers, etc.) or nonnegotiable documents (just paper; no cash, checks, or other items that have cash value), you don't need a customs form."
+    },
+    {
+      "label": "USPS How to Send a Letter or Postcard: International \u2014 one-stamp rate",
+      "url": "https://www.usps.com/international/letters.htm",
+      "quote": "For just 1 $1.75 First-Class Mail International Global Forever stamp, you can send a 1 oz letter or postcard to any other country in the world."
+    },
+    {
+      "label": "USPS Employee News \u2014 2026 Winter Wreath Global Forever stamp release",
+      "url": "https://news.usps.com/2026/09/17/usps-issues-new-global-forever-stamp/",
+      "quote": "The Postal Service will release its Winter Wreath Global Forever stamp on Sept. 18 in Humble, TX."
+    },
+    {
+      "label": "USPS First-Class Mail International \u2014 contents restriction",
+      "url": "https://www.usps.com/international/first-class-mail-international.htm",
+      "quote": "Letters and flats must contain only documents and cannot contain any other goods."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$1.75",
+      "scope": "Global Forever stamp price; also the 1-oz First-Class Mail International letter/postcard rate to all countries (usps.com, live pull)"
+    },
+    {
+      "value": "1 oz",
+      "scope": "letter or postcard weight covered by a single Global Forever stamp"
+    },
+    {
+      "value": "180 countries",
+      "scope": "First-Class Mail International reaches 'more than 180 countries' \u2014 do not state a higher count"
+    },
+    {
+      "value": "3.5 oz",
+      "scope": "maximum weight of a First-Class Mail International letter"
+    },
+    {
+      "value": "15.994 oz",
+      "scope": "maximum weight of a First-Class Mail International large envelope (flat); also the FCMI service max mailpiece weight"
+    },
+    {
+      "value": "$3.30",
+      "scope": "starting postage price for international large envelopes (flats)"
+    },
+    {
+      "value": "$0.49",
+      "scope": "additional charge for a nonmachinable international letter (lumpy, rigid, clasps, string, buttons, square, or vertical)"
+    },
+    {
+      "value": "11-1/2 inches",
+      "scope": "maximum length of an international letter envelope"
+    },
+    {
+      "value": "6-1/8 inches",
+      "scope": "maximum height of an international letter envelope"
+    },
+    {
+      "value": "9-1/2 inches",
+      "scope": "length of a standard No. 10 envelope (illustrative comparison only)"
+    },
+    {
+      "value": "4-1/8 inches",
+      "scope": "height of a standard No. 10 envelope (illustrative comparison only)"
+    },
+    {
+      "value": "1/4 inch",
+      "scope": "maximum thickness of an international letter (must stay flat)"
+    },
+    {
+      "value": "5-1/2 inches",
+      "scope": "minimum length of a standard postcard (range endpoint: 5-1/2\" to 6\" long)"
+    },
+    {
+      "value": "6 inches",
+      "scope": "maximum length of a standard postcard (range endpoint: 5-1/2\" to 6\" long)"
+    },
+    {
+      "value": "3-1/2 inches",
+      "scope": "minimum height of a standard postcard (range endpoint: 3-1/2\" to 4-1/4\" high)"
+    },
+    {
+      "value": "4-1/4 inches",
+      "scope": "maximum height of a standard postcard (range endpoint: 3-1/2\" to 4-1/4\" high)"
+    },
+    {
+      "value": "0.016 inches",
+      "scope": "maximum thickness of a standard postcard"
+    },
+    {
+      "value": "10",
+      "scope": "stamps per sheet \u2014 Winter Wreath Global Forever stamp sold in sheets of 10"
+    },
+    {
+      "value": "Sept. 18",
+      "scope": "2026 release date of the Winter Wreath Global Forever stamp (in Humble, TX)"
+    },
+    {
+      "value": "2026",
+      "scope": "year of the Winter Wreath Global Forever stamp release"
+    },
+    {
+      "value": "$62.70",
+      "scope": "starting retail price, Priority Mail Express International"
+    },
+    {
+      "value": "3",
+      "scope": "range endpoint: Priority Mail Express International delivery of 3-5 business days (minimum)"
+    },
+    {
+      "value": "5 business days",
+      "scope": "range endpoint: Priority Mail Express International delivery of 3-5 business days (maximum)"
+    },
+    {
+      "value": "$32.65",
+      "scope": "starting retail price, Priority Mail International"
+    },
+    {
+      "value": "6",
+      "scope": "range endpoint: Priority Mail International delivery of 6-10 business days (minimum)"
+    },
+    {
+      "value": "10 business days",
+      "scope": "range endpoint: Priority Mail International delivery of 6-10 business days (maximum)"
+    },
+    {
+      "value": "$19.40",
+      "scope": "starting retail price, First-Class Package International Service"
+    },
+    {
+      "value": "4 lbs",
+      "scope": "maximum weight, First-Class Package International Service (also PMEI/PMI Flat Rate Envelope max)"
+    },
+    {
+      "value": "$400",
+      "scope": "maximum declared value of goods sent via First-Class Package International Service"
+    },
+    {
+      "value": "$84.92",
+      "scope": "starting price, Airmail M-Bags"
+    },
+    {
+      "value": "66 lbs",
+      "scope": "maximum weight, Airmail M-Bags (printed material only)"
+    },
+    {
+      "value": "70 lbs",
+      "scope": "priced-by-weight maximum for Priority Mail Express International and Priority Mail International"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "maximum weight, Priority Mail International Medium/Large Flat Rate Boxes"
+    },
+    {
+      "value": "$100",
+      "scope": "included insurance cap for nonnegotiable documents on PMEI/PMI"
+    },
+    {
+      "value": "$200",
+      "scope": "included insurance cap for merchandise on PMEI/PMI (depending on contents)"
+    },
+    {
+      "value": "$5,000",
+      "scope": "maximum purchasable additional insurance on PMEI/PMI"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "180",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3.5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "15.994",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "11",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "4",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "0.016",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "18",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "66",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bentry type 13\\b|\\binward manifest\\b|\\bde minimis\\b|\\bCBP filing\\b",
+      "reason": "CBP import-policy facts (entry type 13, manifests, de minimis) are historical ledger background and out of scope; the cbp-postal-import-rule-changes topic gets a cross-link only, never restated here."
+    },
+    {
+      "forbid": "\\bAPO/FPO(?:/DPO)?\\b[^.!]{0,100}(?:pay domestic|domestic price|customs form)",
+      "reason": "APO/FPO mail is explicitly out of scope beyond a cross-link; do not restate APO/FPO domestic-pricing or customs-form details in this Global Forever article."
+    },
+    {
+      "forbid": "\\b(?:we|our staff|Mailbox Plus) (?:can|do|will)\\s+(?!not\\b)(?:process|ship|handle|create|fill)\\b[^.!]{0,60}(?:international|customs)",
+      "reason": "Owner-verified rule: pre-labeled international drop-offs ONLY \u2014 no in-store international shipment processing or customs-form completion. Pattern uses a (?!not\\b) lookahead so compliant negated guidance ('we do not process international shipments in-store') does not match."
+    },
+    {
+      "forbid": "\\bGlobal Forever(?:\\s+stamp)?\\s+(?:currently\\s+)?(?:costs|is|priced at)\\s+\\$(?!1\\.75\\b)\\d",
+      "reason": "The Global Forever stamp price is $1.75 per the live usps.com pull; blocks stale or invented prices while letting the compliant '$1.75' statement pass."
+    },
+    {
+      "forbid": "\\bnonmachinable\\b[^.!]{0,60}\\$(?!0\\.49\\b)\\d",
+      "reason": "The international nonmachinable surcharge is $0.49 per usps.com/international/letters.htm; blocks any other figure while letting the verified $0.49 pass."
+    },
+    {
+      "forbid": "\\bletters? (?:up to|weighing (?:up to )?)\\s?(?:4|5|6|7|8|16)\\s?oz\\b",
+      "reason": "First-Class Mail International letters max out at 3.5 oz per usps.com; blocks inflated letter weight limits (16 oz belongs to flats, not letters)."
+    },
+    {
+      "forbid": "\\b(?:over|more than|to)\\s+(?!180\\b)\\d{2,3}\\s+countries\\b",
+      "reason": "USPS states 'more than 180 countries' for First-Class Mail International; blocks invented destination counts (e.g., '200 countries') while letting the verified 180 pass."
+    },
+    {
+      "forbid": "\\bmetered postage saves\\b|\\bCertified Mail fee is \\$5\\.55\\b",
+      "reason": "These are historical confirmed_facts_ledger figures (metered 4\u00a2 savings, $5.55 Certified fee) with no live carrier source fetched for this article \u2014 carrier prices must come only from a fresh official-domain pull recorded in .factchecks/, so the affirmative claim wording is blocked here."
+    }
+  ],
+  "required_when": []
+}
