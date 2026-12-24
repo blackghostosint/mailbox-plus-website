@@ -1,0 +1,226 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Enhanced Click-N-Ship (CNSv2) User Guide, March 2024 \u2014 payment methods (PayPal accepted)",
+      "url": "https://www.usps.com/c360/images/CNSv2/CNSv2%20General%20Customer%20User%20Guide%20-%20March%202024.pdf",
+      "quote": "All customers can pay for labels via Credit Card, PayPal, Click to Pay, Apple Pay, or an EPS Account."
+    },
+    {
+      "label": "USPS Enhanced Click-N-Ship (CNSv2) User Guide, March 2024 \u2014 two labels per 8.5x11 sheet",
+      "url": "https://www.usps.com/c360/images/CNSv2/CNSv2%20General%20Customer%20User%20Guide%20-%20March%202024.pdf",
+      "quote": "All customers can select to print two labels on a standard 8.5x11 single sheet of paper without label receipts as printing option."
+    },
+    {
+      "label": "USPS Enhanced Click-N-Ship (CNSv2) User Guide, March 2024 \u2014 labels can be printed or saved as PDF (supports the email-a-PDF counter workflow)",
+      "url": "https://www.usps.com/c360/images/CNSv2/CNSv2%20General%20Customer%20User%20Guide%20-%20March%202024.pdf",
+      "quote": "How to Print or Save Label(s) as PDF"
+    },
+    {
+      "label": "USPS Enhanced Click-N-Ship (CNSv2) User Guide, March 2024 \u2014 multi-label batch / business focus",
+      "url": "https://www.usps.com/c360/images/CNSv2/CNSv2%20General%20Customer%20User%20Guide%20-%20March%202024.pdf",
+      "quote": "The enhanced Click-N-Ship\u00ae (CNSv2) experience is catered specifically towards business account customers that create multiple labels a day."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus flat fee to print a customer-emailed label PDF at the counter (owner-verified, docs/SOURCE_OF_TRUTH.md \u00a72; NOT a $1\u2013$2 range, NOT free)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal / tape-check service fee (docs/SOURCE_OF_TRUTH.md \u00a72)"
+    },
+    {
+      "value": "8.5x11",
+      "scope": "USPS Enhanced Click-N-Ship printing option: two labels can be printed on a standard 8.5x11 single sheet of paper (fetched USPS CNSv2 guide, March 2024)"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Mailbox Plus opening time Monday\u2013Friday and Saturday (store_facts hours)"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Mailbox Plus closing time Monday\u2013Friday (store_facts hours)"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Mailbox Plus closing time Saturday (store_facts hours)"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "8",
+      "scope": "part of the standard 8.5x11 sheet size on which USPS Click-N-Ship can print two labels (CNSv2 printing option)",
+      "evidence_url": "https://www.usps.com/c360/images/CNSv2/CNSv2%20General%20Customer%20User%20Guide%20-%20March%202024.pdf"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\$\\s*1\\s*(?:\u2013|-|to)\\s*\\$?\\s*2\\b",
+      "reason": "Label printing is a FLAT $2.00 for a customer-emailed PDF \u2014 never a $1\u2013$2 range (docs/SOURCE_OF_TRUTH.md \u00a72 explicitly rejects '$1\u2013$2')."
+    },
+    {
+      "forbid": "\\b(?:we|store)\\s+print\\w*\\s+(?:your\\s+)?(?:paypal\\s+)?labels?\\s+for\\s+free\\b|\\bfree\\s+paypal\\s+label\\s+print\\w*\\b",
+      "reason": "Label printing costs $2.00 flat; claiming free PayPal label printing would be an invented price and is not approved in SOURCE_OF_TRUTH.md."
+    },
+    {
+      "forbid": "(?<!not\\s)(?<!n['\u2019]t\\s)accept(?:s|ing|ed)?\\s+amazon\\s+qr\\b",
+      "reason": "Mailbox Plus does NOT accept Amazon QR codes (pre-printed carrier labels only) \u2014 pattern matches only affirmative acceptance, not negated compliant guidance like 'we do not accept Amazon QR codes'."
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned phrasing \u2014 must use 'Month-to-month, no term commitment, cancel anytime' (docs/SOURCE_OF_TRUTH.md \u00a74, banned-no-annual-contract)."
+    },
+    {
+      "forbid": "\\bvinted\\s+go\\b",
+      "reason": "Never call the service 'Vinted Go' \u2014 approved wording is 'Vinted (via SpeedX, FedEx, or USPS)' (docs/SOURCE_OF_TRUTH.md \u00a73)."
+    },
+    {
+      "forbid": "\\bpaypal\\s+shipping\\s+center\\s+(?:label\\s+)?(?:cost|price|rate|fee)s?\\s*(?:is|are)?\\s*\\$",
+      "reason": "No live official PayPal source was fetched \u2014 inventing PayPal Shipping Center pricing violates the live-source rule; PayPal-tool facts must be verified at draft time or softened/removed."
+    },
+    {
+      "forbid": "(?<!not\\s)(?<!not\\s+the\\s)\\bcheapest\\b",
+      "reason": "Superlative ban \u2014 Mailbox Plus does not compete on lowest price (docs/SOURCE_OF_TRUTH.md \u00a72); pattern avoids matching compliant negations like 'we are not the cheapest'."
+    },
+    {
+      "forbid": "(?<!no\\s)(?<!not\\s)\\b24[\\/\\-]7\\s+(?:access|service|mailbox|drop[- ]?off)\\b",
+      "reason": "No 24/7 access or service \u2014 store hours only (Mon\u2013Fri 9\u20136, Sat 9\u20132, Sun closed); avoids matching negated guidance such as 'no 24/7 access'."
+    },
+    {
+      "forbid": "7554\\s+fredle\\s+(?:dr\\.?|drive)\\s*,?\\s*suite\\b",
+      "reason": "Never format the Mailbox Plus address with 'Suite' \u2014 use '#' or 'PMB' (docs/SOURCE_OF_TRUTH.md \u00a74)."
+    }
+  ],
+  "required_when": []
+}
