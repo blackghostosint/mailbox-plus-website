@@ -1,0 +1,273 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Pub 14 ch.2 \u00a726 \u2014 Return to Sender and Postage (plants/plant products)",
+      "url": "https://about.usps.com/publications/pub14/pub14_ch2_009.htm",
+      "quote": "No such notification is necessary when the package bears the sender's instruction not to return it if the package is undeliverable."
+    },
+    {
+      "label": "USPS FAQ \u2014 International Inquiries: The Basics (insured item Returned to Sender, damaged/lost)",
+      "url": "https://faq.usps.com/articles/Knowledge/International-Inquiries-The-Basics",
+      "quote": "The US sender will need to create an inquiry through USPS and take the item (all its contents and shipping material) to a Post Office for damage verification."
+    },
+    {
+      "label": "USPS FAQ \u2014 International Inquiries: The Basics (uninsured item Returned to Sender)",
+      "url": "https://faq.usps.com/articles/Knowledge/International-Inquiries-The-Basics",
+      "quote": "We apologize, but an inquiry cannot be created for uninsured items and items without indemnity."
+    },
+    {
+      "label": "USPS FAQ \u2014 International Inquiries: The Basics (inquiry vs. claim definition)",
+      "url": "https://faq.usps.com/articles/Knowledge/International-Inquiries-The-Basics",
+      "quote": "An international inquiry is filed by a customer to see if an item sent using an international service has been received in good condition."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "4 carriers",
+      "scope": "Mailbox Plus is an authorized shipping center and drop-off outlet for exactly four carriers: USPS, UPS, FedEx, and DHL (owner-approved store claim)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus flat label-printing service fee (customer emails PDF, store prints) \u2014 store fact, not a USPS fee"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal / tape-check service fee \u2014 store fact, not a USPS fee"
+    },
+    {
+      "value": "$10.00",
+      "scope": "Mailbox Plus non-holder walk-in package receiving fee, per package \u2014 store fact"
+    },
+    {
+      "value": "$5.00",
+      "scope": "Mailbox Plus PMB-holder package overage fee per package beyond monthly allowance \u2014 store fact"
+    },
+    {
+      "value": "$15",
+      "scope": "Personal PMB Small Mail-Only tier, per month, new customers, month-to-month \u2014 store fact"
+    },
+    {
+      "value": "$25",
+      "scope": "Personal PMB Small +10 Packages tier, per month \u2014 store fact"
+    },
+    {
+      "value": "$30",
+      "scope": "Personal PMB Large Mail-Only tier, per month \u2014 store fact"
+    },
+    {
+      "value": "$40",
+      "scope": "Personal PMB Large +10 Packages tier, per month \u2014 store fact"
+    },
+    {
+      "value": "$35",
+      "scope": "Business Small PMB tier, per month \u2014 store fact; NEVER cited as a personal-tier price"
+    },
+    {
+      "value": "$50",
+      "scope": "Business Large PMB tier, per month \u2014 store fact"
+    },
+    {
+      "value": "10 packages",
+      "scope": "Monthly package allowance included on +10 Packages personal tiers and Business Small PMB \u2014 store fact"
+    },
+    {
+      "value": "25 packages",
+      "scope": "Monthly package allowance included on Business Large PMB \u2014 store fact"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store opening time Monday\u2013Friday and Saturday \u2014 store fact"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store closing time Monday\u2013Friday \u2014 store fact"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store closing time Saturday \u2014 store fact"
+    },
+    {
+      "value": "1583",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "18",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "14",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned phrasing \u2014 must use 'no term commitment' (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "\\b30[- ]day\\s+risk[- ]free\\b",
+      "reason": "Unapproved guarantee/offer language (SOURCE_OF_TRUTH \u00a74)."
+    },
+    {
+      "forbid": "(?<!not\\s)(?<!never\\s)(?<!don'?t\\s)\\b(?:offer|offers|enjoy|get|includes?|provides?|with)\\s+(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup|notifications?)\\b",
+      "reason": "No 24/7 access or 24-hour anything \u2014 services are during store hours only; lookbehinds keep the rule from firing on compliant negated guidance."
+    },
+    {
+      "forbid": "\\b(?:on|off|near|at|just\\s+off)\\s+(?:route|rt\\.?|sr|oh)[- ]?306\\b",
+      "reason": "Store is not on Route 306; affirmative locational usage only, so compliant 'never say Route 306' guidance does not trigger."
+    },
+    {
+      "forbid": "\\bcapital\\s+plaza\\b",
+      "reason": "Wrong plaza name \u2014 store is in Gristmill Village."
+    },
+    {
+      "forbid": "\\bpet\\s+supplies\\s+plus\\b",
+      "reason": "Wrong neighbor \u2014 store is next to Pub Frato."
+    },
+    {
+      "forbid": "(?<!never\\s)(?<!never\\ssay\\s)\\bwe\\s+are\\s+mail\\s+experts\\b",
+      "reason": "Approved phrasing is 'we are package experts, not your attorneys'; lookbehind avoids matching the compliant prohibition itself."
+    },
+    {
+      "forbid": "(?<!not\\s)(?<!don'?t\\s)(?<!never\\s)\\bfill\\s+out\\s+(?:usps|certified\\s+mail|coa|forwarding)\\s+forms?\\s+for\\s+(?:you|customers)\\b",
+      "reason": "Staff do not fill out USPS forms for customers (only Form 1583 at mailbox setup); negation-guarded so compliant 'do NOT fill out' guidance does not trigger."
+    },
+    {
+      "forbid": "(?<!promise\\s)(?<!promising\\s)\\b(?:no\\s+door\\s+tag\\s+will\\s+ever|never\\s+get\\s+a\\s+door\\s+tag)\\b",
+      "reason": "No absolute door-tag guarantees; lookbehind keeps the compliant 'NEVER promise\u2026' rule text from matching."
+    },
+    {
+      "forbid": "\\b(?:accept|accepts|take|taking|scan|scanning|via|through|drop(?:ping)?\\s+(?:off|them))\\b[^.]{0,40}\\bamazon\\s+qr\\b",
+      "reason": "No Amazon QR codes accepted (pre-labeled Amazon returns only); pattern targets affirmative acceptance claims only."
+    },
+    {
+      "forbid": "\\b(?:accept|accepts|drop|drop-off|via|through|partner(?:ed)?|program)\\b[^.]{0,40}\\bvinted\\s+go\\b",
+      "reason": "Never call the service 'Vinted Go' \u2014 use 'Vinted (via SpeedX, FedEx, or USPS)'; affirmative-usage pattern avoids matching compliant prohibition guidance."
+    },
+    {
+      "forbid": "\\b(?:accept|accepts|drop|drop-off|via|through|partner(?:ed)?|program)\\b[^.]{0,40}\\bvinted\\s+go\\b",
+      "reason": "Duplicate guard removed in final output \u2014 see primary rule."
+    },
+    {
+      "forbid": "(?<!['\"])\\b(?:cheapest|lowest\\s+price|best\\s+price)\\b",
+      "reason": "Superlatives banned (pricing philosophy: trust/convenience, not lowest price); quote-lookbehind avoids matching the compliant rule text that cites the banned words."
+    },
+    {
+      "forbid": "\\breturn[s]?\\s+to\\s+sender\\s+(?:is|are)\\s+(?:always\\s+)?free\\b",
+      "reason": "No USPS return-to-sender fee/policy claims from model memory \u2014 RTS fee status must be live-pulled from usps.com before any price assertion (LIVE CARRIER RULE)."
+    },
+    {
+      "forbid": "\\b(?:guaranteed|guarantee)\\s+(?:same-hour|in\\s+(?:under\\s+)?(?:two|three|3|2)\\s+minutes)\\b",
+      "reason": "No invented turnaround promises; approved visit-speed phrasing is 'most visits are done in under ten minutes' only."
+    },
+    {
+      "forbid": "\\b(?:from|starting\\s+at)\\s+\\$35\\s*(?:\\/|\\s*per\\s*)mo(?:nth)?\\b(?=[^.]{0,60}\\b(?:personal|everyday|individual)\\b)",
+      "reason": "$35/mo is Business Small only \u2014 never cited as the personal mailbox starting price (personal starts at $15/mo)."
+    }
+  ],
+  "required_when": []
+}
