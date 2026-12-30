@@ -9,7 +9,7 @@ pubDate: '2026-12-25'
 status: 'published'
 author: 'Mailbox Plus Editorial Team — Verified Against Store Policy'
 articleType: 'guide'
-quickAnswer: "Return to sender rules depend on the specific USPS service and sender instructions — check usps.com or your Post Office before assuming a package will come back free or trigger a refund. If your package already has a prepaid label, you can drop it at our Concord Township counter; if you need the label printed, it's $2.00 flat."
+quickAnswer: 'You can return unopened USPS mail by writing "Refused" (or "Return to Sender" on unopened unsolicited mail) and giving it back to your carrier at no extra charge. Once opened — even resealed — USPS requires a new envelope or box with new postage. Registered, Insured, Certified, COD, and Adult Signature items cannot be refused postage-free after delivery. Pre-labeled returns can drop at our Concord Township counter, or we print your PDF label for $2.00 flat.'
 image: 'articles/pack-ship/usps-return-to-sender-featured.webp'
 imageAlt: 'Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup'
 keywords:
@@ -20,7 +20,7 @@ relatedServices:
   - '/pack-ship/professional-packing/'
 faqs:
   - question: 'Does writing "Return to Sender" on a package actually send it back?'
-    answer: "It's the folk method, and it sometimes works for unopened mail — but return to sender is an outcome, not a service USPS guarantees. Domestic refusal and return-to-sender rules vary by service and are not covered uniformly — for example, USPS Pub 14 (plants and plant products) notes that no return-to-sender notification is necessary when an undeliverable package bears the sender's instruction not to return it. Check usps.com or your Post Office for the rule and refund status on your specific shipment."
+    answer: 'For unopened regular mail, yes — USPS Domestic Mail Manual rules let you mark an unopened piece "Refused" within a reasonable time and return it postage-free (unopened unsolicited merchandise can be marked "Return to Sender" at no charge). Once opened, even resealed, it needs a new envelope or box with new postage. Registered Mail, Insured, Certified Mail, COD, and Adult Signature pieces cannot be refused postage-free after delivery; refuse accountable mail before signing for it.'
   - question: 'Can I drop off a USPS return at Mailbox Plus?'
     answer: "Yes, if the package already has a prepaid USPS label printed and attached. If the label is a PDF in your email, forward it to us and we'll print it for $2.00 flat. If the box needs tape or a re-seal, that's a $1.00 tape-check. We also accept USPS Label Broker QR codes — one of exactly three QR return programs we take, alongside Happy Returns and FedEx Easy Returns."
   - question: 'Do you accept Amazon returns?'
@@ -35,7 +35,7 @@ faqs:
 
 There's a package on your counter with somebody else's name on it — or your name and nothing you actually ordered — and you've already decided it isn't staying. Good. The real question is what happens after you hand it over, because "return to sender" is not a button anyone can press for you, and the folk method you half-remember from apartment living is shakier than it sounds.
 
-Here's the short version: return-to-sender rules depend on the specific USPS service and the sender's instructions — check usps.com or your Post Office before assuming a package will come back free or trigger a refund. What we can do at our Concord Township counter is take the package off your hands the moment it has a label on it — and if the label is a PDF sitting in your inbox, we print it for $2.00 flat and the box goes out with our regular carrier pickups during store hours (Monday through Saturday).
+Here's the short version: under USPS Domestic Mail Manual rules, you can mark an unopened mailpiece "Refused" within a reasonable time and return it postage-free — or mark unopened unsolicited merchandise "Return to Sender" at no charge. Once opened, even if resealed, it needs a new envelope or box with new postage. Registered Mail, Insured, Certified Mail, COD, and Adult Signature pieces cannot be refused postage-free after delivery (you have to refuse them before signing). What we can do at our Concord Township counter is take the package off your hands the moment it has a label on it — and if the label is a PDF sitting in your inbox, we print it for $2.00 flat and the box goes out with our regular carrier pickups during store hours (Monday through Saturday).
 
 ## The Name for What's Been Happening
 
