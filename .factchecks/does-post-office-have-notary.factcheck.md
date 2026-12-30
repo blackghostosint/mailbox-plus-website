@@ -1,0 +1,14 @@
+# Fact-Check Receipt: `does-post-office-have-notary`
+
+- **Verified Date:** 2026-12-30
+- **Method:** Official carrier/agency source extraction + confirmed-facts ledger check
+
+| #   | Claim                                                                                                                                                                                            | Verdict        | Source URL                                                                 |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- | -------------------------------------------------------------------------- |
+| 1   | Mailbox Plus provides walk-in notary public service during all store hours (Mon–Fri 9–6, Sat 9–2, Sun closed), no appointment, at $5.00 per signature.                                           | owner-verified | https://mailboxplusohio.com/                                               |
+| 2   | Ohio caps the fee for any in-person notarial act at $5 (ORC 147.08: "Up to five dollars for any notarial act that is not an online notarization").                                               | ✅ verified    | https://codes.ohio.gov/ohio-revised-code/section-147.08                    |
+| 3   | A notary public in Ohio is appointed and commissioned by the Secretary of State as a notary for the state.                                                                                       | ✅ verified    | https://codes.ohio.gov/ohio-revised-code/section-147.01                    |
+| 4   | An Ohio notary who is not authorized for remote online notarization must have every signer personally appear in person for each notarial act.                                                    | ✅ verified    | https://www.ohiosos.gov/notary/become-a-notary-in-ohio/application-process |
+| 5   | An online notary public must be physically located within the boundaries of Ohio at the time the notarial act takes place.                                                                       | ✅ verified    | https://codes.ohio.gov/ohio-administrative-code/rule-111:6-1-05            |
+| 6   | USPS post offices do or do not offer notary services (either direction asserted categorically).                                                                                                  | ⚠️ softened    | https://www.usps.com/                                                      |
+| 7   | Notary availability varies by location and service provider; readers should confirm before traveling — Mailbox Plus offers walk-in notary at $5/signature as the verified local option in 44077. | ⚠️ softened    | https://mailboxplusohio.com/                                               |

@@ -1,0 +1,239 @@
+{
+  "source_extracts": [
+    {
+      "label": "Ohio SOS \u2014 Notary Application Process (personal appearance requirement)",
+      "url": "https://www.ohiosos.gov/notary/become-a-notary-in-ohio/application-process",
+      "quote": "A notary public may NOT perform remote online notarizations unless authorized to do so by the Ohio Secretary of State. If you are not authorized for remote online notarizations, every signer must personally appear before you in person for each notarial act."
+    },
+    {
+      "label": "Ohio SOS \u2014 Notary Application Requirements (age/residency)",
+      "url": "https://www.ohiosos.gov/notary/become-a-notary-in-ohio/application-process",
+      "quote": "Be a legal resident of Ohio, or an attorney admitted to practice law in Ohio with a primary practice located in the state."
+    },
+    {
+      "label": "ORC 147.01 \u2014 Notaries commissioned by the Secretary of State",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-147.01",
+      "quote": "(C)(1) A notary public shall be appointed and commissioned as a notary public for the state."
+    },
+    {
+      "label": "ORC 147.01 \u2014 Minimum age qualification",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-147.01",
+      "quote": "(1) The person has attained the age of eighteen years."
+    },
+    {
+      "label": "OAC 111:6-1-05 \u2014 Online notarial act location requirement",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-111:6-1-05",
+      "quote": "(A) An online notary public must be physically located within the boundaries of Ohio at the time the notarial act takes place; however, the signer may be located anywhere within the territory of the United States or outside the United States only if the conditions set forth in division (C)(2) of section 147.64 of the Revised Code are met."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$5",
+      "scope": "Ohio statutory maximum fee per in-person notarial act (ORC 147.08, per owner-verified ledger and store_facts notary_fee_cap_ohio); also the Mailbox Plus walk-in notary fee per signature"
+    },
+    {
+      "value": "$5.00",
+      "scope": "Mailbox Plus walk-in notary fee per signature/notarization during all open hours (docs/SOURCE_OF_TRUTH.md \u00a75, owner-approved)"
+    },
+    {
+      "value": "18 years",
+      "scope": "Minimum age to qualify for an Ohio notary public commission (ORC 147.01(B)(1))"
+    },
+    {
+      "value": "9:00 AM - 6:00 PM",
+      "scope": "Mailbox Plus notary walk-in hours, Monday\u2013Friday only (docs/SOURCE_OF_TRUTH.md \u00a71/\u00a75)"
+    },
+    {
+      "value": "9:00 AM - 2:00 PM",
+      "scope": "Mailbox Plus notary walk-in hours, Saturday only; Sunday closed (docs/SOURCE_OF_TRUTH.md \u00a71/\u00a75)"
+    },
+    {
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "147.08",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "147.01",
+      "scope": "Ohio Revised Code section 147.01 \u2014 statute under which a notary public is appointed and commissioned by the Secretary of State for the state",
+      "evidence_url": "https://codes.ohio.gov/ohio-revised-code/section-147.01"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b24\\/7\\s+notary\\b|\\b24[- ]hour\\s+notary\\b",
+      "reason": "Mailbox Plus notary is walk-in during regular store hours only (Mon\u2013Fri 9\u20136, Sat 9\u20132, Sun closed); 24/7 or 24-hour notary claims are banned (docs/SOURCE_OF_TRUTH.md \u00a74/\u00a75, banned-24-7-access)."
+    },
+    {
+      "forbid": "\\bnotari[sz]\\w*\\s+(?:in|under)\\s+(?:two|three|2|3)\\s+minutes?\\b|\\bguaranteed\\s+same[- ]hour\\b",
+      "reason": "No invented turnaround or wait-time promises for notary service (docs/SOURCE_OF_TRUTH.md \u00a77 rule 1); only 'most visits are done in under ten minutes' is approved."
+    },
+    {
+      "forbid": "\\$(?!5(?:\\.00)?\\b)\\d+(?:\\.\\d+)?\\s*(?:\\/|per\\s+)(?:signature|notari[sz]\\w*|notarial\\s+act)",
+      "reason": "The only approved notary price is $5.00 per signature (Ohio statutory cap, ORC 147.08; docs/SOURCE_OF_TRUTH.md \u00a75). Any other per-signature/per-notarization dollar figure is invented pricing. Negative lookahead exempts compliant '$5' mentions."
+    },
+    {
+      "forbid": "(?<!not )every post office\\b(?=[^.]{0,60}\\bnotar)",
+      "reason": "No live usps.com source was fetched this run, so categorical claims that every (or no) post office has a notary are unverifiable; the lookbehind exempts compliant negated guidance like 'not every post office has a notary'."
+    },
+    {
+      "forbid": "\\busps\\b[^.]{0,60}\\bnotar\\w*\\b[^.]{0,60}\\$\\d",
+      "reason": "No USPS notary pricing may be asserted \u2014 no official usps.com source was fetched this run (LIVE CARRIER RULE: USPS facts require live official-domain backing with verbatim quote)."
+    },
+    {
+      "forbid": "\\bfree notary\\b|\\bnotary\\s+is\\s+free\\b",
+      "reason": "Notary service is never free \u2014 Ohio allows up to $5 per in-person notarial act and Mailbox Plus charges $5/signature; 'free notary' is an invented price claim."
+    }
+  ],
+  "required_when": []
+}
