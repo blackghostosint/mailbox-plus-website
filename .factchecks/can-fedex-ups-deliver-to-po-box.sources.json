@@ -1,0 +1,441 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS PostalPro 2021 Emerging Tech Promotion \u2014 FedEx/UPS PO Box rule",
+      "url": "https://postalpro.usps.com/promotions/2021-emerging-tech",
+      "quote": "FedEx and UPS do not deliver to PO Box addresses. To ensure delivery to the Program Office, please use Postal products or services."
+    },
+    {
+      "label": "USPS PostalPro 2022 Emerging Tech Promotion \u2014 FedEx/UPS PO Box rule (corroborating)",
+      "url": "https://postalpro.usps.com/promotions/2022-emerging-tech",
+      "quote": "FedEx and UPS do not deliver to PO Box addresses. To ensure delivery to the Program Office, please use Postal products or services."
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 Street Addressing Service private-carrier exception",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "You may also use Street Addressing Service to receive packages that comply with USPS mailing standards deposited by private carriers, such as UPS, FedEx, DHL and Amazon. Both \u201cstreet addressed\u201d mail and PO Box addressed mail that comply with USPS mailing standards may be delivered to your PO Box."
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 Street Addressing address format (# sign required, Suite/Apt. prohibited)",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "Please note that you must use the address format shown in No. 1 above. The address must include both the # sign and your PO Box number. For example, you may not use \u201cSuite\u201d or \u201cApt.\u201d Mail sent to your PO Box that does not use address format shown in No. 1 above may be returned to sender."
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 Street Addressing restrictions (alcohol, 70 lbs, prohibited items)",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "You may use this address only for items that can be delivered through the mail (packaged and sealed). You may not use Street Addressing Service to receive shipments of wine, other alcohol, items over 70 pounds or any items prohibited by Postal Service policy (see Domestic Mail Manual (DMM) Section 601) or law. Private carrier shipments of prohibited items will be refused or held for return pickup by the private carrier."
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 90-day Street Addressing discontinuation grace period",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "If you decide to discontinue Street Addressing Service, mail bearing the street address will be delivered to the PO Box without charge for an additional 90 days. The 90-day period is designed to give customers time to communicate their address change to their mailers."
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 private carrier liability gap",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "Private carriers are not liable for loss or damage to packages and other mailable matter that occurs (1) in transit and before USPS accepts deposit from the private carrier or (2) once USPS rejects deposit from the private carrier."
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 Signature on File eligible mail classes",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "you authorize the Postal Service to use the Signature on File whenever three types of signature-required"
+    },
+    {
+      "label": "USPS Customer Agreement \u2014 parcel locker 7-business-day hold",
+      "url": "https://www.usps.com/pobox/customer-agreement-for-premium-po-box-service-enhancements.pdf",
+      "quote": "Mail placed in a parcel locker that is not picked up within 7 business days may need to be picked up at the Retail counter."
+    },
+    {
+      "label": "USPS FAQ \u2014 PO Box service term increments",
+      "url": "https://faq.usps.com/articles/Knowledge/PO-Box-The-Basics",
+      "quote": "PO Box service is provided in 3-month (requires an automatic recurring payment by credit card), 6-month (semi-annual), or 12-month (annual) increments."
+    },
+    {
+      "label": "USPS FAQ \u2014 PO Box speed benefit",
+      "url": "https://faq.usps.com/articles/Knowledge/PO-Box-The-Basics",
+      "quote": "Mail typically arrives faster at a PO Box than at a residential or business address."
+    },
+    {
+      "label": "USPS FAQ \u2014 single official box holder and ID requirements",
+      "url": "https://faq.usps.com/articles/Knowledge/PO-Box-The-Basics",
+      "quote": "There is only one (1) official (primary) box holder for a PO Box. This box holder may permit others to also use the box."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "70 pounds",
+      "scope": "USPS Street Addressing Service may NOT be used to receive items over 70 pounds (usps.com Premium PO Box Customer Agreement)"
+    },
+    {
+      "value": "$500",
+      "scope": "USPS Signature on File applies to Insured Mail over $500 including Electronic Return Receipt (usps.com Customer Agreement)"
+    },
+    {
+      "value": "90 days",
+      "scope": "USPS delivers street-addressed mail to the PO Box without charge for 90 days after Street Addressing Service is discontinued (usps.com Customer Agreement)"
+    },
+    {
+      "value": "7 business days",
+      "scope": "USPS: mail in a parcel locker not picked up within 7 business days may need pickup at the Retail counter (usps.com Customer Agreement)"
+    },
+    {
+      "value": "3-month",
+      "scope": "USPS PO Box service payment increment option (requires automatic recurring credit-card payment) (faq.usps.com)"
+    },
+    {
+      "value": "6-month",
+      "scope": "USPS PO Box service semi-annual payment increment option (faq.usps.com)"
+    },
+    {
+      "value": "12-month",
+      "scope": "USPS PO Box service annual payment increment option (faq.usps.com)"
+    },
+    {
+      "value": "one (1)",
+      "scope": "Only one official (primary) box holder per USPS PO Box (faq.usps.com)"
+    },
+    {
+      "value": "two forms",
+      "scope": "USPS requires two forms of acceptable identification (one primary, one secondary) for PO Box applicants (faq.usps.com); Mailbox Plus requires two valid forms of ID for USPS Form 1583 at PMB setup (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$15/mo",
+      "scope": "Mailbox Plus Personal PMB Small Mail-Only tier (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$25/mo",
+      "scope": "Mailbox Plus Personal PMB Small +10 Packages tier (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$30/mo",
+      "scope": "Mailbox Plus Personal PMB Large Mail-Only tier (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$40/mo",
+      "scope": "Mailbox Plus Personal PMB Large +10 Packages tier (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$35/mo",
+      "scope": "Mailbox Plus Business Small PMB tier ONLY \u2014 never cite as personal starting price (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$50/mo",
+      "scope": "Mailbox Plus Business Large PMB tier (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$5.00",
+      "scope": "Mailbox Plus PMB package overage per package beyond monthly allowance (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$10.00",
+      "scope": "Mailbox Plus non-holder walk-in package receiving fee per package (owner-verified 2026-11-21)"
+    },
+    {
+      "value": "$5.00 flat",
+      "scope": "Mailbox Plus oversized-package fee: over 18\" length OR 20 lbs (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "18\"",
+      "scope": "Mailbox Plus oversized threshold \u2014 length over 18 inches (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "Mailbox Plus oversized threshold \u2014 weight over 20 pounds (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "5 days",
+      "scope": "Mailbox Plus long-hold threshold: packages held longer than 5 days incur storage (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$1.00/package/day",
+      "scope": "Mailbox Plus long-hold storage fee after 5 days (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$5.00 refundable",
+      "scope": "Mailbox Plus PMB key deposit, refunded on cancellation with key return (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "10 packages/mo",
+      "scope": "Included packages on +10 Package and Business Small PMB tiers (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "25 packages/mo",
+      "scope": "Included packages on Business Large PMB tier (source_of_truth_md \u00a74)"
+    },
+    {
+      "value": "$2.00 flat",
+      "scope": "Mailbox Plus label printing service, customer emails PDF (source_of_truth_md \u00a72)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal/tape-check service (source_of_truth_md \u00a72)"
+    },
+    {
+      "value": "$5.00 per signature",
+      "scope": "Mailbox Plus walk-in notary fee, Ohio statutory cap (source_of_truth_md \u00a75)"
+    },
+    {
+      "value": "$1.00/lb",
+      "scope": "Mailbox Plus shredding price, no minimum, staples OK (source_of_truth_md \u00a75; canonical \u2014 never $1.25/lb)"
+    },
+    {
+      "value": "70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "601",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1093",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$15",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$25",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$40",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$35",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$50",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1583",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:fedex|ups)\\s+(?:can|will|does)\\s+deliver\\s+to\\s+(?:a\\s+)?po\\s+box",
+      "reason": "Affirmative contradiction of live USPS sources ('FedEx and UPS do not deliver to PO Box addresses') \u2014 only the USPS Street Addressing exception, properly qualified, may be stated."
+    },
+    {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned phrasing \u2014 use 'Month-to-month, no term commitment, cancel anytime' (source_of_truth_md \u00a74)."
+    },
+    {
+      "forbid": "\\b30[- ]day\\s+risk[- ]free\\b",
+      "reason": "Unapproved guarantee/offer language (source_of_truth_md \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:from|starting\\s+at)\\s+\\$35\\s*(?:\\/|\\s*per\\s*)mo(?:nth)?\\b",
+      "reason": "$35/mo is Business Small ONLY; personal PMBs start at $15/mo (Mail Only) or $25/mo (+10 Packages) \u2014 anchoring 'from $35' as the entry price is a \u00a74 violation."
+    },
+    {
+      "forbid": "\\$30\\s*(?:\\/|\\s*per\\s*)month\\s+unlimited|\\$30\\/mo\\s+unlimited",
+      "reason": "Invented receiving fee \u2014 non-holder walk-in is $10/package; PMB overage is $5/package (source_of_truth_md \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup|digital\\s+notifications?)\\b",
+      "reason": "Mailbox Plus offers no 24/7 or 24-hour access/service \u2014 store hours only (source_of_truth_md \u00a74). Pattern avoids matching USPS's '24-hour lobby access' PO Box copy ('lobby' breaks the adjacency)."
+    },
+    {
+      "forbid": "7554\\s+fredle\\s+(?:dr\\.?|drive)\\s*,?\\s*suite\\b",
+      "reason": "Mailbox Plus PMB addresses use # or PMB, never Suite (source_of_truth_md \u00a74). Scoped to the store's own street address so USPS's compliant negated quote ('you may not use Suite or Apt.') is not flagged."
+    },
+    {
+      "forbid": "\\b(?:route|rt\\.?|sr|oh)[- ]?306\\b",
+      "reason": "Store is NOT on Route 306 \u2014 use 'just off Crile Road, minutes from SR-44 and I-90' (source_of_truth_md \u00a71)."
+    },
+    {
+      "forbid": "\\bcapital\\s+plaza\\b|\\bpet\\s+supplies\\s+plus\\b",
+      "reason": "Wrong plaza/neighbor names \u2014 Gristmill Village, next to Pub Frato (source_of_truth_md \u00a71)."
+    },
+    {
+      "forbid": "\\bvinted\\s+go\\b",
+      "reason": "Never call the service 'Vinted Go' \u2014 use 'Vinted (via SpeedX, FedEx, or USPS)' (source_of_truth_md \u00a73)."
+    },
+    {
+      "forbid": "\\bamazon\\s+qr\\s+codes?\\s+accepted\\b|\\bwe\\s+accept\\s+amazon\\s+qr\\b",
+      "reason": "NO Amazon QR codes accepted \u2014 Amazon returns accepted pre-labeled only; Mailbox Plus is not an official Amazon hub (source_of_truth_md \u00a73)."
+    },
+    {
+      "forbid": "\\bwe\\s+are\\s+mail\\s+experts\\b",
+      "reason": "Use 'we are package experts, not your attorneys\u2026 we cannot give legal advice' (source_of_truth_md \u00a72)."
+    },
+    {
+      "forbid": "\\bno\\s+door\\s+tag\\s+will\\s+ever\\b|\\bnever\\s+get\\s+a\\s+door\\s+tag\\b",
+      "reason": "Absolute door-tag guarantees are forbidden (source_of_truth_md \u00a72)."
+    },
+    {
+      "forbid": "\\b(?:in|under)\\s+(?:two|2|three|3)\\s+minutes\\b|\\bguaranteed\\s+same[- ]hour\\b",
+      "reason": "Invented turnaround promises \u2014 only 'most visits are done in under ten minutes' is approved (source_of_truth_md \u00a72, \u00a77)."
+    },
+    {
+      "forbid": "\\bthousands\\s+of\\s+packages\\b|\\bdecades\\s+of\\s+experience\\b",
+      "reason": "Unverified volume/experience counts (source_of_truth_md \u00a77)."
+    },
+    {
+      "forbid": "\\b(?:cheapest|lowest\\s+price)\\b",
+      "reason": "Superlatives forbidden \u2014 Mailbox Plus competes on trust, convenience, expert packaging, and friendly service, not lowest price (source_of_truth_md \u00a72, \u00a77)."
+    },
+    {
+      "forbid": "\\$1\\.25\\s*(?:\\/|\\s*per\\s*)(?:lb|pound)\\b",
+      "reason": "Stale shredding price \u2014 canonical is $1.00/lb, no minimum (source_of_truth_md \u00a75)."
+    },
+    {
+      "forbid": "\\b(?:physical\\s+fax\\s+machine|printed\\s+confirmation\\s+slip)\\b",
+      "reason": "Fax is digital send/receive only (source_of_truth_md \u00a75)."
+    },
+    {
+      "forbid": "\\baddress\\s+correction\\s+surcharge\\b",
+      "reason": "UPS PO Box surcharge detail exists only in the historical ledger, NOT in this run's fetched_web_sources \u2014 do not publish without a live ups.com fetch recorded in .factchecks/ (LIVE CARRIER RULE)."
+    },
+    {
+      "forbid": "\\b(?:29\\.75|32\\.25)\\s*%",
+      "reason": "Fuel-surcharge percentages are stale ledger figures with no live ups.com/fedex.com fetch this run \u2014 never copy carrier prices from confirmed_facts_ledger_matches without matching live figures."
+    },
+    {
+      "forbid": "\\b(?:we\\s+)?(?:process|handle)\\s+(?:outbound\\s+)?international\\s+shipments?\\s+in[- ]store\\b",
+      "reason": "Pre-labeled international drop-offs ONLY \u2014 no in-store international shipment processing (owner-confirmed 2026-11-21, source_of_truth_md \u00a72)."
+    },
+    {
+      "forbid": "\\bpassport\\s+photos?\\b",
+      "reason": "Passport photos are NOT offered in store (source_of_truth_md \u00a75)."
+    },
+    {
+      "forbid": "\\bplus\\s+points\\b",
+      "reason": "Rewards / Plus Points are NOT live yet (source_of_truth_md \u00a75)."
+    }
+  ],
+  "required_when": []
+}
