@@ -1,0 +1,311 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS 2022 price change announcement (additional ounce to 24 cents, effective July 10, 2022)",
+      "url": "https://about.usps.com/newsroom/national-releases/2022/0406-usps-new-prices-for-2022.htm",
+      "quote": "If favorably reviewed by the PRC, the single-piece letter additional ounce price would increase to 24 cents, the metered mail 1-ounce price would increase to 57 cents and the price of a postcard stamp would increase to 44 cents."
+    },
+    {
+      "label": "USPS 2022 price change table (letters additional ounce 20 cents current, 24 cents planned)",
+      "url": "https://about.usps.com/newsroom/national-releases/2022/0406-usps-new-prices-for-2022.htm",
+      "quote": "| **Product** | **Current Prices** | **Planned Prices** |\n| Letters (1 oz.) | 58 cents | 60 cents |\n| Letters (metered 1 oz.) | 53 cents | 57 cents |\n| Letters additional ounce(s) | 20 cents | 24 cents |"
+    },
+    {
+      "label": "USPS 2019 price change announcement (additional ounce reduced to 15 cents, effective Jan. 27, 2019)",
+      "url": "https://news.usps.com/2018/10/10/new-prices-3/",
+      "quote": "The single-piece additional ounce price will be reduced to 15 cents, so a 2-ounce stamped letter, such as a typical wedding invitation, will cost less to mail, decreasing from 71 cents to 70 cents."
+    },
+    {
+      "label": "USPS 2019 price change detail (21 cents current, 15 cents proposed)",
+      "url": "https://news.usps.com/2018/10/10/new-prices-3/",
+      "quote": "* **First-Class Mail letters (1 ounce):** 50 cents (current), 55 cents (proposed)\n* **First-Class Mail letters (additional ounces):** 21 cents (current), 15 cents (proposed)"
+    },
+    {
+      "label": "USPS 2019 national release (confirms 15-cent additional ounce and 70-cent 2-oz letter)",
+      "url": "https://about.usps.com/news/national-releases/2018/pr18_086.htm",
+      "quote": "The single-piece additional ounce price will be reduced to 15 cents, so a 2-ounce stamped letter, such as a typical wedding invitation, will cost less to mail, decreasing from 71 cents to 70 cents."
+    },
+    {
+      "label": "USPS 2015 tax-day mailing tip (49 cents first ounce, 21 cents each additional ounce, 2015)",
+      "url": "https://about.usps.com/news/state-releases/sd/2015/sd_2015_0408.htm",
+      "quote": "It costs 49 cents for the first ounce. The price for each additional ounce is an additional 21 cents. One ounce is about four pages, but since paper weights vary, it's always best to check or play it safe and add a stamp."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "24 cents",
+      "scope": "Single-piece First-Class Mail letter additional-ounce price as filed/planned by USPS, effective July 10, 2022 (Docket R2022-1). HISTORICAL \u2014 not a claim about the current 2026 price."
+    },
+    {
+      "value": "20 cents",
+      "scope": "Single-piece letter additional-ounce price immediately BEFORE the July 10, 2022 change (per USPS 2022 price-change table, 'Current Prices' column). HISTORICAL only."
+    },
+    {
+      "value": "15 cents",
+      "scope": "Single-piece First-Class Mail letter additional-ounce price effective Jan. 27, 2019 (USPS 2019 price change). HISTORICAL only."
+    },
+    {
+      "value": "21 cents",
+      "scope": "Single-piece letter additional-ounce price BEFORE Jan. 27, 2019 (per USPS 2018/2019 filings) and as stated in the April 2015 tax-day mailing tip. HISTORICAL only."
+    },
+    {
+      "value": "49 cents",
+      "scope": "First-ounce First-Class Mail letter price stated in USPS April 2015 tax-day release. HISTORICAL only."
+    },
+    {
+      "value": "58 cents",
+      "scope": "First-Class Mail 1-oz letter (Forever stamp) price before July 10, 2022 (USPS 2022 table, 'Current Prices'). HISTORICAL only."
+    },
+    {
+      "value": "60 cents",
+      "scope": "First-Class Mail 1-oz letter (Forever stamp) price effective July 10, 2022 as filed (USPS 2022 table, 'Planned Prices'). HISTORICAL only."
+    },
+    {
+      "value": "50 cents",
+      "scope": "First-Class Mail 1-oz letter price before Jan. 27, 2019 (USPS 2019 filing, 'current'). HISTORICAL only."
+    },
+    {
+      "value": "55 cents",
+      "scope": "First-Class Mail Forever stamp price effective Jan. 27, 2019 as filed (USPS 2019 filing, 'proposed'). HISTORICAL only."
+    },
+    {
+      "value": "71 cents",
+      "scope": "2-ounce stamped letter price before Jan. 27, 2019 (USPS 2019 filing example). HISTORICAL only."
+    },
+    {
+      "value": "70 cents",
+      "scope": "2-ounce stamped letter price effective Jan. 27, 2019 (USPS 2019 filing example: 55-cent first ounce + 15-cent additional ounce). HISTORICAL only."
+    },
+    {
+      "value": "57 cents",
+      "scope": "Metered 1-oz letter price effective July 10, 2022 as filed (USPS 2022 release). HISTORICAL only."
+    },
+    {
+      "value": "44 cents",
+      "scope": "Domestic postcard stamp price effective July 10, 2022 as filed (USPS 2022 release). HISTORICAL only."
+    },
+    {
+      "value": "24",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2022",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "20",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "15",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "27",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2019",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "71",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "21",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2015",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "49",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2026",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$0.82",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "12",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "(?:currently|today|right now|now costs?|as of (?:now|today))[^.\\n]{0,80}\\b(?:24|21|20|15)\\s*(?:cents|\u00a2)\\b",
+      "reason": "Prevents presenting a historical additional-ounce price (24\u00a2 2022, 21\u00a2 pre-2019/2015, 20\u00a2 pre-2022, 15\u00a2 2019) as the CURRENT rate. No live usps.com source for the current additional-ounce price was fetched this run, so any 'current price' figure is unverified. Pattern targets affirmative violations only; dated historical statements ('effective July 10, 2022, the price rose to 24 cents') do not match."
+    },
+    {
+      "forbid": "(?:forever stamp|first[- ]class)[^.\\n]{0,60}\\$?0\\.82|\\$0\\.82[^.\\n]{0,60}(?:forever stamp|first[- ]class)",
+      "reason": "The $0.82 1-oz First-Class stamp figure appears only in confirmed_facts_ledger_matches with no matching live figure in fetched_web_sources. Per the LIVE CARRIER RULE, ledger carrier prices must not be published without a fresh official-source fetch; this run has none, so the figure is forbidden in copy until re-verified against usps.com."
+    },
+    {
+      "forbid": "additional[- ]ounce (?:price|rate|stamp|cost)[^.\\n]{0,30}\\b(?:is|costs?|cost)\\s+(?:\\$0\\.)?(?:2[0-9]|1[0-9]|3[0-9])\\s*(?:cents|\u00a2)?\\s*(?:in 2026|this year|right now)\\b",
+      "reason": "Blocks any affirmative sentence asserting a specific current-year (2026) additional-ounce price figure, since no live USPS source backs a 2026 rate in this run. Historical, dated, or 'check the current rate at usps.com / have us weigh it' guidance does not match."
+    }
+  ],
+  "required_when": []
+}
