@@ -1,0 +1,270 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS.com Mail & Shipping Services \u2014 Media Mail price, inspection, delivery window",
+      "url": "https://www.usps.com/ship/mail-shipping-services.htm",
+      "quote": "Media Mail\u00ae is a cost-effective way to send eligible books, media, and educational materials. You can only send certain types of media: If you try to include anything that's not allowed, you (or your recipient) will have to pay higher postage rates. All Media Mail packages are subject to opening and inspection by the Postal Service. Prices start at $4.39 at a Post Office."
+    },
+    {
+      "label": "USPS.com Mail & Shipping Services \u2014 Media Mail eligible items and weight limit",
+      "url": "https://www.usps.com/ship/mail-shipping-services.htm",
+      "quote": "Here's what you can send:\n\n* Books (at least 8 pages)\n* 16-millimeter or narrower width films\n* Printed music and test materials\n* Video and sound recordings (including tapes, albums, and CDs/DVDs)\n* Playscripts and manuscripts\n* Printed educational reference charts\n* Medical loose-leaf pages and binders\n* Computer-readable media\n\n**NOTE:** Video games, computer drives, and digital drives do not qualify for Media Mail prices.\n\n### Weight, Size, & Shape Requirements\n\n* Maximum weight is 70 lbs."
+    },
+    {
+      "label": "USPS Notice 121 \u2014 Media Mail content restrictions, addresses, inspection consequences",
+      "url": "https://about.usps.com/notices/not121/not121_tech.htm",
+      "quote": "Media Mail packages may not contain advertising. Comic books do not meet this standard. Books may contain incidental announcements of other books and sound recordings may contain incidental announcements of other sound recordings. In accordance with standards in the *Mailing Standards of the* *United States Postal Service,* Domestic Mail Manual (DMM), Section 170, Media Mail packages must have a delivery address and the sender's return address and are subject to inspection by the Postal Service\u2122. Upon such inspection, matter not eligible for the Media Mail rate may be assessed at the proper pr"
+    },
+    {
+      "label": "USPS FAQ \u2014 What is Media Mail\u00ae (Book Rate): weight, size, inspection, non-qualifying items",
+      "url": "https://faq.usps.com/articles/Knowledge/What-is-Media-Mail-Book-Rate",
+      "quote": "Media Mail\u00ae is an economy shipping solution for media items. * Available for sending small and large packages containing books, film, manuscripts, sound and video recordings, and computer media (such as CDs, DVDs, and diskettes). See the *Domestic Mail Manual* for additional details on qualified items. * Media Mail cannot contain advertising. Books shipping as Media Mail may contain incidental book announcements. * Packages can weigh up to 70 lbs. and measure up to 108 inches in combined length and distance around the thickest part. * See Business Shipping - Rates, Discounts, Services | USPS f"
+    },
+    {
+      "label": "Postal Explorer QSG 270a \u2014 Media Mail maximum weight (DMM corroboration)",
+      "url": "https://pe.usps.com/QSG_Archive/NHTML/QSG_Archive_20250407/Q270a.htm",
+      "quote": "270a Quick Service Guide Physical Standards (201)  Maximum weight: 70 pounds."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$4.39",
+      "scope": "USPS Media Mail starting retail price at a Post Office (live usps.com pull; writer must re-verify at draft time \u2014 prices move every January)"
+    },
+    {
+      "value": "2",
+      "scope": "Low endpoint of USPS Media Mail 2\u20138 day delivery estimate (usps.com); registered separately because the gate tokenizes the en-dash range"
+    },
+    {
+      "value": "8 days",
+      "scope": "High endpoint of USPS Media Mail 2\u20138 day delivery estimate (usps.com)"
+    },
+    {
+      "value": "70 lbs",
+      "scope": "USPS Media Mail maximum package weight (usps.com, faq.usps.com)"
+    },
+    {
+      "value": "70 pounds",
+      "scope": "USPS Media Mail maximum package weight, alternate unit phrasing (Postal Explorer QSG 270a)"
+    },
+    {
+      "value": "108 inches",
+      "scope": "USPS Media Mail maximum combined length plus girth ('distance around the thickest part') per faq.usps.com"
+    },
+    {
+      "value": "8 pages",
+      "scope": "Minimum page count for an item to qualify as a book for Media Mail (usps.com, Notice 121)"
+    },
+    {
+      "value": "16-millimeter",
+      "scope": "Maximum film width eligible for Media Mail ('16-millimeter or narrower width films', usps.com)"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "108",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "16",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "(?:media mail|book rate)[^.]{0,80}(?:price|rate|cost)[^.]{0,40}\\$(?!4\\.39)\\d",
+      "reason": "Forbids any Media Mail price other than the live verified $4.39 retail start; carrier prices must be live-pulled at draft time and prices move every January."
+    },
+    {
+      "forbid": "(?<!not )(?<!n't )(?<!never )qualify for media mail",
+      "reason": "Forbids claiming non-eligible items (e.g., video games, computer drives) qualify for Media Mail, while leaving compliant negated guidance ('do not qualify', 'don't qualify', 'never qualify') unmatched."
+    },
+    {
+      "forbid": "comic books?[^.]{0,60}(?:qualify|eligible|are allowed|can (?:be )?(?:ship|send|mail))",
+      "reason": "Comic books do not meet the Media Mail standard (no-advertising rule); blocks affirmative eligibility claims without touching the compliant 'do not meet this standard' phrasing."
+    },
+    {
+      "forbid": "(?:can|may) contain advertising",
+      "reason": "Media Mail packages may not contain advertising; blocks the inverse claim while leaving 'may not contain advertising' and 'may contain incidental book announcements' unmatched."
+    },
+    {
+      "forbid": "media mail[^.]{0,80}(?:never|is not|are not|isn't|aren't|won't|cannot) (?:be )?(?:opened|inspected)",
+      "reason": "All Media Mail packages are subject to opening and inspection; blocks denial-of-inspection claims without matching the compliant affirmative inspection language."
+    },
+    {
+      "forbid": "media mail[^.]{0,60}(?:2-5|2\u20135|1-3|1\u20133|3-5|3\u20135|2-3|2\u20133|4-6|4\u20136)\\s*(?:business )?days",
+      "reason": "Media Mail's verified window is 2\u20138 days; blocks faster transit windows copied from Ground Advantage or Priority Mail without matching the compliant 2\u20138 range."
+    },
+    {
+      "forbid": "media mail[^.]{0,80}(?:up to|max(?:imum)?(?: of)?|limit(?:ed)? to)\\s*(?:25|20|50|30|35|15|10)\\s*(?:lbs?|pounds?)\\b",
+      "reason": "Media Mail max weight is 70 lbs; blocks wrong weight limits (e.g., the 25-pound Library Mail flat figure from QSG 270b) while leaving '70 lbs' unmatched."
+    },
+    {
+      "forbid": "media mail[^.]{0,120}(?:up to|max(?:imum)?(?: of)?|limit(?:ed)? to)\\s*(?!108)\\d{2,3}\\s*in(?:ches)?\\b",
+      "reason": "Media Mail size limit is 108 inches combined length and girth; blocks invented size limits while leaving the verified 108-inch figure unmatched."
+    },
+    {
+      "forbid": "(?:we|our|mailbox plus)[^.]{0,60}media mail[^.]{0,60}\\$\\d",
+      "reason": "Mailbox Plus does not publish carrier price lists; store copy must not quote a store-specific Media Mail dollar price (live rates are pulled at the counter)."
+    },
+    {
+      "forbid": "media mail[^.]{0,100}insurance (?:is )?included",
+      "reason": "No fetched USPS source confirms included insurance for Media Mail (unlike Priority/Ground Advantage); blocks unverified insurance claims."
+    }
+  ],
+  "required_when": []
+}
