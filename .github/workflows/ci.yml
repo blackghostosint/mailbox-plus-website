@@ -160,10 +160,18 @@ jobs:
         # GHSA-fc5q-39xc-vjpf (picomatch <=4.0.7, ReDoS): no upstream fix yet —
         # build-time glob matching only, no untrusted input. Astro itself was
         # upgraded 7.4.0 -> 7.4.12 in this change, clearing GHSA-mh32-jxcr-mh9f
-        # and GHSA-r3h5-4585-7x3w. Scoped allowlist — any OTHER high advisory
-        # still fails the gate.
+        # and GHSA-r3h5-4585-7x3w.
+        # GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
+        # GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp, GHSA-67qx-9g9r-35qr
+        # (domutils <=4.0.2, high): build-time only via astro -> svgo@4.1.0
+        # (latest) -> css-select@^6.0.0 -> domutils@3.2.2; no untrusted HTML/SVG
+        # reaches it. No non-breaking upstream fix (npm audit fix --force
+        # proposes downgrading astro 7.4 -> 5.15.9).
+        # TODO(2027-01): remove domutils GHSAs once svgo adopts css-select >=7 /
+        # domutils >=4.1.0 (or astro drops/updates svgo).
+        # Scoped allowlist — any OTHER high advisory still fails the gate.
         run: |
-          AUDIT_ALLOW="GHSA-vfj7-8cjw-p6xm GHSA-fc5q-39xc-vjpf" node scripts/verify/audit-astro-gate.mjs
+          AUDIT_ALLOW="GHSA-vfj7-8cjw-p6xm GHSA-fc5q-39xc-vjpf GHSA-42h4-gpjh-8xhf GHSA-qx47-vpjg-465w GHSA-f3vc-4w2g-4762 GHSA-5pwf-qwq7-cwxj GHSA-pvqx-4ghw-x6gp GHSA-67qx-9g9r-35qr" node scripts/verify/audit-astro-gate.mjs
 
       - name: TypeScript type check
         run: npm run typecheck
