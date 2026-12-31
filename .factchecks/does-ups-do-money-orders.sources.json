@@ -1,0 +1,191 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Postal Explorer \u2014 Other Products and Services (Money Orders)",
+      "url": "https://pe.usps.com/text/dmm100/other-products-services.htm",
+      "quote": "Money orders are a safe alternative to sending cash through the mail. A lost or stolen money order can be replaced. You can buy domestic money orders at all Post Offices in amounts up to $1,000 each."
+    },
+    {
+      "label": "UPS Supplemental Terms and Conditions of Service (V1126v.2 US) \u2014 scope of UPS services",
+      "url": "https://assets.ups.com/adobe/assets/urn:aaid:aem:dc8bb71d-57fa-4b79-aa6f-b985777f0242/original/as/ups-dap-supplemental-tc.pdf",
+      "quote": "This Agreement sets forth the terms and conditions under which UPS and its affiliated entities provide package shipment pickup, transportation, delivery, and related services (\"Services\") made available to you through the third party application, platform or service (the \"UPS Partner Platform\") through which you are accessing such Services."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$1,000",
+      "scope": "Maximum amount of a single domestic money order sold at U.S. Post Offices, per USPS Postal Explorer DMM 100. Applies ONLY to USPS money orders \u2014 never attribute this cap to UPS, FedEx, DHL, or Mailbox Plus."
+    },
+    {
+      "value": "1,000",
+      "scope": "Same USPS money-order maximum, registered as bare token for gate tokenizer compatibility. USPS Post Offices only."
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:we|ups|mailbox plus|our store|the store|our counter|our location)\\s+(?:can|also|will|now)\\s+(?:sell|offer|provide|issue|carry|handle)\\s+money\\s+orders?\\b",
+      "reason": "Blocks affirmative modal claims that UPS or Mailbox Plus sells/offers money orders. Modal-verb construction ('we can sell money orders') only matches invented affirmative capability claims \u2014 it cannot match FAQ questions ('Does UPS do money orders?') or negated compliant guidance ('we do not sell money orders'), so no false positives."
+    },
+    {
+      "forbid": "\\bmoney\\s+orders?\\s+(?:are|is)\\s+(?:sold|available|offered|handled)\\s+(?:here|in[- ]store|at\\s+(?:our|the|this)\\s+(?:store|counter|location))\\b",
+      "reason": "Blocks 'money orders are sold here / available in-store' phrasing that implies Mailbox Plus offers money orders, which is not an approved capability. Compliant guidance ('money orders are sold at Post Offices') does not match because 'Post Offices' is not in the location alternation."
+    },
+    {
+      "forbid": "\\b(?:ups|fedex|dhl|mailbox plus)\\b(?![^.!?]{0,60}\\bnot\\b)(?![^.!?]{0,60}\\bn['']t\\b)(?![^.!?]{0,60}\\bnever\\b)[^.!?]{0,60}\\bmoney\\s+orders?\\s+up\\s+to\\s+\\$?\\d",
+      "reason": "Blocks mis-scoping the USPS $1,000 money-order cap onto UPS, FedEx, DHL, or Mailbox Plus (e.g., 'UPS money orders up to $1,000'). Negative lookaheads exclude 'not/n't/never' in the same sentence so compliant negated guidance ('UPS does not sell money orders up to $1,000') is not flagged, and USPS is deliberately absent from the subject alternation so the verified USPS cap claim passes."
+    }
+  ],
+  "required_when": []
+}
