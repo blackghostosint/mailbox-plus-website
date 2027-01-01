@@ -54,7 +54,7 @@ export const packingServices: Service[] = [
               At Mailbox Plus, <strong>our trained packers use professional-grade materials and proven methods</strong> to ensure your items arrive safely. We know what carrier sorting machines do to packages \u2014 and we pack accordingly.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              Double-boxing for fragile items. Foam cushioning for electronics. Reinforced corners for heavy shipments. Custom crating for irregular shapes. <strong>Every packing job is insurance-eligible and carrier-approved.</strong>
+              Double-boxing for fragile items. Foam cushioning for electronics. Reinforced corners for heavy shipments. Custom crating for irregular shapes. <strong>Packed to policy standard, on-site:</strong> insurance through Marsh depends on the packing meeting Marsh's commodity rules — some items are excluded outright, and special-care items like jewelry and artwork require professional packing and proof of value. We'll tell you straight if something can't be covered.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed">
               Bring your item in. We\u2019ll assess it, pack it with the right materials, and ship it with the right carrier \u2014 all from one counter.
