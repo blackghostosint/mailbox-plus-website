@@ -204,7 +204,7 @@ export const regulatedMicroProblems: Service[] = [
 </ul>
 <p><strong>Stop by Mailbox Plus at ${siteConfig.contact.address.street}, ${siteConfig.contact.address.city}</strong> — we will walk you through it.</p>
 <div class="text-xs text-[var(--color-text-muted)] mt-4">
-  Reference: <a href="https://www.fedex.com/en-us/shipping/how-to-ship-batteries.html" rel="nofollow" target="_blank" class="underline hover:text-[var(--color-primary)]">View FedEx official battery shipping policy →<span class="sr-only">(opens in a new tab)</span></a>
+ Reference: <a href="https://www.fedex.com/en-us/shipping/how-to-ship-batteries.html" rel="nofollow" target="_blank" class="underline hover:text-[var(--color-primary)]">View FedEx official battery shipping policy →<span class="sr-only">(opens in a new tab)</span></a>
 </div>`,
       },
     ],
@@ -395,7 +395,7 @@ export const regulatedMicroProblems: Service[] = [
 <li>If you need help with <strong>non-hazmat items</strong> — boxes, fragile goods, documents — we are here for that. Stop by Mailbox Plus at ${siteConfig.contact.address.street}, ${siteConfig.contact.address.city}.</li>
 </ul>
 <div class="text-xs text-[var(--color-text-muted)] mt-4">
-  Reference: <a href="https://www.ups.com/us/en/support/shipping-support/shipping-special-care-regulated-items/hazardous-materials-guide/how-to-ship-ammunition" rel="nofollow" target="_blank" class="underline hover:text-[var(--color-primary)]">View UPS official ammunition shipping policy →<span class="sr-only">(opens in a new tab)</span></a>
+ Reference: <a href="https://www.ups.com/us/en/support/shipping-support/shipping-special-care-regulated-items/hazardous-materials-guide/how-to-ship-ammunition" rel="nofollow" target="_blank" class="underline hover:text-[var(--color-primary)]">View UPS official ammunition shipping policy →<span class="sr-only">(opens in a new tab)</span></a>
 </div>`,
       },
     ],
@@ -1188,7 +1188,7 @@ export const regulatedMicroProblems: Service[] = [
         body: `<p>When you bring a jewelry item to Mailbox Plus for FedEx shipping, here is what we can do:</p>
 <ul>
 <li><strong>Under $1,000:</strong> We can pack it securely, help you choose a carrier, and ship it with FedEx. We have experience packing small valuables — jewelry boxes, padded mailers, proper cushioning.</li>
-<li><strong>Over $1,000 (one-time):</strong> We can still help pack and ship it, but the default FedEx declared value limit of $1,000 applies. We can advise on third-party insurance options.</li>
+<li><strong>Over $1,000 (one-time):</strong> We can still help pack and ship it, but the default FedEx declared value limit of $1,000 applies. We can offer third-party insurance through Marsh — jewelry over $5,000 needs Marsh pre-approval before shipping, plus professional packing, proof of value, and a required signature.</li>
 <li><strong>Over $1,000 (recurring business):</strong> If you have a FedEx Declared Value Advantage account, we can accept and process your shipments. We are an authorized FedEx drop-off location.</li>
 </ul>`,
       },
@@ -1215,7 +1215,7 @@ export const regulatedMicroProblems: Service[] = [
       {
         question: 'Does Mailbox Plus offer insurance for jewelry shipments?',
         answer:
-          "We can advise on your insurance options and help you select the right carrier and service level for your item's value. We do not sell insurance directly but can connect you with options and help with proper packing to reduce risk.",
+          "Yes. At the counter we offer third-party package insurance through Marsh — we're not just advising you and sending you elsewhere. Jewelry is a Marsh special-care commodity: professionally packed, proof of value available on request, and a required signature (never left at the door). Jewelry over $5,000 needs Marsh pre-approval before shipping, and any shipment $10,000+ needs it too.",
       },
       {
         question: 'What is the best way to pack jewelry for shipping?',
