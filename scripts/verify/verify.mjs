@@ -82,12 +82,18 @@ const { runSourceConstraintGate } = makeSourceConstraintGate(fs, path);
 // ranged GET (the cheapest request that still proves the URL resolves) and report its code.
 const HEAD_INCONCLUSIVE = new Set(['400', '405', '501', 'ERR', '', '000']);
 
+// HEADSTATUS_TIMEOUT_RETRY(61a2f4bc): Akamai-fronted origins (fedex.com) routinely sit at
+// 9-16s TTFB for scripted probes and intermittently exceed any fixed ceiling -- a curl
+// timeout is a TRANSIENT network condition, not evidence a source URL is dead. One failed
+// probe must not fail the whole claims gate (it killed cron runs on 2026-12-23 and
+// 2027-01-01 on live 200-OK fedex.com URLs). Ceiling is 20s; an inconclusive ranged GET
+// gets exactly one retry.
 function headStatus(url) {
   const probe = (args) => {
     try {
       return execFileSync(
         'curl',
-        [...args, '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '10', url],
+        [...args, '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '20', url],
         { cwd: ROOT }
       )
         .toString()
@@ -98,6 +104,8 @@ function headStatus(url) {
   };
   const head = probe(['-sI']);
   if (!HEAD_INCONCLUSIVE.has(head)) return head;
+  const ranged = probe(['-s', '-r', '0-0']);
+  if (!HEAD_INCONCLUSIVE.has(ranged)) return ranged;
   return probe(['-s', '-r', '0-0']);
 }
 

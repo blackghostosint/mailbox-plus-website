@@ -2772,7 +2772,7 @@
       "intent": "faq",
       "title": "What is shipping insurance?",
       "questionVariants": ["What is shipping insurance?"],
-      "answer": "Shipping insurance provides financial protection for your package if it is lost or damaged during transit. Our coverage is offered through Marsh, a trusted third-party insurer.",
+      "answer": "Shipping insurance through Marsh provides financial protection if your package is lost or damaged in transit, paid on documentation under Marsh's terms — you don't have to prove carrier fault. Coverage depends on full-value declaration, policy-standard packing, and Marsh's commodity rules.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2781,7 +2781,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2793,14 +2793,14 @@
         "message": ""
       },
       "tags": ["insurance", "coverage", "marsh"],
-      "searchText": "what is shipping insurance? shipping insurance provides financial protection for your package if it is lost or damaged during transit. our coverage is offered through marsh, a trusted third-party insurer."
+      "searchText": "what is shipping insurance? shipping insurance through marsh provides financial protection if your package is lost or damaged in transit, paid on documentation under marsh's terms — you don't have to prove carrier fault. coverage depends on full-value declaration, policy-standard packing, and marsh's commodity rules."
     },
     {
       "id": "faq-insurance-why-needed",
       "intent": "faq",
       "title": "Why do I need shipping insurance?",
       "questionVariants": ["Why do I need shipping insurance?"],
-      "answer": "Standard carrier liability is limited and may not fully cover the value of your items. Insurance ensures you're reimbursed up to the declared value if your package is lost or damaged.",
+      "answer": "Standard carrier liability is limited (often $100) and may not cover your item's value. Third-party insurance through Marsh is priced as a percentage of actual value and can close that gap — subject to Marsh's terms, exclusions, and full-value declaration.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2809,7 +2809,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2821,14 +2821,14 @@
         "message": ""
       },
       "tags": ["insurance", "carrier", "limits"],
-      "searchText": "why do i need shipping insurance? standard carrier liability is limited and may not fully cover the value of your items. insurance ensures you're reimbursed up to the declared value if your package is lost or damaged."
+      "searchText": "why do i need shipping insurance? standard carrier liability is limited (often $100) and may not cover your item's value. third-party insurance through marsh is priced as a percentage of actual value and can close that gap — subject to marsh's terms, exclusions, and full-value declaration."
     },
     {
       "id": "faq-insurance-coverage-amount",
       "intent": "faq",
       "title": "How much coverage can I purchase?",
       "questionVariants": ["How much coverage can I purchase?"],
-      "answer": "We offer high-value coverage for packages packed by our professional staff, subject to Marsh's policy terms. Contact us for specific coverage limits and pricing.",
+      "answer": "Marsh's program guide publishes no single per-package dollar maximum. Coverage is priced as a percentage of the shipment's actual value and is subject to Marsh's terms, including pre-approval for shipments $10,000+ (and jewelry/artwork/antiques/collectibles over $5,000). Contact us and we'll confirm what Marsh will cover for your shipment.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2837,7 +2837,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2849,14 +2849,14 @@
         "message": ""
       },
       "tags": ["coverage", "limits", "marsh"],
-      "searchText": "how much coverage can i purchase? we offer coverage up to $50,000 per package when packed by our professional staff, subject to marsh's policy terms."
+      "searchText": "how much coverage can i purchase? marsh's program guide publishes no single per-package dollar maximum. coverage is priced as a percentage of the shipment's actual value and is subject to marsh's terms, including pre-approval for shipments $10,000+ (and jewelry/artwork/antiques/collectibles over $5,000). contact us and we'll confirm what marsh will cover for your shipment."
     },
     {
       "id": "faq-insurance-eligible-items",
       "intent": "faq",
       "title": "What types of items are eligible for insurance?",
       "questionVariants": ["What types of items are eligible for insurance?"],
-      "answer": "Most standard shipments can be insured. However, certain prohibited or restricted items—like cash, hazardous goods, or perishables—are not eligible. Ask us before shipping high-value or unusual items.",
+      "answer": "Most carrier-approved shipments can be covered, but Marsh excludes some commodities outright (for example live plants/animals, currency and documents, precious metals, human remains, medical/biological material, ammunition/explosives, and counterfeit or illegal goods). Others — including alcohol, firearms, dangerous goods, gems, tobacco, and perishables — need Marsh approval before shipping. Ask us before shipping high-value or unusual items.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2865,7 +2865,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2877,14 +2877,14 @@
         "message": ""
       },
       "tags": ["eligibility", "restricted", "items"],
-      "searchText": "what types of items are eligible for insurance? most standard shipments can be insured. however, certain prohibited or restricted items—like cash, hazardous goods, or perishables—are not eligible. ask us before shipping high-value or unusual items."
+      "searchText": "what types of items are eligible for insurance? most carrier-approved shipments can be covered, but marsh excludes some commodities outright (for example live plants/animals, currency and documents, precious metals, human remains, medical/biological material, ammunition/explosives, and counterfeit or illegal goods). others — including alcohol, firearms, dangerous goods, gems, tobacco, and perishables — need marsh approval before shipping. ask us before shipping high-value or unusual items."
     },
     {
       "id": "faq-insurance-require-professional-packing",
       "intent": "faq",
       "title": "Do I need to use your packing services to qualify?",
       "questionVariants": ["Do I need to use your packing services to qualify?"],
-      "answer": "Yes. For insurance to apply, packages must be packed by our professional staff. This ensures your item is properly protected and meets claim requirements.",
+      "answer": "It depends on the item. Jewelry, artwork, antiques, and collectibles must be professionally packaged. Personal effects and household goods must be packed by us or packed to a standard we review and approve. And packing that doesn't meet policy standards can get a claim denied — we'll confirm what your shipment requires at the counter.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2893,7 +2893,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2905,14 +2905,14 @@
         "message": ""
       },
       "tags": ["packing", "requirements", "claims"],
-      "searchText": "do i need to use your packing services to qualify? yes. for insurance to apply, packages must be packed by our professional staff. this ensures your item is properly protected and meets claim requirements."
+      "searchText": "do i need to use your packing services to qualify? it depends on the item. jewelry, artwork, antiques, and collectibles must be professionally packaged. personal effects and household goods must be packed by us or packed to a standard we review and approve. and packing that doesn't meet policy standards can get a claim denied — we'll confirm what your shipment requires at the counter."
     },
     {
       "id": "faq-insurance-proof-of-value",
       "intent": "faq",
       "title": "What proof of value do I need?",
       "questionVariants": ["What proof of value do I need?"],
-      "answer": "Claims require proof of value, such as a sales receipt, appraisal, or invoice. This ensures reimbursement matches the true value of your shipment.",
+      "answer": "Claims require proof of value — for artwork, antiques, and collectibles, a commercial invoice/receipt or independent appraisal. Keep yours available; Marsh can ask for it, and damaged art/antiques are covered for reasonable repair cost with proof of value declared.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2921,7 +2921,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2933,7 +2933,7 @@
         "message": ""
       },
       "tags": ["proof", "value", "claims"],
-      "searchText": "what proof of value do i need? claims require proof of value, such as a sales receipt, appraisal, or invoice. this ensures reimbursement matches the true value of your shipment."
+      "searchText": "what proof of value do i need? claims require proof of value — for artwork, antiques, and collectibles, a commercial invoice/receipt or independent appraisal. keep yours available; marsh can ask for it, and damaged art/antiques are covered for reasonable repair cost with proof of value declared."
     },
     {
       "id": "faq-insurance-how-to-file",
@@ -2968,7 +2968,7 @@
       "intent": "faq",
       "title": "How long does it take to resolve a claim?",
       "questionVariants": ["How long does it take to resolve a claim?"],
-      "answer": "Most claims are processed within 2–4 weeks once all required documentation is provided, though timelines may vary by case.",
+      "answer": "Timelines vary by case and depend on complete documentation — Marsh's guidebook doesn't publish a fixed resolution time. File promptly, keep all packaging, and we'll guide you through the Marsh claim process.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -2977,7 +2977,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -2989,14 +2989,14 @@
         "message": ""
       },
       "tags": ["claims", "timeline", "processing"],
-      "searchText": "how long does it take to resolve a claim? most claims are processed within 2–4 weeks once all required documentation is provided, though timelines may vary by case."
+      "searchText": "how long does it take to resolve a claim? timelines vary by case and depend on complete documentation — marsh's guidebook doesn't publish a fixed resolution time. file promptly, keep all packaging, and we'll guide you through the marsh claim process."
     },
     {
       "id": "faq-insurance-exclusions",
       "intent": "faq",
       "title": "Are there exclusions to coverage?",
       "questionVariants": ["Are there exclusions to coverage?"],
-      "answer": "Yes. Coverage excludes prohibited items, improper packaging, concealed damage not reported promptly, and shipments not packed by our team.",
+      "answer": "Yes. Marsh coverage excludes, among other things, improper or insufficient packing, inherent vice, delay, gradual deterioration, pre-existing damage, and consequential loss. Some commodities are excluded outright and others need prior Marsh approval. We'll confirm eligibility before your shipment leaves.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3005,7 +3005,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3017,14 +3017,14 @@
         "message": ""
       },
       "tags": ["exclusions", "limits", "policy"],
-      "searchText": "are there exclusions to coverage? yes. coverage excludes prohibited items, improper packaging, concealed damage not reported promptly, and shipments not packed by our team."
+      "searchText": "are there exclusions to coverage? yes. marsh coverage excludes, among other things, improper or insufficient packing, inherent vice, delay, gradual deterioration, pre-existing damage, and consequential loss. some commodities are excluded outright and others need prior marsh approval. we'll confirm eligibility before your shipment leaves."
     },
     {
       "id": "faq-insurance-declare-value",
       "intent": "faq",
       "title": "How do I declare a shipment's value?",
       "questionVariants": ["How do I declare a shipment's value?"],
-      "answer": "At the time of shipping, we'll record the declared value of your item. This amount determines the maximum coverage available.",
+      "answer": "At the time of shipping we record the shipment's true value, and the premium is priced on that actual value. Declare the full value: if a shipment is insured for less than its true value, Marsh can reduce the claim proportionally (a co-insurance penalty). Used goods are insured at actual cash value.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3033,7 +3033,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3045,14 +3045,14 @@
         "message": ""
       },
       "tags": ["value", "declare", "coverage"],
-      "searchText": "how do i declare a shipment's value? at the time of shipping, we'll record the declared value of your item. this amount determines the maximum coverage available."
+      "searchText": "how do i declare a shipment's value? at the time of shipping we record the shipment's true value, and the premium is priced on that actual value. declare the full value: if a shipment is insured for less than its true value, marsh can reduce the claim proportionally (a co-insurance penalty). used goods are insured at actual cash value."
     },
     {
       "id": "faq-insurance-fragile-items",
       "intent": "faq",
       "title": "Are fragile or antique items covered?",
       "questionVariants": ["Are fragile or antique items covered?"],
-      "answer": "Yes, provided they are packed by our professional staff and declared at the correct value. Proper packing is critical for coverage eligibility.",
+      "answer": "Fragile items can be covered when packed professionally to Marsh's standard. Antiques, art, and collectibles are Marsh special-care commodities: professional packing, proof of value on request, and a signature required. Over $5,000 they need Marsh pre-approval before shipping, and if damaged, Marsh covers reasonable repair cost — not loss of value beyond the repair.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3061,7 +3061,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3073,7 +3073,7 @@
         "message": ""
       },
       "tags": ["fragile", "antiques", "coverage"],
-      "searchText": "are fragile or antique items covered? yes, provided they are packed by our professional staff and declared at the correct value. proper packing is critical for coverage eligibility."
+      "searchText": "are fragile or antique items covered? fragile items can be covered when packed professionally to marsh's standard. antiques, art, and collectibles are marsh special-care commodities: professional packing, proof of value on request, and a signature required. over $5,000 they need marsh pre-approval before shipping, and if damaged, marsh covers reasonable repair cost — not loss of value beyond the repair."
     },
     {
       "id": "faq-insurance-oversized",
@@ -3108,7 +3108,7 @@
       "intent": "faq",
       "title": "Does insurance cover international shipments?",
       "questionVariants": ["Does insurance cover international shipments?"],
-      "answer": "Yes, insurance can cover international shipments, but some restrictions and additional documentation may apply depending on destination country.",
+      "answer": "Yes — Marsh coverage applies to DHL, FedEx, UPS, and USPS shipments domestically and internationally, but certain countries may be restricted and additional documentation can apply. Note we accept international shipments on a pre-labeled basis only.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3117,7 +3117,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3129,14 +3129,14 @@
         "message": ""
       },
       "tags": ["international", "coverage", "shipping"],
-      "searchText": "does insurance cover international shipments? yes, insurance can cover international shipments, but some restrictions and additional documentation may apply depending on destination country."
+      "searchText": "does insurance cover international shipments? yes — marsh coverage applies to dhl, fedex, ups, and usps shipments domestically and internationally, but certain countries may be restricted and additional documentation can apply. note we accept international shipments on a pre-labeled basis only."
     },
     {
       "id": "faq-insurance-cost",
       "intent": "faq",
       "title": "How much does shipping insurance cost?",
       "questionVariants": ["How much does shipping insurance cost?"],
-      "answer": "Rates are based on the declared value of your shipment. We'll calculate the cost at the time of shipping so you know exactly what you're paying for protection.",
+      "answer": "Rates are based on the shipment's actual value — you pay a percentage of value (a minimum premium applies to every covered shipment), not carrier $100 increments. We'll calculate the exact cost at the counter. For jewelry, artwork, antiques, and collectibles the underwriter may impose a different base rate; we'll confirm before shipping.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3145,7 +3145,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3157,14 +3157,14 @@
         "message": ""
       },
       "tags": ["cost", "pricing", "coverage"],
-      "searchText": "how much does shipping insurance cost? rates are based on the declared value of your shipment. we'll calculate the cost at the time of shipping so you know exactly what you're paying for protection."
+      "searchText": "how much does shipping insurance cost? rates are based on the shipment's actual value — you pay a percentage of value (a minimum premium applies to every covered shipment), not carrier $100 increments. we'll calculate the exact cost at the counter. for jewelry, artwork, antiques, and collectibles the underwriter may impose a different base rate; we'll confirm before shipping."
     },
     {
       "id": "faq-insurance-multiple-items",
       "intent": "faq",
       "title": "Can I insure multiple items in one shipment?",
       "questionVariants": ["Can I insure multiple items in one shipment?"],
-      "answer": "Yes, as long as the items are packed securely in one box or crate by our staff. Each package is insured separately by value.",
+      "answer": "Yes, as long as every item is packed to Marsh's standard in one box or crate. For personal effects, Marsh may require an itemized, valued inventory before shipment — we'll tell you if yours needs one.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3173,7 +3173,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3185,14 +3185,14 @@
         "message": ""
       },
       "tags": ["multiple", "shipments", "coverage"],
-      "searchText": "can i insure multiple items in one shipment? yes, as long as the items are packed securely in one box or crate by our staff. each package is insured separately by value."
+      "searchText": "can i insure multiple items in one shipment? yes, as long as every item is packed to marsh's standard in one box or crate. for personal effects, marsh may require an itemized, valued inventory before shipment — we'll tell you if yours needs one."
     },
     {
       "id": "faq-insurance-report-damage",
       "intent": "faq",
       "title": "How soon should I report damage?",
       "questionVariants": ["How soon should I report damage?"],
-      "answer": "Immediately. All visible damage must be reported at the time of delivery or as soon as possible to keep your claim valid.",
+      "answer": "Immediately, and inspect before signing a clean delivery receipt. Note any visible damage or shortage at delivery if you can, and keep all packaging until the claim is resolved — Marsh may inspect the shipment and packaging.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3201,7 +3201,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3213,7 +3213,7 @@
         "message": ""
       },
       "tags": ["damage", "reporting", "claims"],
-      "searchText": "how soon should i report damage? immediately. all visible damage must be reported at the time of delivery or as soon as possible to keep your claim valid."
+      "searchText": "how soon should i report damage? immediately, and inspect before signing a clean delivery receipt. note any visible damage or shortage at delivery if you can, and keep all packaging until the claim is resolved — marsh may inspect the shipment and packaging."
     },
     {
       "id": "faq-insurance-track",
@@ -3248,7 +3248,7 @@
       "intent": "faq",
       "title": "What is the Peace of Mind Guarantee?",
       "questionVariants": ["What is the Peace of Mind Guarantee?"],
-      "answer": "Our Peace of Mind Guarantee means your package is packed by professionals, insured up to its declared value, and handled with the highest level of care.",
+      "answer": "There is no blanket guarantee — coverage is what Marsh approves for your shipment: declared at full value, packed to policy standard, with required signatures and any pre-approvals completed. We'll put the coverage and its conditions in writing at the counter.",
       "confidence": {
         "minimumSimilarity": 0.78,
         "requiresExactMatch": false
@@ -3257,7 +3257,7 @@
         {
           "type": "page",
           "url": "https://mailboxplusohio.com/specialty/insurance",
-          "lastVerified": "2026-01-02"
+          "lastVerified": "2027-01-01"
         }
       ],
       "constraints": {
@@ -3269,7 +3269,7 @@
         "message": ""
       },
       "tags": ["peace of mind", "guarantee", "insurance"],
-      "searchText": "what is the peace of mind guarantee? our peace of mind guarantee means your package is packed by professionals, insured up to its declared value, and handled with the highest level of care."
+      "searchText": "what is the peace of mind guarantee? there is no blanket guarantee — coverage is what marsh approves for your shipment: declared at full value, packed to policy standard, with required signatures and any pre-approvals completed. we'll put the coverage and its conditions in writing at the counter."
     },
     {
       "id": "faq-flyers-brochures",
