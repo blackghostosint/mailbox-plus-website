@@ -8,6 +8,7 @@ export const golfClubShippingFaqs: FAQ[] = [
   { question: 'Do I need to disassemble the clubs?', answer: 'No, we handle the packing for you.' },
   {
     question: 'Is insurance available for expensive club sets?',
-    answer: 'Yes, coverage is available for valuable sets.',
+    answer:
+      "Yes — third-party coverage through Marsh is available for valuable sets, subject to Marsh's terms (full-value declaration and policy-standard packing). We'll confirm eligibility and cost at the counter.",
   },
 ];

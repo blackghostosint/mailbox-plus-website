@@ -195384,7 +195384,7 @@
       -0.000023283733074899836, 0.00006308238439053162, 0.00027225237464258395,
       0.00012132636549009505, -0.00012418980927917446, -0.0002843223965607692
     ],
-    "faq-insurance-what-is::what is shipping insurance? shipping insurance provides financial protection for your package if it is lost or damaged during transit. our coverage is offered through marsh, a trusted third-party insurer.": [
+    "faq-insurance-what-is::what is shipping insurance? shipping insurance through marsh provides financial protection if your package is lost or damaged in transit, paid on documentation under marsh's terms — you don't have to prove carrier fault. coverage depends on full-value declaration, policy-standard packing, and marsh's commodity rules.": [
       -0.000672339229532441, -0.0005352321270107622, -0.0004696048911504931, -0.0007875317838829433,
       -0.0007311181690892175, -0.0006552370646226339, -0.0003583776613504038,
       -0.0004950042685799025, -0.0007138104314513128, -0.00029970026976774766,
@@ -195627,7 +195627,7 @@
       -0.0008026252803290495, -0.0007144098121766095, -0.0006744915512278244,
       -0.0003315640426228771, -0.0007038810210062127, -0.0003915665114288129, -0.0006482674061061681
     ],
-    "RETRIEVAL_DOCUMENT::what is shipping insurance? shipping insurance provides financial protection for your package if it is lost or damaged during transit. our coverage is offered through marsh, a trusted third-party insurer.": [
+    "RETRIEVAL_DOCUMENT::what is shipping insurance? shipping insurance through marsh provides financial protection if your package is lost or damaged in transit, paid on documentation under marsh's terms — you don't have to prove carrier fault. coverage depends on full-value declaration, policy-standard packing, and marsh's commodity rules.": [
       -0.000672339229532441, -0.0005352321270107622, -0.0004696048911504931, -0.0007875317838829433,
       -0.0007311181690892175, -0.0006552370646226339, -0.0003583776613504038,
       -0.0004950042685799025, -0.0007138104314513128, -0.00029970026976774766,
@@ -196612,7 +196612,7 @@
       -0.00015032362821394704, 0.00024922140357803746, -0.00021951369531433187,
       0.00012090807009401318, 0.00016705046186921792, 0.00020591385853688913
     ],
-    "faq-insurance-why-needed::why do i need shipping insurance? standard carrier liability is limited and may not fully cover the value of your items. insurance ensures you're reimbursed up to the declared value if your package is lost or damaged.": [
+    "faq-insurance-why-needed::why do i need shipping insurance? standard carrier liability is limited (often $100) and may not cover your item's value. third-party insurance through marsh is priced as a percentage of actual value and can close that gap — subject to marsh's terms, exclusions, and full-value declaration.": [
       -0.00016342023076363417, -0.00011625102959947303, -0.0002242746139205879,
       -0.0002647262198725156, -0.000036226500930821354, -0.0001928128037722092,
       0.00019399840734872349, 0.00010661769114478891, -0.00021080477119952135,
@@ -196862,7 +196862,7 @@
       0.00014294072347328053, -0.00015294781169843162, 0.0002834656868407616,
       0.00019935218717335909, 0.0002451847997543935, -0.00016891757010275378
     ],
-    "RETRIEVAL_DOCUMENT::why do i need shipping insurance? standard carrier liability is limited and may not fully cover the value of your items. insurance ensures you're reimbursed up to the declared value if your package is lost or damaged.": [
+    "RETRIEVAL_DOCUMENT::why do i need shipping insurance? standard carrier liability is limited (often $100) and may not cover your item's value. third-party insurance through marsh is priced as a percentage of actual value and can close that gap — subject to marsh's terms, exclusions, and full-value declaration.": [
       -0.00016342023076363417, -0.00011625102959947303, -0.0002242746139205879,
       -0.0002647262198725156, -0.000036226500930821354, -0.0001928128037722092,
       0.00019399840734872349, 0.00010661769114478891, -0.00021080477119952135,
@@ -197858,7 +197858,7 @@
       -0.00020922027159333206, -0.00021046512948695912, -0.00024215084640963802,
       0.00006814050175990929, -0.000019081221391381287
     ],
-    "faq-insurance-coverage-amount::how much coverage can i purchase? we offer coverage up to $50,000 per package when packed by our professional staff, subject to marsh's policy terms.": [
+    "faq-insurance-coverage-amount::how much coverage can i purchase? marsh's program guide publishes no single per-package dollar maximum. coverage is priced as a percentage of the shipment's actual value and is subject to marsh's terms, including pre-approval for shipments $10,000+ (and jewelry/artwork/antiques/collectibles over $5,000). contact us and we'll confirm what marsh will cover for your shipment.": [
       -0.0003684235255899349, -0.0006547183780725318, -0.0008609082364877727,
       -0.0008282692906984856, -0.0006120873622131236, -0.0007384694621605166,
       -0.00034245999597292743, -0.000699199685538876, -0.0008581290836323748,
@@ -198099,7 +198099,7 @@
       -0.0003882962023803615, -0.0005861634640093838, -0.0005737365389866279,
       -0.0005561079909724853, -0.0006955684572982222, -0.0005979835330164778, -0.0007252573397623942
     ],
-    "RETRIEVAL_DOCUMENT::how much coverage can i purchase? we offer coverage up to $50,000 per package when packed by our professional staff, subject to marsh's policy terms.": [
+    "RETRIEVAL_DOCUMENT::how much coverage can i purchase? marsh's program guide publishes no single per-package dollar maximum. coverage is priced as a percentage of the shipment's actual value and is subject to marsh's terms, including pre-approval for shipments $10,000+ (and jewelry/artwork/antiques/collectibles over $5,000). contact us and we'll confirm what marsh will cover for your shipment.": [
       -0.0003684235255899349, -0.0006547183780725318, -0.0008609082364877727,
       -0.0008282692906984856, -0.0006120873622131236, -0.0007384694621605166,
       -0.00034245999597292743, -0.000699199685538876, -0.0008581290836323748,
@@ -199088,7 +199088,7 @@
       -0.00016549931133633537, -0.00023682173965258185, 0.00023154363745646922,
       -0.000012894604099363718, 0.00025741202956062353, -0.00012450926779268543
     ],
-    "faq-insurance-eligible-items::what types of items are eligible for insurance? most standard shipments can be insured. however, certain prohibited or restricted items—like cash, hazardous goods, or perishables—are not eligible. ask us before shipping high-value or unusual items.": [
+    "faq-insurance-eligible-items::what types of items are eligible for insurance? most carrier-approved shipments can be covered, but marsh excludes some commodities outright (for example live plants/animals, currency and documents, precious metals, human remains, medical/biological material, ammunition/explosives, and counterfeit or illegal goods). others — including alcohol, firearms, dangerous goods, gems, tobacco, and perishables — need marsh approval before shipping. ask us before shipping high-value or unusual items.": [
       -0.00017999238028733154, 0.00017915374512807202, -0.00023309604497365964,
       0.0002593411199134367, -0.000023179974755934697, -0.00021679089944363127,
       0.00013626955490457916, 0.00025406687165520266, -0.000025485602981391588,
@@ -199337,7 +199337,7 @@
       -0.00002736325515212312, 0.00011730007289513338, -0.00016566631477915464,
       0.00011585039677912717, 0.00020128975517248008, 0.00020642794167921182, 0.00009742268792566324
     ],
-    "RETRIEVAL_DOCUMENT::what types of items are eligible for insurance? most standard shipments can be insured. however, certain prohibited or restricted items—like cash, hazardous goods, or perishables—are not eligible. ask us before shipping high-value or unusual items.": [
+    "RETRIEVAL_DOCUMENT::what types of items are eligible for insurance? most carrier-approved shipments can be covered, but marsh excludes some commodities outright (for example live plants/animals, currency and documents, precious metals, human remains, medical/biological material, ammunition/explosives, and counterfeit or illegal goods). others — including alcohol, firearms, dangerous goods, gems, tobacco, and perishables — need marsh approval before shipping. ask us before shipping high-value or unusual items.": [
       -0.00017999238028733154, 0.00017915374512807202, -0.00023309604497365964,
       0.0002593411199134367, -0.000023179974755934697, -0.00021679089944363127,
       0.00013626955490457916, 0.00025406687165520266, -0.000025485602981391588,
@@ -200321,7 +200321,7 @@
       -0.0005298687318242199, -0.0008185558852405953, -0.0006062274165261171,
       -0.0008470572485760923, -0.00046202627232199583, -0.0008333490489673108
     ],
-    "faq-insurance-require-professional-packing::do i need to use your packing services to qualify? yes. for insurance to apply, packages must be packed by our professional staff. this ensures your item is properly protected and meets claim requirements.": [
+    "faq-insurance-require-professional-packing::do i need to use your packing services to qualify? it depends on the item. jewelry, artwork, antiques, and collectibles must be professionally packaged. personal effects and household goods must be packed by us or packed to a standard we review and approve. and packing that doesn't meet policy standards can get a claim denied — we'll confirm what your shipment requires at the counter.": [
       -0.0007388074624619871, -0.0007880431339812564, -0.0006413068171670253,
       -0.0002896839409048049, -0.0005800587610709827, -0.0007760877036088262,
       -0.00035537690120932155, -0.00042155025784611894, -0.0006875585836326953,
@@ -200566,7 +200566,7 @@
       -0.0006150583577743654, -0.0005047232063442946, -0.0007867777601369499,
       -0.00042534885564879247, -0.0007808000449507348, -0.0008600481058887818
     ],
-    "RETRIEVAL_DOCUMENT::do i need to use your packing services to qualify? yes. for insurance to apply, packages must be packed by our professional staff. this ensures your item is properly protected and meets claim requirements.": [
+    "RETRIEVAL_DOCUMENT::do i need to use your packing services to qualify? it depends on the item. jewelry, artwork, antiques, and collectibles must be professionally packaged. personal effects and household goods must be packed by us or packed to a standard we review and approve. and packing that doesn't meet policy standards can get a claim denied — we'll confirm what your shipment requires at the counter.": [
       -0.0007388074624619871, -0.0007880431339812564, -0.0006413068171670253,
       -0.0002896839409048049, -0.0005800587610709827, -0.0007760877036088262,
       -0.00035537690120932155, -0.00042155025784611894, -0.0006875585836326953,
@@ -201540,7 +201540,7 @@
       -0.0004784753969073309, -0.0004990435568048291, -0.0005251110922259266,
       -0.0008474017470668523, -0.00042965481455638617, -0.0006327427891290218
     ],
-    "faq-insurance-proof-of-value::what proof of value do i need? claims require proof of value, such as a sales receipt, appraisal, or invoice. this ensures reimbursement matches the true value of your shipment.": [
+    "faq-insurance-proof-of-value::what proof of value do i need? claims require proof of value — for artwork, antiques, and collectibles, a commercial invoice/receipt or independent appraisal. keep yours available; marsh can ask for it, and damaged art/antiques are covered for reasonable repair cost with proof of value declared.": [
       0.00000942720187454027, 0.000045158499711961586, -0.00017942868319730776,
       -0.00016359623100738025, -0.0001336563882464683, 0.000047603780744265494,
       0.000046952860793358725, -0.00023361838785550124, -0.00014368501045587684,
@@ -201789,7 +201789,7 @@
       -0.00018844503825872814, 0.0002703594778601088, -0.00025998683331923244,
       -0.000017099642360514227, -0.00014679606132389917
     ],
-    "RETRIEVAL_DOCUMENT::what proof of value do i need? claims require proof of value, such as a sales receipt, appraisal, or invoice. this ensures reimbursement matches the true value of your shipment.": [
+    "RETRIEVAL_DOCUMENT::what proof of value do i need? claims require proof of value — for artwork, antiques, and collectibles, a commercial invoice/receipt or independent appraisal. keep yours available; marsh can ask for it, and damaged art/antiques are covered for reasonable repair cost with proof of value declared.": [
       0.00000942720187454027, 0.000045158499711961586, -0.00017942868319730776,
       -0.00016359623100738025, -0.0001336563882464683, 0.000047603780744265494,
       0.000046952860793358725, -0.00023361838785550124, -0.00014368501045587684,
@@ -204024,7 +204024,7 @@
       -0.00016909506146366455, 0.00003264840176844001, 0.00010594643960772802,
       0.000016942916806150696, 0.00009528967656839334, 0.00020021647233677957
     ],
-    "faq-insurance-claim-timeline::how long does it take to resolve a claim? most claims are processed within 2–4 weeks once all required documentation is provided, though timelines may vary by case.": [
+    "faq-insurance-claim-timeline::how long does it take to resolve a claim? timelines vary by case and depend on complete documentation — marsh's guidebook doesn't publish a fixed resolution time. file promptly, keep all packaging, and we'll guide you through the marsh claim process.": [
       -0.0007930395717080041, -0.0005973063438331617, -0.0007977621248724211, -0.000593406396991193,
       -0.00036065588460617735, -0.0007542259330298339, -0.0008446705070910688,
       -0.000494624261860565, -0.0006156935773237905, -0.0007279917289874168, -0.0007583761305903787,
@@ -204266,7 +204266,7 @@
       -0.0004622774981871841, -0.00032095521862849974, -0.0008434167757683013,
       -0.00039376578908472114, -0.0006328741563595028, -0.000417219980194045
     ],
-    "RETRIEVAL_DOCUMENT::how long does it take to resolve a claim? most claims are processed within 2–4 weeks once all required documentation is provided, though timelines may vary by case.": [
+    "RETRIEVAL_DOCUMENT::how long does it take to resolve a claim? timelines vary by case and depend on complete documentation — marsh's guidebook doesn't publish a fixed resolution time. file promptly, keep all packaging, and we'll guide you through the marsh claim process.": [
       -0.0007930395717080041, -0.0005973063438331617, -0.0007977621248724211, -0.000593406396991193,
       -0.00036065588460617735, -0.0007542259330298339, -0.0008446705070910688,
       -0.000494624261860565, -0.0006156935773237905, -0.0007279917289874168, -0.0007583761305903787,
@@ -205245,7 +205245,7 @@
       -0.0003533725881681539, -0.0006445078177333991, -0.0008181122085554469, -0.000843874393878782,
       -0.0007128792658341354
     ],
-    "faq-insurance-exclusions::are there exclusions to coverage? yes. coverage excludes prohibited items, improper packaging, concealed damage not reported promptly, and shipments not packed by our team.": [
+    "faq-insurance-exclusions::are there exclusions to coverage? yes. marsh coverage excludes, among other things, improper or insufficient packing, inherent vice, delay, gradual deterioration, pre-existing damage, and consequential loss. some commodities are excluded outright and others need prior marsh approval. we'll confirm eligibility before your shipment leaves.": [
       -0.0005199947172336288, -0.0003806107819222437, -0.0003823030020516085,
       -0.0005161519157392732, -0.00047354414185247004, -0.000673694388866346,
       -0.0005939221904693346, -0.0007604757977259824, -0.0003081674080386454,
@@ -205490,7 +205490,7 @@
       -0.000580307622957095, -0.0007092508326094124, -0.0006991990945935515, -0.0008409268662773804,
       -0.0006759738069029721, -0.0004094875397666754, -0.0007817834011118352
     ],
-    "RETRIEVAL_DOCUMENT::are there exclusions to coverage? yes. coverage excludes prohibited items, improper packaging, concealed damage not reported promptly, and shipments not packed by our team.": [
+    "RETRIEVAL_DOCUMENT::are there exclusions to coverage? yes. marsh coverage excludes, among other things, improper or insufficient packing, inherent vice, delay, gradual deterioration, pre-existing damage, and consequential loss. some commodities are excluded outright and others need prior marsh approval. we'll confirm eligibility before your shipment leaves.": [
       -0.0005199947172336288, -0.0003806107819222437, -0.0003823030020516085,
       -0.0005161519157392732, -0.00047354414185247004, -0.000673694388866346,
       -0.0005939221904693346, -0.0007604757977259824, -0.0003081674080386454,
@@ -206478,7 +206478,7 @@
       -0.00009110716828641975, 0.00007971289572568094, -0.000184305142287025,
       0.00021603342829057626, 0.00017797086698724402
     ],
-    "faq-insurance-declare-value::how do i declare a shipment's value? at the time of shipping, we'll record the declared value of your item. this amount determines the maximum coverage available.": [
+    "faq-insurance-declare-value::how do i declare a shipment's value? at the time of shipping we record the shipment's true value, and the premium is priced on that actual value. declare the full value: if a shipment is insured for less than its true value, marsh can reduce the claim proportionally (a co-insurance penalty). used goods are insured at actual cash value.": [
       -0.0004389517144913036, -0.0005134715220942059, -0.0007593598863559781,
       -0.0005684293538090612, -0.0005096294776973007, -0.0008522749368289116,
       -0.0008597633315496367, -0.0005873844303565268, -0.0005612828044311942,
@@ -206720,7 +206720,7 @@
       -0.0007428547014323289, -0.0007663949644263914, -0.0007026903507866666,
       -0.0005000181738546234, -0.0004490956034695933, -0.0006694198812219763, -0.0007882309549864945
     ],
-    "RETRIEVAL_DOCUMENT::how do i declare a shipment's value? at the time of shipping, we'll record the declared value of your item. this amount determines the maximum coverage available.": [
+    "RETRIEVAL_DOCUMENT::how do i declare a shipment's value? at the time of shipping we record the shipment's true value, and the premium is priced on that actual value. declare the full value: if a shipment is insured for less than its true value, marsh can reduce the claim proportionally (a co-insurance penalty). used goods are insured at actual cash value.": [
       -0.0004389517144913036, -0.0005134715220942059, -0.0007593598863559781,
       -0.0005684293538090612, -0.0005096294776973007, -0.0008522749368289116,
       -0.0008597633315496367, -0.0005873844303565268, -0.0005612828044311942,
@@ -207706,7 +207706,7 @@
       -0.0002125920193357082, 0.00023759134396852838, -0.00014811004685936948,
       0.00011467119178422513, -0.0002695452376755219, -0.00005160983235008407
     ],
-    "faq-insurance-fragile-items::are fragile or antique items covered? yes, provided they are packed by our professional staff and declared at the correct value. proper packing is critical for coverage eligibility.": [
+    "faq-insurance-fragile-items::are fragile or antique items covered? fragile items can be covered when packed professionally to marsh's standard. antiques, art, and collectibles are marsh special-care commodities: professional packing, proof of value on request, and a signature required. over $5,000 they need marsh pre-approval before shipping, and if damaged, marsh covers reasonable repair cost — not loss of value beyond the repair.": [
       -0.0003216593588348401, -0.0007707575780857594, -0.0003338091295105486,
       -0.0005424875083216426, -0.00031802383837989926, -0.00046459128189813346,
       -0.0008448919819131819, -0.0006369218856975328, -0.000516471743758186,
@@ -207949,7 +207949,7 @@
       -0.0005756727767795502, -0.00047127043630343027, -0.0005738550165520797,
       -0.00031818728820961724, -0.0008293964427533964
     ],
-    "RETRIEVAL_DOCUMENT::are fragile or antique items covered? yes, provided they are packed by our professional staff and declared at the correct value. proper packing is critical for coverage eligibility.": [
+    "RETRIEVAL_DOCUMENT::are fragile or antique items covered? fragile items can be covered when packed professionally to marsh's standard. antiques, art, and collectibles are marsh special-care commodities: professional packing, proof of value on request, and a signature required. over $5,000 they need marsh pre-approval before shipping, and if damaged, marsh covers reasonable repair cost — not loss of value beyond the repair.": [
       -0.0003216593588348401, -0.0007707575780857594, -0.0003338091295105486,
       -0.0005424875083216426, -0.00031802383837989926, -0.00046459128189813346,
       -0.0008448919819131819, -0.0006369218856975328, -0.000516471743758186,
@@ -210174,7 +210174,7 @@
       -0.0004594477477375545, -0.0007678023895730905, -0.0006519691292023891,
       -0.0006379112499214502, -0.00043857760389754194, -0.000751092407295871
     ],
-    "faq-insurance-intl-shipping::does insurance cover international shipments? yes, insurance can cover international shipments, but some restrictions and additional documentation may apply depending on destination country.": [
+    "faq-insurance-intl-shipping::does insurance cover international shipments? yes — marsh coverage applies to dhl, fedex, ups, and usps shipments domestically and internationally, but certain countries may be restricted and additional documentation can apply. note we accept international shipments on a pre-labeled basis only.": [
       -0.0001775050977803865, 0.0002637383344331703, 0.00014711991541210189, 0.00025130015829837645,
       -0.00007765322140023099, 0.00008859416383793965, -0.00026738366540144553,
       0.0002531512835965909, -0.0001797422866434692, 0.0002389312756239436, -0.00023524139885972204,
@@ -210423,7 +210423,7 @@
       0.000025700449494594874, 0.0001540839081783792, -0.00021303037004759016,
       0.00006651182288076386, -0.00013162540272210104
     ],
-    "RETRIEVAL_DOCUMENT::does insurance cover international shipments? yes, insurance can cover international shipments, but some restrictions and additional documentation may apply depending on destination country.": [
+    "RETRIEVAL_DOCUMENT::does insurance cover international shipments? yes — marsh coverage applies to dhl, fedex, ups, and usps shipments domestically and internationally, but certain countries may be restricted and additional documentation can apply. note we accept international shipments on a pre-labeled basis only.": [
       -0.0001775050977803865, 0.0002637383344331703, 0.00014711991541210189, 0.00025130015829837645,
       -0.00007765322140023099, 0.00008859416383793965, -0.00026738366540144553,
       0.0002531512835965909, -0.0001797422866434692, 0.0002389312756239436, -0.00023524139885972204,
@@ -211419,7 +211419,7 @@
       0.0002615033403600847, 0.00009929682703298771, -0.00003633022009431646, -0.00005093902726167,
       -0.0002563557342431788
     ],
-    "faq-insurance-cost::how much does shipping insurance cost? rates are based on the declared value of your shipment. we'll calculate the cost at the time of shipping so you know exactly what you're paying for protection.": [
+    "faq-insurance-cost::how much does shipping insurance cost? rates are based on the shipment's actual value — you pay a percentage of value (a minimum premium applies to every covered shipment), not carrier $100 increments. we'll calculate the exact cost at the counter. for jewelry, artwork, antiques, and collectibles the underwriter may impose a different base rate; we'll confirm before shipping.": [
       -0.0005821671527742486, -0.000739451455140672, -0.0006811054508440901, -0.0005480095883452397,
       -0.0008234373047689267, -0.0006638892061666889, -0.0004670404824973152,
       -0.0005877672001365856, -0.0008245568188811675, -0.0006763029334466681,
@@ -211663,7 +211663,7 @@
       -0.0004583568177240497, -0.0007113447158802564, -0.00042057569323705816,
       -0.0006043122317068688
     ],
-    "RETRIEVAL_DOCUMENT::how much does shipping insurance cost? rates are based on the declared value of your shipment. we'll calculate the cost at the time of shipping so you know exactly what you're paying for protection.": [
+    "RETRIEVAL_DOCUMENT::how much does shipping insurance cost? rates are based on the shipment's actual value — you pay a percentage of value (a minimum premium applies to every covered shipment), not carrier $100 increments. we'll calculate the exact cost at the counter. for jewelry, artwork, antiques, and collectibles the underwriter may impose a different base rate; we'll confirm before shipping.": [
       -0.0005821671527742486, -0.000739451455140672, -0.0006811054508440901, -0.0005480095883452397,
       -0.0008234373047689267, -0.0006638892061666889, -0.0004670404824973152,
       -0.0005877672001365856, -0.0008245568188811675, -0.0006763029334466681,
@@ -212652,7 +212652,7 @@
       0.0001949319997018544, -0.00006139818520035937, -0.000009636231234944155,
       -0.000025728786890013972, -0.00018629057199963947, -0.0001403192654635435
     ],
-    "faq-insurance-multiple-items::can i insure multiple items in one shipment? yes, as long as the items are packed securely in one box or crate by our staff. each package is insured separately by value.": [
+    "faq-insurance-multiple-items::can i insure multiple items in one shipment? yes, as long as every item is packed to marsh's standard in one box or crate. for personal effects, marsh may require an itemized, valued inventory before shipment — we'll tell you if yours needs one.": [
       -0.00045340596307420365, -0.000764869062335629, -0.0007858746153200123,
       -0.00033635380049907947, -0.00034874219865785224, -0.0006215766728389549,
       -0.0006538736700775863, -0.0006720563619984074, -0.0005388445579313483, -0.000587633006646579,
@@ -212896,7 +212896,7 @@
       -0.0005787236609389508, -0.0006541064323056344, -0.000526391778730775, -0.0002936369792644226,
       -0.00046039130610956195
     ],
-    "RETRIEVAL_DOCUMENT::can i insure multiple items in one shipment? yes, as long as the items are packed securely in one box or crate by our staff. each package is insured separately by value.": [
+    "RETRIEVAL_DOCUMENT::can i insure multiple items in one shipment? yes, as long as every item is packed to marsh's standard in one box or crate. for personal effects, marsh may require an itemized, valued inventory before shipment — we'll tell you if yours needs one.": [
       -0.00045340596307420365, -0.000764869062335629, -0.0007858746153200123,
       -0.00033635380049907947, -0.00034874219865785224, -0.0006215766728389549,
       -0.0006538736700775863, -0.0006720563619984074, -0.0005388445579313483, -0.000587633006646579,
@@ -213886,7 +213886,7 @@
       0.00010002983029417071, -0.00005874646046022343, -0.00018203731553645392,
       0.00012391197392945356, -0.00017962707743669583
     ],
-    "faq-insurance-report-damage::how soon should i report damage? immediately. all visible damage must be reported at the time of delivery or as soon as possible to keep your claim valid.": [
+    "faq-insurance-report-damage::how soon should i report damage? immediately, and inspect before signing a clean delivery receipt. note any visible damage or shortage at delivery if you can, and keep all packaging until the claim is resolved — marsh may inspect the shipment and packaging.": [
       -0.00031503279316491296, -0.0005562852336099288, -0.0008511862050040843,
       -0.00033482033304269113, -0.0008600681824733185, -0.00032081623359733405,
       -0.0006127449872103737, -0.000763939228887582, -0.0006584824651654435, -0.0003302579787486785,
@@ -214131,7 +214131,7 @@
       -0.0003977322760763082, -0.0006935249128047985, -0.0003813504024060585,
       -0.0008646899811229536, -0.0005510293618336558
     ],
-    "RETRIEVAL_DOCUMENT::how soon should i report damage? immediately. all visible damage must be reported at the time of delivery or as soon as possible to keep your claim valid.": [
+    "RETRIEVAL_DOCUMENT::how soon should i report damage? immediately, and inspect before signing a clean delivery receipt. note any visible damage or shortage at delivery if you can, and keep all packaging until the claim is resolved — marsh may inspect the shipment and packaging.": [
       -0.00031503279316491296, -0.0005562852336099288, -0.0008511862050040843,
       -0.00033482033304269113, -0.0008600681824733185, -0.00032081623359733405,
       -0.0006127449872103737, -0.000763939228887582, -0.0006584824651654435, -0.0003302579787486785,
@@ -216334,7 +216334,7 @@
       -0.0004132601142312755, -0.0005466052192571015, -0.000401932355555345,
       -0.00033408220154474837, -0.0007192928634884005
     ],
-    "faq-insurance-peace-of-mind::what is the peace of mind guarantee? our peace of mind guarantee means your package is packed by professionals, insured up to its declared value, and handled with the highest level of care.": [
+    "faq-insurance-peace-of-mind::what is the peace of mind guarantee? there is no blanket guarantee — coverage is what marsh approves for your shipment: declared at full value, packed to policy standard, with required signatures and any pre-approvals completed. we'll put the coverage and its conditions in writing at the counter.": [
       -0.00008756552789318181, -0.00018979626446879622, -0.00005872023810667209,
       0.000186261763540777, -0.00023719273384599504, 0.00024094752229683895, 0.00028232444947729916,
       0.0000027746327313092123, -0.00005416102892641201, -0.0001361946173419167,
@@ -216582,7 +216582,7 @@
       -0.00003224365797570466, -0.00010521823140763068, 0.00018164315098357544,
       0.0001101536619751869, -0.0002252353290958124
     ],
-    "RETRIEVAL_DOCUMENT::what is the peace of mind guarantee? our peace of mind guarantee means your package is packed by professionals, insured up to its declared value, and handled with the highest level of care.": [
+    "RETRIEVAL_DOCUMENT::what is the peace of mind guarantee? there is no blanket guarantee — coverage is what marsh approves for your shipment: declared at full value, packed to policy standard, with required signatures and any pre-approvals completed. we'll put the coverage and its conditions in writing at the counter.": [
       -0.00008756552789318181, -0.00018979626446879622, -0.00005872023810667209,
       0.000186261763540777, -0.00023719273384599504, 0.00024094752229683895, 0.00028232444947729916,
       0.0000027746327313092123, -0.00005416102892641201, -0.0001361946173419167,

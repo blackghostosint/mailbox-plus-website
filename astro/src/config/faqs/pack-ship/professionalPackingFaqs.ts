@@ -12,6 +12,6 @@ export const professionalPackingFaqs: FAQ[] = [
   {
     question: 'Do you guarantee safe delivery?',
     answer:
-      'We use professional packing methods to minimize risk, and insurance is available for added protection.',
+      "No packing method can guarantee safe delivery. Professional packing — plus third-party insurance through Marsh when the shipment qualifies — is the strongest protection we offer, and coverage still depends on Marsh's terms and exclusions.",
   },
 ];

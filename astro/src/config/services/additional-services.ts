@@ -539,7 +539,7 @@ export const additionalServices: Service[] = [
       'shipping insurance, declared value, package protection, Concord Township, Lake County',
     heroTitle: 'Ship With Confidence \u2014 We\u2019ll Make Sure You\u2019re Covered',
     heroSubtitle:
-      'Default carrier liability covers almost nothing. Protect your valuable shipments with declared value coverage that actually pays out.',
+      'Default carrier liability covers almost nothing. Protect valuable shipments with third-party coverage through Marsh — declared at full value, packed to policy standard, with the signatures and pre-approvals Marsh requires confirmed before it leaves the counter.',
     heroImage: getServiceImageUrl('/images/pack-ship.webp'),
     hideCarrierLogos: true,
     content: [
@@ -561,10 +561,10 @@ export const additionalServices: Service[] = [
               At Mailbox Plus, we <strong>ask about declared value on every valuable shipment</strong>. We don't just hand you a label and move on \u2014 we help you understand what you're shipping is worth and whether the default coverage is enough.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              <strong>Declared value coverage</strong> is available on UPS, FedEx, and USPS shipments. You tell us the value of your item, and we add the appropriate coverage \u2014 typically a small fee based on the declared amount. If the package is lost or damaged, the carrier pays out up to the declared value.
+              <strong>Declared value</strong> is available on UPS, FedEx, and USPS shipments. You tell us the value of your item, and we add the appropriate coverage — typically a small fee based on the declared amount. Declared value raises the carrier's liability ceiling; it does not guarantee payment, and carrier caps — especially for jewelry — often sit far below what a piece is worth.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed">
-              For high-value or uniquely valuable items, we can also discuss <strong>third-party shipping insurance</strong> options that provide broader coverage than standard carrier protection.
+              For high-value or uniquely valuable items, we offer <strong>third-party package insurance through Marsh</strong>: all-risks physical loss/damage coverage priced as a percentage of the shipment's actual value, so you are not forced into carrier $100 increments. Claims are paid on documentation — you don't have to prove carrier fault — but coverage has conditions: declare the full value (under-declaring triggers a co-insurance reduction), pack to Marsh's standard, and follow its commodity rules. Shipments $1,000+ must travel with a paid signature, never left at the door. Shipments $10,000+ need Marsh pre-approval before shipping, and jewelry, artwork, antiques, and collectibles over $5,000 need it too. Those special-care items also require professional packing and proof of value on request — and if art or an antique is damaged, Marsh covers reasonable repair cost, not loss of value beyond the repair.
             </p>`,
       },
       {
@@ -583,7 +583,7 @@ export const additionalServices: Service[] = [
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white font-bold text-lg mb-4">3</div>
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2 text-lg">Ship With Peace of Mind</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Your package is shipped with proper coverage. If something goes wrong, you're protected up to the declared value.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Your package ships with the coverage Marsh approved — declared at full value and packed to standard. If something goes wrong, the claim is paid on documentation, subject to Marsh's terms and exclusions.</p>
               </div>
             </div>`,
       },
@@ -632,14 +632,14 @@ export const additionalServices: Service[] = [
               </div>
               <div class="p-6 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border)]">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">It's Surprisingly Affordable</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Declared value coverage typically costs pennies per $100 of coverage. Compare that to the cost of losing a $500 item uninsured.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Third-party coverage through Marsh is priced as a percentage of the shipment's actual value (a minimum premium applies), confirmed at the counter before you pay. Compare that to the cost of losing a $500 item uninsured.</p>
               </div>
             </div>`,
       },
       {
         heading: 'Ship With Peace of Mind \u2014 Every Time',
         body: `<p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
-              Imagine handing your valuable package across the counter knowing that if anything goes wrong, you're protected. That's the feeling of shipping with proper coverage.
+              Imagine handing your valuable package across the counter knowing exactly what coverage is in place — and what it requires — before the box leaves. That's the feeling of shipping with proper coverage.
             </p>
             <p class="text-lg text-[var(--color-text-primary)] leading-relaxed mb-6">
               At Mailbox Plus, we don't just process packages \u2014 we help you understand the risks and make informed decisions. A two-minute conversation at the counter can save you hundreds or thousands of dollars later.
@@ -658,7 +658,7 @@ export const additionalServices: Service[] = [
       {
         title: 'High-Value Shipments',
         description:
-          "Electronics, artwork, sports equipment, and business inventory \u2014 we've got you covered.",
+          "Electronics, artwork, sports equipment, and business inventory — coverage through Marsh, subject to its packing, signature, and pre-approval rules. We'll confirm what applies to your item.",
       },
       {
         title: 'Quick & Easy',
