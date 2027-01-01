@@ -1,175 +1,200 @@
 {
   "source_extracts": [
     {
-      "label": "USPS Ground Advantage product page (official USPS domain, fetched live)",
-      "url": "https://www.usps.com/ship/ground-advantage.htm",
-      "quote": "Prices start at $8.40 at a Post Office™ location. (Ship online with Click-N-Ship® and get lower Commercial Rates. Businesses can get additional savings by opting in to the Business Rate Card.)"
-    },
-    {
-      "label": "USPS Ground Advantage delivery window (official USPS domain, fetched live)",
-      "url": "https://www.usps.com/ship/ground-advantage.htm",
-      "quote": "Ground Advantage packages are delivered in 2-5 days1 and USPS Tracking® service is included in the price."
-    },
-    {
-      "label": "USPS Ground Advantage weight/size limits (official USPS domain, fetched live)",
-      "url": "https://www.usps.com/ship/ground-advantage.htm",
-      "quote": "Maximum weight is 70 lbs. … Maximum combined length and girth (girth is the distance around the thickest part) is 130 inches."
-    },
-    {
-      "label": "USPS Ground Advantage insurance inclusion (official USPS domain, fetched live)",
-      "url": "https://www.usps.com/ship/ground-advantage.htm",
-      "quote": "$100 insurance is included (for both outbound and return shipments), and you can purchase up to $5,000 in additional coverage against loss or damage for merchandise."
-    },
-    {
-      "label": "USPS Ground Advantage nonstandard fees (official USPS domain, fetched live)",
-      "url": "https://www.usps.com/ship/ground-advantage.htm",
-      "quote": "Between 22 and 30 inches long: add $4.50 / More than 30 inches long: add $10.00 / More than 2 cubic feet (3,456 cubic inches): add $21.00 / A nonstandard shape or material: add $4.00 … You'll pay an extra $7.50 handling fee for packages with live animals or other perishable items"
-    },
-    {
-      "label": "USPS Label Delivery fee (official USPS domain, fetched live)",
-      "url": "https://www.usps.com/ship/ground-advantage.htm",
-      "quote": "USPS Label Delivery service: Even if you don't have a printer, you can still ship online using Click-N-Ship®—for an extra $1.65 per label, we'll print an outbound label and deliver it to you."
-    },
-    {
-      "label": "FedEx Ground package limits (official FedEx domain, per ledger)",
+      "label": "FedEx Ground \u2014 transit time, guarantee, limits (fedex.com)",
       "url": "https://www.fedex.com/en-us/shipping/ground.html",
-      "quote": "FedEx Ground / Home Delivery: up to 150 lbs, 108\" length, 165\" length+girth"
+      "quote": "Delivery within the contiguous U.S. takes 1\u20135 business days. Shipping to and from Alaska and Hawaii requires 3\u20137 business days.1 Check transit times."
     },
     {
-      "label": "PO Box delivery restriction — USPS FAQ (official USPS domain)",
-      "url": "https://faq.usps.com/s/article/PO-Box-The-Basics",
-      "quote": "\"Private shipping companies or carriers, such as UPS, FedEx and Amazon, are not able to deliver to a PO Box\""
+      "label": "FedEx Ground \u2014 money-back guarantee (fedex.com)",
+      "url": "https://www.fedex.com/en-us/shipping/ground.html",
+      "quote": "Delivery within the contiguous U.S. takes 1\u20135 business days. Shipping to and from Alaska and Hawaii requires 3\u20137 business days. Check transit times. FedEx Ground has a money-back guarantee.1"
     },
     {
-      "label": "PO Box delivery restriction — UPS (official UPS domain)",
-      "url": "https://www.ups.com/worldshiphelp/WSA/ENG/AppHelp/mergedProjects/CORE/SHIPMENT/Country_Territory_Postal_Code_and_State_Prov_Guidelines_Popup.htm",
-      "quote": "\"UPS cannot deliver to a PO Box\""
+      "label": "FedEx Ground \u2014 weight and size limits (fedex.com)",
+      "url": "https://www.fedex.com/en-us/shipping/ground.html",
+      "quote": "Packages up to 150 lbs., 108\" in length, and 165\" in length plus girth (L+2W+2H) can be shipped."
     },
     {
-      "label": "Mailbox Plus rate-comparison capability (owner-approved store copy)",
-      "url": "https://mailboxplusohio.com/pack-ship/",
-      "quote": "We pull live rates from all four carriers — UPS, FedEx, USPS, and DHL — side by side"
+      "label": "FedEx \u2014 ZIP code reach and residential/Sunday delivery (fedex.com)",
+      "url": "https://www.fedex.com/en-us/shipping/ground.html",
+      "quote": "FedEx delivers to every U.S. ZIP code, every weekday, while most UPS services don't."
+    },
+    {
+      "label": "FedEx Home Delivery \u2014 weekend/Sunday residential reach (fedex.com)",
+      "url": "https://www.fedex.com/en-us/shipping/ground.html",
+      "quote": "Plus, you'll improve your reach to residential customers with FedEx Home Delivery\u00ae. Stay ahead with residential delivery every day of the week\u2014including to nearly two-thirds of the U.S. population on Sundays."
+    },
+    {
+      "label": "FedEx Ground vs Home Delivery \u2014 destination and days (fedex.com)",
+      "url": "https://www.fedex.com/en-us/shipping/ground.html",
+      "quote": "FedEx Ground delivers packages 150 lbs. or less to businesses or commercial addresses Monday\u2013Friday."
+    },
+    {
+      "label": "USPS Ground Advantage Commercial \u2014 max weight and oversized price (pe.usps.com)",
+      "url": "https://pe.usps.com/text/qsg300/q280.htm",
+      "quote": "Maximum weight: 70 pounds."
+    },
+    {
+      "label": "USPS Ground Advantage Commercial \u2014 oversized threshold (pe.usps.com)",
+      "url": "https://pe.usps.com/text/qsg300/q280.htm",
+      "quote": "Oversized Price: Pieces exceeding 108 inches but not more than 130 inches in combined length and girth are mailable at the USPS Ground Advantage \u2014 Commercial oversized price for the zone to which addressed."
+    },
+    {
+      "label": "USPS Ground Advantage Commercial \u2014 dimensional weight (pe.usps.com)",
+      "url": "https://pe.usps.com/text/qsg300/q280.htm",
+      "quote": "Dimensional Weight Price: Postage for USPS Ground Advantage \u2014 Commercial parcels addressed for delivery to zones 1-9 and exceeding 1 cubic foot (1,728 cubic inches) is based on the actual weight or the dimensional weight, whichever is more."
+    },
+    {
+      "label": "USPS Ground Advantage Commercial \u2014 nonstandard fee thresholds (pe.usps.com)",
+      "url": "https://pe.usps.com/text/qsg300/q280.htm",
+      "quote": "More than 22 inches up to 30 inches long;"
+    },
+    {
+      "label": "USPS service comparison \u2014 Ground Advantage Retail speed and weight (pe.usps.com)",
+      "url": "https://pe.usps.com/text/dmm100/choosing-service.htm",
+      "quote": "70 lbs or less | **2-5 days\\*\\*** | **$**  based on weight, shape, and distance | **USPS Ground Advantage-Retail\\*\\*\\***"
+    },
+    {
+      "label": "USPS service comparison \u2014 off-shore exception (pe.usps.com)",
+      "url": "https://pe.usps.com/text/dmm100/choosing-service.htm",
+      "quote": "\\*Restrictions Apply \\*\\*Except off-shore locations  \\*\\*\\*Not available for international shipping"
+    },
+    {
+      "label": "USPS Priority Mail Express \u2014 speed, guarantee, insurance (pe.usps.com)",
+      "url": "https://pe.usps.com/text/dmm100/choosing-service.htm",
+      "quote": "This money-back guaranteed service includes tracking and insurance up to $100. Additional merchandise insurance up to $5,000 may be purchased."
+    },
+    {
+      "label": "USPS Priority Mail \u2014 speed (pe.usps.com)",
+      "url": "https://pe.usps.com/text/dmm100/choosing-service.htm",
+      "quote": "70 lbs or less | **2-3 days** | **$$** based on weight, shape, and distance | **Priority Mail**"
+    },
+    {
+      "label": "USPS Ground Advantage Retail \u2014 weight tiers (pe.usps.com)",
+      "url": "https://pe.usps.com/text/dmm100/choosing-service.htm",
+      "quote": "Packages can be sent using USPS Ground Advantage-Retail (up to 15.999 oz). This service is typically used for personal shipping."
     }
   ],
   "numeric_claims": [
     {
-      "value": "$8.40",
-      "scope": "USPS Ground Advantage retail starting price at a Post Office location (live fetched usps.com quote; supersedes stale $7.90)"
+      "value": "1",
+      "scope": "FedEx Ground/FedEx standard shipping \u2014 minimum transit endpoint for '1\u20135 business days' delivery within the contiguous U.S. (fedex.com/en-us/shipping/ground.html)"
     },
     {
-      "value": "2-5 days",
-      "scope": "USPS Ground Advantage marketed delivery window per usps.com"
+      "value": "5 business days",
+      "scope": "FedEx Ground/FedEx standard shipping \u2014 maximum transit endpoint for '1\u20135 business days' delivery within the contiguous U.S. (fedex.com/en-us/shipping/ground.html)"
     },
     {
-      "value": "2 days",
-      "scope": "lower endpoint of USPS Ground Advantage 2-5 day window (en-dash range token)"
+      "value": "3",
+      "scope": "FedEx Ground \u2014 minimum transit endpoint for '3\u20137 business days' shipping to and from Alaska and Hawaii (fedex.com/en-us/shipping/ground.html)"
     },
     {
-      "value": "5 days",
-      "scope": "upper endpoint of USPS Ground Advantage 2-5 day window (en-dash range token)"
-    },
-    {
-      "value": "70 lbs",
-      "scope": "USPS Ground Advantage maximum package weight"
-    },
-    {
-      "value": "130 inches",
-      "scope": "USPS Ground Advantage maximum combined length and girth"
-    },
-    {
-      "value": "15.999 oz",
-      "scope": "USPS Ground Advantage ounce-tier pricing boundary (pound rates apply above 15.999 oz)"
-    },
-    {
-      "value": "$100",
-      "scope": "USPS Ground Advantage included insurance per shipment (outbound and return)"
-    },
-    {
-      "value": "$5,000",
-      "scope": "Maximum additional USPS coverage purchasable against loss/damage for merchandise"
-    },
-    {
-      "value": "$1.65",
-      "scope": "USPS Label Delivery fee per label via Click-N-Ship"
-    },
-    {
-      "value": "$4.50",
-      "scope": "USPS nonstandard fee for packages between 22 and 30 inches long"
-    },
-    {
-      "value": "$10.00",
-      "scope": "USPS nonstandard fee for packages more than 30 inches long"
-    },
-    {
-      "value": "$21.00",
-      "scope": "USPS nonstandard fee for packages more than 2 cubic feet (3,456 cubic inches)"
-    },
-    {
-      "value": "$4.00",
-      "scope": "USPS nonstandard fee for nonstandard shape or material"
-    },
-    {
-      "value": "$7.50",
-      "scope": "USPS live animal & perishable handling fee"
+      "value": "7 business days",
+      "scope": "FedEx Ground \u2014 maximum transit endpoint for '3\u20137 business days' shipping to and from Alaska and Hawaii (fedex.com/en-us/shipping/ground.html)"
     },
     {
       "value": "150 lbs",
-      "scope": "FedEx Ground / Home Delivery maximum package weight (fedex.com)"
+      "scope": "FedEx Ground / FedEx Home Delivery maximum package weight (fedex.com: 'Packages up to 150 lbs.' / 'packages 150 lbs. or less')"
     },
     {
-      "value": "108\"",
-      "scope": "FedEx Ground maximum package length (fedex.com)"
+      "value": "108 inches",
+      "scope": "FedEx Ground maximum package length (fedex.com); also USPS Ground Advantage Commercial oversized-price lower threshold \u2014 pieces exceeding 108 inches (pe.usps.com QSG 280)"
     },
     {
-      "value": "165\"",
-      "scope": "FedEx Ground maximum combined length plus girth (L+2W+2H) (fedex.com)"
+      "value": "165 inches",
+      "scope": "FedEx Ground maximum length plus girth (L+2W+2H) (fedex.com)"
     },
     {
-      "value": "$5",
-      "scope": "Mailbox Plus notary fee per signature (Ohio statutory cap, store fact)"
+      "value": "130 inches",
+      "scope": "USPS Ground Advantage Commercial \u2014 upper bound of combined length and girth for the oversized price, 'not more than 130 inches' (pe.usps.com QSG 280)"
     },
     {
-      "value": "$2.00",
-      "scope": "Mailbox Plus flat label-printing service fee"
+      "value": "70 lbs",
+      "scope": "USPS Ground Advantage maximum weight \u2014 'Maximum weight: 70 pounds' (pe.usps.com QSG 280); also the '70 lbs or less' service-tier weight for Priority Mail Express, Priority Mail, and USPS Ground Advantage-Retail (pe.usps.com choosing-service)"
     },
     {
-      "value": "$1.00",
-      "scope": "Mailbox Plus re-seal / tape-check service fee"
+      "value": "1 cubic foot",
+      "scope": "USPS Ground Advantage Commercial dimensional-weight trigger \u2014 parcels exceeding 1 cubic foot, zones 1-9 (pe.usps.com QSG 280)"
     },
     {
-      "value": "$7.90",
-      "scope": "Auto-extracted from verified claims"
+      "value": "1,728 cubic inches",
+      "scope": "USPS Ground Advantage Commercial dimensional-weight trigger equivalent to 1 cubic foot (pe.usps.com QSG 280)"
     },
     {
-      "value": "8",
-      "scope": "Auto-extracted from verified claims"
+      "value": "22 inches",
+      "scope": "USPS Ground Advantage Commercial nonstandard-fee threshold \u2014 'More than 22 inches up to 30 inches long' (pe.usps.com QSG 280)"
     },
     {
-      "value": "17",
-      "scope": "Auto-extracted from verified claims"
+      "value": "30 inches",
+      "scope": "USPS Ground Advantage Commercial nonstandard-fee threshold \u2014 'More than 30 inches long' (pe.usps.com QSG 280)"
     },
     {
-      "value": "2027",
-      "scope": "Auto-extracted from verified claims"
+      "value": "2 cubic feet",
+      "scope": "USPS Ground Advantage Commercial nonstandard-fee threshold \u2014 'More than 2 cubic feet' (pe.usps.com QSG 280)"
     },
     {
-      "value": "272",
-      "scope": "Auto-extracted from verified claims"
-    },
-    {
-      "value": "25",
-      "scope": "Auto-extracted from verified claims"
-    },
-    {
-      "value": "2026",
-      "scope": "Auto-extracted from verified claims"
+      "value": "3,456 cubic inches",
+      "scope": "USPS Ground Advantage Commercial nonstandard-fee threshold equivalent to 2 cubic feet (pe.usps.com QSG 280)"
     },
     {
       "value": "2",
-      "scope": "Auto-extracted from verified claims"
+      "scope": "USPS Ground Advantage-Retail \u2014 minimum transit endpoint for '2-5 days' (pe.usps.com choosing-service; except off-shore locations)"
+    },
+    {
+      "value": "5 days",
+      "scope": "USPS Ground Advantage-Retail \u2014 maximum transit endpoint for '2-5 days' (pe.usps.com choosing-service; except off-shore locations)"
+    },
+    {
+      "value": "3 days",
+      "scope": "USPS Priority Mail Express \u2014 maximum transit endpoint for '1-3 days' with money-back guarantee (pe.usps.com choosing-service)"
+    },
+    {
+      "value": "8 days",
+      "scope": "USPS Media Mail \u2014 maximum transit endpoint for '2-8 days' (pe.usps.com choosing-service)"
+    },
+    {
+      "value": "$100",
+      "scope": "Insurance included with USPS Priority Mail Express \u2014 'includes tracking and insurance up to $100' (pe.usps.com choosing-service). NOT a Mailbox Plus or FedEx insurance figure."
+    },
+    {
+      "value": "$5,000",
+      "scope": "Additional merchandise insurance that may be purchased for USPS Priority Mail Express (pe.usps.com choosing-service). NOT a Mailbox Plus figure."
+    },
+    {
+      "value": "15.999 oz",
+      "scope": "USPS Ground Advantage-Retail small-package tier weight ceiling (pe.usps.com choosing-service)"
+    },
+    {
+      "value": "3.5 oz",
+      "scope": "USPS First-Class Mail maximum weight for the 1-5 day letter tier (pe.usps.com choosing-service)"
+    },
+    {
+      "value": "200 lbs",
+      "scope": "FedEx Ground Multiweight minimum total shipment weight (fedex.com/en-us/shipping/ground.html)"
+    },
+    {
+      "value": "15",
+      "scope": "FedEx Ground Multiweight \u2014 minimum endpoint of '15\u201325 lbs.' average minimum weight per package (fedex.com)"
+    },
+    {
+      "value": "25 lbs",
+      "scope": "FedEx Ground Multiweight \u2014 maximum endpoint of '15\u201325 lbs.' average minimum weight per package (fedex.com)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Mailbox Plus flat label-printing service fee, customer emails PDF (owner-approved, docs/SOURCE_OF_TRUTH.md \u00a72)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Mailbox Plus re-seal / tape-check service fee (owner-approved, docs/SOURCE_OF_TRUTH.md \u00a72)"
     },
     {
       "value": "5",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "7",
       "scope": "Auto-extracted from verified claims"
     },
     {
@@ -193,7 +218,27 @@
       "scope": "Auto-extracted from verified claims"
     },
     {
-      "value": "000",
+      "value": "9",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1,728",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "22",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "3,456",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "15.999",
       "scope": "Auto-extracted from verified claims"
     },
     {
@@ -213,12 +258,28 @@
       "scope": "Auto-extracted from verified claims"
     },
     {
-      "value": "1",
-      "scope": "Step/item count or singular reference"
+      "value": "$8.40",
+      "scope": "Auto-extracted from verified claims"
     },
     {
-      "value": "3",
-      "scope": "Three-step counter process"
+      "value": "$11.99",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "$12.70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "8",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "17",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2027",
+      "scope": "Auto-extracted from verified claims"
     },
     {
       "value": "4",
@@ -227,6 +288,14 @@
     {
       "value": "1583",
       "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
     },
     {
       "value": "440",
@@ -241,9 +310,72 @@
       "scope": "Store phone (440-709-1946)"
     },
     {
-      "value": "22",
-      "scope": "USPS Ground Advantage nonstandard fee: packages between 22 and 30 inches long incur an added fee",
-      "evidence_url": "https://www.usps.com/ship/ground-advantage.htm"
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
     }
   ],
   "scope_rules": [
@@ -264,28 +396,64 @@
       "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
     },
     {
+      "forbid": "\\bno\\s+annual\\s+contract\\b",
+      "reason": "Banned store wording \u2014 use 'Month-to-month, no term commitment, cancel anytime' (docs/SOURCE_OF_TRUTH.md \u00a74)."
+    },
+    {
+      "forbid": "\\b30[- ]day\\s+risk[- ]free\\b",
+      "reason": "Unapproved guarantee/offer language is forbidden (docs/SOURCE_OF_TRUTH.md \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:24/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup|digital\\s+notifications?)\\b",
+      "reason": "Mailbox Plus does not offer 24/7 or 24-hour access/service \u2014 store hours only (docs/SOURCE_OF_TRUTH.md \u00a71, \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:route|rt\\.?|sr)[- ]?306\\b",
+      "reason": "Store is NOT on Route 306 \u2014 approved phrasing is 'just off Crile Road, minutes from SR-44 and I-90' (docs/SOURCE_OF_TRUTH.md \u00a71)."
+    },
+    {
+      "forbid": "\\bvinted\\s+go\\b",
+      "reason": "Never call the service 'Vinted Go' \u2014 use 'Vinted (via SpeedX, FedEx, or USPS)' (docs/SOURCE_OF_TRUTH.md \u00a73)."
+    },
+    {
+      "forbid": "\\bwe\\s+are\\s+mail\\s+experts\\b",
+      "reason": "Use the approved phrasing 'we are package experts, not your attorneys\u2026 we cannot give legal advice' (docs/SOURCE_OF_TRUTH.md \u00a72)."
+    },
+    {
+      "forbid": "\\b(?:cheapest|lowest[- ]price|best\\s+price\\s+in\\s+town)\\b",
+      "reason": "Superlatives forbidden \u2014 Mailbox Plus does not compete on lowest price (docs/SOURCE_OF_TRUTH.md \u00a72, \u00a77; sole exception: Happy Returns #1 locator for 44077)."
+    },
+    {
+      "forbid": "\\b(?:under|in)\\s+(?:two|three|2|3)\\s+minutes\\b",
+      "reason": "Quantitative turnaround promises are forbidden without owner sign-off; only 'most visits are done in under ten minutes' is approved (docs/SOURCE_OF_TRUTH.md \u00a72, \u00a77)."
+    },
+    {
       "forbid": "\\$7\\.90",
-      "reason": "Stale USPS Ground Advantage retail start price ($7.90) superseded by the live fetched usps.com quote ($8.40); the article must not cite the outdated figure."
+      "reason": "Stale USPS Ground Advantage retail starting price (superseded); no USPS price figure may be cited without a live usps.com fetch in .factchecks/."
     },
     {
-      "forbid": "(?:fedex|ups)\\s+(?:ground|home\\s+delivery)\\s+(?:delivers?\\s+to|can\\s+deliver\\s+to)\\s+(?:a\\s+)?po\\s+box",
-      "reason": "Affirmative claim that FedEx/UPS ground delivers to PO Boxes — contradicts official USPS FAQ and UPS guidelines; pattern targets only the false affirmative, not compliant negated guidance."
+      "forbid": "\\$8\\.40",
+      "reason": "USPS Ground Advantage retail price is NOT present in the current fetched_web_sources for this run \u2014 do not cite any GA price until usps.com/ship/ground-advantage.htm is re-fetched and recorded verbatim in .factchecks/."
     },
     {
-      "forbid": "(?:guaranteed|guarantees)\\s+(?:ground\\s+advantage|fedex\\s+ground)\\s+(?:delivery|arrival)",
-      "reason": "Ground services carry no delivery guarantee; forbids invented guarantee language for either carrier's ground product."
+      "forbid": "\\$12\\.70",
+      "reason": "FedEx Ground minimum-charge figure comes from a non-official parcelindustry.com table, not a live fedex.com fetch \u2014 carrier rates must be backed by official carrier domains in fetched_web_sources before citing."
     },
     {
-      "forbid": "fedex\\s+ground\\s+(?:costs?|is\\s+priced\\s+at)\\s+\\$[0-9]+(?:\\.[0-9]{2})?",
-      "reason": "Blocks invented FedEx Ground dollar rates from model memory — no fedex.com rate quote is on record; rates must be pulled live at draft time."
+      "forbid": "\\bwe\\s+accept\\s+amazon\\s+qr\\b",
+      "reason": "Mailbox Plus accepts Amazon returns ONLY pre-labeled; NO Amazon QR codes (docs/SOURCE_OF_TRUTH.md \u00a73). Pattern targets affirmative violations only."
     },
     {
-      "forbid": "(?:cheapest|best|lowest[- ]priced)\\s+(?:ground\\s+)?(?:option|choice|carrier)",
-      "reason": "Superlative ban from SOURCE_OF_TRUTH.md §7 and owner-verified store pricing philosophy (Mailbox Plus does not compete on lowest price; no superlatives allowed)."
+      "forbid": "\\bguaranteed\\s+(?:delivery|arrival)\\b",
+      "reason": "Never promise unqualified 'guaranteed delivery' \u2014 only cite specific carrier-guaranteed services (e.g., 'FedEx Ground has a money-back guarantee'), which this pattern does not match (docs/SOURCE_OF_TRUTH.md \u00a72)."
     },
     {
-      "forbid": "(?:delivered|delivers|delivery)\\s+in\\s+[13]\\s*(?:-|–|to)?\\s*[35]?\\s*business\\s+days?\\s+guaranteed",
-      "reason": "Forbids hard invented transit-SLA guarantees ('delivered in 1-3 business days guaranteed') not backed by an official carrier page."
+      "forbid": "\\b(?:fedex|ups)\\s+(?:ground|home\\s+delivery)[^.]{0,60}\\b(?:up\\s+to\\s+)?(?:70|75|100)\\s*lbs\\b",
+      "reason": "70/100 lbs is the USPS limit, not FedEx/UPS Ground \u2014 FedEx Ground max is 150 lbs per fedex.com; prevents cross-carrier limit confusion. Negated corrections ('FedEx Ground is not capped at 70 lbs') are not matched because the pattern requires the affirmative 'up to N lbs' attachment to the FedEx/UPS service name."
+    },
+    {
+      "forbid": "\\bground\\s+advantage[^.]{0,60}\\b1[-\u2013]3\\s+days\\b",
+      "reason": "USPS Ground Advantage is 2\u20135 days per pe.usps.com \u2014 never attach the Priority Mail Express 1\u20133 day window to Ground Advantage."
     }
   ],
   "required_when": []
