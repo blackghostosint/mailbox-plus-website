@@ -11,8 +11,12 @@
  *   4. Only invokes `gh pr create` after all gates exit 0
  *
  * Usage:
- *   npm run pr:article -- --title "..." --body-file .pr-body.md [--base main] [--ready] [--dry-run]
- *   npm run pr:article -- --title "..." --body "..." [--base main] [--ready] [--dry-run]
+ *   npm run pr:article -- --title "..." --body-file .pr-body.md [--base main] [--draft] [--dry-run]
+ *   npm run pr:article -- --title "..." --body "..." [--base main] [--draft] [--dry-run]
+ *
+ * PRs open READY by default (owner ruling 2027-01-01: Runa's L3 APPROVE is the
+ * sole publication gate for agent rewrites too). Pass --draft only for a
+ * private pre-review workspace; --ready remains accepted as an explicit alias.
  */
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -62,7 +66,9 @@ export function parseArgs(argv = process.argv) {
     argv
   );
 
-  let draft = true;
+  // Default ready (owner ruling 2027-01-01): Runa's L3 APPROVE is the sole
+  // publication gate. --draft opts back into a private pre-review workspace.
+  let draft = false;
   if (values.ready && values.draft) {
     draft = argv.lastIndexOf('--draft') > argv.lastIndexOf('--ready');
   } else if (values.ready) {

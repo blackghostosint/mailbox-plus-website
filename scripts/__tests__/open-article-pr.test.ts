@@ -42,15 +42,18 @@ describe('open-article-pr', () => {
     expect(ownership?.success).toBe(true);
   });
 
-  it('parses CLI flags cleanly with draft default', () => {
+  it('parses CLI flags cleanly with ready default', () => {
     const opts = parseArgs(['--title', 'Test', '--body-file', 'body.md', '--dry-run']);
     expect(opts.title).toBe('Test');
     expect(opts.bodyFile).toBe('body.md');
-    expect(opts.draft).toBe(true);
+    expect(opts.draft).toBe(false);
     expect(opts.dryRun).toBe(true);
 
     const ready = parseArgs(['--title', 'Test', '--body', 'hi', '--ready']);
     expect(ready.draft).toBe(false);
+
+    const draft = parseArgs(['--title', 'Test', '--body', 'hi', '--draft']);
+    expect(draft.draft).toBe(true);
   });
 
   it('preserves defaults, full option set, unknown-flag tolerance, and last-flag-wins for --draft/--ready', () => {
@@ -61,7 +64,7 @@ describe('open-article-pr', () => {
       bodyFile: '',
       base: 'main',
       head: '',
-      draft: true,
+      draft: false,
       dryRun: false,
       skipPreflight: false,
       skipTruth: false,
@@ -92,7 +95,7 @@ describe('open-article-pr', () => {
       bodyFile: '.pr-body.md',
       base: 'release',
       head: 'feat/article',
-      draft: true,
+      draft: false,
       dryRun: true,
       skipPreflight: true,
       skipTruth: true,
