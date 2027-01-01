@@ -31,13 +31,13 @@ faqs:
     answer: 'USPS restricts certain heavy packages and stamp-only mailpieces from pickup, and those weight thresholds and cutoff rules can change. Check the current limits in the USPS scheduling tool at tools.usps.com before leaving a heavy or stamp-only item out. Or bring the package to the counter and we will sort it out with you.'
 ---
 
-## What You Do Instead of Going
+## The Package Leaves. You Stay Home.
 
 You have a package sitting by the door. It has been sitting there for days, because the thought of driving to the Post Office, parking, and standing in a line for a single box feels like a bad trade. Here is the part most people never learn: USPS will come get it. The standard package pickup costs $0.00. You schedule it online, leave the package where your mail carrier already walks every day, and it disappears without you leaving the house.
 
 That is the whole trick. And when a home pickup does not fit — wrong timing, no label yet, package too odd to leave on a porch — the fallback is not the Post Office line. It is our counter at 7554 Fredle Drive in Concord Township, where a pre-labeled USPS package gets handed over and stops being your problem, usually faster than you can find your car keys. Most visits are done in under ten minutes.
 
-## The Name for What's Been Happening
+## Meet the Phantom Errand
 
 Let's call the thing that has been eating your week what it actually is: the phantom errand. It is the trip where the drive costs more than the errand itself. It is the return label printed days ago, sitting on the kitchen table, quietly becoming a problem while you wait for a convenient moment that never arrives.
 
@@ -55,7 +55,7 @@ Here is the unfair part. Shipping was supposed to be the convenient option. You 
 
 So the burden lands on you: figure out which service you need, whether your package qualifies, when the cutoff is, whether your label counts, and what happens if the carrier does not come. Nobody handed you a manual. You are just expected to know. Meanwhile the return window keeps shrinking and the box keeps sitting there. If that feels rigged, it is because it is — not maliciously, just by neglect. And it is fixable, which is the good news.
 
-## Where the Friction Stops
+## Two Ways USPS Comes to You
 
 USPS runs two pickup services, and knowing which is which ends most of the confusion.
 
@@ -69,7 +69,7 @@ If labels are the sticking point, that part has a counter answer too. Email us y
 
 ![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS drop-off shipments staged at the counter](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
 
-## Three Steps, Start to Finish
+## In, Sorted, Gone
 
 When a home pickup does not fit — no label yet, package too heavy to trust on a porch, or you simply want it gone today — the counter path is deliberately simple. Three steps:
 
@@ -91,7 +91,7 @@ Picture the version of your week where this is handled. You schedule the free pi
 
 That is the trade we are offering. Not a faster line, because you should not be in a line at all. Just a package that leaves your house without your house leaving with it.
 
-## Then Come Tell Us
+## Bring the Box That's Been Waiting
 
 Come try it. Bring the box that has been waiting, schedule the free USPS pickup for the next batch, and see which habit sticks. If you want help deciding between the free pickup, Pickup On Demand, or just dropping it with us, ask at the counter — we ship Monday through Saturday via all four carriers and we are happy to tell you which option fits your package and your schedule. You can also call us at (440) 709-1946.
 
