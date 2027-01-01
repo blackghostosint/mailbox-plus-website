@@ -1,0 +1,274 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS Pickup On Demand Terms and Conditions \u2014 service description",
+      "url": "https://www.usps.com/terms-conditions/package-pickup.htm",
+      "quote": "The Service is an online platform designed to allow You to schedule a package pickup at Your home or office during a specified two-hour window. A fee for Pickup on Demand is charged per trip, regardless of the number of items scheduled for pickup. You can pay online using a credit card/debit card. This Service is intended to be time specific, but not guaranteed."
+    },
+    {
+      "label": "USPS Pickup On Demand Terms \u2014 refunds and cancellation",
+      "url": "https://www.usps.com/terms-conditions/package-pickup.htm",
+      "quote": "Users are only eligible for a refund if the carrier fails to show up during the specified day for a pickup. Cancelation requests must occur before 5am (local time) on the day of the scheduled pickup."
+    },
+    {
+      "label": "USPS Pickup On Demand Terms \u2014 no guarantee within window",
+      "url": "https://www.usps.com/terms-conditions/package-pickup.htm",
+      "quote": "YOU UNDERSTAND THAT THERE IS NO GUARANTEE THAT THE ITEM WILL BE PICKED UP WITHIN THAT TWO-HOUR WINDOW, AND THAT REFUNDS SHALL ONLY BE GIVEN IN THE EVENT THAT A PICKUP DOES NOT OCCUR ON THE SPECIFIED DAY FOR PICKUP."
+    },
+    {
+      "label": "USPS Schedule a Pickup tool \u2014 scheduling days",
+      "url": "https://tools.usps.com/schedule-pickup-steps.htm",
+      "quote": "You can schedule pickups Monday-Saturday. You can also schedule pickups over multiple days or at regular intervals if you create or sign in to a U"
+    },
+    {
+      "label": "USPS Schedule a Pickup tool \u2014 four steps and address eligibility",
+      "url": "https://tools.usps.com/schedule-pickup-steps.htm",
+      "quote": "In just four easy steps, you can schedule a package pickup. For faster, easier scheduling, create or sign in to a USPS.com account. Tell us your pickup location and we'll verify the address is eligible for pickups."
+    },
+    {
+      "label": "USPS Carrier Pickup fact sheet \u2014 free home/office pickup",
+      "url": "https://about.usps.com/news/electronic-press-kits/2009/holiday/carrierpickup.htm",
+      "quote": "The U.S. Postal Service provides free package pickup from your home or office at a time and place that's convenient for you."
+    },
+    {
+      "label": "USPS Carrier Pickup fact sheet \u2014 scheduling window and advance booking",
+      "url": "https://about.usps.com/news/electronic-press-kits/2009/holiday/carrierpickup.htm",
+      "quote": "Arrange a next-day pickup or let us know up to three months in advance that your packages will be ready."
+    },
+    {
+      "label": "USPS Carrier Pickup fact sheet \u2014 cutoff, weight, package count",
+      "url": "https://about.usps.com/news/electronic-press-kits/2009/holiday/carrierpickup.htm",
+      "quote": "Packages must be ready for shipment before your carrier arrives. Requests must be made by 2 a.m. CT on the day you've requested free package pickup. Maximum weight per package is 70 pounds. There is no limit to the number of packages that can be picked up. Proper postage must be applied."
+    },
+    {
+      "label": "USPS Carrier Pickup fact sheet \u2014 13-ounce stamp rule",
+      "url": "https://about.usps.com/news/electronic-press-kits/2009/holiday/carrierpickup.htm",
+      "quote": "Mailpieces weighing more than 13 ounces bearing only postage stamps as postage must be taken by the customer to an employee at the retail counter of a Post Office, Contract Postal Unit, or Approved Shipper location."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$0.00",
+      "scope": "Price of USPS free package pickup during regular mail delivery (tools.usps.com Step 3). Only certain packages are eligible; eligibility confirmed in a later step. NOT a price for Pickup On Demand."
+    },
+    {
+      "value": "two-hour window",
+      "scope": "Pickup On Demand scheduling window per USPS Terms: pickup scheduled at home/office during a specified two-hour window; times within two hours of the selected time slot. Intended, NOT guaranteed."
+    },
+    {
+      "value": "5am",
+      "scope": "Latest local time for Pickup On Demand cancellation requests on the day of the scheduled pickup (USPS Terms)."
+    },
+    {
+      "value": "70 pounds",
+      "scope": "Maximum weight per package for USPS Carrier Pickup (about.usps.com 2009 fact sheet). Historical official source \u2014 writer must re-verify live at draft time."
+    },
+    {
+      "value": "13 ounces",
+      "scope": "Weight threshold above which stamp-only mailpieces must be handed to a retail counter employee (about.usps.com 2009 fact sheet). Historical official source \u2014 re-verify live."
+    },
+    {
+      "value": "three months",
+      "scope": "Maximum advance notice for scheduling free Carrier Pickup (about.usps.com 2009 fact sheet: 'up to three months in advance'). Historical official source \u2014 re-verify live."
+    },
+    {
+      "value": "2 a.m. CT",
+      "scope": "Cutoff for requesting free package pickup on the day of pickup (about.usps.com 2009 fact sheet). Historical official source \u2014 re-verify live at draft time."
+    },
+    {
+      "value": "four easy steps",
+      "scope": "Number of steps in the USPS Schedule a Pickup online tool (tools.usps.com)."
+    },
+    {
+      "value": "Monday-Saturday",
+      "scope": "Days USPS package pickups can be scheduled (tools.usps.com Schedule a Pickup + about.usps.com fact sheet)."
+    },
+    {
+      "value": "2",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "70",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "13",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "9:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Store hours (monday_friday: 9:00 AM - 6:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Store hours (saturday: 9:00 AM - 2:00 PM) from content/facts.json"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bfree\\s+(usps\\s+)?pickup on demand\\b",
+      "reason": "Pickup On Demand is a premium PAID service per USPS Terms; only regular-mail-delivery pickup is free. Prevents conflating the free and paid tiers."
+    },
+    {
+      "forbid": "\\bguaranteed?\\b[^.]{0,60}\\btwo[- ]hour\\s+(window|pickup|slot)\\b",
+      "reason": "USPS Terms explicitly state the two-hour Pickup On Demand window is NOT guaranteed; forbids 'guaranteed two-hour pickup' claims."
+    },
+    {
+      "forbid": "\\bpickup on demand\\b[^.]{0,100}\\$\\d+(?!\\.00)",
+      "reason": "Blocks inventing a specific Pickup On Demand fee amount \u2014 the fetched sources show only '$ per pickup' with no dollar figure; the writer must live-pull the fee from usps.com at draft time."
+    },
+    {
+      "forbid": "\\busps\\b[^.]{0,80}\\b(picks? up|pickups?)\\b[^.]{0,60}\\b(our|the)\\s+counter\\b",
+      "reason": "Source of truth lists UPS, FedEx, DHL, and SpeedX as carriers that pick up from the Mailbox Plus counter \u2014 USPS is NOT in that list; USPS pickup happens at the customer's home/office, not our counter."
+    },
+    {
+      "forbid": "\\b70\\s*(?:lb|lbs|pounds)\\b[^.]{0,120}\\b(?:carrier pickup|usps pickup|package pickup)\\b|\\b(?:carrier pickup|usps pickup|package pickup)\\b[^.]{0,120}\\b70\\s*(?:lb|lbs|pounds)\\b",
+      "reason": "The 70-lb Carrier Pickup max comes from a 2009 USPS fact sheet \u2014 historical background only; the figure must be re-verified live at draft time before use, so block defaulting to it in copy."
+    },
+    {
+      "forbid": "\\b(?:we|mailbox plus)[^.]{0,60}\\bschedules?\\s+usps\\s+package\\s+pickups?\\b",
+      "reason": "Mailbox Plus does not schedule USPS pickups on customers' behalf; the customer schedules via usps.com. Prevents implying an unapproved store service."
+    }
+  ],
+  "required_when": []
+}

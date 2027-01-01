@@ -26,7 +26,7 @@ export const generalShippingFaqs: FAQ[] = [
     id: 'shipping-insurance',
     question: 'Do you offer shipping insurance?',
     answer:
-      'Yes, we provide third-party insurance for high-value shipments. Coverage amounts depend on the carrier and declared value.',
+      "Yes — third-party package insurance through Marsh, priced as a percentage of the shipment's actual value. Coverage is subject to Marsh's terms: declare the full value, pack to policy standards, and get Marsh pre-approval first for the shipments that require it. We'll confirm eligibility and cost at the counter.",
     category: 'Insurance',
     tags: ['insurance', 'coverage', 'value'],
     order: 3,
@@ -170,7 +170,7 @@ export const generalShippingFaqs: FAQ[] = [
     id: 'shipping-high-value',
     question: 'What if I’m shipping high-value items?',
     answer:
-      'We recommend professional packing and insurance coverage to ensure maximum protection for your shipment.',
+      "Professional packing plus third-party insurance through Marsh, declared at full value. Shipments $1,000+ must travel Signature Required, shipments $10,000+ need Marsh pre-approval before shipping — and jewelry, artwork, antiques, and collectibles over $5,000 need it too. We'll tell you which rules apply before anything leaves the counter.",
     category: 'Insurance',
     tags: ['high-value', 'protection', 'coverage'],
     order: 19,
