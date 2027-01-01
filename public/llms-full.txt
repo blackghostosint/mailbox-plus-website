@@ -212,6 +212,72 @@ _Sources: FedEx rate changes page at fedex.com (updated Sept. 18, 2026); Parcel 
 
 ---
 
+### Additional Ounce Stamp Cost: The Number That Keeps Moving (and the Fix at the Counter)
+
+URL: https://mailboxplusohio.com/articles/additional-ounce-stamp-cost/
+Category: pack-ship
+Published: 2026-12-28
+
+## What Should Take One Trip to a Scale
+
+You've stuffed an envelope — a signed form, a few photos, maybe a thick card — and now you're standing at your kitchen counter wondering: is this over one ounce? And if it is, what does the additional ounce actually cost? That question should take one trip to a scale to answer. Instead it turns into a search that surfaces articles from years ago, each one confidently quoting a different number, and none of them telling you the one thing that actually matters: the additional-ounce price moves.
+
+It really does. Before Jan. 27, 2019, the additional-ounce price for a single-piece First-Class Mail letter was 21 cents. On that date, USPS cut it to 15 cents. Then, effective July 10, 2022, USPS raised it from 20 cents to 24 cents, per its filing in Docket No. R2022-1. Down, then up. Any article that pins today's price without telling you to verify it is quoting a snapshot, and snapshots go stale.
+
+What doesn't move is the fix: weigh the letter, buy exact postage, mail it. More on that below — including where to get it done in Concord Township without guessing at your own scale.
+
+## Say It Plainly: The Counter Friction
+
+Here's the friction, said plainly. A Forever stamp covers the first ounce of a First-Class Mail letter at its own first-ounce price — confirm the live rate at usps.com before relying on it. The additional-ounce price is a separate, smaller number that stacks on top for every ounce past the first. People conflate the two. They assume "stamp price" answers everything, discover their envelope is a hair heavy, and then do one of two things: panic-slap a second Forever stamp on it, or shrug and cross their fingers.
+
+The first move overpays — sometimes by a lot, and in the historical rates cited here, by more than the additional ounce actually costs. The second move underpays, and the letter comes back for postage days later, after whatever deadline you were mailing toward has already passed. Neither outcome is a plot against you. It's just what happens when the pricing structure is two numbers and you only know one of them.
+
+## How It Feels, Honestly
+
+If you've ever stood at a kiosk or a counter holding an envelope, silently bargaining with a scale, you know this isn't really about cents. It's about certainty. Wedding invitations, tax paperwork, estate documents, a handmade card for a grandkid — the weight of the paper is somehow the least stressful part and the most annoying, because the number that governs it keeps slipping around.
+
+USPS's own history makes the point. When the additional-ounce price fell to 15 cents effective Jan. 27, 2019, the example USPS used was a typical 2-ounce stamped letter — the wedding-invitation scenario — dropping from 71 cents to 70 cents. Go back further, and USPS's April 2015 tax-day guidance told filers the first ounce cost 49 cents and each additional ounce 21 cents. Small numbers, sure. But if you mail in any volume, "small" multiplies fast, and if you mail one important thing, the anxiety is not small at all.
+
+## It Doesn't Have to Work Like This
+
+The fix is boring, and that's why it works: stop guessing. Bring the letter to a counter where somebody puts it on a scale and sells you the exact postage — first ounce plus whatever additional ounces it actually carries, at the current rate. No extra Forever stamp bought out of fear. No returned mail because you guessed low.
+
+That's standard practice at our store. Staff boxes, custom-packs, tapes, weighs, and prints labels at the counter for whatever you bring in — a fully packed envelope included. You hand it over the way you intend to mail it, and the scale settles the question the internet couldn't.
+
+## What an Independent Store Looks Like
+
+Mailbox Plus sits at 7554 Fredle Drive in Concord Township, Ohio 44077 — in Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We're an independent local pack-and-ship store, not a franchise, and not owned by any carrier. The counter ships via USPS, UPS, FedEx, and DHL, and we pull live rates from all four carriers side by side when you're shipping a package.
+
+For a letter question like this one, the setup is even simpler: a scale, the current rate, and a person who does this all day. You're not navigating a phone tree or interpreting a rate chart from an article written years ago. You're handing an envelope across a counter and getting a straight answer.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+## Bring What You Have: Three Steps
+
+1. **Bring the letter as you intend to mail it.** Stuffed, sealed, addressed, with anything enclosable already enclosed. The weight that matters is the weight of the real thing, not the empty envelope you weighed last week.
+2. **We put it on the scale and do the math out loud.** First ounce at the current first-ounce price, additional ounces at the current additional-ounce rate. You'll see the number instead of trusting a stranger's blog post from years back.
+3. **We print or apply the postage and hand it back for the carrier pickup.** If you've emailed us a label PDF, printing is $2.00 flat. Most visits are done in under ten minutes.
+
+That's the whole process. No account, no appointment, no guessing.
+
+## What You Give Up by Defaulting
+
+Default to guessing and here's the ledger. Overpay, and every heavy letter costs you a full first-ounce stamp to cover a much cheaper additional ounce — money that adds up whether you're mailing invitations or customer orders. Underpay, and you pay a different tax: delay, a return trip, and the sinking feeling of watching a deadline slip because an envelope needed a few more cents.
+
+And if you run a small business or sell online, this is one line item in a much bigger cost stack. Carrier surcharges keep evolving — we break down where they're heading in [2027 Carrier Surcharge Forecast: What Small Businesses Will Pay](/articles/2027-fedex-ups-surcharge-forecast/) — and marketplace fees stack on top of postage, which is why sellers should read up on things like [Amazon Holiday Fulfillment Fees Return October 15: What Online Sellers Should Know](/articles/amazon-fba-holiday-fees-2026/). The additional-ounce price is the smallest number in that stack, but it's also the easiest one to get exactly right. There's no reason to leave it to chance when a scale settles it on the spot.
+
+## The Easy Version of This Trip
+
+Come in during store hours — Monday through Friday, 9:00 AM to 6:00 PM, and Saturday, 9:00 AM to 2:00 PM. We're closed Sunday. If you want to call ahead, the number is (440) 709-1946.
+
+If you're already set and just need to drop something off, we take pre-labeled packages for UPS, FedEx, USPS, and DHL — details on [package drop-offs](/pack-ship/package-drop-offs/). If you need more than a stamp — packing, fragile-item handling, custom boxes — that's the heart of what we do, and you can read about [professional packing](/pack-ship/professional-packing/) or our full [pack and ship services](/pack-ship/). And if your errand list includes an Amazon return, we handle those with a pre-printed carrier label — the full rundown is in [Amazon Returns in Concord Township: A Complete Guide](/articles/amazon-returns-concord-township/).
+
+## Stop By and See
+
+The additional-ounce stamp cost is a real number with a real history — 21 cents, then 15 cents, then 24 cents — and the only version of it that matters for your envelope is the live one applied to your actual weight. So bring the envelope in. We'll weigh it, tell you the exact postage, and send it on its way without the guessing game. Shipping shouldn't cost you an hour — and a letter question like this shouldn't cost you more than the walk from your car to our counter.
+
+---
+
 ### Amazon Drones Are Coming to Cleveland. Here Is What They Will Not Deliver.
 
 URL: https://mailboxplusohio.com/articles/amazon-drone-delivery-cleveland/
@@ -1330,11 +1396,87 @@ You do not need to have decoded the WebCheck form, memorized your ORC number, or
 
 ---
 
-### Can You Drop Off UPS at FedEx or the Post Office? What Happens to Misplaced Packages
+### Can FedEx or UPS Deliver to a PO Box? No — and the Street-Address Fix That Actually Works
+
+URL: https://mailboxplusohio.com/articles/can-fedex-ups-deliver-to-po-box/
+Category: pack-ship
+Published: 2026-12-30
+
+## The Address Problem Nobody Warns You About
+
+You did everything right. You typed the address exactly as it was given to you, paid for the label, handed the box across a counter, and watched the tracking number go quiet. Then the email shows up: address correction. Or the package surfaces at a post office window with a sticker on it, and the person behind the glass tells you what nobody warned you about when you rented the box in the beginning.
+
+FedEx and UPS do not deliver to PO Box addresses. FedEx's own published guidance says it does not normally deliver to PO Boxes for U.S. shipments, with limited exceptions in some rural areas. UPS is harsher in practice: shipments addressed to a PO Box can be delayed and are not covered by UPS service guarantees. So the package you paid to move on a schedule moves on no schedule at all — and the guarantee you thought you were buying does not apply.
+
+The fix is not complicated. You need a real street address that every carrier is allowed to deliver to. That is exactly what a Private Mailbox at Mailbox Plus is: a genuine street address at 7554 Fredle Drive in Concord Township, formatted with a # or PMB unit, that USPS, UPS, FedEx, and DHL all treat as a doorstep.
+
+## The Machine Behind The Counter Friction
+
+Here is the mechanical truth that explains all of the frustration. A PO Box sits behind a wall that only USPS can open. The whole point of the box is that a USPS employee sorts your mail into it and you, and only you, unlock it. A FedEx or UPS driver has no access to that wall, no key to that lobby, and no way to place a package inside. Their delivery model ends at a curb or a door — and a PO Box is neither.
+
+There is one official bridge, and it comes from USPS itself. It is called Street Addressing, and it is an enhancement available with a Premium PO Box where the service is offered. Enroll, and your post office can receive private-carrier packages from UPS, FedEx, DHL, and Amazon on your behalf, as long as those shipments comply with USPS mailing standards. The formatting rules are strict: the address must include both the # sign and the PO Box number, "Suite" or "Apt." may not be used, and noncompliant mail may be returned to sender.
+
+And notice the liability gap buried in the USPS customer agreement: private carriers are not liable for loss or damage occurring before USPS accepts the deposit or after USPS rejects it. Your UPS package gets handed to a party that never contracted with you, at the exact moment it is most exposed. If something goes wrong in that handoff, you can be standing in the gap between two companies, each pointing at the other.
+
+## The Feeling Every Regular Recognizes
+
+If you ship weekly, you know the sequence by heart. The label prints clean. The drop-off goes fine. Then the tracking stalls in a sort of purgatory, the buyer messages you — "any update?" — and you are the one eating the apology. Then comes the delay, or the returned package, or the realization that the shipment fell outside the carrier's service guarantee the moment you typed "PO Box" into the address line.
+
+The online seller feels this hardest. The address on your seller profile is the address on your returns, your inventory, your samples, your everything. When that address is one that two of the four major carriers refuse to serve, you are not solving a shipping problem — you are running a permanent workaround.
+
+If your specific headache is Amazon orders landing wrong, that is a cousin problem with its own rules, and we cover the Amazon side separately in [Amazon PO Box Delivery: Why It Fails and the Street-Address Fix in Concord Township](/articles/amazon-po-box-delivery/). This article is about the carriers themselves — FedEx, UPS, and what USPS will and will not do to bridge them.
+
+## Why This Quietly Stopped Making Sense
+
+Street Addressing helps, but read the fine print before you build your life on it. The USPS customer agreement is blunt about the limits. Street Addressing may not be used as a physical residence or place of business in legal documents — so if you need an address for an LLC filing, a vendor form, or anything with legal weight, it is off the table. It may not be used to receive wine or other alcohol. It may not be used for items over 70 pounds. Anything prohibited by USPS mailing standards or by law gets refused or held for return pickup.
+
+Then there are the structural quirks of the box itself. USPS PO Box service is sold in 3-month, 6-month, or 12-month payment increments — and the 3-month option requires automatic recurring credit-card payment. There is only one official primary box holder per PO Box; everyone else who receives mail there has to be listed on PS Form 1093. And if you ever discontinue Street Addressing, street-addressed mail keeps flowing to your box for 90 days without charge — after that, you are back to solving the original problem again.
+
+For a person receiving occasional letters, none of this matters much. For anyone running a business, or shipping regularly, or just tired of managing an address that only works for one carrier, the math stopped making sense a long time ago.
+
+## An Independent Counter With No Carrier Loyalty
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+Mailbox Plus sits at 7554 Fredle Drive in Concord Township — in Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. It is an independent local pack-and-ship store, not a franchise, and not owned by any carrier. That independence matters here: the counter ships via USPS, UPS, FedEx, and DHL, and staff pull live rates from all four carriers side by side, so nobody at the counter is incentivized to steer you toward one.
+
+That same independence is why the Private Mailbox works the way it does. It is not a carrier product with carrier rules baked in. It is a real street address, full stop — and you can read more about the full shipping counter at [Pack & Ship](/pack-ship/).
+
+## How The Private Mailbox Setup Actually Works
+
+Setting up a Private Mailbox is deliberately unglamorous. You walk in during store hours with one valid government-issued photo ID and one proof of your current address. Staff complete USPS Form 1583 with you — the one USPS form they fill out for a customer — and it takes about ten minutes. There is a $5.00 key deposit, refunded when you cancel and return the key.
+
+Your address becomes 7554 Fredle Drive with a # or PMB unit number — never "Suite" — which is precisely why UPS, FedEx, DHL, and USPS can all deliver to it. There is no wall, no restricted lobby, no handoff between carriers. It is a street address to all four major carriers.
+
+The rental itself is month-to-month, with no term commitment — cancel anytime. Personal tiers run $15, $25, $30, or $40 a month depending on box size and whether you want packages received. Business tiers are $35 or $50 a month, built for people who need a real business filing address for an LLC, a DBA, a website, or vendor paperwork.
+
+One thing to understand clearly: package receiving requires a package-receiving tier. The Mail-Only tiers ($15 Small and $30 Large) are exactly what they sound like — mail only, no carrier packages, no signing, no notifications. On the package-receiving and business tiers, all four carriers deliver, staff sign for deliveries if required, and you get free text and email alerts. Those tiers include 10 packages a month. Business Large includes 25 packages a month. Beyond the monthly allowance, it is $5.00 per package. If a package runs oversized — over 18 inches in length or over 20 pounds — it is a $5.00 flat fee. And if life gets busy, packages held longer than 5 days accrue storage at $1.00 per package per day, so nothing quietly piles up.
+
+## The Bill That Never Shows Up
+
+Here is what the PO Box workaround actually costs you, itemized. The delays UPS may impose when a shipment is pointed at a box it cannot serve. The delays that fall outside the service guarantee, which means the money you paid for speed buys you nothing. The claims that die in the deposit gap, where private carriers are not liable. And the hours — the trips, the phone calls, the re-shipping — that never appear on any invoice but come out of your week all the same. Surcharges in general are not shrinking, either; we break down where carrier fees are heading in [2027 Carrier Surcharge Forecast: What Small Businesses Will Pay](/articles/2027-fedex-ups-surcharge-forecast/).
+
+If you are not ready to commit to a mailbox, there is a middle path: walk-in package receiving for non-holders at $10.00 per package. Your carrier delivers it to our counter, we hold it, you pick it up. And if most of what you send is old-fashioned letters and stamps rather than carrier packages, the small stuff has its own moving parts — the [additional ounce stamp cost](/articles/additional-ounce-stamp-cost/) keeps shifting, and the counter keeps the current numbers straight.
+
+## The Trip That Clears Your Head
+
+What does after look like? On a Business tier ($35 or $50/mo), you can use one real street address for carrier labels, seller profiles, and vendor paperwork — and all four carriers deliver packages directly to the counter. Packages land at the counter. Staff sign if a signature is required. On package-receiving and business tiers, you get free 4-hour text and email notifications when a package arrives. You stop checking tracking with the dread of a person who has been burned before.
+
+The counter handles the rest of your shipping life too. Pre-labeled drop-offs for UPS, FedEx, USPS, DHL, and SpeedX are accepted — including pre-labeled international drop-offs. QR-code boxless returns work for Happy Returns, FedEx Easy Returns, and USPS Label Broker (Amazon returns need a pre-printed carrier label — no Amazon QR codes). You can read the full drop-off details at [Package Drop-Offs](/pack-ship/package-drop-offs/). Nobody asks you to join a program, sign a term, or memorize which carrier tolerates which address quirk.
+
+## One Address, Four Carriers, No Workarounds
+
+Come see us at 7554 Fredle Drive, Concord Township, OH 44077 — in Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We are open Monday through Friday from 9:00 AM to 6:00 PM, Saturday from 9:00 AM to 2:00 PM, and closed Sunday. Call us at (440) 709-1946 if you want your questions answered before you drive over.
+
+Bring one valid government-issued photo ID and one proof of your current address, and we will set up your Private Mailbox in about ten minutes. Already have a package in hand? Staff box, custom-pack, tape, weigh, and print labels for items brought in unboxed or untaped — label printing from your emailed PDF is a $2.00 flat fee. A re-seal or tape-check is $1.00. Bring what you have. We'll take it from here.
+
+---
+
+### Can You Drop Off UPS at FedEx or the Post Office? No
 
 URL: https://mailboxplusohio.com/articles/can-you-drop-off-ups-at-fedex-or-post-office/
 Category: pack-ship
-Published: 2026-10-20
+Published: 2026-10-20 | Updated: 2026-12-25
 
 ## What You Do Instead of Going
 
@@ -1378,7 +1520,7 @@ At our counter at 7554 Fredle Drive in Concord Township, this question shows up 
 
 Here is the thing about us: we are not one of the closed networks. Mailbox Plus is an independent multi-carrier shipping center, which means we hold agreements with all four major carriers — UPS, FedEx, USPS, and DHL. When you put a labeled box on our counter, the right network actually gets it: scanned and receipted the same day, and typically moving that same day. We do not have to guess whose label it is, because we can accept all of them.
 
-And because we quote all four carriers at the counter, we can also tell you when the label in your hand is the wrong tool for the job — a question none of the single-carrier locations are positioned to answer.
+and because we quote all four carriers at the counter, we can also tell you when the label in your hand is the wrong tool for the job — a question none of the single-carrier locations are positioned to answer.
 
 ![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
 
@@ -1388,13 +1530,13 @@ There is no trick to doing this right. It comes down to one rule: match the coun
 
 1. **Bring the box as it is.** Labeled and sealed, or not — if the label is a QR code (Happy Returns, FedEx Easy Returns, and USPS Label Broker all run on them; Amazon is the exception that needs the printed label) or the box still needs packing, that is normal counter work, not a special case.
 2. **Tell the counter who is shipping.** UPS, FedEx, USPS, DHL — a multi-carrier counter scans it into the correct network on the spot, with a receipt in your hand before you leave.
-3. **Keep the receipt.** That scan is the moment tracking starts. From there, the carrier's own tracking takes over and you can watch the box the whole way — and the receipt is your proof of handoff if anything goes sideways later.
+3. **Keep the receipt.** That drop-off scan gives you a receipt on the spot, and tracking updates once the carrier's acceptance scan posts. From there, the carrier's own tracking takes over and you can watch the box the whole way — and the receipt is your proof of handoff if anything goes sideways later.
 
 That is it. No homework, no app, no studying network maps in a parking lot. And if you are weighing which carrier should carry the box in the first place, our [UPS, FedEx, USPS, and DHL rate comparison](/articles/compare-shipping-rates-ups-fedex-usps-dhl/) breaks that down too.
 
 ## The Quiet Price of Doing Nothing
 
-Say you take the shortcut and leave the UPS box at the wrong counter anyway. Best case: an employee notices it, someone routes it back to the right carrier, and you lose a few days you did not have — while a return window or a delivery deadline keeps running.
+Say you take the shortcut and leave the UPS box at the wrong counter anyway. In the luckiest version, an employee notices it, someone routes it back to the right carrier, and you lose a few days you did not have — while a return window or a delivery deadline keeps running.
 
 Worse cases stack up from there. No acceptance scan means no receipt, no scan record, and no documented handoff — so there is nothing to support a carrier claim if the box goes missing. And if the box sits unclaimed in a corner of a store with no way to scan it into the right network, every day it waits is a day closer to lost-for-good — because as far as the carrier's system shows, your package never entered their network.
 
@@ -1402,15 +1544,15 @@ The shortcut saved you ten minutes of driving and bought you days of not knowing
 
 ## The Weight You Didn't Realize You Were Carrying
 
-Now picture the same errand done right. You pull into Gristmill Village, box on the passenger seat, Fredle Drive just off Crile Road a minute away. Inside, the counter takes it, scans it, and hands you a receipt — and the tracking page that showed nothing for days lights up the moment the scan posts, usually before you're back in the car.
+Now picture the same errand done right. You pull into Gristmill Village, box on the passenger seat, Fredle Drive just off Crile Road a minute away. Inside, the counter takes it, scans it, and hands you a receipt — so you leave with proof of handoff and tracking that updates once the carrier's acceptance scan posts.
 
-The part that lifts is the receipt in your hand and the tracking page already reading "Accepted" before you pull back out onto the road. No second-guessing whether the counter was the right one. No mental note to check tracking tonight and again tomorrow. The box is in the network it belongs to, and someone competent logged the exact minute it left your hands. That errand is closed, and your evening stays yours.
+The part that lifts is the receipt in your hand and knowing your package is logged into the right network before you pull back out onto the road. No second-guessing whether the counter was the right one. No mental note to check tracking tonight and again tomorrow. The box is in the network it belongs to, and someone competent logged the exact minute it left your hands. That errand is closed, and your evening stays yours.
 
 ## Come See It for Yourself
 
 You do not need to know which carrier your label belongs to, and you do not need the box packed, measured, or figured out before you walk in. Bring it the way it is — labeled, half-labeled, or just taped shut — and put it on the counter at 7554 Fredle Drive in Concord Township. If it is a UPS package, it goes to UPS. FedEx, USPS, DHL, same answer. If something about the label or the timing needs a decision, you will hear the honest version at the counter, not a shrug.
 
-That is the whole job: one counter that speaks to every network, so your box starts moving today instead of sitting in the wrong building for days.
+That is the whole job: one counter that speaks to every network, so your box is scanned and receipted today and typically starts moving that same day instead of sitting in the wrong building for days.
 
 ---
 
@@ -4017,6 +4159,184 @@ If you are shipping something breakable — a painting, electronics, glassware, 
 
 ---
 
+### Does the Post Office Have a Notary? What to Know Before You Drive Over
+
+URL: https://mailboxplusohio.com/articles/does-post-office-have-notary/
+Category: notary
+Published: 2026-12-30
+
+## One Signature Shouldn't Take All Week
+
+You need one signature on one page. A power of attorney. A title transfer. An affidavit, a school form, a consent letter for a trip. It doesn't matter which — what matters is that a single stamp stands between you and done, and your plan is to swing by the post office, because the post office handles everything else with envelopes and stamps and official-looking things, so surely it handles this too.
+
+Sometimes it works out that way. Often it doesn't. Notary availability varies by location and by who happens to be commissioned there, and unlike the stamps in the vending machine or the Priority Mail boxes against the wall, there's no standard notary service you can count on finding at every USPS counter. So the pattern usually goes like this: you drive over, you wait in a line built for package customers, you ask your question, and you learn the answer for that particular building is no. Now you're back where you started — except you've spent your lunch break on it.
+
+There's a version of this errand that takes one stop. That's what the rest of this page is about.
+
+## The Counter Friction: The Mechanism at Work
+
+It's worth naming the mechanism, because it explains a lot of wasted trips.
+
+The post office is a federal retail network built around mail and shipping. A notary public is something else entirely. In Ohio, a notary is a civilian appointed and commissioned by the Secretary of State — someone who applied for a commission through the state and keeps it current. Notary service isn't something you can assume is on the retail menu at every post office the way Certified Mail or passport applications often are — availability depends on the specific location. Some post office locations end up with a commissioned notary on staff or nearby anyway, which is exactly why the internet gives you conflicting answers. But "sometimes, somewhere" isn't a service. It's a coin flip with a parking lot.
+
+So the friction isn't anybody withholding something from you. It's a category error baked into the errand itself: you went to the post office expecting a notary service that varies by location and may not be available when you arrive. Availability varies by location and provider — which means the honest answer to "does the post office have a notary" is "call first, and don't be surprised when the answer is no."
+
+## The Hidden Ledger of a Failed Notary Trip
+
+Nobody keeps a receipt for wasted errands, so let's keep the tally out loud.
+
+There's the drive there. The parking. The line, because the post office line is never just you. The question, the polite shrug, the drive back. Then the phone calls: the bank branch that was a reliable fallback a while back may not be one today — commissions lapse, staff turn over, policies shift toward "customers only, by appointment." The library, the town hall, the office park — each one is another call, another maybe, another "come back Thursday."
+
+Then there's the cost nobody prices: the document itself, sitting unsigned in a drawer or a tote bag for another week because the errand keeps losing to everything else on your calendar. The deadline that moves. The form that expires. The relative waiting on a signature for paperwork they can't move without you.
+
+One stamp. That's the whole job. And the system around that stamp is built like it's an afterthought — because for most of the places you'd think to try, it is.
+
+## A Favor-Based System Has a Favorite Customer
+
+Here's the part that genuinely isn't fair.
+
+Ohio caps the fee for any in-person notarial act at $5 (ORC 147.08). That's great for your wallet — it means no in-person notary in the state is allowed to charge you more than that. But it also means notarization is almost never anyone's core business. It's a side favor, tucked between the things that actually pay the bills. And favors get scheduled around the person doing the favor: banker's hours, by appointment, for established customers only, with a commission that lives in one employee's desk drawer and leaves when they do.
+
+So the appointment model is built for people with calendar slack — people who can take a Tuesday morning off, call ahead, and come back if the notary is out. The person who most needs a signature handled today — the caregiver racing a power of attorney, the buyer closing on a car, the parent with a form due — is exactly who that model wasn't built for. The more urgent the document, the worse the fit.
+
+## How We're Built Differently
+
+Mailbox Plus is a pack-and-ship counter at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. And because we're an independent local store rather than a single-purpose counter, notarization isn't a favor we squeeze in. It's a walk-in service during all store hours at $5.00 per signature. That's the maximum Ohio allows anyone to charge for an in-person notarial act. No appointment. No account. No "come back Thursday."
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+Because the same counter ships via USPS, UPS, FedEx, and DHL, you can also notarize and ship in a single transaction. That matters more than you'd think: if you're sending a document to the Ohio Secretary of State for an apostille, the notarization and the mailing are one errand instead of two — we covered exactly which stamp your document needs in [Apostille Service vs. Notary Public in Ohio: Which Stamp Does Your Document Need?](/articles/apostille-service-vs-notary-ohio/).
+
+The same logic applies if you're coming in from the west — the [search for an Eastlake notary](/articles/eastlake-notary/) ends at a counter, not a bank calendar, and ours is minutes up the road. If you're already in Concord Township, the [walk-in option](/articles/concord-township-notary/) is the whole point: one signature shouldn't need a booking.
+
+## Three Steps at the Counter
+
+The notarization itself is a three-step process, and none of the steps involve a waiting room.
+
+**Step one:** bring the document — unsigned — along with a valid government-issued photo ID. Don't sign at home, don't sign in the car. An Ohio notary who isn't authorized for online notarization has to have every signer personally appear for each notarial act, so the signature has to happen at the counter, in front of the notary. (Yes, online notarization exists in Ohio — when authorized, the online notary must be physically located within Ohio at the time of the act, while the signer can appear remotely if state conditions are met. For a standard in-person notarization, you have to appear in front of the notary.)
+
+**Step two:** sign while the notary watches, and let them verify your ID.
+
+**Step three:** stamp, seal, record. Done.
+
+Most visits are done in under ten minutes — and that includes the part where we weigh the envelope and print the shipping label if you're sending the document onward. The notarization is the fast part. What usually eats an afternoon is everything around it: the driving, the calling, the coming back. We just deleted everything around it.
+
+## What the Runaround Really Costs You
+
+If you keep treating the post office as your notary plan, here's what it costs you — three costs, and only one of them shows up on a clock.
+
+**The time cost.** Every "maybe" location is a potential wasted loop: drive, park, line, no, drive back. Multiply that by however many attempts it takes to find a commissioned notary who's actually available, and the errand quietly becomes the most expensive thing on your to-do list.
+
+**The money cost.** Not the fee — Ohio caps that at $5 for any in-person notarial act. We charge exactly that at the counter. The real money cost is the delay: the closing that slips, the filing that goes late, the extra trip across town because the document has to be re-signed after something changed. Deadlines are where small errands turn into real dollars.
+
+**The momentum cost.** This is the sneaky one. A document that's hard to get stamped becomes a document that doesn't get stamped. It sits. The power of attorney you meant to set up, the title you meant to transfer, the form you meant to mail — they all wait on the same bottleneck. The bottleneck isn't the stamp. It's not knowing where the stamp reliably is.
+
+## What Changes on the Calendar
+
+Once you know where the counter is, the bottleneck dissolves. The apostille packet gets notarized and mailed the same day you finally fill it out. The school form stops living in your console. The title gets signed on a Saturday morning on your way to errands, because Saturday hours run 9:00 AM to 2:00 PM and nobody needs an appointment.
+
+And because it's a full-service counter, the trip handles more than the one page. Need copies of the notarized document before it goes in the envelope? Done in-house. Need the original scanned so you have a digital copy on file? Same counter. While you're in, you can also drop off old bank statements for shredding at $1.00 per pound — no minimum, staples fine, with a Certificate of Destruction if you want one for your records. If your paperwork trail involves a background check, we also run Live Scan (Ohio BCI/FBI) fingerprinting in store — and if you want to see how electronic fingerprinting near Cleveland works without the runaround, we mapped it out in [our guide here](/articles/electronic-fingerprinting-cleveland/).
+
+The point isn't that we do everything. It's that the signature you needed stops being a quest, and the errands around it collapse into one address.
+
+## Try It Once and Compare
+
+You don't have to take our word for any of this. Take the post office's answer — or its non-answer — and then try the counter that posts its notary service plainly.
+
+Mailbox Plus is at 7554 Fredle Drive, Concord Township, Ohio 44077 — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. Walk-in notary runs during all store hours: Monday through Friday, 9:00 AM to 6:00 PM, and Saturday, 9:00 AM to 2:00 PM. Closed Sunday. Bring your unsigned document and a valid government-issued photo ID, sign at the counter, and walk out with it done — and mailed, if that's what it needs.
+
+You can see the full details on [our notary services page](/home-business/notary-services/), call us at (440) 709-1946, or just [reach out through the contact page](/contact-us/) if you want to confirm anything before you drive over. That's the difference, really — when you call here, the answer about the notary is yes, and the price is $5.00 per signature. It's the same maximum the state of Ohio wrote into law.
+
+Try it once. Then compare it to your last notary runaround, and decide where the next signature happens.
+
+---
+
+### Does UPS Do Money Orders? No — and Here's Where That Errand Actually Goes
+
+URL: https://mailboxplusohio.com/articles/does-ups-do-money-orders/
+Category: pack-ship
+Published: 2026-12-31
+
+## An Errand Aimed at the Wrong Door
+
+You need a money order. Maybe it's for a deposit, a court filing, a marketplace sale, something where a personal check won't be accepted and nobody wants to deal with your bank's hold times. So you do what everybody does now: you type the question into your phone — _does UPS do money orders?_ — because UPS is the name that's attached to shipping and logistics in your head, and shipping-and-money feels like the same errand.
+
+Here's the straight answer: no. Money orders are not among the services described in UPS's published terms. UPS, the carrier, is in the business of package shipment pickup, transportation, delivery, and related services. A money order is a financial instrument — prepaid, guaranteed funds — and that's a different product from a different institution. The U.S. Postal Service is the one that sells them: domestic money orders at Post Offices, in amounts up to $1,000 each.
+
+And before you ask the follow-up — no, we don't sell them either. Mailbox Plus is an independent pack-and-ship store in Concord Township, and money orders aren't on our menu. We'd rather tell you that up front, in the first section, than let you drive over expecting one thing and get another. What we can do is take the _other_ half of your errand — the package, the fragile thing, the return, the un-boxed whatever sitting in your back seat — and make that part painless while you route the money-order part to the Post Office, where it actually belongs.
+
+## Where the Runaround Starts
+
+Here's how the runaround usually goes. You've got a package to ship _and_ a money order to buy, so you look for one stop that does both. You search "UPS money order." You find forum threads, old answers, maybe a page that says "try this instead" without ever quite saying what "instead" is. You burn a trip to a shipping counter and ask, and the person behind the counter says no — and now you're doing the mental math on whether you have time for a second stop before the place you need closes.
+
+The friction isn't anybody being difficult. It's that the names blur. People say "UPS" and mean the brown trucks, and they say "The UPS Store" and mean the franchise counter in the strip mall, and neither one is a bank, and neither one is a Post Office. The money order lives at the Post Office. USPS sells domestic money orders at all Post Offices, capped at $1,000 per money order, and if a money order is lost or stolen, it can be replaced. That replacement process runs through USPS because USPS is the issuer. A third-party shipping counter like ours can't start it for you — contact a U.S. Post Office directly.
+
+So the confusion is understandable, but it costs you trips. And trips are the whole thing. Shipping shouldn't cost you an hour. Neither should a money order.
+
+## How a Simple Errand Stacks Up
+
+What actually grinds people down isn't any single question. It's the stacking. The money order is stop one. The package is stop two. The package needs a box, which is stop three if you don't have one, and it needs tape and a label, which is stop four if you're doing it yourself. By the time you've mapped the afternoon, a simple two-item errand has turned into a route with four pins in it and a growing chance you run out of daylight — or patience — somewhere around stop three.
+
+And there's a quieter cost. The package that doesn't get shipped today doesn't get scanned today. The return that sits in your car another day is one more day before it enters the carrier's network. The gift you meant to send gets there after the occasion. None of this is dramatic. It's just the slow tax of errands that don't have a home — and a money order question with the wrong answer attached is often the first domino.
+
+## Nobody Designed This Trip for You
+
+Okay — "on purpose" might be too generous. But look at how this patchwork of counters and carriers evolved and tell me it was designed for your convenience. The carrier whose name is on the truck doesn't list money orders among the services described in its published terms. The Post Office that sells the money order doesn't necessarily compare shipping rates across four carriers for you. The big-box retail counters that do sell money orders — the grocery store customer-service desk, the convenience store — aren't going to pack your grandmother's china while you're there.
+
+Every stop does one slice of the errand and hands you back the rest. That's not a conspiracy; it's just what happens when nobody owns the whole trip. But you still experience it as complication, because you're the one driving between the slices.
+
+The fix isn't a store that does literally everything — that store doesn't exist, and we're not going to pretend we're it. The fix is knowing exactly which door handles which slice, so you stop asking doors for things they were never going to hand you. Money order: Post Office. Everything that ships: a counter built for exactly that.
+
+## Our Counter, Our Rules
+
+So here are our rules, stated plainly, because we'd rather you know them before you park.
+
+We do not sell money orders. We cannot process them, replace them, or track them. When someone asks us at the counter, we tell them the same thing we're telling you: go to a U.S. Post Office. They sell domestic money orders in amounts up to $1,000 each, and if one is lost or stolen, it can be replaced through USPS.
+
+What we are is an authorized shipping center and drop-off outlet for four carriers — USPS, UPS, FedEx, and DHL — at 7554 Fredle Drive in Concord Township, in Gristmill Village next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We pull live rates from all four carriers side by side, so you're not guessing which service fits your package and your budget. We're independent — not a franchise, not owned by any carrier — which means no carrier gets favored treatment at the counter. Your package gets the route that makes sense for it.
+
+And while we're being honest about what we don't do: we don't process outbound international shipments in-store. Pre-labeled international drop-offs? Yes, bring those in. But if you need an international shipment created from scratch, that's not something our counter does, and we won't pretend otherwise.
+
+## Walk In. Set It Down. Walk Out.
+
+Here's what the shipping half of your errand looks like at our counter, in three steps.
+
+One: walk in with the item — boxed, half-boxed, or still in the shopping bag it came in. It genuinely does not matter what state it's in. Two: hand it over. We'll weigh it, pack it if it needs packing, tape it if it needs tape, and pull live rates from UPS, FedEx, USPS, and DHL so you can see the options side by side before you commit. Custom box making is built in-house, so awkward shapes aren't a problem — they're a Tuesday. Three: pay, take your receipt, and go. Most visits are done in under ten minutes.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+If you already have a label printed, we'll take the package — pre-labeled drop-offs for UPS, FedEx, USPS, DHL, and SpeedX are all accepted. If your label is a PDF on your phone, email it to us — we offer label printing for $2.00, and the printed label goes straight onto the box. If your box just needs a tape-check or a re-seal before it can survive the ride, that's $1.00. If you've got a QR-code return, we accept Happy Returns Bar, FedEx Easy Returns, and USPS Label Broker — no box or label needed for those. Amazon returns work only with a pre-printed carrier label already on the box; we can't take Amazon QR codes.
+
+That's the whole counter philosophy: you bring the mess, we handle the mechanics. You can read more about the full range at [our pack-and-ship page](/pack-ship/), or if your errand is specifically "already labeled, just needs to leave my hands," [package drop-offs](/pack-ship/package-drop-offs/) covers it.
+
+## The Cost of Leaving It Alone
+
+Every errand you postpone has a price, and it's usually not the one on the receipt.
+
+The unshipped package delays a return from entering the carrier's network, or earns you the apology text when a gift lands late. The unpacked fragile thing costs you the item itself if you finally just throw it in a random box and hope. The "I'll figure out shipping rates later" costs you the difference between the service you needed and the one you defaulted to because comparing felt like work. And if you sell online, the costs compound — carrier surcharges keep shifting, and if you want a look at where they're headed, our [2027 carrier surcharge forecast](/articles/2027-fedex-ups-surcharge-forecast/) breaks down what small businesses should brace for.
+
+Even the small stuff has its own quiet tax. Postage itself keeps moving — if you've ever wondered about the [additional ounce stamp cost](/articles/additional-ounce-stamp-cost/) and why that number won't sit still, you know the feeling of a pricing system that seems designed to be misunderstood. None of these costs is big alone. Together, they're the difference between errands that feel handled and errands that hang over your week.
+
+## What Your Next Errand Looks Like
+
+Picture the version of this errand that doesn't ruin your afternoon.
+
+You swing by the Post Office for the money order — up to $1,000 per money order, replaceable if lost or stolen, done. Then you drive a few minutes to Gristmill Village, walk into our counter with the package under your arm — boxed or not — and set it down. We handle the rest: the weighing, the packing, the rate comparison across four carriers, the label. You're out the door and the errand is finished, both halves of it, without a single wasted stop.
+
+And while you're here, this is also the counter for a lot of the adjacent errands people don't realize we handle. Need something notarized? Walk-in notary is $5 per signature. Need documents scanned, copied, or laminated up to letter size? Done in-house. Need a stack of old files destroyed? Drop-off shredding is $1.00 per pound with no minimum — staples are fine — and you get a Certificate of Destruction. If packages keep arriving when you're not home, our private mailbox rentals with package receiving start at $25 a month. Mail-only boxes start at $15/mo. Every plan is month-to-month with no term commitment, cancel anytime. And non-holders can use walk-in package receiving at $10.00 per package. There's more on that in our piece about [Amazon PO Box delivery and the street-address fix](/articles/amazon-po-box-delivery/), since the "your package needs a street address" problem shows up constantly.
+
+We're open Monday through Friday, 9:00 AM to 6:00 PM, and Saturday, 9:00 AM to 2:00 PM. Closed Sundays.
+
+## Bring the Mess to Us
+
+So: does UPS do money orders? No — and neither do we, and now you know exactly where that piece goes. The Post Office handles the money order. We handle domestic shipping, pre-labeled drop-offs, packing, printing, scanning, shredding, and real street-address mail and package receiving.
+
+Bring us the unboxed thing. Bring the pre-labeled return. Bring the fragile item you've been afraid to wrap yourself. Bring the PDF label on your phone and email it ahead — we offer label printing for $2.00 and can have it waiting at the counter. We're at 7554 Fredle Drive, Concord Township, Ohio 44077 — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. Call us at (440) 709-1946 if you want to check anything before you drive over, or check out [professional packing](/pack-ship/professional-packing/) if the item in question is the kind you'd rather not trust to a random box and a roll of hope.
+
+The money order is the Post Office's job. Everything else on your list? That's ours.
+
+---
+
 ### Eastlake: The Box of Papers You Keep Meaning to Scan
 
 URL: https://mailboxplusohio.com/articles/eastlake-document-scanning/
@@ -5505,6 +5825,114 @@ The whole trip done before noon, and every rate seen before a dollar was spent. 
 ## Bring It In
 
 Bring the box — or just the destination and a rough weight — to Mailbox Plus, 7554 Fredle Drive, Concord Township, OH 44077, about 21 miles from Geneva. Open Monday through Friday 9 AM to 6 PM, Saturday 9 AM to 2 PM. Call 440-709-1946, or just walk in and ask the only question that matters: "What's the cheapest way to get this there?" At our counter, you'll finally get the full answer.
+
+---
+
+### Global Forever Stamps: What $1.75 Actually Sends Overseas (and Where It Stops Working)
+
+URL: https://mailboxplusohio.com/articles/global-forever-stamps-international-postage/
+Category: pack-ship
+Published: 2026-12-23
+
+## What the Tenth Returned Envelope Teaches You
+
+Here's the situation that keeps repeating itself: you've got a letter that needs to leave the country. A card for a relative overseas, paperwork for a property in Canada, documents for a bank in Great Britain. You dig through a drawer, find a roll of domestic Forever stamps, slap what feels like enough on the envelope, and hope.
+
+Then it comes back — or worse, it just disappears.
+
+What you learn after enough trips to the counter is simple. International letter postage is its own product. It's called the Global Forever stamp, it costs $1.75, and a single stamp sends a 1 oz letter or postcard from the U.S. to any other country in the world. It never expires, even if the price goes up later. That's the whole trick — and once you know it, the guesswork ends.
+
+If you're in Concord Township, the drop-off part is easy too. Mailbox Plus, at 7554 Fredle Drive in Gristmill Village, accepts pre-labeled international drop-offs — more on exactly what we can and can't do at the counter a little further down.
+
+## Why Nobody Tells You the Letter Rules First
+
+The reason people guess is that the system gives you nothing to guess with. Domestic stamps don't convert cleanly. The envelope in your hand doesn't announce whether it's a "letter" or a "flat" in postal terms. And the rules that decide which price you pay — thickness, rigidity, shape — are invisible until a machine or a clerk rejects the piece.
+
+So the friction isn't the price. $1.75 to put a letter on a plane to any country on earth is a genuinely reasonable deal. The friction is that nobody tells you the rules before you stamp the envelope. You learn them at the counter, in front of a line, after you've already sealed the thing.
+
+That's the machine. It's built for people who mail internationally constantly and already know the answers. Everyone else pays in confusion, returned mail, and do-overs.
+
+## The $1.75 Math, Laid Out Plain
+
+Let's make the math plain, because you've probably run some version of it in your head already.
+
+The base rate: a Global Forever stamp is $1.75. That covers a letter or postcard weighing up to 1 oz, going to any other country in the world. First-Class Mail International reaches more than 180 countries, including Canada, Great Britain, and Australia.
+
+The postcard math is friendlier than people expect. A regular-sized rectangular international postcard costs the same as a letter. Standard postcards run 5-1/2 to 6 inches long, 3-1/2 to 4-1/4 inches high, and no more than 0.016 inches thick. Meet that, and it's the same $1.75.
+
+The envelope limits are generous. An international letter envelope can be up to 11-1/2 inches long and 6-1/8 inches high — noticeably bigger than a standard No. 10 envelope at 9-1/2 by 4-1/8 inches — but it must stay flat, no more than 1/4 inch thick. Letters can go up to 3.5 oz with added postage.
+
+Where the math turns: shape. A nonmachinable letter — lumpy, rigid, or with clasps, string, or buttons, and that includes square or vertical envelopes — costs $0.49 more to send. And if your piece crosses from "letter" into "large envelope," the pricing changes entirely: international flats start at $3.30 and climb with weight and destination.
+
+That's the whole rate card for a letter. Not complicated — but only after somebody shows it to you.
+
+## Where the Old Guessing Habits Break
+
+Here's the part that quietly went wrong, and it's not the stamp's fault.
+
+The Global Forever stamp itself still makes sense. It never expires. Buy a sheet today at $1.75 per stamp, use the stamps in 2028, and if the rate has gone up, you ride the increase for free. As a hedge against postal price hikes, it's a sound little instrument.
+
+What stopped making sense is everything around it. People assume a domestic Forever stamp is an international stamp with a gap they can eyeball. It isn't — the domestic stamp covers domestic letters, and the international rate is its own number, which you should confirm on usps.com before you stamp anything, because I'm not quoting a domestic figure that changes with each price announcement.
+
+People also assume a letter is a letter. Then the square wedding-style card, the ribbon closure, the rigid photo mount — each of those flips a switch that adds $0.49, or worse, reclassifies the piece. And there's a marking requirement almost nobody knows: when you send via First-Class Mail International, you must write "AIRMAIL/PAR AVION" on the address side of the mailpiece. Skip it and you've built a delay into your own envelope.
+
+The system didn't get more expensive so much as it got more specific. And specificity punishes anyone operating from memory.
+
+## The Checklist That Gets a Letter Through
+
+Here's the working knowledge that separates a smooth international letter from a returned one.
+
+**Documents only.** First-Class Mail International letters and flats must contain only documents — no goods, no merchandise, nothing with cash value. Paper in an envelope, that's it.
+
+**No customs form for plain correspondence.** You don't need a customs form for international correspondence or nonnegotiable documents — just paper, no cash-value items. If a form is required for what you're sending, USPS has an online tool that settles it.
+
+**The stamp itself.** The 2026 Global Forever release is the Winter Wreath stamp, released Sept. 18, 2026, in Humble, TX. It comes in sheets of 10 at Post Offices and on usps.com, and it can also be used for domestic mail — you'd just be paying the international rate for a domestic piece.
+
+**The marking.** "AIRMAIL/PAR AVION" on the address side. Every time.
+
+**The weight and shape gates.** Up to 3.5 oz for a letter, up to 15.994 oz for a large envelope (flat). For a letter, 1/4 inch of thickness is the ceiling before the pricing conversation changes.
+
+That's the checklist. Weigh it, measure it, check it for lumps and clasps, stamp it, mark it, address it clearly with the country spelled out.
+
+## Our Counter and the International Line We Hold
+
+So what actually happens when you bring an international letter or package to our counter at Mailbox Plus? Let me be straight about the line we work within.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+We accept pre-labeled international drop-offs. If your package already has a carrier label on it — you printed it at home, or a retailer sent it to you — we take it at the counter and it goes out with the carrier runs. That includes international.
+
+What we don't do is process international shipments in-store. We don't fill out customs forms, and we don't originate an international shipment for you. That's not a policy we're being difficult about — it's the line the owner has drawn, and it's cleaner for everyone when it's stated up front.
+
+Where we do help: if you've got a label as a PDF, email it to us and we'll print it for a flat $2.00. If your package needs a tape-check or a re-seal before it travels, that's $1.00. And if you walk in with a stamped, addressed, marked international letter, it goes into the USPS stream with everything else.
+
+The honest workflow for an international letter looks like this: confirm the rate and rules on usps.com, stamp to $1.75 for a 1 oz piece, write "AIRMAIL/PAR AVION" on the front, keep it flat and unadorned, and drop it. If you want the pre-labeled package side of things handled, our [package drop-offs](/pack-ship/package-drop-offs/) page covers what we take, and the main [pack-and-ship counter](/pack-ship/) page covers the rest.
+
+## The Full International Price Ladder Above the Letter
+
+Now the bigger picture, because letters are only the bottom rung of international mail.
+
+If your piece isn't a letter — it's goods, or it's over the letter limits — the pricing ladder changes fast. First-Class Package International Service starts at $19.40 and carries up to 4 lbs of goods under $400 in declared value. Priority Mail International starts at $32.65 with delivery in 6 to 10 business days. Priority Mail Express International starts at $62.70 with delivery in 3 to 5 business days. Mailing a wall of printed material? Airmail M-Bags start at $84.92 and take up to 66 lbs.
+
+The insurance picture on Priority Mail International and Priority Mail Express International is worth knowing too: up to $100 of included coverage for nonnegotiable documents, up to $200 for merchandise depending on contents, and additional insurance purchasable up to $5,000.
+
+What all of this adds up to is a simple decision tree that most people never see before they're standing at a counter with a sealed envelope and a guess. Get the letter tier right and a card to Great Britain costs $1.75. Get it wrong — wrong shape, wrong weight class, wrong stamp — and you're paying in delays and do-overs. And if you ship regularly for a small business, the surcharge environment is only getting more layered; our [2027 carrier surcharge forecast](/articles/2027-fedex-ups-surcharge-forecast/) breaks down where those costs are heading.
+
+## The Errand That Shrinks Once You Know the Rules
+
+The good news is that once you know the rules, the actual errand shrinks. You bring in a stamped, addressed, AIRMAIL-marked letter, or a package with a pre-printed label already on it. We take it at the counter. Most visits are done in under ten minutes.
+
+We're at 7554 Fredle Drive, Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. Hours are Monday through Friday, 9:00 AM to 6:00 PM, and Saturday, 9:00 AM to 2:00 PM. Closed Sunday. Phone is (440) 709-1946.
+
+And if you're untangling other delivery headaches while you're at it — packages that won't come to a PO Box, returns that need a street address — we've written about those too, including [why Amazon PO Box deliveries fail in Concord Township](/articles/amazon-po-box-delivery/) and what to do about it.
+
+## Bring the Question, Not the Guess
+
+You don't need to walk in knowing whether your envelope is a letter or a flat, or whether your card counts as nonmachinable. You need to know the rules exist, and where to confirm them — usps.com for rates and requirements, and a counter that takes what you've prepared.
+
+Here's the short version to carry with you: $1.75 for a 1 oz letter or postcard to any country. Flat, plain, and unadorned keeps it at that price. "AIRMAIL/PAR AVION" on the front. Documents only. And if it's a package with a label already on it, bring it to us.
+
+Call (440) 709-1946 if you want to confirm what we can take before you drive over. Or just come in — bring the letter, bring the pre-labeled box, bring the question. We're package people, and we'd rather answer it at the counter than have you guess at the kitchen table.
 
 ---
 
@@ -9712,11 +10140,11 @@ Come in with your driver's license and whatever second ID you have. You don't ne
 
 ---
 
-### Can You Use Duct Tape on a USPS Package? Tape Rules by Carrier
+### Can You Use Duct Tape on a USPS Package? Carrier Tape Rules
 
 URL: https://mailboxplusohio.com/articles/packing-tape-comparison/
 Category: pack-ship
-Published: 2026-09-11 | Updated: 2026-11-17
+Published: 2026-09-11 | Updated: 2026-12-23
 
 No. Duct tape is on the do-not-use list at USPS, UPS, and FedEx — in writing — and it fails on cardboard for a reason that has nothing to do with how strong it feels. Every carrier lands on the same fix: 2-inch-wide packing tape on every seam, sealed in the H-pattern. Here are the exact rules, the tapes that peel off mid-transit, and what to do if the wrong tape is already on your box.
 
@@ -9726,20 +10154,20 @@ Three carriers, three rulebooks, one identical number: 2 inches.
 
 **USPS.** Postal Explorer's Preparing Packages guide says to tape the opening of the box and reinforce all seams with 2-inch-wide tape — clear or brown packaging tape, reinforced packing tape, or paper tape. Cord, string, twine, masking tape, and cellophane tape are named as do-not-use. USPS's own published shipper guidance goes further and names duct tape on that list too.
 
-**UPS.** UPS's how-to-ship guide says to seal your box with plastic or nylon tape at least 2 inches wide. Its packaging tips page then draws the line by name: do not use masking, cellophane, duct, or water-activated paper tapes, string, or paper over-wrap.
+**UPS.** UPS's how-to-ship guide says to seal your box with plastic or nylon tape at least 2 inches wide. Its packaging tips page then draws the line by name: do not use masking, cellophane, duct, or water-activated paper tapes.
 
 **FedEx.** FedEx's How to Pack guide calls for pressure-sensitive plastic tape, water-activated paper tape (minimum 60-lb grade), or water-activated reinforced tape at least 2 inches wide, applied with the H-taping method — and names cellophane, duct, and masking tape as do-not-use.
 
 ## The Tape Chart: What Each Carrier Says
 
-| Tape                                                           | Made for                           | What happens on a shipping box                                                                                                               | Carrier verdict                                                                           |
-| -------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **Packing tape** (clear/brown BOPP plastic)                    | Sealing corrugated boxes           | Stays bonded through heat, cold, vibration; holds flaps under impact                                                                         | ✅ Accepted by USPS, UPS, and FedEx                                                       |
-| **Reinforced packing tape / 60-lb water-activated paper tape** | Heavy boxes, reinforced seams      | Fuses to the box surface; the strongest seal on the list                                                                                     | ✅ Accepted (USPS: reinforced packing tape; FedEx: water-activated, 60-lb minimum)        |
-| **Duct tape**                                                  | Ductwork, cloth, temporary repairs | Adhesive is engineered for cloth-backed grip, not cardboard — it releases from corrugated fiberboard, especially in heat, and leaves residue | ❌ Named do-not-use by UPS, FedEx, and USPS shipper guidance                              |
-| **Painter's / masking tape**                                   | Clean removal from walls in days   | Engineered to let go; peels at the flap edges the first time something pushes against the seam                                               | ❌ Named do-not-use by all three                                                          |
-| **Electrical tape**                                            | Insulating wire                    | Elastic adhesive creeps and slides under load; the seam slowly un-seals                                                                      | ⚠️ Not named by any carrier — but fails the "shipping tape" standard every carrier states |
-| **Cellophane / gift tape**                                     | Wrapping presents                  | Backing far too thin; splits at the first edge stress                                                                                        | ❌ Named do-not-use by USPS and UPS                                                       |
+| Tape                                                           | Made for                           | What happens on a shipping box                                                                                                               | Carrier verdict                                                                                                          |
+| -------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Packing tape** (clear/brown BOPP plastic)                    | Sealing corrugated boxes           | Stays bonded through heat, cold, vibration; holds flaps under impact                                                                         | ✅ Accepted by USPS, UPS, and FedEx                                                                                      |
+| **Reinforced packing tape / 60-lb water-activated paper tape** | Heavy boxes, reinforced seams      | Fuses to the box surface (water-activated paper)                                                                                             | ✅ USPS: reinforced packing or paper tape; FedEx: water-activated, 60-lb minimum; ❌ UPS bans water-activated paper tape |
+| **Duct tape**                                                  | Ductwork, cloth, temporary repairs | Adhesive is engineered for cloth-backed grip, not cardboard — it releases from corrugated fiberboard, especially in heat, and leaves residue | ❌ Named do-not-use by UPS, FedEx, and USPS shipper guidance                                                             |
+| **Painter's / masking tape**                                   | Clean release from walls in days   | Engineered to let go; peels at the flap edges the first time something pushes against the seam                                               | ❌ Named do-not-use by all three                                                                                         |
+| **Electrical tape**                                            | Insulating wire                    | Elastic adhesive creeps and slides under load; the seam slowly un-seals                                                                      | ⚠️ Not named by any carrier — but fails the "shipping tape" standard every carrier states                                |
+| **Cellophane / gift tape**                                     | Wrapping presents                  | Backing far too thin; splits at the first edge stress                                                                                        | ❌ Named do-not-use by all three                                                                                         |
 
 ## Why the Drawer Tapes Fail on Cardboard
 
@@ -9753,11 +10181,11 @@ That is why all three carriers landed on the same answer from different directio
 
 Width is only half the rule. One strip of tape down the middle seam leaves both flap ends working as hinges — the first toss pops an end, and from there the seam unzips.
 
-The H-taping method closes it: one strip along the center seam, one strip across each end, top and bottom. Three strips per side, every flap edge locked under tape. UPS's guidance describes exactly this — the middle seam and the two edge seams — and FedEx's guide names the H-method outright. It takes maybe an extra 30 seconds, which is the difference between a box that arrives and a box that gets photographed for a claim.
+The H-taping method closes it: one strip along the center seam, one strip across each end, top and bottom. Three strips per side, every flap edge locked under tape. UPS's guidance describes exactly this — the middle seam and the two end seams — and FedEx's guide names the H-method outright. It takes maybe an extra 30 seconds, which is the difference between a box that arrives and a box that gets photographed for a claim.
 
 ## If the Wrong Tape Is Already on the Box
 
-Peel it off and re-seal. Duct tape residue wipes off the box face with a little friction; masking tape usually lifts clean. The box underneath is fine — the tape is the only part that failed.
+Peel it off and re-seal. Duct tape residue usually wipes off the box face with a little friction; masking tape typically lifts clean. The box underneath is fine — the tape is the only part that failed.
 
 Do not just tape over it. A strip of packing tape laid across duct tape is a strip of packing tape stuck to duct tape, and it inherits the same release problem at the worst moment.
 
@@ -9767,13 +10195,23 @@ Do not just tape over it. A strip of packing tape laid across duct tape is a str
 
 If re-taping sounds like a hassle, that is literally our job. We are Mailbox Plus at 7554 Fredle Drive in Concord Township, and we seal boxes all day long — including plenty that arrive wearing every tape on the chart above.
 
-Here is the deal: bring the box as-is and we will strip the failed tape, re-seal every seam with proper 2-inch-plus packing tape in the H-pattern, and hand you a receipt — **for $1**. If the box itself is wrong for what is inside, we will say so before it ships, and we stock [boxes and packing supplies](/pack-ship/packaging-supplies/) right at the counter. We are an independent shipping center, so we hand boxes to UPS, USPS, and FedEx from the same counter — and we answer for each one.
+Here is the deal: bring the box as-is and we will strip the failed tape, re-seal every seam with proper 2-inch-plus packing tape in the H-pattern, and hand you a receipt — **for $1**. If the box itself is wrong for what is inside, we will say so before it ships, and we stock [boxes and packing supplies](/pack-ship/packaging-supplies/) right at the counter. We are an independent shipping center, so we hand boxes to UPS, USPS, FedEx, and DHL from the same counter — and we know each carrier's rulebook.
+
+## What Comes Across Our Counter
+
+The tape chart is not theoretical. Boxes arrive at our bench wearing all of it — typically duct tape on the heavy ones, a lone strip of masking tape down the middle of the light ones, and gift tape on holiday shipments. The pattern is consistent: the tape almost never fails at home. It fails in the truck, where heat, vibration, and a week of stacking do the work a kitchen counter never could.
+
+That is why we do not lecture anyone about it. The fix is mechanical, not moral — strip what let go, seal what is left, and the box is ready again.
+
+## One Counter, Every Carrier
+
+Tape is usually the last step. If the box itself is wrong for what is inside, we build a custom box in-house — and for fragile or high-value items, we do full-service professional packing: we box, custom-pack, tape, weigh, and print the label at the counter. If your box is already labeled, we accept pre-labeled drop-offs for UPS, FedEx, USPS, and DHL. And if you are choosing between carriers, we pull live rates from UPS, FedEx, USPS, and DHL — side by side, so you can see the real number before you commit. Most visits are quick — you will be back on the road before you know it.
 
 ## Bring It In
 
-Taping the box is one thing. Getting it to the right counter is another. — see [can you drop off UPS at FedEx or the Post Office?](/articles/can-you-drop-off-ups-at-fedex-or-post-office/) for how cross-carrier drop-offs actually work, and [what happens to returned packages](/articles/what-happens-to-returned-packages/) once they leave your hands.
+Taping the box is one thing. Getting it to the right counter is another — see [can you drop off UPS at FedEx or the Post Office?](/articles/can-you-drop-off-ups-at-fedex-or-post-office/) for how cross-carrier drop-offs actually work, and [what happens to returned packages](/articles/what-happens-to-returned-packages/) for the back half of the trip.
 
-Got a box already taped — or one you are not sure about? Bring it to Mailbox Plus at **7554 Fredle Drive, Concord Township, OH 44077**, or call **440-709-1946**. We will re-seal it for **$1**, check it against the carrier's requirements, and get it moving. And you do not need to apologize for the tape, pre-fix it, or know the rules — bring the box as-is and that is what the counter is for.
+Got a box already taped — or one you are not sure about? Bring it to Mailbox Plus at **7554 Fredle Drive, Concord Township, OH 44077**, or call **440-709-1946**. We keep regular store hours Monday through Saturday and we are closed Sunday. We will re-seal it for **$1**, check it against the carrier's requirements, and get it moving. And you do not need to apologize for the tape, pre-fix it, or know the rules — bring the box as-is and that is what the counter is for.
 
 ---
 
@@ -9932,6 +10370,111 @@ By 12:22 PM, you are back in your car, air conditioning running, pulling back on
 Stop calling around Lake County asking who has an open notary on duty today.
 
 Bring your unsigned document and your unexpired photo ID to Mailbox Plus at 7554 Fredle Drive in Concord Township. We are open Monday through Friday from 9:00 AM to 6:00 PM and Saturday from 9:00 AM to 2:00 PM. Walk right in, sign your document at the counter, and get back to your business.
+
+---
+
+### PayPal Shipping Center Labels: The Home-Print Tax Nobody Warns You About
+
+URL: https://mailboxplusohio.com/articles/paypal-shipping-center-labels/
+Category: pack-ship
+Published: 2026-12-24
+
+## The Real Cost of One Simple Errand
+
+You sold the thing. The buyer paid, the money landed in PayPal, and PayPal's Shipping Center handed you a shipping label — bought, paid for, and ready to go. The whole transaction took less time than finding a parking spot.
+
+And then came the part nobody puts in the seller tutorial: printing it.
+
+If you're reading this, you probably already know the sequence. The printer is out of ink, or it's offline, or it eats the label sheet. Or you're standing in your kitchen trying to print a label PDF from your phone while the carrier pickup window closes. The sale was the easy part. The errand is the tax.
+
+Here's the outcome you're actually looking for: a counter in Concord Township where you hand over the item — boxed or not, taped or not, weighed or not — and walk out with it labeled, sealed, and on its way. That counter exists, and this article is about when it beats your home printer, and when it doesn't. I'll be honest about both directions, because the honest answer saves people more money than a sales pitch does.
+
+## The Counter Friction, Explained
+
+To be clear about what's not the problem: buying the label online. Whether you're using PayPal's Shipping Center, eBay's label flow, or USPS Click-N-Ship, the purchase itself is painless. You enter the address, pick a service, pay, and get a PDF. Done.
+
+The friction is everything after the print button:
+
+- **The printer.** Home printers have a gift for failing at the exact moment a label needs to exist. Ink low, paper jammed, driver "offline" for reasons known only to the printer.
+- **The paper.** USPS's own Click-N-Ship guide notes that two labels can be printed on a single letter-size sheet of paper. That's a genuinely handy option — and it also means you're taping a piece of paper to a cardboard box and hoping it survives the sortation belt.
+- **The scale.** Labels are priced by weight. If you're guessing, you're either overpaying on postage or gambling on a package getting returned for insufficient postage — weeks later, after the buyer has already asked where their order is.
+- **The phone.** A lot of people try to print these labels straight from an iPhone, and a lot of those attempts end with a label that's scaled wrong, cut off at the barcode, or sent to a printer that isn't home. That struggle is common enough that it shows up constantly in search — people trying to resize and reprint a label from a phone at the last minute.
+
+None of this is PayPal's fault, particularly. It's just that every label tool assumes you own a working printer, a scale, tape, and a box that already fits. The software side of the transaction got fast. The physical side stayed exactly as slow as it always was.
+
+## What the Friction Costs in Real Terms
+
+The costs hide in the do-overs.
+
+There's the ink you replace specifically to print labels — ink whose entire purpose in your household has become printing postage. There's the mis-weighed package that comes back to you, turning a completed sale into a refund dispute. There's the second trip: the first one to wherever you print things, the second one to hand the box to a carrier, because printing a label and getting a package into the carrier network are two different errands that label tools quietly fuse into one fantasy.
+
+And there's the time cost, which is the one sellers chronically undercount. A sold item sitting unshipped for days because the printer is being difficult isn't neutral. Buyers notice. Reviews notice. The money you already earned sits in a padded mailer by the door, radiating guilt.
+
+## The Rule That Only Helps One Side
+
+Here's the structural unfairness worth naming: label tools deliver all their value on the _buying_ side and offload all the work to the _physical_ side.
+
+Online label tools handle checkout quickly, though any current discounts or terms should be checked directly in the tool's own help pages — and in exchange you personally become a miniature shipping facility: printer maintenance, label stock, tape, scale, and a trip to a drop-off location. The tool's economics work because you're donating the labor.
+
+Now the honest part, because this cuts both ways: **if you have a working printer, a scale, tape, and a box that's already packed — the self-printed label is a fine deal.** I'm not going to pretend otherwise. A pre-labeled package is a simple, no-fuss hand-off, and we take pre-labeled drop-offs for UPS, FedEx, USPS, and DHL all day. If that's your situation, use it.
+
+The counter wins when any link in that home chain is broken. No printer. No scale. No box that fits. No tape, or tape that gives up somewhere between here and the buyer. An item that's fragile enough that you don't actually want your own packing skills tested. A phone-printed label that came out wrong. Any one of those, and the "discount" you got on postage is now being spent in ink, label sheets, gas, and do-overs.
+
+## The Independent Option, Itemized
+
+Here's what the counter at Mailbox Plus actually does, item by item, so you can compare it against your kitchen table:
+
+**Location.** 7554 Fredle Drive, Concord Township, OH 44077 — in Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90.
+
+**Carriers.** We ship via USPS, UPS, FedEx, and DHL — four carriers, and we pull live rates from all four side by side. That matters if you're the person paying for the label, because the rate you'd lock in inside one tool isn't always the rate another carrier would have charged for the same box.
+
+**The full-service part.** Staff box items, build custom boxes in-house, tape, weigh, and print labels at the counter. You can walk in with a bare item — no box, no tape, no idea what it weighs — and walk out with a finished, labeled package. Fragile and high-value items can get full [professional packing](/pack-ship/professional-packing/), and there's insurance/declared-value coverage through an established insurer available when the packing meets the policy's standard.
+
+**The label itself.** If you already bought your label through PayPal's Shipping Center, eBay, or Click-N-Ship: email us the PDF and we print it at the counter for a flat $2.00. Not a range — a flat $2.00. If your package is packed but the seal is sketchy, a re-seal or tape-check is $1.00. Those are separate services with separate prices, stated separately, because that's how honest pricing works.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+**Drop-offs.** Pre-labeled packages for UPS, FedEx, USPS, and DHL — including pre-labeled international drop-offs. One boundary, stated plainly: we do not process international shipments in-store. The international label has to already exist and be on the box.
+
+**One caveat I owe you.** We verify tool and carrier details at draft time, and for this article we could not pull current specifics on PayPal's Shipping Center — its carrier lineup, its discounts, its current features — from an official PayPal source. So treat anything you've heard about the tool's current terms as something to confirm in PayPal's own help pages. What we _can_ confirm, from USPS's own Click-N-Ship customer guide, is that PayPal is one of the accepted payment methods for USPS labels, and that those labels can be saved as a PDF. That's the fact that connects your PayPal label to our counter: whatever tool made the PDF, we can print it.
+
+## The Part That Was Always Fast
+
+That's the buying-the-label step — the online part of this whole transaction. It has been quick for years. The errand never was.
+
+Here's the counter version of the physical step, as a three-step process:
+
+1. **Bring the item in** — boxed or not, taped or not, weighed or not.
+2. **Email us the label PDF** if you've already bought one, or let us pull live rates across the four carriers if you haven't.
+3. **Let us print, tape, weigh, and hand it to the carrier** — you leave with nothing but a receipt.
+
+Most visits are done in under ten minutes. That's the honest number, and it's the one we'll stand behind.
+
+## Run the Numbers on Standing Still
+
+If you're deciding whether to change anything, price out the status quo first.
+
+Add up what the home-print workflow actually costs you per package: the ink, the label sheets or tape, the gas for the drop-off trip, and — the expensive one — the do-overs. A package that comes back for bad weight or a destroyed paper label doesn't just cost postage. It costs the review, the refund negotiation, and the resale.
+
+Then compare that against $2.00 to print the label at a counter, plus whatever the box and tape run — with the weighing done on a scale that's actually calibrated, by people who pack things all day. And if you're shipping enough volume that carrier pricing matters, the surcharge landscape is shifting too; our piece on the [2027 carrier surcharge forecast](/articles/2027-fedex-ups-surcharge-forecast/) breaks down what small businesses should expect to pay as the carriers keep re-pricing.
+
+For most casual sellers, the math isn't close. The home printer is a fine tool right up until it isn't, and it stops being one at the least convenient moment.
+
+## Your Week After the Switch
+
+Here's what the switch actually looks like in practice.
+
+Your sold items stop accumulating by the door. A Vinted sale means a quick trip to the counter — we take Vinted drop-offs via SpeedX, FedEx, or USPS — and the package is out of your house instead of sitting by the door. An eBay batch means one trip with a stack of items instead of an evening of printing, taping, and weighing. If you sell through Amazon, your returns follow the [Concord Township Amazon returns guide](/articles/amazon-returns-concord-township/) — pre-labeled only, no QR codes — and if you're an FBA seller, the same counter handles the label-and-drop-off workflow when the holiday fee season hits; we cover what that costs sellers in our [Amazon holiday fulfillment fees piece](/articles/amazon-fba-holiday-fees-2026/).
+
+The mental shift is the real product. You stop being a shipping department and go back to being a seller. The [package drop-offs](/pack-ship/package-drop-offs/) page has the drop-off details if you're already labeled and just need a hand-off.
+
+## Start With One Trip
+
+You don't have to convert your whole operation today. Just take the next sold item — the one currently waiting on your printer's mood — and bring it to 7554 Fredle Drive in Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90.
+
+Hours: Monday through Friday, 9:00 AM to 6:00 PM; Saturday, 9:00 AM to 2:00 PM; closed Sunday. Questions first? Call 440-709-1946.
+
+Walk in with the item. Walk out with a shipped package. That's the whole trick — and it costs $2.00 to print the label that was holding everything else hostage.
 
 ---
 
@@ -10996,6 +11539,99 @@ We take returns. We ship your stuff. And we do it right — for you, and for the
 
 ---
 
+### How Much Is a Roll of Stamps in 2026? The Real Price, No Markup
+
+URL: https://mailboxplusohio.com/articles/roll-of-stamps-cost/
+Category: pack-ship
+Published: 2026-12-21
+
+## The Real Cost of One Simple Errand
+
+You typed "roll of stamps cost" because you need stamps, you'd rather not overpay, and you suspect the answer is more complicated than it should be. It isn't. Here is the short version: a Forever stamp costs $0.82 at the current USPS rate. Rolls are commonly packaged at 100 stamps — which works out to $82.00 in derived face value at the Post Office counter — and books are commonly packaged at 20 stamps, which works out to $16.40 (confirm the count when you buy).
+
+That is the whole answer. Everything after this is about the trap around it — the resellers charging $109.95 for that same roll, the marketplace listings dressed up to look official, and the errand itself, which is its own quiet tax on your day.
+
+One thing you should know up front, because I would rather tell you than have you find out at my counter: Mailbox Plus does not sell stamps. We are a pack-and-ship store in Concord Township, and what we do is get packages out the door through USPS, UPS, FedEx, and DHL. But I know exactly how the stamp game works, and if you are mailing letters by the fistful, you deserve to know what a roll should actually cost.
+
+## What's Really Behind The Counter Friction
+
+The stamp resale market runs on one assumption: that you did not check the price. Search for a roll of Forever stamps on a marketplace and you will find listings like "USPS Red White and Blue Forever Stamps - 100 Stamps" at $109.95. Or "Star Ribbon Forever First Class Postage Stamps" at $111.50. Real stamps, real USPS designs, priced well above what the Post Office charges for the identical thing.
+
+It works because the listings look official. They use USPS imagery, they say "Forever," and the price per roll sounds plausible if you have no anchor. A roll of 100 at $109.95 sits far above the $82.00 face value the Post Office charges. The markup is the entire business model.
+
+Even the book format gets the treatment. A "Four Flags" booklet of 20 Forever stamps was listed at $35.99 when the same book runs $16.40 at face value. And postcard stamps are not immune. A roll of 100 Seashells postcard stamps was listed at $90.00. The actual USPS postcard rate is $0.65 per stamp.
+
+None of these sellers are doing anything illegal. They are betting you will not do the math.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+## The Tally You Never See
+
+Here is the math, so you never have to do it again:
+
+- One Forever stamp: $0.82
+- One roll of 100 Forever stamps at face value: $82.00
+- One book of 20 Forever stamps at face value: $16.40
+- One Postcard stamp: $0.65
+
+The $0.82 Forever rate and the $0.65 Postcard rate come straight from usps.com, where the Postal Service posts its current rates; the $82.00 and $16.40 totals are derived face values from multiplying $0.82 by the typical retail roll and book counts. The roll and book quantities — 100 and 20 — reflect how stamps are commonly packaged and sold at retail, so treat the count as what you will typically find rather than a promise stamped on every coil.
+
+Now the markup tally. That $109.95 marketplace roll? You are paying a hefty premium for the privilege of not driving to the Post Office. The $111.50 listing tacks on even more pure margin. The $35.99 booklet is the worst of the bunch — more than double face value for a product that fits in your pocket.
+
+If you mail anything regularly — wedding invitations, invoices, thank-you notes, eBay orders — those markups compound fast. One overpriced roll costs you a month of coffee money for zero extra value.
+
+## Who the System Was Built For
+
+The stamp resale market is not built for you. It is built for the person who needs stamps tonight, does not know the face value, and has a cart open already. It is the same person who pays a reseller to "handle" something the Post Office does for the price of walking in the door.
+
+And here is the part that stings: the Post Office is not always the easy option. Limited hours, a line, a special trip. That friction is real, and the resellers monetize it. They are not selling stamps; they are selling the absence of an errand.
+
+There is a version of this pattern in every corner of shipping and mailing. People pay above face value for postage the way they pay above cost for packing materials, insurance they do not need, and services bundled to obscure the price. The system works fine if you know the numbers. It works on you if you do not.
+
+## What Changes When Nobody Owns Us
+
+At our counter at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90 — we pull live rates from all four carriers side by side and let you decide.
+
+We are not a franchise and we are not owned by any carrier. When we pull those rates — UPS, FedEx, USPS, and DHL — you see the comparison before you commit. If you bring in a package unboxed, untaped, or unlabeled, we box it, tape it, weigh it, and print the label at the counter. A label you email us as a PDF prints for a flat $2.00. A re-seal or tape-check is $1.00.
+
+So while we do not sell stamps, we can tell you honestly: buy them at face value. If your item is a package rather than a letter, bring it to us and we will pull the actual rates across all four carriers before you spend a dime. And if you are an online seller whose postage costs feel like they are climbing, our write-up on the [2027 Carrier Surcharge Forecast](/articles/2027-fedex-ups-surcharge-forecast/) breaks down where carrier fees are headed so you are not surprised at the label screen.
+
+## How the Visit Actually Works
+
+No stopwatch promises here — just how the visit actually works, in three steps.
+
+One: you bring in the item, labeled or not. Two: we weigh it, pull live rates from all four carriers, and show you the comparison. Three: you pick the option that makes sense, and we print and hand it to the carrier stream. For pre-labeled drop-offs — UPS, FedEx, USPS, DHL, and SpeedX — you hand it over and go. Most visits are done in under ten minutes, and that is a phrase I am allowed to use because it is the honest, owner-approved one.
+
+If you are dropping off a return, we accept QR-code returns through Happy Returns and FedEx Easy Returns (no box or label needed), plus USPS Label Broker for QR-code label printing. If you are returning something to Amazon, it needs a pre-printed carrier label on the box; we do not take Amazon QR codes. For the full picture on that, our [Concord Township Amazon returns guide](/articles/amazon-returns-concord-township/) covers what works and what does not.
+
+## What Waiting Actually Costs You
+
+Here is what the stamp question is really about. You are not searching "roll of stamps cost" because you love stamps. You are searching because you have mail to send and a day to live.
+
+The cost of getting stamps wrong is the markup — paying a reseller well above the $82.00 face value on every roll you buy. The cost of getting shipping wrong is bigger: the wrong service, the wrong rate, the wrong box, the surcharge you did not see coming. If you run an online store, the difference between a rate you checked and a rate you accepted blindly shows up on every single order. Our [Amazon FBA holiday fees breakdown](/articles/amazon-fba-holiday-fees-2026/) is worth a read if marketplace fees are quietly eating your margin.
+
+And if packages keep arriving when you are not home, the fix might not be stamps at all — it might be a street-addressed private mailbox. We rent them month-to-month with no term commitment. Personal boxes start at $15 a month for mail only (no package receiving) or $25 a month with 10 packages included, where all four carriers deliver and we sign if required. For business use, the Business Small box runs $35 a month, and all four carriers can deliver to it. Setup takes about ten minutes and a USPS Form 1583 with one valid government photo ID and one proof of address.
+
+## Zero Mental Overhead
+
+Once you know the numbers, the whole category goes quiet. A roll of 100 Forever stamps is $82.00 at face value. A book of 20 is $16.40. Anything above that is a convenience fee you are choosing to pay — sometimes worth it, usually not.
+
+For everything that is not a letter, the same principle applies with more moving parts. Know the rate before you ship. Compare carriers before you pay. Drop off where the drop-off is easy. Our [package drop-off page](/pack-ship/package-drop-offs/) lists every carrier we accept, and our [professional packing service](/pack-ship/professional-packing/) is there for the fragile stuff you would rather not gamble with.
+
+We are open Monday through Friday from 9:00 AM to 6:00 PM and Saturday from 9:00 AM to 2:00 PM. No appointment needed for shipping, drop-offs, or packing.
+
+## Test It With One Errand
+
+Here is my challenge to you. Next time you need stamps, buy them at face value — $82.00 for a roll of 100, straight from the Post Office, no reseller in between. A book of 20 runs $16.40 the same way. Notice how it feels to know the number before you are asked to pay it.
+
+Then bring us a single package. Bring it in a shoebox, bring it bare, bring it with a label already printed or with nothing at all. Let us pull the live rates from all four carriers and show you the spread. You do not have to ship with us. You just have to see the real numbers once, because after that, you cannot unsee them.
+
+That is the whole game. Not a race to the bottom on price — an honest number, shown to you before you commit. It is what happens when the person across the counter works for you, and it starts with a single errand.
+
+Stop by Mailbox Plus at 7554 Fredle Drive in Concord Township, or call us at 440-709-1946. Bring the package you have been putting off. We will handle the rest.
+
+---
+
 ### Same-Day Delivery: What It Really Means When You Ship a Package
 
 URL: https://mailboxplusohio.com/articles/same-day-delivery-expectation/
@@ -11340,22 +11976,22 @@ Walk into the post office with your box, and you're alone with a roll of tape. W
 
 **Claim exposure.** Post office: the mailer owns the packaging, so you do. Franchise: depends who packed it — and what it cost you. Independent counter: packed to standard by staff who know the rules.
 
-**Forms.** Post office handles Certified Mail and the green card. Franchise: sometimes. Independent counter: yes, you fill out the Certified Mail form and our counter accepts it, weighs it, and handles postage (USPS fee $5.55 on top of postage).
+**Forms.** Post office handles Certified Mail and the green card. Franchise: sometimes. Independent counter: Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the Certified Mail form.
 
-A few honest notes on that rundown. The post office is the lowest-cost retail stop to mail a letter, and if your item is a document, don't overthink it. The franchise store wins on ubiquity — there's one in nearly every retail plaza in America, and if that's what's open late on a Friday when your box has to go out, use it. What the independent counter wins is the combination: three carriers priced at once, packing done by people who ship every day, and no royalty structure inflating the price of corrugated cardboard.
+A few honest notes on that rundown. The post office is a direct retail stop to mail a letter, and if your item is a document, don't overthink it. The franchise store wins on ubiquity — there's one in nearly every retail plaza in America, and if that's what's open late on a Friday when your box has to go out, use it. What the independent counter wins is the combination: three carriers priced at once, packing done by people who ship every day, and no royalty structure inflating the price of corrugated cardboard.
 
 And the one criterion that outranks all the others: **who packed the box, and did they know the standard.** Everything else is secondary to that, because packaging is the difference between a claim that pays and a claim that gets denied.
 
 ## The Counter Engineered for Zero Friction
 
-That combination is what Mailbox Plus was built around. We're independent — no franchise royalties, no single-carrier mandate — which means when you set your item on our counter at 7554 Fredle Drive in Concord Township, the next words you hear are the prices, all three carriers, and the lowest-cost honest option to get your package where it's going. USPS Ground Advantage starts at $8.40 at the post office retail rate; sometimes that's your answer, sometimes UPS Ground is (see our [FedEx Ground and USPS Ground Advantage breakdown](/articles/fedex-ground-vs-usps-ground-advantage/) and [how to mail a letter guide](/articles/how-to-mail-a-letter/)), and you'll see rates on the same screen.
+That combination is what Mailbox Plus was built around. We're independent — no franchise royalties, no single-carrier mandate — which means when you set your item on our counter at 7554 Fredle Drive in Concord Township, the next words you hear are the prices, all three carriers, and the right carrier option to get your package where it's going. USPS Ground Advantage starts at $8.40 at the post office retail rate; sometimes that's your answer, sometimes UPS Ground is (see our [FedEx Ground and USPS Ground Advantage breakdown](/articles/fedex-ground-vs-usps-ground-advantage/) and [how to mail a letter guide](/articles/how-to-mail-a-letter/)), and you'll see rates on the same screen.
 
 The people behind that counter have packed everything from fragile heirloom china to an online seller's eBay box and laptops heading out by air. They know the two-inch cushioning rule and the box-in-box method not because a manual says so but because they've seen what happens to boxes that skipped it. When you leave our counter with a tracking number, you leave without the held breath.
 
 ## Three Steps, Start to Finish
 
 1. **Walk in with what you have.** Item in a grocery bag, in the original box, in nothing at all — it doesn't matter. No homework, no pre-packing, no printer labels.
-2. **Set it on the counter.** We box, custom-pack, tape, and weigh it, price it across USPS, UPS, and FedEx, and walk you through the options. If you need Certified Mail for a notice — the USPS fee is $5.55 on top of postage — you fill out the form and we accept and weigh it there too.
+2. **Set it on the counter.** We box, custom-pack, tape, and weigh it, price it across USPS, UPS, and FedEx, and walk you through the options. If you need Certified Mail for a notice, Certified Mail is available at the counter (USPS fee $5.55 plus postage) once you fill out the form.
 3. **Walk out with the receipt.** Tracking number in your hand, package handed over the counter, most visits done in under ten minutes. You'll be back in the car before you'd have found a parking spot at the big-box plaza.
 
 ## What Waiting Actually Costs You
@@ -13214,6 +13850,96 @@ That is a Tuesday morning worth having.
 
 ---
 
+### USPS First-Class Envelope Rules: Size, Thickness, and Postage, Explained Plainly
+
+URL: https://mailboxplusohio.com/articles/usps-first-class-envelope-rules/
+Category: pack-ship
+Published: 2026-12-20
+
+## Where Your Afternoon Actually Goes
+
+You have an envelope in your hand and a question that should take seconds to answer: does this qualify as a First-Class letter, or does it quietly flip into a pricier category the moment it hits the counter? That question is the whole game. Get it right and you're done — right stamp, right price, envelope gone, afternoon intact. Get it wrong and you're paying a surcharge you never saw coming, or worse, driving home to re-stuff and re-tape and do the whole trip again.
+
+Here's the outcome you actually want: you walk up, someone weighs the envelope, measures it, tells you which USPS bucket it lands in, and stamps it. That's it. At Mailbox Plus in Concord Township — 7554 Fredle Drive, in Gristmill Village next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90 — we ship via USPS alongside UPS, FedEx, and DHL, and we pull live rates from all four carriers side by side. You don't have to memorize the rulebook. You just have to bring the envelope.
+
+## What's Really Behind The Counter Friction
+
+The friction around mailing a letter isn't attitude. It's invisible rules. The Postal Service runs letters through automated sorting machines, and every limit in the rulebook exists to keep your envelope moving through that machinery without jamming it. That's why the rules are so specific about things you'd never think to measure.
+
+A First-Class letter envelope has to be rectangular and made of paper. It has to be at least 3.5 x 5 inches and no more than 6.125 inches high by 11.5 inches long. It has to be at least 0.009 inch thick — a flimsy single sheet folded into an envelope can actually be too thin — and no more than 1/4 inch thick. It can weigh up to 3.5 oz. A standard No. 10 envelope — 9.5 inches long by 4.125 inches high — fits all of this comfortably, which is why it's been the workhorse of American mail for so long.
+
+None of that is printed on the envelope. None of it is obvious. So the friction shows up at the exact moment you'd rather it didn't: when you're already running late and just want the thing gone.
+
+## Count the Minutes You Won't Get Back
+
+Think about what a wrong guess actually costs you. You seal the envelope, drive to a counter, and learn it's too thick for letter rates — or that the clasp on the back makes it nonmachinable. Now you're driving home, pulling the contents back out, finding a different envelope, re-taping, and making a return trip. That's not one errand anymore. That's the same errand, done over, on a day you'd already budgeted for other things.
+
+And the sting is that the fix was never complicated. A scale, a thickness gauge, and someone who knows the thresholds would have caught it before the envelope was ever sealed. The minutes you lose aren't lost to the Postal Service's rules — the rules are fixed and knowable. They're lost to guessing instead of checking.
+
+## Follow the Incentives
+
+It helps to understand why the pricing works this way. USPS prices First-Class Mail by how easily a piece runs through its machines. Pieces that sort cleanly — rectangular, flexible, uniformly thick, within the size limits — get the standard letter price. Pieces that have to be handled by a person get charged for the privilege.
+
+That's the $0.49 nonmachinable surcharge: square envelopes, envelopes taller than they are wide, lumpy or rigid pieces, and anything with clasps, string, or buttons pays extra even if it weighs less than 1 oz. Stamps for square, oversized, or unusually shaped envelopes start at $1.31. The aspect ratio matters too — if length divided by height falls outside 1.3 to 2.5, the piece is nonmachinable. And if the length parallel to the address is under 5 inches or the height under 3.5 inches, a letter-size piece isn't even mailable as-is.
+
+This is the same logic driving surcharges across the shipping world, and it's only intensifying — our [2027 carrier surcharge forecast](/articles/2027-fedex-ups-surcharge-forecast/) lays out where these per-piece penalties are heading for small businesses. The pattern is consistent: the carrier rewards what's easy to automate and charges for everything else. Once you see that, the envelope rules stop feeling arbitrary.
+
+## The Counter Engineered for Zero Friction
+
+So here are the rules, laid out in one place, so you never have to reconstruct them from a poster.
+
+**Letter prices.** A $0.82 First-Class Mail stamp covers a 1 oz standard rectangular letter envelope to anywhere in the U.S. Each additional ounce adds $0.29, up to the 3.5 oz letter maximum. Metered letters — printed postage rather than regular stamps — run $0.78 for the first ounce. The USPS rule of thumb for weight: 1 oz is about 4 sheets of regular 8.5x11 paper in a business-size envelope.
+
+**Large envelopes (flats).** If your envelope exceeds the letter dimensions or the 3.5 oz weight limit, it's priced as a large envelope — a flat — which starts at $1.69 for the first ounce. Additional ounces on flats run $0.29 up to 8 oz, $0.30 from 8 to 11 oz, and $0.31 from 11 to 13 oz. Flats max out at 13 oz. If a flat exceeds the flat dimensions, or it's rigid, non-rectangular, or not uniformly thick, it's charged package prices and shipped via USPS Ground Advantage.
+
+**Postcards.** Standard postcard stamps are $0.65, and USPS-branded stamped postcards are $0.71. Postcards run from 3.5 x 5 inches minimum up to 4.25 inches high by 6 inches long maximum, 0.007 to 0.016 inch thick. Oversized postcards need letter stamps, from $0.82.
+
+**What's not included.** Ordinary First-Class Mail letters, postcards, and flats do not include USPS Tracking or insurance, and the service isn't guaranteed — the estimate is one to five business days. Extra services like Certified Mail can be added if you need proof of mailing.
+
+**Commercial pricing, briefly.** The presorted commercial rates require a minimum of 500 mailpieces, so they don't apply to the single letter in your hand. If you're ever mailing at that volume, that's a conversation worth having — and if you run a local business that wants every door in the area, we process and design Every Door Direct Mail in-store, zones included.
+
+If you want the full dimension tables in one chart, our USPS envelope sizes guide covers the measurements in detail, and our non-machinable envelope rules breakdown goes deeper on the shapes that trigger the surcharge. This article is the pricing-and-classification layer that ties them together.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+## Weigh, Measure, and Price at the Counter
+
+When you bring that envelope to our counter, the process is three steps.
+
+We weigh it. The scale settles the ounce question instantly — no more doing paper math in your head at the kitchen table.
+
+We measure it. Length, height, thickness, flexibility. This is where the sneaky stuff gets caught: the clasp, the rigid photo, the square wedding-style envelope that's beautiful and machine-hostile. Better to know at the counter than after it's sealed and stamped.
+
+We price it and send it. If it qualifies as a letter, you get the letter rate. If it's a flat, you get the flat rate. If it needs package pricing, we'll tell you why and show you the options — including what USPS Ground Advantage would run versus the other carriers, since we pull live rates from USPS, UPS, FedEx, and DHL side by side. If you arrive with an item unboxed or untaped, staff will box it, tape it, weigh it, and print the label at the counter. Label printing from your emailed PDF is $2.00 flat, and a re-seal or tape-check is $1.00.
+
+Most visits are done in under ten minutes — the stamping itself is the fast part. What takes the time is when nobody checks anything until the piece is already sealed, and that's exactly the step we remove.
+
+## Run the Numbers on Standing Still
+
+Look at what a wrong guess costs in actual dollars. You mail a lumpy envelope with a $0.82 stamp and assume you're done. It's nonmachinable, so USPS adds $0.49 — or the piece gets held and you find out days later. You mail a stack of pages that creeps past 1 oz without the additional-ounce $0.29, and it comes back or arrives postage-due. You mail something over 3.5 oz at letter rates when it needed flat pricing from $1.69, and the whole piece is misclassified.
+
+None of these are huge amounts. All of them are avoidable, and they compound if you mail regularly — a small business sending invoices, checks, or correspondence every week pays the guess-tax over and over. The fix costs less than the errors: a weigh-and-measure before the envelope is sealed. That's it. That's the entire hedge.
+
+And if your mailing life involves more than envelopes — returns, drop-offs, packages — the same counter handles those too, from [pre-labeled package drop-offs](/pack-ship/package-drop-offs/) to full [professional packing](/pack-ship/professional-packing/) for the fragile stuff. If you're handling Amazon returns in Concord Township, our [complete local returns guide](/articles/amazon-returns-concord-township/) covers what we can take and what we can't.
+
+## What Changes on the Calendar
+
+Once you stop guessing, the mailing part of your week stops being an event. You batch the envelopes — letters, flats, the odd nonmachinable piece — bring the whole stack in, and let the scale and the gauge sort them into their buckets. No return trips for a re-stuff. No postage-due surprises landing on the recipient. No standing at a self-service kiosk wondering whether 0.009 inch describes your envelope or a scientific instrument.
+
+For the self-employed and small-office crowd, it gets better. If you'd rather not have business mail sitting at a house address, we rent Business Class private mailboxes starting at $35 a month (Business Small, month-to-month with no term commitment, cancel anytime; personal tiers start at $15/mo mail-only or $25/mo with packages) — with a real street address formatted with a # or PMB, never a Suite. On Business Class and +10 Packages tiers (personal from $25/mo; business from $35/mo), mail and packages come to us and you pick up on your schedule, during store hours — Mail-Only tiers ($15/mo small, $30/mo large) are strictly mail only.
+
+The calendar change is simple: mailing stops being a question mark and becomes a line item. You know the rules, you know the prices, and you know where the counter is.
+
+## Try It Once and Compare
+
+Here's my suggestion. Don't take the rules on faith — test them. Bring in the next envelope you'd normally guess about. We'll weigh it, measure it, and tell you exactly which category it lands in and what it costs, with the rates pulled live rather than from memory. If it's a letter, you'll see the letter price. If it's a flat or a nonmachinable piece, you'll see that too, before it's sealed and before it costs you a return trip.
+
+You'll spend a few minutes at the counter and save the errand you'd otherwise have done over. Compare that to your last mailing experience and decide which one you'd rather repeat.
+
+We're at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. Open Monday through Friday 9:00 AM to 6:00 PM, Saturday 9:00 AM to 2:00 PM, closed Sunday. Questions before you come? Call (440) 709-1946. Bring the stack — we'll sort it out at the [pack and ship counter](/pack-ship/), one envelope at a time.
+
+---
+
 ### USPS Flat Rate Boxes: Sizes, Prices, and When the Math Actually Works
 
 URL: https://mailboxplusohio.com/articles/usps-flat-rate-boxes/
@@ -13305,6 +14031,97 @@ You don't need to know which flat rate box you need before you walk in. Bring th
 We're at 7554 Fredle Drive, Concord Township — next to Pub Frato in Gristmill Village, just off Crile Road, minutes from SR-44 and I-90. We're open weekdays and Saturday mornings during regular store hours. Call us at (440) 709-1946 if you want a straight answer before you drive over.
 
 Shipping shouldn't cost you an hour. And it definitely shouldn't cost you more than it has to.
+
+---
+
+### USPS Hold Mail Request: How to Pause Your Mail for 3 to 30 Days (and Who Can't File It for You)
+
+URL: https://mailboxplusohio.com/articles/usps-hold-mail-request/
+Category: pack-ship
+Published: 2026-12-22
+
+## The Quick Fix Before You Leave Town
+
+You're heading out of town. The last thing you want is a mailbox stuffed with bank statements and a porch stacked with boxes telling the whole street nobody's home. The fix — a USPS Hold Mail request — is quick: pick your dates, submit, done. The service is free, it pauses _everything_ — letters and packages — for anywhere from 3 to 30 days, and you can schedule it up to 30 days before you leave.
+
+Here's the honest part up front, because you'd hear it at our counter anyway: Mailbox Plus can't file this request for you. We're a pack-and-ship store, not a Post Office, and our staff do not fill out USPS forms for customers — the one USPS form we complete with you is Form 1583 when you set up a private mailbox. What we _can_ do is tell you exactly how the hold works, where the trip-ups are, and then handle every shipping-related loose end before you pull out of the driveway. That's the deal. Let's get into it.
+
+## Say It Plainly: The Counter Friction
+
+People walk up to our counter in Concord Township and ask us to "put a hold on my mail" roughly every vacation season. We have to say no — and then we say the part that actually helps. Hold Mail requests go through USPS, one of three ways:
+
+- **Online** at USPS.com, which requires signing in to or creating a USPS.com account so USPS can verify your identity and current address.
+- **In person** at your local Post Office, by completing PS Form 8076, Authorization to Hold Mail.
+- **By phone** at 1-800-275-8777 (1-800-ASK-USPS).
+
+The friction isn't the form. It's everything around it. People confuse Hold Mail with a Change of Address — different service entirely, and the online Change of Address carries a $1.25 identity verification fee. Hold Mail is free. If anyone tries to charge you to "file a hold," walk away.
+
+Then there's the timing rule that catches people: online requests submitted before 2:00 A.M. Central Time can begin on the same Postal business day. Submit after that cutoff and your hold begins the next Postal business day at the earliest — and Postal business days run Monday through Saturday, excluding Postal holidays. Miss that on a Friday before a trip and your mail is sitting in the box all weekend.
+
+## Where the Worry Creeps In
+
+You did the online request at midnight before your flight. Now you're at cruising altitude wondering: did it actually go through? Did I use the right address — the one with the unit number, or the one the carrier actually delivers to? There's no receipt in your hand, just a confirmation screen you closed too fast.
+
+Or maybe you're the person who meant to file the hold and simply didn't. Now a neighbor is texting you a photo of packages stacked against your door, and every day you're gone the pile gets more descriptive. An overflowing mailbox is the universal sign for "nobody home," and you get to spend your vacation thinking about it.
+
+And there's a quieter frustration: you _did_ everything right, the mail piled up safely at the Post Office, and now you have to remember the pickup window — because held mail only waits 10 days before it starts going back to senders. One hold per address at a time, one pickup deadline, one shot at getting it right. It's a simple system, but it doesn't forgive forgetfulness.
+
+## The Rules, Without the Fine Print
+
+The rules are actually plain once someone states them without the fine-print murk:
+
+- **Duration:** minimum 3 days, maximum 30 days.
+- **Scheduling:** online requests can be entered up to 30 days in advance, or as early as the next scheduled delivery day.
+- **Back-to-back holds:** at least 3 days must pass between the end of one hold and the start of the next. Trying to chain holds to cover a long winter away? USPS will point you to Forward Mail instead.
+- **Scope:** Hold Mail pauses _all_ delivery to the address. You cannot hold a single package or specific mail items — for that, USPS routes you to Delivery Instructions or Hold For Pickup.
+- **PO Boxes:** if you have a PO Box, you don't need a hold at all — mail is allowed to accumulate there for up to 30 days on its own.
+- **Pickup:** when you're back, you collect the held mail at the Post Office with ID, within 10 days, or it's returned to senders.
+
+That's the whole system. Nothing in it requires a paid service, a subscription, or a middleman. It just requires you to do it — through USPS, directly.
+
+## What an Independent Store Looks Like
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+So what's our role? We're at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We're an independent store, not a franchise, and we ship via all four major carriers: USPS, UPS, FedEx, and DHL. We pull live rates from all four side by side so you can compare before you commit.
+
+Where mail-holding is concerned, the thing we can genuinely offer is a different structure: a private mailbox with a real street address. If your travel is regular, or your porch packages are a recurring headache, a PMB means your mail and packages accumulate behind our counter instead of advertising your absence. Rentals are month-to-month, no term commitment, cancel anytime. Personal tiers run $15, $25, $30, or $40 a month depending on size and whether you want package receiving; Business tiers run $35 or $50. The package-receiving tiers include 10 packages a month (25 on Business Large), text and email alerts, and we sign for deliveries if required. The Mail-Only tiers are bare — no package receiving, no signing, no notifications — so pick accordingly. Not ready for a mailbox? Non-holder walk-in package receiving is $10.00 per package.
+
+Setting a mailbox up takes about 10 minutes: Form 1583 — the one USPS form we do complete with you — plus a valid government photo ID and proof of your current address. And if you're weighing whether a street-address mailbox beats a PO Box for your situation, we wrote about exactly that, including why Amazon deliveries struggle with PO Boxes, in [Amazon PO Box Delivery: Why It Fails and the Street-Address Fix in Concord Township](/articles/amazon-po-box-delivery/).
+
+## Three Steps and You're Done
+
+Here's the hold request, laid out the way we'd explain it at the counter:
+
+1. **Verify.** Go to USPS.com and sign in — or create an account. USPS verifies your identity and current address as part of the online request. This is the step people skip and regret; the request is tied to the verified address, so get it right.
+2. **Pick your dates.** Anything from 3 to 30 days, entered up to 30 days in advance. Remember the cutoff: before 2:00 A.M. Central Time, your hold can start the same Postal business day. After that, it's the next one at the earliest.
+3. **Choose what happens at the end.** When the hold expires, you either pick up the accumulated mail at the Post Office — ID required, within 10 days — or USPS resumes delivery and brings it to you.
+
+Prefer a human? Take PS Form 8076 to the Post Office counter, or call 1-800-275-8777. Same service, same rules, same free price.
+
+## What You Give Up by Defaulting
+
+Do nothing, and here's the ledger. Your mail sits in an open box — statements, checks, renewal notices — for anyone walking past. Your packages land on a porch nobody's watching, which is exactly the scenario we covered in [Amazon Returns in Concord Township: A Complete Guide](/articles/amazon-returns-concord-township/): the return you needed to make doesn't happen because the box vanished before you got home. And if you _did_ hold the mail but forgot the 10-day pickup window, the mail you protected gets returned to senders anyway — which can mean missed bills and re-sent documents chasing you.
+
+Defaulting costs you in a second way, too. Every package you shipped at the last minute, in a rush, without comparing rates, is money left on the table — and the carrier surcharge picture keeps getting uglier, as we break down in [2027 Carrier Surcharge Forecast: What Small Businesses Will Pay](/articles/2027-fedex-ups-surcharge-forecast/). A vacation hold protects your mail. A little planning protects your wallet.
+
+## Clearing the Decks at the Counter
+
+Before you leave, make one stop at our counter and clear the decks:
+
+- **Drop off pre-labeled packages** for UPS, FedEx, USPS, DHL, and SpeedX — including pre-labeled international drop-offs (we don't process international shipments in-store, but pre-labeled ones are welcome). Details are on our [pack and ship page](/pack-ship/).
+- **Knock out returns.** We're an official Happy Returns Bar location for 44077, plus FedEx Easy Returns and USPS Label Broker. Scan, bag, done, no box or label needed for those. Amazon returns need a pre-printed carrier label; we can't take Amazon QR codes.
+- **Get a label printed.** The flat fee to print a customer-emailed label PDF is $2.00. Email us the label PDF and we'll have it printed and waiting at the counter.
+- **Need a re-seal?** A tape-check or re-seal at the counter is $1.00.
+- **Ship something new.** Bring it in unboxed if you want; we custom-pack, tape, weigh, and print labels at the counter. It all lives under [pack and ship](/pack-ship/).
+
+Then go file your hold at USPS.com, and leave town clean.
+
+## The Part That's Ours
+
+The Hold Mail request itself is USPS's job — filed online, with PS Form 8076 at the Post Office counter, or by calling 1-800-275-8777 — and it's free. Everything else around your mail and packages while you're gone? That's ours. Drop off the shipments, hand off the returns, print the labels, or set up a private mailbox so your deliveries wait behind a counter instead of on your porch.
+
+Find us at 7554 Fredle Drive, Concord Township, Ohio 44077 — Monday through Friday 9:00 AM to 6:00 PM, Saturday 9:00 AM to 2:00 PM, closed Sunday. Questions first? Call (440) 709-1946. We're package experts, not your attorneys and not the Post Office — but for everything that ships, holds, or waits, bring the mess to us.
 
 ---
 
@@ -13450,6 +14267,102 @@ If you're near Concord Township, come look at the counter first. Bring the track
 ---
 
 _Published by Mailbox Plus, 7554 Fredle Drive, Concord Township, OH 44077. Questions? Call 440-709-1946 or stop in. USPS, Informed Delivery, FedEx, UPS, and DHL are trademarks of their respective owners; this article is informational and not affiliated with or endorsed by USPS._
+
+---
+
+### USPS Media Mail: What Qualifies, What It Costs, and the Inspection Catch Nobody Warns You About
+
+URL: https://mailboxplusohio.com/articles/usps-media-mail/
+Category: pack-ship
+Published: 2026-12-24
+
+## Where Your Afternoon Actually Goes
+
+You have a box of books to mail. Maybe you sold them online, maybe you are clearing out a relative's library, maybe you are sending a semester's worth of course materials to a student. Somebody told you about USPS Media Mail — the service built for exactly this — and you looked it up, and now you are squinting at a wall of eligibility rules trying to figure out whether your box qualifies or whether you are about to make an expensive mistake.
+
+That is the real afternoon-killer. Not the shipping itself. The uncertainty around it.
+
+Here is the outcome you want: you walk up to a counter, a person who handles packages all day looks at what is actually in your box, confirms whether it qualifies, weighs it, and you walk out with the correct service at a live, current rate. That is what we do at Mailbox Plus in Concord Township. We are an authorized shipping counter for USPS — alongside UPS, FedEx, and DHL — and we pull live rates from all four carriers side by side. When Media Mail is the right fit, we will tell you. When it is not, we will tell you that too, before your package becomes a problem.
+
+## The Counter Friction, Explained
+
+The friction with Media Mail is not the price. It is the eligibility list, and what happens when you get it wrong.
+
+Here is what qualifies: books with at least 8 pages, films 16-millimeter or narrower in width, printed music and printed test materials, video and sound recordings — tapes, albums, CDs, DVDs — playscripts and manuscripts, printed educational reference charts, medical loose-leaf pages and binders, and computer-readable media. Retail prices start at $4.39 at a Post Office, the delivery estimate is 2–8 days, and a package can weigh up to 70 lbs and measure up to 108 inches in combined length plus the distance around the thickest part.
+
+Now here is where people trip. Video games, computer drives, and digital drives do not qualify for Media Mail prices. Neither do comic books — because Media Mail packages may not contain advertising, and books may contain only incidental announcements of other books. So the box of comic books you assumed was "just books"? It does not meet the standard. The DVD sleeve with a catalog of other merchandise tucked inside? That advertising can knock the whole package out of eligibility.
+
+And then there is the part almost nobody mentions until it is too late: all Media Mail packages are subject to opening and inspection by the Postal Service. Media Mail is not sealed against postal inspection. It is a condition of the low rate. Your package can be opened — not because anyone suspects you of anything, but because that is how the service works.
+
+## What the Friction Costs in Real Terms
+
+Say you guessed wrong. You shipped a box of video games at Media Mail prices, or a "book" box with a few ineligible items mixed in. The package gets inspected somewhere along the 2–8 day journey.
+
+What happens next is spelled out by USPS itself: if inspection finds ineligible matter, the package may be assessed at the proper price and sent to the recipient postage due, or the sender may be contacted for additional postage. Read that again from the recipient's chair. Your buyer, your grandkid, your customer opens the mailbox and finds a package they cannot collect without paying the difference out of their own pocket. If you sold those books online, you are now refunding postage, apologizing, and possibly eating a bad review for a problem that started at the packing table.
+
+There is a smaller, quieter cost too: the addressing requirement. Media Mail packages must carry a delivery address and the sender's return address. Skip the return address and you have built a package with no way back to you if anything goes sideways.
+
+None of this makes Media Mail a bad service. It makes it a service where the details matter — and the details are exactly what a self-serve kiosk will never walk you through.
+
+## Follow the Incentives
+
+Why does the confusion persist? Because nobody in the chain is incentivized to slow down and check your box.
+
+The Postal Service publishes the rules, but the counter transaction is built for speed, not for auditing the contents of your media shipment. Online sellers are racing to get orders out the door. And the big retail shipping counters are generally happiest when you default to whatever service requires the least explanation — which is rarely the one with an eligibility list attached to it.
+
+Meanwhile, rates keep moving. USPS rates change periodically, and the private carriers keep layering on surcharges — a trend we break down in [2027 Carrier Surcharge Forecast: What Small Businesses Will Pay](/articles/2027-fedex-ups-surcharge-forecast/). If you are quoting yourself a Media Mail price you memorized a couple of years ago, you are quoting a number that no longer exists.
+
+Our incentive is different. We are an independent local store — not a franchise, not owned by any carrier. We do not get paid to push one service over another. We get paid when you come back, and you come back when the package you shipped last time actually arrived the way you shipped it. That alignment is the whole business model.
+
+## The Counter Engineered for Zero Friction
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+Here is what happens when you bring that box of books to our counter at 7554 Fredle Drive in Concord Township — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90.
+
+You put the box on the scale. We ask what is inside — not to be nosy, but because the eligibility list is the whole game with Media Mail. Books, recordings, films, printed music: we confirm it qualifies. Video games, drives, comic books, anything with advertising: we flag it before it becomes a postage-due surprise, and we pull the live rates for the services that do fit so you can see the actual difference.
+
+We do not publish our own Media Mail price list, because we would rather show you the live USPS rate at the moment you ship than hand you a number that went stale. We pull live rates from all four carriers — UPS, FedEx, USPS, and DHL — side by side, so the comparison is on one screen, not in your memory.
+
+And if your books show up in a grocery bag? That is a normal Tuesday for us. Staff box, custom-pack, tape, weigh, and print labels for items brought in unboxed or untaped. Label printing is $2.00 flat — you email us the PDF, we print it. If your box just needs a tape-check or a re-seal, that is $1.00. Fragile or high-value items can get full professional packing, and if you want the deeper version of that story, it lives on our [professional packing page](/pack-ship/professional-packing/).
+
+Already labeled at home? Skip the line entirely — we accept pre-labeled drop-off packages for USPS, UPS, FedEx, DHL, and SpeedX, and the carriers pick up from our counter. Everything you need to know about that lane is on our [pack-and-ship page](/pack-ship/).
+
+## Three Steps at the Counter
+
+The whole exchange is three steps.
+
+Step one: we look at contents and weight. Eligibility gets confirmed or corrected on the spot — this is where the postage-due disaster gets prevented. Step two: we pull live rates side by side, you pick the service that fits what is in the box and when it needs to arrive. Step three: label, tape, receipt, done.
+
+Most visits are done in under ten minutes. If your item needs a custom box or full packing, it runs longer, and we will tell you that up front rather than letting you find out at the register. The point is not a stopwatch — it is that the hard part, the eligibility and rate comparison you would otherwise be googling at your kitchen table, happens at the counter with a person who does this all day.
+
+## The Three Costs of Staying Put
+
+If you keep guessing at Media Mail on your own, you are carrying three costs.
+
+The money cost. Ineligible contents found in inspection get assessed at the proper price — postage due from your recipient, or additional postage out of your pocket. Either way, the savings you were chasing evaporate and then some.
+
+The time cost. A package held for postage is a package that does not arrive on the 2–8 day timeline you promised anyone. Now you are fielding "where is my order" messages and possibly re-shipping.
+
+The trust cost. This is the one nobody prices. A seller who ships a postage-due package to a buyer, or a grandparent whose gift arrives with a fee attached, pays in reputation what they saved in postage. If you sell online, you know exactly how quickly that shows up in reviews.
+
+## Your Week After the Switch
+
+Here is what changes once eligibility is handled by someone who checks it against the actual USPS rules instead of a guess.
+
+Your book shipments go out correctly labeled, correctly weighed, with the return address on every package. Your live rate is the current rate, not a remembered one. And when Media Mail is not the right answer — the box has video games in it, or the buyer needs it faster than 2–8 days — you see the alternatives from all four carriers on one screen and choose with your eyes open.
+
+If you sell media online regularly, this stops being a per-shipment question and becomes a routine. Online sellers juggle enough moving costs as is — Amazon's holiday fulfillment fees are one example we cover in [Amazon Holiday Fulfillment Fees: What Online Sellers Should Know](/articles/amazon-fba-holiday-fees-2026/) — and shipping should not be the part you re-solve every week.
+
+And if your book business runs through the mail in both directions, we rent Business Class private mailboxes month-to-month with no term commitment — starting at $35 a month with package receiving included. Setup is a one-time in-person USPS Form 1583, about ten minutes, with one valid government photo ID and one proof of current address. Your mailbox uses a real street address with a # or PMB unit — never a "suite" — and package receiving is included on the package-receiving tiers, not the mail-only ones.
+
+## Start With One Trip
+
+Bring the box. Unpacked, taped, half-labeled, whatever state it is in — that is what the counter is for.
+
+We are at 7554 Fredle Drive, Concord Township, Ohio 44077 — Gristmill Village, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90. We are open Monday through Friday from 9:00 AM to 6:00 PM and Saturday from 9:00 AM to 2:00 PM. You can call us at 440-709-1946 if you want to ask about a specific box before you haul it in.
+
+One trip. Contents checked against the real eligibility rules. A live rate from USPS, with UPS, FedEx, and DHL sitting right beside it for comparison. No postage-due surprises waiting at the other end — and your afternoon back where it belongs.
 
 ---
 
@@ -13698,6 +14611,89 @@ You do not need to track USPS rate changes alone. You do not need to wonder whet
 Bring your next box to [Mailbox Plus](/pack-ship/) at 7554 Fredle Drive in Concord Township. We will weigh it, quote it across all four carriers, and send it out for less than you expected — with the tracking number in your hand before you leave.
 
 No dashboard banners. No surprises. Just the cheapest honest rate, every time.
+
+---
+
+### USPS Return to Sender: What Actually Happens and What to Do With the Package
+
+URL: https://mailboxplusohio.com/articles/usps-return-to-sender/
+Category: pack-ship
+Published: 2026-12-25
+
+## What You Do Instead of Going
+
+There's a package on your counter with somebody else's name on it — or your name and nothing you actually ordered — and you've already decided it isn't staying. Good. The real question is what happens after you hand it over, because "return to sender" is not a button anyone can press for you, and the folk method you half-remember from apartment living is shakier than it sounds.
+
+Here's the short version: under USPS Domestic Mail Manual rules, you can mark an unopened mailpiece "Refused" within a reasonable time and return it postage-free — or mark unopened unsolicited merchandise "Return to Sender" at no charge. Once opened, even if resealed, it needs a new envelope or box with new postage. Registered Mail, Insured, Certified Mail, COD, and Adult Signature pieces cannot be refused postage-free after delivery (you have to refuse them before signing). What we can do at our Concord Township counter is take the package off your hands the moment it has a label on it — and if the label is a PDF sitting in your inbox, we print it for $2.00 flat and the box goes out with our regular carrier pickups during store hours (Monday through Saturday).
+
+## The Name for What's Been Happening
+
+Call it what it is: a folk belief that got promoted to a life hack. Write "Return to Sender" on the box, leave it in the mailbox, done. Except "return to sender" describes an _outcome_, not a service. It's what USPS calls the result when mail can't be delivered and the rules send it back — and the rules have more exceptions than the folk method admits.
+
+For example, USPS Pub 14 — which covers plants and plant products — notes that no return-to-sender notification to the sender is necessary when an undeliverable package bears the sender's instruction not to return it. That's a narrow example, not a universal rule, and it shows why "return to sender" shouldn't be treated as a blanket guarantee. So the magic phrase is really a coin flip dressed up as a guarantee.
+
+The international side is just as unforgiving. If an insured international item comes back to you damaged, USPS requires the sender to create an inquiry and take the item, with all its contents and shipping material, to a Post Office for damage verification. And if the item carried no indemnity — no insurance — USPS cannot create an inquiry at all, including for items that have already been returned to sender. The package came back to you, and the trail went cold in your hands.
+
+None of this makes USPS the villain. It makes "return to sender" a phrase, not a promise — and the sooner you stop treating it like a refund button, the sooner you can get the package actually moving.
+
+## The Weight of the Whole Stack
+
+Be honest about what this really is. It's not a single package. It's the package, plus the catalog that keeps coming for a woman who moved out before you did, plus the box from an online order that arrived broken, plus the thing your mother-in-law shipped to your old address. Each one is small. Together they're a stack on the dryer that you walk past a dozen times a day, and every time you walk past it, a little tab opens in your head: _still need to deal with that._
+
+The errand itself never feels hard. It's the loading it into the car, the drive, the lobby line, the "is this even the right place for this?" at the counter. So the stack waits. And waits. We've watched enough people walk in holding a package like it's a confession to know the wait is the whole problem.
+
+## Nobody Agreed to This
+
+Here's the part that genuinely isn't fair. You didn't order the thing. The sender got the address wrong, or the retailer shipped the wrong item, or the previous tenant never filed a change of address — the mistake happened upstream, somewhere, in somebody else's workflow. And yet the labor of undoing it lands entirely on you. Your Saturday. Your gas. Your standing in a line.
+
+If you've ever wondered why a delivery with a slightly wrong address behaves so strangely, we wrote a whole piece about how address formatting quietly breaks package delivery — including why [Amazon deliveries to PO Boxes fail and what the street-address fix looks like in Concord Township](/articles/amazon-po-box-delivery/). The short version: the addressing system has more failure points than anyone admits, and you're the one who absorbs them.
+
+You didn't agree to be the cleanup crew for other people's data entry. But you are. So the only real question is how to make the cleanup cost you as little as possible.
+
+## Where the Friction Stops
+
+Let's draw the line between what we can do and what we can't, because pretending otherwise would waste your time.
+
+**What we take, happily:**
+
+- **Pre-labeled USPS returns.** If the box already has a prepaid label printed and stuck on, bring it in. It goes on the shelf with the other USPS shipments and leaves with the pickup. Same deal for pre-labeled UPS, FedEx, and DHL — we're an authorized shipping center and drop-off outlet for all four carriers. Our [package drop-off page](/pack-ship/package-drop-offs/) has the full list.
+- **USPS Label Broker QR codes.** If your return came as a QR code, we can scan and print. That's one of exactly three QR return programs we accept, alongside Happy Returns and FedEx Easy Returns.
+- **Label printing.** The label is a PDF in your email? Forward it to us and we print it at the counter for $2.00 flat. If the box needs tape or a re-seal, that's a $1.00 tape-check.
+- **Amazon returns — with a catch.** We take them only when a pre-printed carrier label is already on the package. No Amazon QR codes, and we're not an official Amazon return desk. We put the whole process, including where QR-code returns can go instead, in our [complete guide to Amazon returns in Concord Township](/articles/amazon-returns-concord-township/).
+
+**What we can't do — and won't pretend to:**
+
+- **Letter mail and stamped mail.** That goes back to your carrier or the Post Office. We're a shipping counter, not a post office, and misdelivered letters have their own lane.
+- **USPS paperwork.** Our staff don't complete USPS forms for customers — the one exception is Form 1583, which we complete with you when you set up a private mailbox. For everything else, the form is yours, though we'll point you to the right one.
+- **Chasing scans or filing claims.** We're package experts, not your attorneys — we cannot give legal advice, and we can't open a USPS inquiry on your behalf. What we can do is get a properly labeled return out the door so the tracking story starts cleanly.
+
+**And if this keeps happening:** if you're permanently on the receiving end of other people's mail, a private mailbox gives you a real street address in your name at our counter. Package-receiving tiers start at $25 a month with 10 packages included (we sign if a signature is required), it's month-to-month with no term commitment, cancel anytime, and setup is a Form 1583 with a photo ID plus proof of your current address. If you're not a mailbox holder and just need a package received once, walk-in receiving is $10.00 per package.
+
+## Three Steps, Start to Finish
+
+The actual visit is three steps. Bring the package and the label — printed, or as a PDF on your phone. We verify the label and print it if needed — that's $2.00 flat. If the box needs a tape-check, that's $1.00. Then it's staged with the carrier shipments and you're done. Most visits are done in under ten minutes, and that includes the small talk.
+
+If the item shows up unboxed or half-packed, that's not a problem — staff box, custom-pack, tape, weigh, and print labels at the counter, and our [professional packing service](/pack-ship/professional-packing/) exists precisely for the fragile stuff you don't trust to a leftover Amazon box.
+
+## What Another Year of This Looks Like
+
+Here's what happens if the stack just keeps sitting there. Refund windows quietly close — most retailers count from delivery, not from when you got around to it. The misdelivered mail keeps arriving, because the previous tenant's catalogs don't expire out of the system on their own. And every package you're babysitting is space in your house that belongs to somebody else's mistake.
+
+If you run a small business, the stakes are bigger. Returned shipments, address errors, and carrier fees compound — and they're not shrinking. We just published a [2027 forecast of what small businesses will pay in FedEx and UPS surcharges](/articles/2027-fedex-ups-surcharge-forecast/), and if you sell online through Amazon, their [holiday fulfillment fees come back every October](/articles/amazon-fba-holiday-fees-2026/). Every return you handle badly is money leaving through a side door.
+
+## Errand Done, Morning Still Yours
+
+Picture the version of Saturday where this is already handled. You grab the package off the dryer on your way out, swing into Gristmill Village — we're at 7554 Fredle Drive, next to Pub Frato, just off Crile Road, minutes from SR-44 and I-90 — hand it across the counter, and it's staged with the day's carrier pickups before the coffee in your cup is cold.
+
+![Shipping counter at Mailbox Plus in Concord Township with FedEx, UPS, and USPS shipments staged for pickup](https://pub-21518ce3034449a3a7b5a0b89551f710.r2.dev/articles/store-library/counter/counter-01.webp)
+
+That's the whole errand. No lobby line, no guessing which window, no wondering whether the phrase you wrote on the box counts for anything. The package leaves with a real label and real tracking, and the tab in your head finally closes.
+
+## Then Come Tell Us
+
+Bring us the package that shouldn't be yours — labeled, or with the label still in your inbox. We'll print it for $2.00 flat. If the box needs a tape-check, that's $1.00. Then it goes out with the USPS, UPS, FedEx, or DHL shipments leaving that day.
+
+We're at 7554 Fredle Drive in Concord Township, open 9:00 AM to 6:00 PM Monday through Friday and 9:00 AM to 2:00 PM on Saturday. Questions first? Call 440-709-1946, or read more about [everything our pack-and-ship counter handles](/pack-ship/). Come tell us what showed up at your door that shouldn't have — we'll get it headed back where it belongs.
 
 ---
 
