@@ -2,13 +2,28 @@
   "source_extracts": [
     {
       "label": "pricing factory",
-      "url": "PRICING-AND-FEES.md (pricing factory, owner-approved 2026-08-23/25)",
-      "quote": "Personal: $15 / $25 / $30 / $40; Business $35 / $50; month-to-month only."
+      "url": "docs/SOURCE_OF_TRUTH.md",
+      "quote": "Personal: $15 / $25 / $30 / $40; Business $35 / $50; month-to-month only. Key deposit: $5.00 refundable. Overage: $5.00 per package. Oversized (>18 inches or >20 lbs): $5.00. Long-hold after 5 days: $1.00 per package per day. Non-holder receiving: $10.00."
     },
     {
       "label": "siteConfig",
       "url": "astro/src/config/siteConfig.ts",
-      "quote": "7554 Fredle Drive, Concord Township, OH 44077; Mon–Fri 9–6, Sat 9–2."
+      "quote": "7554 Fredle Drive, Concord Township, OH 44077; Mon–Fri 9:00 AM - 6:00 PM, Sat 9:00 AM - 2:00 PM; phone (440) 709-1946."
+    },
+    {
+      "label": "usps-po-boxes",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "quote": "24/7 PO Box access at most Post Offices. Street Addressing: Get a delivery address for packages from other carriers (including Amazon, DHL, FedEx, and UPS); subject to availability and restrictions."
+    },
+    {
+      "label": "usps-dmm-508",
+      "url": "https://pe.usps.com/text/dmm300/508.htm",
+      "quote": "USPS Domestic Mail Manual (DMM) Section 508: Commercial Mail Receiving Agency (CMRA) delivery, PS Form 1583 registration, primary photo ID and secondary proof of address. Notice-left items returned to sender after 15 days."
+    },
+    {
+      "label": "ups-store-mailboxes",
+      "url": "https://www.theupsstore.com/mailboxes/personal-mailboxes",
+      "quote": "24-hour access at participating The UPS Store locations. Package acceptance from all carriers."
     }
   ],
   "numeric_claims": [
@@ -37,96 +52,140 @@
       "scope": "Business Large tier, monthly price (business tiers only)"
     },
     {
-      "value": "1583",
-      "scope": "USPS Form 1583 — CMRA customer registration form number"
+      "value": "$5.00",
+      "scope": "Refundable key deposit ($5.00), per-package overage ($5.00), and oversized handling fee ($5.00)"
     },
     {
-      "value": "7554",
-      "scope": "Store street number: 7554 Fredle Drive, Concord Township, OH 44077"
+      "value": "$1.00",
+      "scope": "Long-hold package storage fee per package per day after 5 days ($1.00)"
     },
     {
-      "value": "44",
-      "scope": "State Route 44 — highway near the store (approved location phrasing)"
-    },
-    {
-      "value": "90",
-      "scope": "Interstate 90 — highway near the store (approved location phrasing)"
-    },
-    {
-      "value": "9",
-      "scope": "Store opening hour: 9 AM (Mon–Fri 9–6, Sat 9–2)"
-    },
-    {
-      "value": "6",
-      "scope": "Store weekday closing hour: 6 PM (Mon–Fri 9–6)"
-    },
-    {
-      "value": "2",
-      "scope": "Two forms of ID required on Form 1583; also Saturday closing hour (9 AM–2 PM)"
-    },
-    {
-      "value": "4",
-      "scope": "All four carriers (USPS, UPS, FedEx, DHL) deliver to a private mailbox"
-    },
-    {
-      "value": "4 hours",
-      "scope": "Mail scanned and customer notified within four hours of arrival (site service claim)"
-    },
-    {
-      "value": "10 minutes",
-      "scope": "Typical Form 1583 counter setup time (store service claim)"
+      "value": "$10.00",
+      "scope": "Non-holder walk-in package receiving fee per package ($10.00)"
     },
     {
       "value": "1",
-      "scope": "Numbered step in copy (narrative list marker)"
+      "scope": "Numbered list step or singular item count"
+    },
+    {
+      "value": "1 month",
+      "scope": "Mail forwarding batch allowance on Business Large (one monthly batch)"
+    },
+    {
+      "value": "2",
+      "scope": "Two forms of ID required for USPS Form 1583; also Saturday closing time (2:00 PM)"
+    },
+    {
+      "value": "2:00",
+      "scope": "Saturday closing time (2:00 PM) and late-night PO Box lobby retrieval time (2:00 AM)"
     },
     {
       "value": "3",
-      "scope": "Numbered step in copy (narrative list marker)"
+      "scope": "Up to 3 authorized recipients on Business Small tier; also carrier delivery attempts"
     },
     {
-      "value": "10 packages",
-      "scope": "+10 Packages tiers include 10 packages per month (factory §1)"
+      "value": "3:00",
+      "scope": "Narrative late-night PO Box lobby retrieval time (3:00 AM)"
     },
     {
-      "value": "5 dollars",
-      "scope": "$5 per package overage beyond the included 10 (factory §2); also $5 refundable key deposit"
+      "value": "4",
+      "scope": "All four major carriers (USPS, UPS, FedEx, DHL) deliver to private mailboxes"
+    },
+    {
+      "value": "4 hours",
+      "scope": "Digital arrival notification window on package-receiving tiers"
     },
     {
       "value": "5",
-      "scope": "$5 per-package overage (factory §2); also $5 refundable key deposit"
+      "scope": "Long-hold storage threshold (5 days); also $5 fees"
     },
     {
-      "value": "12 months",
-      "scope": "Year-round operation phrasing ('twelve months a year'); USPS mail forwarding also runs 12 months (usps.com)"
+      "value": "5 days",
+      "scope": "Long-hold package storage threshold after which $1.00/day fee applies"
     },
     {
-      "value": "100",
-      "scope": "Heading word 'Hundred' — narrative count, not a business claim"
+      "value": "5:00",
+      "scope": "Standard post office retail window closing hour (5:00 PM)"
     },
     {
-      "value": "20 minutes",
-      "scope": "Drive-time estimate (narrative)"
+      "value": "6",
+      "scope": "Weekday closing hour: 6:00 PM (Mon–Fri 9:00 AM–6:00 PM)"
     },
     {
-      "value": "24",
-      "scope": "Article subject number — 24-hour mail access (title/topic; store staffed business hours, article explains reality)"
-    },
-    {
-      "value": "24 hours",
-      "scope": "Article subject — 24-hour mail service (topic phrase; not an availability claim)"
+      "value": "6:00",
+      "scope": "Weekday closing time: 6:00 PM (Mon–Fri 9:00 AM–6:00 PM)"
     },
     {
       "value": "7",
-      "scope": "Part of '24/7' topic phrase (narrative)"
+      "scope": "Part of 24/7 topic phrase"
     },
     {
-      "value": "11",
-      "scope": "Narrative scene time — shift ends at 11 PM"
+      "value": "9",
+      "scope": "Store opening hour: 9:00 AM (Mon–Sat)"
     },
     {
-      "value": "2 minutes",
-      "scope": "Narrative in-and-out estimate at pickup"
+      "value": "9:00",
+      "scope": "Store opening time: 9:00 AM (Mon–Sat)"
+    },
+    {
+      "value": "10",
+      "scope": "Number of packages included in Small + 10 Packages and Business Small tiers"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Form 1583 counter setup time (~10 minutes) and approved visit speed ('under ten minutes')"
+    },
+    {
+      "value": "12",
+      "scope": "Twelve-month contract lock-in period at traditional providers / PO Boxes"
+    },
+    {
+      "value": "15 days",
+      "scope": "USPS DMM 508 unclaimed notice-left package holding window before return to sender (15 days)"
+    },
+    {
+      "value": "24",
+      "scope": "Topic number: 24/7 mail access and 24-hour mailboxes"
+    },
+    {
+      "value": "24 hours",
+      "scope": "Topic phrase: 24-hour mail service"
+    },
+    {
+      "value": "25",
+      "scope": "Packages included per month on Business Large tier (25 packages)"
+    },
+    {
+      "value": "30 minutes",
+      "scope": "Narrative round-trip commute estimate"
+    },
+    {
+      "value": "44",
+      "scope": "State Route 44 (approved highway reference near store)"
+    },
+    {
+      "value": "90",
+      "scope": "Interstate 90 (approved highway reference near store)"
+    },
+    {
+      "value": "250",
+      "scope": "Business cards included on first run with Business Small tier (250 cards)"
+    },
+    {
+      "value": "440",
+      "scope": "Area code for store phone (440) 709-1946"
+    },
+    {
+      "value": "508",
+      "scope": "USPS Domestic Mail Manual Section 508 (Recipient Services and CMRA rules)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583 (Application for Delivery of Mail Through Agent)"
+    },
+    {
+      "value": "7554",
+      "scope": "Store street address number (7554 Fredle Drive)"
     }
   ],
   "scope_rules": [
