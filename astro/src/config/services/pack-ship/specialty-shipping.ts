@@ -77,7 +77,7 @@ export const specialtyShippingServices: Service[] = [
               <div class="p-6 bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border)] shadow-sm">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-primary)] text-white font-bold text-lg mb-4">3</div>
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2 text-lg">Insured &amp; Shipped</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">We arrange third-party insurance, select the right carrier, and ship with tracking worldwide.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">We arrange third-party coverage through Marsh — subject to its art pre-approval, professional packing, proof-of-value, and signature rules — select the right carrier, and ship it with tracking.</p>
               </div>
             </div>`,
       },
@@ -94,7 +94,7 @@ export const specialtyShippingServices: Service[] = [
               </div>
               <div class="p-6 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border)]">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Insurance That Covers Value</h4>
-                <p class="text-sm text-[var(--color-text-secondary)]">Standard shipping insurance caps are low. We help you get third-party coverage that actually reflects your piece's value.</p>
+                <p class="text-sm text-[var(--color-text-secondary)]">Carrier caps are low, and Marsh covers damaged art/antiques for reasonable repair cost — not loss of value beyond the repair. We help you declare full value, document it, and get Marsh pre-approval when the thresholds require it.</p>
               </div>
               <div class="p-6 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border)]">
                 <h4 class="font-bold text-[var(--color-text-primary)] mb-2">Customs for International Art</h4>
@@ -125,9 +125,9 @@ export const specialtyShippingServices: Service[] = [
         description: 'Acid-free packing that protects sensitive surfaces during transit.',
       },
       {
-        title: 'Insured Worldwide',
+        title: 'Insured, With Marsh Rules',
         description:
-          'Third-party insurance and customs support for domestic and international shipments.',
+          'Third-party coverage through Marsh for domestic shipments and pre-labeled international shipments, subject to destination restrictions and Marsh pre-approval thresholds.',
       },
     ],
     faqs: [...generalShippingFaqs, ...artworkShippingFaqs],
