@@ -1,0 +1,252 @@
+{
+  "source_extracts": [
+    {
+      "label": "Ohio Admin Code 4906-2-02 \u2014 Fax filing conditions (Ohio Power Siting Board)",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/chapter-4906-2",
+      "quote": "(2) All documents sent via fax must include a transmission sheet that states the case number, case title, date of transmission, number of pages, brief description of the document, and the name and telephone number of the sender."
+    },
+    {
+      "label": "Ohio Admin Code 4906-2-02 \u2014 30-page fax limit and fax number",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/chapter-4906-2",
+      "quote": "(4) All documents must be sent to the fax machine in the docketing division at (614) 466-0313. If that machine is inoperable, directions for alternative arrangements will be given when the originator calls to commence a fax. Unrequested documents sent to any of the board's other facsimile machines will not be relayed to the docketing division by board employees. (5) Excluding the transmission sheet, all documents transmitted by fax must be thirty pages or less."
+    },
+    {
+      "label": "Ohio Admin Code 4906-2-02 \u2014 Pre-notification and after-hours rule",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/chapter-4906-2",
+      "quote": "(3) The originator of a fax document must contact the docketing division at (614) 466-4095 prior to sending a fax. A person must notify the docketing division of its intent to send a document by fax by five p.m. on the date the document is to be sent. The person must be prepared to commence transmission at the time the docketing division is notified. (4) All documents must be sent to the fax machine in the docketing division at (614) 466-0313. If that machine is inoperable, directions for alternative arrangements will be given when the originator calls to commence a fax. Unrequested documents "
+    },
+    {
+      "label": "Ohio Admin Code 4901-1-01 \u2014 Facsimile transmission definition (PUCO)",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/chapter-4901-1",
+      "quote": "(I) \"Facsimile transmission\" (fax) means the transmission of a source document by a facsimile machine or other electronic device that encodes a document into signals and transmits and reconstructs the signals to print a duplicate of the source document at the commission's docketing division or a party's location."
+    },
+    {
+      "label": "Ohio Admin Code 4701-1-08 \u2014 Board fax policies (Accountancy Board)",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4701-1-08",
+      "quote": "(A) The board may approve policies specifying the documents that may be transmitted to the board's fax numbers or electronic mail addresses. (B) Unauthorized fax transmissions may be disregarded."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "$5",
+      "scope": "Walk-in notary fee per signature/notarization at Mailbox Plus (Ohio statutory fee cap); NOT a fax price \u2014 no fax pricing is approved in source_of_truth"
+    },
+    {
+      "value": "9:00 AM",
+      "scope": "Mailbox Plus opening time Monday\u2013Friday and Saturday"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Mailbox Plus closing time Monday\u2013Friday"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Mailbox Plus closing time Saturday; store closed Sunday"
+    },
+    {
+      "value": "30 pages",
+      "scope": "Maximum fax filing length (excluding transmission sheet) for Ohio Power Siting Board docketing division per Ohio Admin Code 4906-2-02(C)(5); NOT a Mailbox Plus limit"
+    },
+    {
+      "value": "(614) 466-0313",
+      "scope": "Fax number for Ohio Power Siting Board docketing division per Ohio Admin Code 4906-2-02(C)(4); NOT a Mailbox Plus fax number"
+    },
+    {
+      "value": "(614) 466-4095",
+      "scope": "Ohio Power Siting Board docketing division phone to call before sending a fax per Ohio Admin Code 4906-2-02(C)(3)"
+    },
+    {
+      "value": "five p.m.",
+      "scope": "Deadline to notify Ohio Power Siting Board docketing division of intent to fax per Ohio Admin Code 4906-2-02(C)(3)"
+    },
+    {
+      "value": "5:30 PM",
+      "scope": "Faxes received after this time are considered filed the next business day, Ohio Power Siting Board per Ohio Admin Code 4906-2-02(C)(6)"
+    },
+    {
+      "value": "(440) 709-1946",
+      "scope": "Mailbox Plus phone number"
+    },
+    {
+      "value": "7554",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44077",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "44",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "90",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "9:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "5:30",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "$1.00",
+      "scope": "On-site shredding price per pound ($1.00) from content/facts.json"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat fee to print customer-emailed label PDF ($2.00) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB pricing (pmb_pricing.overage_per_package: $5.00) from content/facts.json"
+    },
+    {
+      "value": "$10.00",
+      "scope": "PMB pricing (pmb_pricing.non_holder_receiving_per_package: $10.00) from content/facts.json"
+    },
+    {
+      "value": "10",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "614",
+      "scope": "Area code of the Ohio Power Siting Board docketing division pre-notification phone number, (614) 466-4095, which fax originators must call prior to sending a fax",
+      "evidence_url": "https://codes.ohio.gov/ohio-administrative-code/chapter-4906-2"
+    },
+    {
+      "value": "thirty",
+      "scope": "Maximum page count (excluding the transmission sheet) for faxed documents filed with the Ohio Power Siting Board",
+      "evidence_url": "https://codes.ohio.gov/ohio-administrative-code/chapter-4906-2"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\b(?:use|operate|rent|access|try)\\s+(?:our\\s+|the\\s+|a\\s+)?(?:customer[- ]operated\\s+)?(?:physical\\s+)?fax\\s+machine\\b",
+      "reason": "Mailbox Plus fax is digital send/receive only \u2014 no customer-operated physical fax machine. Pattern targets affirmative 'use our fax machine' phrasing and will not match compliant negated guidance like 'no customer-operated physical fax machine' or FAQ questions."
+    },
+    {
+      "forbid": "\\b(?:provides?|prints?|hands?|gives?|receive[sd]?)\\s+(?:you\\s+)?a?\\s?printed\\s+confirmation\\s+slip\\b",
+      "reason": "No printed confirmation slip is provided (digital fax only). Verb-anchored pattern avoids matching compliant negated guidance ('no printed confirmation slip')."
+    },
+    {
+      "forbid": "\\$\\d+(?:\\.\\d{2})?\\s*(?:\\/|\\s*per\\s*)?(?:page|fax|transmission)s?\\b|\\bfax\\s+(?:send|receive|service)s?\\s+(?:cost|fee|price)s?\\s+\\$\\d",
+      "reason": "No fax pricing is approved in source_of_truth \u2014 any dollar figure tied to fax pages/sends/receives is invented and must be blocked."
+    },
+    {
+      "forbid": "\\b(?:24\\/7|24-7|24[- ]hour)\\s+(?:access|mailbox|service|fax|drop[- ]?off|pickup|digital\\s+notifications?)\\b",
+      "reason": "Mailbox Plus does not offer 24/7 or 24-hour access/service \u2014 fax and all services are during regular store hours only (source_of_truth \u00a71, \u00a74)."
+    },
+    {
+      "forbid": "\\b(?:cheapest|best|lowest[- ]price)\\s+(?:fax|way to fax)\\b|#1\\s+fax\\b",
+      "reason": "Superlatives are forbidden without owner sign-off; the only permitted '#1' claim is the Happy Returns #1 locator for 44077, which is unrelated to fax."
+    },
+    {
+      "forbid": "\\b(?:in|under)\\s+(?:two|2|three|3)\\s+minutes\\b|\\bguaranteed\\s+same[- ]hour\\b",
+      "reason": "Quantitative turnaround/wait-time promises are forbidden; only 'most visits are done in under ten minutes' is approved, and no fax-specific speed promise exists."
+    },
+    {
+      "forbid": "\\b(?:thirty|30)\\s+pages?\\s+(?:limit|maximum|max)\\b(?=.*(?:we|our|mailbox plus))",
+      "reason": "The 30-page fax limit belongs ONLY to the Ohio Power Siting Board docketing division (Ohio Admin Code 4906-2-02) \u2014 it must never be attributed to Mailbox Plus's fax service. Lookahead keeps the block scoped to Mailbox Plus-attributed violations."
+    }
+  ],
+  "required_when": []
+}
