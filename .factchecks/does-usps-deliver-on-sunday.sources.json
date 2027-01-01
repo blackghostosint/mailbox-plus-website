@@ -1,0 +1,293 @@
+{
+  "source_extracts": [
+    {
+      "label": "USPS official \u2014 Connect Local T&C (expected delivery timing, not guaranteed)",
+      "url": "https://www.usps.com/terms-conditions/usps-connect-local.htm",
+      "quote": "DDU Packages and DDU Mailpieces entered under the Service should be tendered to the Postal Service by each DDU facility's designated entry hours for expected same-day or next service day delivery. Pickup of packages and mailpieces by the USPS carrier, either in line-of-travel (at no additional charge) or on-demand (for an additional fee), may be available in certain locations. Expected delivery date is based on origin, destination, and drop-off time and is not guaranteed."
+    },
+    {
+      "label": "USPS official \u2014 Connect Local Mail weight definition",
+      "url": "https://www.usps.com/terms-conditions/usps-connect-local.htm",
+      "quote": "In the case of USPS Connect Local Mail, \"DDU Mailpieces\" are defined as First-Class Mail paper-based materials (*i.e.,* Letters or Flats) not exceeding 13 ounces."
+    },
+    {
+      "label": "THIRD-PARTY (darrigoconsulting.com \u2014 NOT an official carrier domain; background only, do NOT register carrier facts from it)",
+      "url": "https://www.darrigoconsulting.com/blog/does-ups-fedex-usps-deliver-on-saturday",
+      "quote": "A USPS FAQ says regular mail is delivered Monday through Saturday, with the exception of postal holidays."
+    },
+    {
+      "label": "THIRD-PARTY (3plcenter.com \u2014 NOT an official carrier domain; background only, do NOT register carrier facts from it)",
+      "url": "https://3plcenter.com/navigating-ups-usps-and-fedex-delivery-times-with-3pl-center-insights/",
+      "quote": "USPS delivers Monday through Saturday on most services and Sunday only for Priority Mail Express and Amazon partner volume."
+    }
+  ],
+  "numeric_claims": [
+    {
+      "value": "9:00 AM",
+      "scope": "Mailbox Plus opening time Monday\u2013Friday and Saturday (store hours only; not a carrier delivery window)"
+    },
+    {
+      "value": "6:00 PM",
+      "scope": "Mailbox Plus closing time Monday\u2013Friday only"
+    },
+    {
+      "value": "2:00 PM",
+      "scope": "Mailbox Plus closing time Saturday only"
+    },
+    {
+      "value": "13 ounces",
+      "scope": "USPS Connect Local Mail DDU Mailpieces definition (First-Class Mail letters/flats), per official usps.com T&C"
+    },
+    {
+      "value": "$15/mo",
+      "scope": "Personal PMB Small Mail Only tier, new customers, month-to-month"
+    },
+    {
+      "value": "$25/mo",
+      "scope": "Personal PMB Small +10 Packages tier, new customers"
+    },
+    {
+      "value": "$30/mo",
+      "scope": "Personal PMB Large Mail Only tier, new customers"
+    },
+    {
+      "value": "$40/mo",
+      "scope": "Personal PMB Large +10 Packages tier, new customers"
+    },
+    {
+      "value": "$35/mo",
+      "scope": "Business Small PMB tier only (never a personal-tier anchor)"
+    },
+    {
+      "value": "$50/mo",
+      "scope": "Business Large PMB tier only"
+    },
+    {
+      "value": "10 packages/mo",
+      "scope": "Included package allowance on +10 Package tiers and Business Small; overage beyond allowance is $5.00/package"
+    },
+    {
+      "value": "25 packages/mo",
+      "scope": "Included package allowance on Business Large tier only; overage $5.00/package"
+    },
+    {
+      "value": "$5.00",
+      "scope": "PMB package overage per package beyond monthly allowance"
+    },
+    {
+      "value": "$10.00",
+      "scope": "Non-holder walk-in package receiving fee per package"
+    },
+    {
+      "value": "18\"",
+      "scope": "Oversized threshold: package length over 18 inches triggers $5.00 flat PMB fee"
+    },
+    {
+      "value": "20 lbs",
+      "scope": "Oversized threshold: package weight over 20 lbs triggers $5.00 flat PMB fee"
+    },
+    {
+      "value": "5 days",
+      "scope": "Long-hold storage: packages held longer than 5 days incur $1.00/package/day"
+    },
+    {
+      "value": "$1.00",
+      "scope": "Long-hold storage per package per day after 5 days (PMB)"
+    },
+    {
+      "value": "$2.00",
+      "scope": "Flat label printing service fee (customer emails PDF)"
+    },
+    {
+      "value": "$1.00/lb",
+      "scope": "Document shredding price per pound, no minimum, staples OK (canonical; never $1.25/lb)"
+    },
+    {
+      "value": "2024",
+      "scope": "Mailbox Plus founding year"
+    },
+    {
+      "value": "May 5, 2025",
+      "scope": "Mailbox Plus official opening date"
+    },
+    {
+      "value": "9:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "6:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "2:00",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "10",
+      "scope": "Auto-extracted from verified claims"
+    },
+    {
+      "value": "1",
+      "scope": "Step/item count or singular reference"
+    },
+    {
+      "value": "2",
+      "scope": "Step/item count or Form 1583 two-ID rule"
+    },
+    {
+      "value": "3",
+      "scope": "Three-step counter process"
+    },
+    {
+      "value": "4",
+      "scope": "Four major carriers at counter (USPS, UPS, FedEx, DHL)"
+    },
+    {
+      "value": "1583",
+      "scope": "USPS Form 1583"
+    },
+    {
+      "value": "10 minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "ten minutes",
+      "scope": "Approved counter setup / turnaround phrasing (SOURCE_OF_TRUTH \u00a72, \u00a74)"
+    },
+    {
+      "value": "7554",
+      "scope": "Mailbox Plus street address (7554 Fredle Drive)"
+    },
+    {
+      "value": "44077",
+      "scope": "Concord Township OH ZIP code"
+    },
+    {
+      "value": "44",
+      "scope": "Nearby highway (44) from content/facts.json"
+    },
+    {
+      "value": "90",
+      "scope": "Nearby highway (90) from content/facts.json"
+    },
+    {
+      "value": "440",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "709",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "1946",
+      "scope": "Store phone (440-709-1946)"
+    },
+    {
+      "value": "$5",
+      "scope": "Ohio statutory notary fee cap ($5) from content/facts.json"
+    },
+    {
+      "value": "$15",
+      "scope": "PMB pricing (pmb_pricing.personal.small_mail_only: $15/mo) from content/facts.json"
+    },
+    {
+      "value": "$25",
+      "scope": "PMB pricing (pmb_pricing.personal.small_plus_10_packages: $25/mo) from content/facts.json"
+    },
+    {
+      "value": "$30",
+      "scope": "PMB pricing (pmb_pricing.personal.large_mail_only: $30/mo) from content/facts.json"
+    },
+    {
+      "value": "$40",
+      "scope": "PMB pricing (pmb_pricing.personal.large_plus_10_packages: $40/mo) from content/facts.json"
+    },
+    {
+      "value": "$35",
+      "scope": "PMB pricing (pmb_pricing.business.business_small_10_packages: $35/mo) from content/facts.json"
+    },
+    {
+      "value": "$50",
+      "scope": "PMB pricing (pmb_pricing.business.business_large_25_packages: $50/mo) from content/facts.json"
+    },
+    {
+      "value": "25",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    },
+    {
+      "value": "5",
+      "scope": "PMB package tier / hold-day threshold from content/facts.json"
+    }
+  ],
+  "scope_rules": [
+    {
+      "forbid": "\\bsuite\\s+#?\\d+\\b",
+      "reason": "DMM 508.1.8.3 requires PMB or # designator, never Suite"
+    },
+    {
+      "forbid": "\\btwo\\s+photo\\s+ids?\\b",
+      "reason": "USPS Form 1583 requires one photo ID and one proof of address, never two photo IDs"
+    },
+    {
+      "forbid": "\\bworks\\s+on\\s+(?:every|any)\\s+form\\b",
+      "reason": "Third-party form acceptance is never categorical"
+    },
+    {
+      "forbid": "\\b(?:in\\s+)?under\\s+(?:3|three|2|two|5|five)\\s+minutes\\b",
+      "reason": "Unapproved quantitative turnaround/SLA promise (Rule 3)"
+    },
+    {
+      "forbid": "\\bUSPS delivers (?:all |regular |standard )?mail on Sundays?\\b",
+      "reason": "Core answer is NOT verified from an official USPS domain this run (only third-party sources fetched). Must not be stated affirmatively; pattern targets affirmative violations only and does not match the FAQ-style question 'Does USPS deliver on Sunday?' or negated guidance 'USPS does not deliver regular mail on Sundays.'"
+    },
+    {
+      "forbid": "\\bwe (?:deliver|are open|ship) on Sundays?\\b",
+      "reason": "Mailbox Plus is closed Sunday (store hours: Mon\u2013Fri 9\u20136, Sat 9\u20132). Pattern matches only affirmative store claims; negated copy ('we are not open on Sundays') does not match."
+    },
+    {
+      "forbid": "\\bwe guarantee (?:Sunday |weekend )?delivery\\b",
+      "reason": "Source of truth \u00a72: never promise 'Guaranteed delivery' unless citing a specific carrier-guaranteed service. Targets first-person store promises only, not carrier service descriptions."
+    },
+    {
+      "forbid": "\\bno annual contract\\b",
+      "reason": "Banned phrasing (store_facts banned-no-annual-contract); use 'no term commitment, cancel anytime' instead."
+    },
+    {
+      "forbid": "\\b30[- ]day risk[- ]free\\b",
+      "reason": "Unapproved guarantee/offer language (store_facts banned-30-day-risk-free)."
+    },
+    {
+      "forbid": "\\b(?:enjoy|get|offers?|provides?|includes?|with) 24[/ -]7\\b",
+      "reason": "Mailbox Plus does not offer 24/7 access or service. Affirmative-verb anchored so compliant negated guidance ('we do not offer 24/7 access') does not match."
+    },
+    {
+      "forbid": "\\b(?:from|starting at) \\$35\\s*(?:/|per\\s*)?mo(?:nth)?\\b",
+      "reason": "Personal PMBs start at $15/mo (Mail Only) or $25/mo (+10 Packages); $35/mo is Business Small only. Pattern does not match compliant tier-table copy like 'Business Small: $35/mo'."
+    },
+    {
+      "forbid": "\\bVinted Go\\b",
+      "reason": "Banned service name; use 'Vinted (via SpeedX, FedEx, or USPS)'."
+    },
+    {
+      "forbid": "\\bwe (?:accept|scan|process) Amazon QR\\b",
+      "reason": "No Amazon QR codes accepted (pre-labeled Amazon only). Affirmative store claims only; compliant negated copy ('we do NOT accept Amazon QR codes') does not match."
+    },
+    {
+      "forbid": "\\b(?:located on|just off|minutes from) Route 306\\b",
+      "reason": "Store is NOT on Route 306; approved phrasing is 'just off Crile Road, minutes from SR-44 and I-90'. Affirmative locational phrasing only, so negated corrections ('we are not on Route 306') do not match."
+    },
+    {
+      "forbid": "\\$1\\.25\\s*(?:/|per\\s*)(?:lb|pound)\\b",
+      "reason": "Stale shredding price; canonical is $1.00/lb, no minimum."
+    },
+    {
+      "forbid": "\\b(?:physical fax machine|printed confirmation slip)\\b",
+      "reason": "Fax is digital send/receive only; banned affirmative equipment claims."
+    },
+    {
+      "forbid": "7554\\s*Fredle\\s*(?:Dr\\.?|Drive)\\s*,?\\s*Suite\\b",
+      "reason": "PMB addresses must use # or PMB, never Suite."
+    }
+  ],
+  "required_when": []
+}
